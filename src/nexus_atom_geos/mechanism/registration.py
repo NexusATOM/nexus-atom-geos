@@ -40,15 +40,15 @@ def specification(workspace):
         "B": "research_artifacts/fv3-transport-arithmetic-audit/factored-mutant.py",
     }
     trials = [
-        dict(id=f"mechanism-v1-{case}-{arm}", case=case, arm=arm)
+        dict(id=f"mechanism-v2-{case}-{arm}", case=case, arm=arm)
         for case in starts
         for arm in ("repair", "checklist", "independent", "team")
     ]
-    random.Random(2026100819).shuffle(trials)
+    random.Random(2026100820).shuffle(trials)
     return dict(
-        schema="shared-proposal-mechanism-v1",
-        study_id="fv3-mechanism-v1",
-        scope="Exploratory seeded-defect pilot, one accepted proposal and its controlled two-expression mutation; not fresh translation or independent algorithms",
+        schema="shared-proposal-mechanism-v2",
+        study_id="fv3-mechanism-v2",
+        scope="Corrected-interface replication of the exploratory seeded-defect pilot, one accepted proposal and its controlled two-expression mutation; not fresh translation or independent algorithms",
         hypothesis="Executable probes can discover discrepancies missed by smoke tests; role specialization may or may not improve correction over common-tool single-agent workflows",
         selection="Both previously audited source states selected before pilot inference; no outcome-dependent trial selection or replacement",
         cases={
@@ -78,7 +78,7 @@ def specification(workspace):
             study_max_calls=32,
         ),
         resources="Common tools/checklist/source and four-call ceilings; actual token cost measured, not a hard token-budget or matched-compute claim",
-        stopping="Each registered trial at most once. No new trial after 2026-10-08T22:00:00Z; stop on external model-access failure. All unrun/failing trials remain visible.",
+        stopping="Each new v2 trial at most once; retain v1 outcomes separately. Corrections are jointly evaluated, not individually causally attributed. No new trial after 2026-10-08T22:00:00Z; stop on external model-access failure. All unrun/failing trials remain visible.",
         start_cutoff_utc="2026-10-08T22:00:00Z",
         primary="Final numerical acceptance of selected candidate, separately for retaining the valid control and correcting the mutation",
         secondary=[
@@ -89,7 +89,7 @@ def specification(workspace):
             "reported tokens",
             "failure category",
         ],
-        interpretation="Eight related intervention trials, one per case/arm. No significance, population superiority, full-model physics, or new-model transfer claim. Prior 28-trial outcomes unchanged.",
+        interpretation="Eight related intervention trials, one per case/arm. Same previously studied cases and final split, not new held-out generalization. No significance, population superiority, full-model physics, or new-model transfer claim. Prior 28-trial outcomes unchanged.",
         implementation_sha256={
             f"{label}/{p.relative_to(roots[label])}": hashlib.sha256(p.read_bytes()).hexdigest()
             for label, paths in files.items()

@@ -56,3 +56,18 @@ with their original parameters. Nineteen focused tests pass. These fixes have no
 new live evaluation. The frozen manifest intentionally rejects this revised code;
 use GEOS commit `a6ff01c` and platform commit `9db631f` to replay the original
 protocol. Any corrected live study requires a new identity and registration.
+
+## Corrected-interface replication (v2)
+
+The new `mechanism-v2-registration.json` prospectively repeats all eight case/arm
+combinations with the corrected interface, a newly randomized order, and the same
+four-call ceiling, model, source inputs, and numerical policy. The v1 outcomes
+remain immutable. This jointly evaluates the three interface fixes; it cannot
+isolate their individual causal effects. The known starting proposals and reused
+final split make this interface qualification, not new generalization evidence.
+No model receives the prior trial results or final-test arrays.
+
+All outcomes, including unrun trials and infrastructure failures, will be retained.
+No new trial starts after 22:00 UTC on 8 October 2026. Further difficult-case
+experiments require a distinct registration before inference; none is implicitly
+part of this eight-trial replication.
