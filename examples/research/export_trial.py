@@ -102,8 +102,18 @@ def export_trial(root, output):
             raise ValueError("Invalid observed usage")
         inference[-1]["observed_completion_usage"] = usage
         inference[-1]["observed_usage_source"] = "saved turn.completed event" if usage else None
-        if len(finals) == 1:
-            observed[f"responses/{role}.txt"] = finals[0].encode()
+        if finals:
+            # Preserve every message if progress prose preceded the payload.
+            # Export is observational: it never changes a failed runtime outcome.
+            if len(finals) > 1:
+                for index, message in enumerate(finals, 1):
+                    observed[f"messages/{role}-{index:03d}.txt"] = message.encode()
+            try:
+                final_object = json.loads(finals[-1])
+            except json.JSONDecodeError:
+                final_object = None
+            if len(finals) == 1 or isinstance(final_object, dict):
+                observed[f"responses/{role}.txt"] = finals[-1].encode()
     data = {name: source.read_bytes() for name, source in selected.items()}
     data.update(observed)
     # These are user/environment paths, not numerical evidence. Fail before writes.

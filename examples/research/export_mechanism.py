@@ -118,6 +118,8 @@ def analyze(manifest, exports):
                     if "Courant magnitude" in (summary.get("error") or "")
                     else "proposal_contract"
                     if "complete candidate" in (summary.get("error") or "")
+                    else "transport_contract"
+                    if "Expected one final response" in (summary.get("error") or "")
                     else "other_failure"
                 ),
                 probes_requested_in_completed_actions=sum(

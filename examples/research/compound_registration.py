@@ -12,8 +12,8 @@ def specification(workspace):
     geos = workspace / "nexus-atom-geos"
     spec = mechanism_specification(workspace)
     spec.update(
-        schema="compound-defect-repair-v1",
-        study_id="fv3-compound-v1",
+        schema="compound-defect-repair-v2",
+        study_id="fv3-compound-v2",
         scope="Exploratory repair of four explicitly authored, correlated mutations of one accepted FV3 transport candidate; not fresh translation",
         hypothesis="With identical tools and four-call ceilings, sequential role-conditioned workers may or may not repair interacting defects more reliably than a general worker",
         selection="C: omitted x mass scaling; D: changed inner reconstruction order; E: C+D; F: C+D+the two earlier arithmetic reassociations. All four constructed before new live results and retained regardless of workflow outcomes.",
@@ -35,10 +35,10 @@ def specification(workspace):
         },
         primary="Final numerical acceptance of selected candidate, paired by starting source; all registered failures retained",
         interpretation="Four correlated repair cases, one observation per arm. Defect count is a construction label, not an established difficulty scale. Reuses a previously studied final split. No significance, fresh-translation, cross-model generalization or population-superiority claim.",
-        stopping="Each registered trial at most once; no replacement on failure. No new trial after 2026-10-08T22:00:00Z. Stop on external model-access failure. Retain all unrun trials. Runs after v2 interface qualification; if that campaign has infrastructure failures, investigate before starting this study.",
+        stopping="Supersedes unrun compound-v1 after the v2 pilot exposed a progress-message parser defect. Same cases, order and limits; revised transport frozen before inference. Each trial at most once; no replacement on failure. No new trial after 2026-10-08T22:00:00Z. Stop on external model-access failure. Retain all unrun trials. Runs after v2 interface qualification; if that campaign has infrastructure failures, investigate before starting this study.",
     )
     spec["trials"] = [
-        dict(id=f"compound-v1-{case}-{arm}", case=case, arm=arm)
+        dict(id=f"compound-v2-{case}-{arm}", case=case, arm=arm)
         for case in spec["cases"]
         for arm in ("repair", "team")
     ]
