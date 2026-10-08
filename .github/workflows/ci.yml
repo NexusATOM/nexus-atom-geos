@@ -22,24 +22,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Check out sibling protocol implementations
-        shell: python
+      - name: Require scoped access to the private platform
+        env:
+          PLATFORM_TOKEN: ${{ secrets.ATOM_PLATFORM_READ_TOKEN }}
         run: |
-          import pathlib, subprocess
-          for name in ('core','controller','agents','hpc','science','geos'):
-              repo='nexus-atom-'+name
-              if not pathlib.Path(repo).exists():
-                  subprocess.run(['git','clone','--depth','1','https://github.com/NexusATOM/'+repo+'.git',repo],check=True)
+          if [ -z "$PLATFORM_TOKEN" ]; then
+            echo "Configure ATOM_PLATFORM_READ_TOKEN with contents:read on NexusATOM/nexus-atom."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: NexusATOM/nexus-atom
+          path: nexus-atom
+          token: ${{ secrets.ATOM_PLATFORM_READ_TOKEN }}
+          persist-credentials: false
       - name: Install independent Fortran oracle
         run: sudo apt-get update && sudo apt-get install -y gfortran
       - name: Install workspace and test dependencies
         run: >-
           python -m pip install
-          -e './nexus-atom-core[dev]'
-          -e './nexus-atom-controller[dev]'
-          -e './nexus-atom-agents[dev,nooa,openai]'
-          -e './nexus-atom-hpc[dev]'
-          -e './nexus-atom-science[dev,netcdf,plots]'
+          -e './nexus-atom/packages/nexus-atom-core[dev]'
+          -e './nexus-atom/packages/nexus-atom-controller[dev]'
+          -e './nexus-atom/packages/nexus-atom-agents[dev,nooa,openai]'
+          -e './nexus-atom/packages/nexus-atom-hpc[dev]'
+          -e './nexus-atom/packages/nexus-atom-science[dev,netcdf,plots]'
           -e './nexus-atom-geos[dev,nooa]'
           'jax[cpu]==0.8.0'
       - run: ruff check src tests examples/*.py examples/legacy/*.py scripts
@@ -70,16 +76,16 @@ jobs:
           atom run --system geos --config /tmp/atom-specialists-demo/specialists.yaml --state /tmp/atom-specialists-demo/state 'Review and optimize the synthetic kernel'
       - name: Build shared libraries for isolated wheel check
         run: |
-          python -m build nexus-atom-core
-          python -m build nexus-atom-agents
-          python -m build nexus-atom-hpc
-          python -m build nexus-atom-science
+          python -m build nexus-atom/packages/nexus-atom-core
+          python -m build nexus-atom/packages/nexus-atom-agents
+          python -m build nexus-atom/packages/nexus-atom-hpc
+          python -m build nexus-atom/packages/nexus-atom-science
       - name: Verify installed GEOS Agent without Controller
         run: |
           python -m venv /tmp/geos-wheel-check
           /tmp/geos-wheel-check/bin/python -m pip install \
-            nexus-atom-core/dist/*.whl nexus-atom-agents/dist/*.whl \
-            nexus-atom-hpc/dist/*.whl nexus-atom-science/dist/*.whl \
+            nexus-atom/packages/nexus-atom-core/dist/*.whl nexus-atom/packages/nexus-atom-agents/dist/*.whl \
+            nexus-atom/packages/nexus-atom-hpc/dist/*.whl nexus-atom/packages/nexus-atom-science/dist/*.whl \
             nexus-atom-geos/dist/*.whl 'nooa==0.0.10'
           /tmp/geos-wheel-check/bin/geos-agent --version
           /tmp/geos-wheel-check/bin/python nexus-atom-geos/examples/legacy/check_installed_package.py
