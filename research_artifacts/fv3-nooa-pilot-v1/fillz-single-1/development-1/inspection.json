@@ -1,0 +1,6 @@
+{
+  "sha256": "82666176371a23a3f78b317391b746bd492e0670500f919e520728d03f78d49a",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete unchanged source. NumPy is confined to input conversion and shape/dtype/positivity checks; kernel arithmetic and shape-bounded loops use JAX/lax. No filesystem, network, process, dynamic evaluation or oracle access. Authorize only registered sandbox execution; numerical evaluators determine acceptance and this is not human scientific review."
+}
