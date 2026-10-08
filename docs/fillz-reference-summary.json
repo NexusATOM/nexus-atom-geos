@@ -1,0 +1,19 @@
+{
+  "kind": "original-fillz-reference-qualification",
+  "live_model_calls": 0,
+  "source_sha256": "386e6526848f404d152a702cbea0b2a45b1dbda88a2ed6ffa4302068b33ca0c4",
+  "splits": {
+    "development": {
+      "cases": 14,
+      "reference_conservation_passed": true,
+      "naive_clipping_rejected": true,
+      "clipping_conservation_failures": 10
+    },
+    "heldout": {
+      "cases": 14,
+      "reference_conservation_passed": true,
+      "naive_clipping_rejected": true,
+      "clipping_conservation_failures": 10
+    }
+  }
+}
