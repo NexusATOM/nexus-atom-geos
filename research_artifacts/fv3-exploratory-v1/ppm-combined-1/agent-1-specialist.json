@@ -1,0 +1,23 @@
+{
+  "proposal": {
+    "review": "The candidate appears to cover the specified order branches and full-tile boundary formulas. This is a source-level review only; numerical equivalence is unverified. The abbreviated header does not retain the source’s full LGPL notice. The floor limiter also changes the Fortran expression’s operation order, which may change a branch decision near zero in float32.",
+    "proposed_changes": [
+      "Restore the supplied LGPL notice in full.",
+      "In both floor-limiter helpers, evaluate the minimum as q + (0.25 / curve) * (delta * delta) + curve * (1 / 12), while guarding division outside the active branch."
+    ],
+    "counterexamples_to_check": [
+      "For orders -5, 7, 9, 12, and 13, use float32 inputs whose computed floor is within one ULP of zero; compare limiter decisions with the Fortran routine.",
+      "For every order, compare x and transposed y tiles at n=6, both Courant signs including zero, and nested/grid_type boundary combinations."
+    ]
+  },
+  "rationale": "These changes address a definite provenance gap and a plausible threshold-sensitive numerical difference. The suggested cases are checks to run, not results or claims of scientific validation.",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 36.62467554199975,
+    "tokens": 32429,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "codex-chatgpt"
+}

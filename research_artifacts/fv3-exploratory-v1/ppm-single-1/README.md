@@ -29,3 +29,7 @@ Exact prompts, final responses, agent results, both candidates, inspection recor
 and evaluator reports are retained and hashed in summary.json. Private APL source
 and oracle arrays are excluded. FV3-derived source remains under the upstream
 LGPL provenance; see the repository licenses. Do not format generated candidates.
+
+A separate replay from these exported candidate bytes reproduced all 1,368
+held-out passes with zero model calls. `fixed-candidate-replay.json` records that
+reproduction; it is not an additional agent trial or an independent generation.

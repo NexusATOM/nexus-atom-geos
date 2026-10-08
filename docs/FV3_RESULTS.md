@@ -1,41 +1,60 @@
-# Registered FV3 study: current exported results
+# Registered FV3 study: all eight observed outcomes
 
-This table includes every registered condition. Missing exports are not counted
-as successes or failures. All four fillz trials and PPM/single are terminal; the three remaining
-PPM review trials have not yet run. The earlier rejected PPM pilot is separate evidence.
+All eight registered trials have terminal exported outcomes. Four candidates
+passed their development and held-out checks; four trials failed response
+contracts before numerical acceptance. There is one trial per condition.
 
 | Kernel | Condition | Exported outcome | Calls | Reported tokens | Held-out checks passed |
 | --- | --- | --- | ---: | ---: | ---: |
 | ppm | single | accepted | 2 | 69457 | 1368 |
-| ppm | specialist | no exported result | — | — | — |
-| ppm | adversarial | no exported result | — | — | — |
-| ppm | combined | no exported result | — | — | — |
+| ppm | specialist | failed/rejected | 1 | 32375 | — |
+| ppm | adversarial | failed/rejected | 2 | 64749 | — |
+| ppm | combined | accepted | 4 | 133510 | 1368 |
 | fillz | single | accepted | 1 | 14262 | 14 |
 | fillz | specialist | failed/rejected | 3 | 43725 | — |
 | fillz | adversarial | failed/rejected | 3 | 42091 | — |
 | fillz | combined | accepted | 4 | 58660 | 14 |
 
-The fillz specialist/adversarial failures occurred before numerical execution:
-the revision response violated the proposal contract. They are not numerical
-rejections. Successful runs include supervising-assistant inspection of unchanged
-source; APL dispatch was scripted for every condition. Token counts include all
-observed call usage, including failed responses; subscription dollar cost is
-unknown. A dash does not mean a zero. There is one trial per condition, so no
-statistical superiority or generalization claim is supported.
+The PPM specialist condition failed its initial generation envelope before review.
+PPM adversarial returned review as a list instead of bounded text. The two fillz
+review failures put raw Python in the revision envelope instead of a JSON proposal.
+These are protocol failures, not evidence of numerically incorrect algorithms.
+All outcomes and consumed reservations remain in the comparison.
 
-Regenerate the table, checking artifact hashes and accepted held-out reports:
+PPM/single used one repair round: 12/1,368 development failures in the initial
+candidate, followed by complete development and held-out passes. Other accepted
+trials passed their first evaluated candidates. No generated source was edited
+by the supervising assistant. Inspection was recorded as intervention; APL dispatch
+was scripted for every trial and experimental candidate/reviewer inference was live.
+
+Total observed experimental role-call usage: **20 calls and 458,829 input-plus-output
+tokens**. This excludes supervising-assistant and implementation tokens, so it is
+not a full workflow cost. Subscription dollars are unknown. Equal trial ceilings
+do not mean equal consumed tokens; no statistical ranking is established.
+
+**Protocol deviation:** PPM/combined includes an explicit protected-path inventory
+note: a concurrent fixed-candidate replay briefly created a copy outside denied
+roots. Its path was not supplied and tools were disabled, but exhaustive filesystem
+withholding is not claimed. See that trial's README and protocol-note.json.
+
+![Recorded outcomes and experimental role-call usage](figures/fv3-results.png)
+
+The figure uses one observation per condition and no uncertainty bars. Reproduce
+it and the table from hash-checked exports:
 
 ```sh
 python examples/research/results_table.py \
   --manifest docs/fv3-study-registration.json \
   --evidence research_artifacts/fv3-exploratory-v1
+MPLCONFIGDIR=/tmp/atom-matplotlib python examples/research/plot_results.py \
+  --manifest docs/fv3-study-registration.json \
+  --evidence research_artifacts/fv3-exploratory-v1 \
+  --output docs/figures/fv3-results
 ```
 
-The exporter hashes support integrity checks, not tamper-proof certification.
-Reviewed ports, offline controls and preparatory pilots are deliberately excluded
-from this registered comparison. Original trial artifacts remain private where
-they contain APL source, oracle arrays or local runtime details.
-
-PPM/single used one repair round: 12/1,368 development failures in its first
-candidate, then 1,368 development and 1,368 held-out passes in the unchanged
-second candidate. Both versions and the restricted development feedback are retained.
+PNG, SVG and PDF figures are produced. Use the optional plotting dependencies.
+A fresh replay of the accepted PPM source reproduced all held-out checks with no
+model calls; see [replay instructions](REPLAY_RESEARCH_CANDIDATES.md). It is not an
+additional independent generation. Reviewed ports and preparatory pilots remain
+separate from this registered comparison. Hashes support integrity, not tamper-proof
+certification. Private APL code and oracle arrays remain outside the exports.
