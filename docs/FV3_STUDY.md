@@ -1,7 +1,8 @@
 # Frozen exploratory FV3 study
 
-The checked-in [registration](fv3-study-registration.json) describes **unrun**
-experiments. Creating this file performs no inference and grants no additional
+The checked-in [registration](fv3-study-registration.json) preserves the design
+as registered before execution. Actual outcomes are recorded separately; the
+first live fillz/single trial has completed, while seven trials remain unrun. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.
 
@@ -44,9 +45,8 @@ results; use a new version and disclose the change.
 
 ## Remaining execution gates
 
-The registration is not yet a live study runner. Before running it, bind each
-trial to a persistent ledger and the APL dispatch path, verify protected paths,
-record exact platform/GEOS revisions and dependency versions, and retain all
+The launcher below binds trials to persistent ledgers and APL dispatch. Before
+each live run, verify protected paths and retain exact revisions, dependencies,
 prompts, proposals, errors and deterministic evidence. A global study wall-clock
 limit must not be confused with each trial's limit.
 
@@ -117,3 +117,12 @@ local ledgers are not a tamper-proof global account budget. Trial JSON preserves
 terminal/driver failure, call receipts, environment and revision metadata.
 Keep the output tree private: it contains APL source, prompts and oracle data.
 Publish only reviewed, sanitized evidence exports.
+
+## First live outcome
+
+The [fillz single-agent trial](../research_artifacts/fv3-exploratory-v1/fillz-single-1/README.md)
+passed both 14-case splits on its first candidate, using one subscription call
+and 14,262 reported input-plus-output tokens. No candidate edits or repairs were
+made. Supervising-assistant source inspection is recorded as intervention.
+Seven registered trials remain unrun; this result does not establish an advantage
+for any configuration. The earlier PPM pilot rejection remains separate evidence.
