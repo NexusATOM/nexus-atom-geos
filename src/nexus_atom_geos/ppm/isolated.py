@@ -1,128 +1,21 @@
-"""Parent-owned Fortran comparison with candidate execution in the macOS sandbox.
+"""Compatibility entry point for isolated PPM candidate evaluation."""
 
-The caller freezes cases and decides whether they are development or held-out.
-No model is called here and no correctness claim is accepted from a candidate.
-"""
-
-from __future__ import annotations
-
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-from nexus_atom_hpc.sandbox import MacOSCandidateSandbox
-
+from ..kernel_evaluation import evaluate as evaluate_kernel
 from .reference import build, run, verified_source
 from .validation import compare
 
-PACKAGES = ("jax", "jaxlib", "numpy", "scipy", "ml_dtypes", "opt_einsum", "pygments")
 
-
-def _save(path, value):
-    path.write_text(json.dumps(value, sort_keys=True, allow_nan=False, indent=2) + "\n")
-
-
-async def evaluate(
-    candidate: str,
-    specs: list[dict],
-    directory: Path,
-    *,
-    python: Path,
-    python_base: Path,
-    site_packages: Path,
-    timeout=180,
-    max_output_bytes=8_000_000,
-):
-    """Evaluate one frozen candidate; existing output directories are never reused.
-
-    The output directory includes private oracle evidence. Never give it to a
-    model, place it inside an allowed runtime root, or publish it as agent input.
-    Current macOS runner has no validated hard RAM cap: see platform isolation docs.
-    """
-    if not specs or len({c["id"] for c in specs}) != len(specs):
-        raise ValueError("Nonempty uniquely identified cases required")
-    directory = directory.resolve()
-    directory.mkdir(parents=True, exist_ok=False)
-    candidate_dir = directory / "candidate-input"
-    candidate_dir.mkdir()
-    oracle_dir = directory / "oracle"
-    oracle_dir.mkdir()
-    _save(directory / "cases.json", specs)
-    candidate_file = candidate_dir / "candidate.py"
-    candidate_file.write_text(candidate)
-    _save(candidate_dir / "inputs.json", specs)
-    reference = []
-    binaries = {p: build(oracle_dir / p, precision=p) for p in {c["precision"] for c in specs}}
-    for case in specs:
-        expected = run(binaries[case["precision"]], case)
-        reference.append({"id": case["id"], "values": expected.tolist()})
-    oracle_file = oracle_dir / "reference.json"
-    _save(oracle_file, reference)
-    oracle_bytes = oracle_file.read_bytes()
-    site = site_packages.resolve(strict=True)
-    driver = candidate_dir / "driver.py"
-    # The driver contains only the target interface, input handling and serialization.
-    # Expected outputs and trusted comparator never enter this process.
-    driver.write_text(f"""import sys, json, importlib.util
-from pathlib import Path
-sys.path.insert(0, {str(site)!r})
-import numpy as np
-import jax
-jax.config.update('jax_enable_x64', True)
-spec = importlib.util.spec_from_file_location('candidate', Path('candidate.py'))
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-rows = []
-for case in json.loads(Path('inputs.json').read_text()):
- inputs = [np.asarray(case[k], dtype=case['precision']) for k in ('q','c','spacing')]
- kwargs = {{k: case[k] for k in ('axis','order','nested','grid_type','lim_fac')}}
- value = module.checked_compute(*inputs, **kwargs)
- value.block_until_ready()
- rows.append({{'id': case['id'], 'candidate': np.asarray(value).tolist(), 'dtype': str(value.dtype)}})
-print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
-""")
-    roots = (python_base.resolve(strict=True), *(site / n for n in PACKAGES if (site / n).is_dir()))
-    sandbox = MacOSCandidateSandbox(
-        python, roots, candidate_dir, import_directories=(site,), protected_paths=(oracle_dir,)
+async def evaluate(candidate, specs, directory, **runtime):
+    return await evaluate_kernel(
+        candidate,
+        specs,
+        directory,
+        build=build,
+        run=run,
+        verified_source=verified_source,
+        compare=compare,
+        input_names=("q", "c", "spacing"),
+        keyword_names=("axis", "order", "nested", "grid_type", "lim_fac"),
+        kernel_name="ppm",
+        **runtime,
     )
-    policy = sandbox.profile()
-    (directory / "policy.sb").write_text(policy)
-    manifest = {
-        "kind": "isolated-ppm-evaluation",
-        "live_model_calls": 0,
-        "source_sha256": hashlib.sha256(verified_source().encode()).hexdigest(),
-        "candidate_sha256": hashlib.sha256(candidate_file.read_bytes()).hexdigest(),
-        "cases_sha256": hashlib.sha256((directory / "cases.json").read_bytes()).hexdigest(),
-        "driver_sha256": hashlib.sha256(driver.read_bytes()).hexdigest(),
-        "oracle_sha256": hashlib.sha256(oracle_bytes).hexdigest(),
-        "policy_sha256": hashlib.sha256(policy.encode()).hexdigest(),
-        "python": str(python.resolve()),
-        "parent_python": sys.version,
-        "status": "candidate_pending",
-        "hard_ram_limit_verified": False,
-    }
-    _save(directory / "manifest.json", manifest)
-    try:
-        out, err = await sandbox.run(driver, timeout=timeout, max_bytes=max_output_bytes)
-        (directory / "candidate.stdout").write_bytes(out)
-        (directory / "candidate.stderr").write_bytes(err)
-        if oracle_file.read_bytes() != oracle_bytes:
-            raise ValueError("Reference file changed")
-        observations = json.loads(out)
-        # The parent retains the oracle in memory; the subprocess never sees it.
-        result = compare(observations["cases"], reference, specs)
-        result["limitations"] = [s for s in result["limitations"] if "Reviewed port" not in s]
-        result["limitations"] += [
-            "Candidate origin must be reported separately; this function invokes no model",
-            "macOS local research isolation; hard RAM limit not verified",
-        ]
-        result["candidate_jax"] = observations.get("jax")
-        _save(directory / "evaluation.json", result)
-        manifest["status"] = "accepted" if result["passed"] else "rejected"
-        return result
-    except BaseException as exc:
-        manifest.update(status="execution_failed", error_type=type(exc).__name__, error=str(exc))
-        raise
-    finally:
-        _save(directory / "manifest.json", manifest)

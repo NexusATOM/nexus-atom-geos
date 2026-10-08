@@ -26,3 +26,15 @@ The reference compiler uses bounds checks, disabled fast math/contraction, and e
 ## Remaining work
 
 No JAX translation of fillz has been generated or accepted yet. This milestone supplies original-source provenance, a reference executable, frozen inputs and independent invariants. The target driver, isolated model adapter, matched-budget agent runs and held-out result reporting still need implementation. Neither the reference qualification nor a future small-kernel pass establishes full GEOS science validity.
+
+## Isolated target evaluation and workflow adapter
+
+`fillz.isolated.evaluate(candidate, specs, directory, **runtime)` now uses the same trusted driver and sandbox as PPM. Its target interface is `checked_compute(q, dp) -> JAX array` with the same shape and precision as `q`. The parent retains the compiled Fortran outputs and checks both numerical agreement and column-mass conservation. The candidate never receives expected outputs or a pass/fail evaluator.
+
+`fillz.study.IsolatedFillzStudyModel` snapshots separate development/held-out inputs, rejects renamed duplicates/overlap and provides `validate_development` plus final `validate` to `AgenticTranslationBackend`. Both methods require the pinned original source. The driver artifacts and root evidence names match the existing translation service so its artifact store can seal them.
+
+The shared `kernel_evaluation` implementation preserves PPM's public evaluation entry point. It records setup failures in fresh directories and retains bounded stdout/stderr on failed candidate processes. Reusing an existing directory fails without overwriting prior evidence. This requires the platform sandbox error-evidence update alongside the existing sandbox API.
+
+Actual macOS integration tests passed for both kernels (four tests). For fillz, an identity candidate passed four positive/zero controls, and a clipping candidate was rejected with 10 mass-conservation failures. Neither is a full JAX fillz translation. PPM's reviewed-port pass, zero-output rejection and denied oracle read still passed after the shared-runner refactor. Nine focused tests passed in the base environment with two opt-in skips.
+
+The macOS hard-RAM limitation and supervised-execution caveat remain. No new model calls were made for this evaluator work.
