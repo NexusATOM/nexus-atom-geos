@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/GEOS-ESM/GFDL_atmos_cubed_sphere",
+  "revision": "019ce53fa646442ba026a3ebc3512709a6f04612",
+  "path": "model/tp_core.F90",
+  "sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+  "license": "LGPL-3.0-or-later",
+  "extraction": "Verbatim xppm/yppm/pert_ppm and module constants; standalone wrapper only"
+}

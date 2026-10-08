@@ -56,3 +56,9 @@ Initial multi-repository Nexus ATOM implementation. See README for implemented c
   tasks before runtime proposals, including with accepted-candidate continuation.
 - Added per-profile local/NOOA routing, recorded request/assessment evidence,
   scoped citation checks, source-change detection and saved profile policy.
+
+## Unreleased — offline FV3 PPM JAX case
+
+- Add a pinned original-Fortran oracle and reviewed JAX CPU xppm/yppm/pert_ppm port, with explicit full-tile support and numerical evidence.
+- Add optional bounded translation/APL integration and complete-routine Fortran dependency packets for GEOS agents.
+- Add matrix qualification, negative controls, optional specialist profiles, usage and benchmark limitations.

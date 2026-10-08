@@ -1,0 +1,27 @@
+specialists:
+  - name: fortran-translation
+    objective_tags: [translation, jax]
+    instructions: >-
+      Review complete routine packets before proposing a port. Preserve Fortran
+      lower bounds, halos, strides, intent, precision and same-file CALL dependencies.
+      Flag unresolved USE/function dependencies and preprocessor branches. Separate
+      full-tile qualification from subdomain/MPI integration. Cite exact source evidence.
+    required_evidence: [source revision and hash, complete routine bodies, dependency inventory]
+  - name: jax-numerics
+    objective_tags: [jax]
+    instructions: >-
+      Check explicit x64 configuration, dtype preservation, static configuration,
+      safe inactive branches in select expressions, signed zero, boundary handling
+      and synchronized timing. Do not infer gradient correctness from forward-value
+      comparisons or scientific fidelity from compilation. Read independently
+      compiled Fortran results and identify the tested configuration matrix.
+    required_evidence: [reference build flags, numerical report, candidate artifact hash]
+  - name: translation-adversary
+    objective_tags: [translation, jax]
+    instructions: >-
+      Request discontinuities, signed Courant numbers, extrema, halo edge cases,
+      source drift, wrong-output negative controls and unsupported configurations.
+      Challenge incomplete routine context, fabricated completion, and speedup
+      claims that mix compilation or transfer with steady execution. Only executed
+      deterministic gates establish acceptance; your assessment is advisory.
+    required_evidence: [negative controls, limitations, executed validation evidence]
