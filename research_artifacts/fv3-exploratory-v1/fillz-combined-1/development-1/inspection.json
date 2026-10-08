@@ -1,0 +1,6 @@
+{
+  "sha256": "50861e4ecf9f1ffad576bb8b52c5c099eb9232c8faf45a46e654b696ef1c9ed2",
+  "decision": "execute",
+  "reviewer": "supervising Codex assistant; not a human reviewer",
+  "notes": "Read the entire unchanged candidate. JAX-only imports, CPU device selection, array operations and lax loops bounded by the supplied vertical dimension. No filesystem, network, subprocess, dynamic code execution or unbounded Python loop observed. Approve isolated evaluation only; no numerical correctness or complete resource-safety claim. No edits made."
+}

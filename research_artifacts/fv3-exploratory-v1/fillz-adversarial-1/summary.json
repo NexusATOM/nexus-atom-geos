@@ -1,0 +1,145 @@
+{
+  "trial": {
+    "condition": "adversarial",
+    "id": "fv3-exploratory-v1-fillz-adversarial-1",
+    "kernel": "fillz",
+    "repeat": 1,
+    "reviewers": [
+      "adversarial"
+    ]
+  },
+  "registration_sha256": "833710fd228ffd293ade71c66d66eb678792c54fa23fc80d0fbb3a53d5b1e2d6",
+  "candidate_runtime": "codex",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "status": "terminal",
+  "accepted": false,
+  "candidate_status": "not_proposed",
+  "execution_status": "failed",
+  "error_type": null,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "elapsed_seconds_including_inspection": 79.46326904200032,
+  "intervention": "hash-bound operator source inspection required",
+  "environment": {
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+    "dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "pydantic-ai": "2.42.0"
+    },
+    "geos_commit": "8b6bfa2b698e194f7e2ab620179b48af0e3570b2",
+    "platform_commit": "7297676838a98b8b7f3eae8e8d4397160f427290"
+  },
+  "inference": [
+    {
+      "task_id": "20dfbbb02e8f447ba40dffb5f8005312.1.revise",
+      "status": "failed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "783a68501a6bf24d2844c75a5de88b6397086ad5e9cfd4ad181635ae4ea011e8",
+      "usage": null,
+      "wall_seconds": 22.23836891600149,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "903ca390f55867f148c805afc949b614ff7ea268c3c1568e4713562b46a0fe0f",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": {
+        "input_tokens": 12775,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1630,
+        "reasoning_output_tokens": 404
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "20dfbbb02e8f447ba40dffb5f8005312.1.generate",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "8d3dc266b3e74201eaa1c5918648cf361a8d3425394523da951763a23824b996",
+      "usage": {
+        "input_tokens": 11504,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2554,
+        "reasoning_output_tokens": 1161
+      },
+      "wall_seconds": 37.35652974999903,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "903ca390f55867f148c805afc949b614ff7ea268c3c1568e4713562b46a0fe0f",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": {
+        "input_tokens": 11504,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2554,
+        "reasoning_output_tokens": 1161
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "20dfbbb02e8f447ba40dffb5f8005312.1.adversarial",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "acec81607d3b0f199cc45b92fc6aae93d06701e39ac0f249d47e25823ea37e82",
+      "usage": {
+        "input_tokens": 12716,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 912,
+        "reasoning_output_tokens": 516
+      },
+      "wall_seconds": 19.341653374998714,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "903ca390f55867f148c805afc949b614ff7ea268c3c1568e4713562b46a0fe0f",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": {
+        "input_tokens": 12716,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 912,
+        "reasoning_output_tokens": 516
+      },
+      "observed_usage_source": "saved turn.completed event"
+    }
+  ],
+  "consumed_calls": 3,
+  "reported_tokens": 42091,
+  "calls_with_unknown_usage": 0,
+  "dollar_cost": null,
+  "artifact_sha256": {
+    "agent-1-generate.json": "8aa98b347c8fca01a7b333caa764d31ac0fa56635b93add3b63b327d6926ba53",
+    "agent-1-adversarial.json": "9ef152a1d913800eedaba887b3fb3edc58db825a327c123121db3def41ff4ac2",
+    "requests/1.revise.json": "783a68501a6bf24d2844c75a5de88b6397086ad5e9cfd4ad181635ae4ea011e8",
+    "requests/1.generate.json": "8d3dc266b3e74201eaa1c5918648cf361a8d3425394523da951763a23824b996",
+    "requests/1.adversarial.json": "acec81607d3b0f199cc45b92fc6aae93d06701e39ac0f249d47e25823ea37e82",
+    "responses/1.revise.txt": "574a53bd95f1b2548e3207a78c719473c10af2ba67fdd9cb870f0542d8626ee7",
+    "responses/1.generate.txt": "5b76cfef8529da6920e88abcb28d7c91b2a3eef74eb66c3de39cb55526a1e39b",
+    "responses/1.adversarial.txt": "24ffd326fab81fa2506204ae21a6561ba1b97fcdfc54941e58011d7b751e347a"
+  },
+  "limitations": [
+    "One trial per condition; no statistical superiority or cross-model generalization claim",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ]
+}
