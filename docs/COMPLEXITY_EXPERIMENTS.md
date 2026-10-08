@@ -1,0 +1,70 @@
+# Does specialist review help as translation becomes more coupled?
+
+The `fv3-complexity-v1` extension tests this hypothesis rather than assuming it.
+It adds three FV3 entrypoints to the separately registered 16-trial PPM/fillz
+comparison. Selection happened after viewing early comparison outcomes, but the
+extension's tasks, inputs, tolerances, workflow arms and execution order were
+frozen before generating any extension candidate.
+
+## Design
+
+| Task | Prospectively assigned complexity | Development / held-out cases | Independent checks |
+|---|---|---:|---|
+| `pert_ppm` | Local, elementwise limiter | 16 / 16 | Nonpositive-cell flattening, flat-field preservation, opposite-signed standard perturbations |
+| `fill_gfs` | Sequential vertical transfers | 20 / 20 | Pressure-weighted column mass conservation, including insufficient-mass cases |
+| `fv_tp_2d` | Coupled two-dimensional transport | 128 / 128 | Periodic flux continuity, global mass conservation, constant-field preservation |
+
+Both float32 and float64 are included. Held-out inputs use different sizes and
+random seeds; coupled transport also changes flow directions. Original Fortran
+routine bodies are extracted unchanged from the pinned upstream sources. The
+coupled driver supplies geometry types and an unreachable damping guard that
+raises an error if called. It does not silently replace damping with a no-op.
+
+The coupled scope is **periodic uniform Cartesian geometry, nested=true,
+grid_type=3, no damping, orders 1/5/8/10**, with both optional mass-flux branches.
+It is not a full cubed-sphere or coupled GEOS integration. These are related FV3
+routines, not three independent models or new physical parameterizations.
+
+Each task has four arms: one-shot, single-agent numerical repair, two general
+self-reviews plus revision, and validation/adversarial specialist reviews plus
+revision. The last two have identical four-call round structure and two-candidate
+ceilings. All use the same NOOA client, model, compiler context and numerical
+inputs. One repetition per task/arm gives **12 new trials**, with an upper bound
+of **96 physical inference calls**. Actual call and token use must be reported.
+This exploratory extension cannot establish a statistically reliable complexity
+interaction or state-of-the-art superiority on its own.
+
+## Execution and reproducibility
+
+The immutable registration is [complexity-v1-registration.json](complexity-v1-registration.json).
+`examples/research/complexity_trial.py` verifies its source/evaluator/role hashes
+before dispatching through the pinned State Machine Structured Agents runner.
+NOOA retains model-independent role interfaces; the experiment chooses one
+fixed native inference transport without API fallback.
+
+Run `examples/research/run_campaign.py --help` for required checkout, runtime,
+output and protected-path arguments. The campaign runs in frozen order and
+retains existing terminal trials; it never replays a started trial. A supervisor
+must inspect each exact candidate and record a hash-bound decision within 600
+seconds, inside the common 1800-second overall deadline. This gate authorizes
+isolated execution only. It does not supply correctness feedback or modify code.
+
+The older comparison retains its original 120-second inspection gate. Missed
+inspection deadlines are supervision failures and must not be described as
+numerical failures or evidence that an agent architecture is worse.
+
+Use `examples/research/export_trial.py` to export allowlisted evidence. Never
+publish raw trial trees containing private orchestration source or oracle data.
+Use `examples/research/analyze_comparison.py` for integrity-checked descriptive
+results. Report all trials, including supervision, transport and numerical
+failures. Do not stop because results favor one hypothesis.
+
+## Qualification before live inference
+
+Seven tests verify disjoint input shapes, exact source extraction, both-precision
+reference execution, invariant checks, and deliberately corrupted outputs.
+Independent invariants also reject selected corruptions even when the supplied
+reference is corrupted identically. A separate scripted NOOA negative-control
+run exercises orchestration and isolated candidate rejection; it is not counted
+as a live experiment. Kernel invariants complement numerical equivalence; they
+do not certify full-model climate, hydrology or energy budgets.
