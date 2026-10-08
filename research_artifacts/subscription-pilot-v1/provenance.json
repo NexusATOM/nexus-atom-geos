@@ -1,0 +1,25 @@
+{
+  "task_id": "fv3-source-proposal-1",
+  "requested_model": "gpt-6-sol",
+  "returned_model": null,
+  "reasoning": "medium",
+  "billing": "subscription",
+  "cost_usd": null,
+  "cli_version": "codex-cli 0.155.1",
+  "usage": {
+    "input_tokens": 21121,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6592,
+    "reasoning_output_tokens": 2464
+  },
+  "status": "completed",
+  "wall_seconds": 134.42067045799922,
+  "request_sha256": "79df580d0c6b423b64a16407e4c29dbbd3f4995d894cce7f42a30e1257fafda5",
+  "isolation_mode": "macos-protected-paths",
+  "token_limit_enforced": false,
+  "candidate_sha256": "2ab48a1f3483384ef0b6c65753b9ac805963234153dbb1b4c7ddbce96f620aeb",
+  "candidate_origin": "native-subscription model proposal; unchanged",
+  "license": "LGPL-3.0-or-later; derived from the pinned FV3 routines",
+  "publication_translation_success": false
+}

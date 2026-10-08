@@ -1,0 +1,50 @@
+{
+  "kind": "supervised-fv3-subscription-pilot",
+  "candidate_sha256": "2ab48a1f3483384ef0b6c65753b9ac805963234153dbb1b4c7ddbce96f620aeb",
+  "interventions": [
+    "Assistant inspected all generated source for execution hazards before running; no code edits"
+  ],
+  "hard_ram_limit_verified": false,
+  "candidate_origin": "gpt-6-sol native ChatGPT subscription",
+  "additional_model_calls": 0,
+  "development": {
+    "passed": false,
+    "cases": 16,
+    "max_absolute_error": 0.21928277996400336,
+    "failed_cases": [
+      "8x3-float64-0-True-0-9-positive",
+      "8x3-float64-0-True-0-9-signed",
+      "8x3-float64-1-True-0-9-positive",
+      "8x3-float64-1-True-0-9-signed",
+      "8x3-float32-0-True-0-9-positive",
+      "8x3-float32-0-True-0-9-signed",
+      "8x3-float32-1-True-0-9-positive",
+      "8x3-float32-1-True-0-9-signed"
+    ],
+    "max_error_by_precision": {
+      "float64": 0.21928277996400336,
+      "float32": 0.21928274631500244
+    },
+    "policy": "fv3-ppm-full-tile-v1",
+    "tolerances": {
+      "float64": [
+        2e-12,
+        2e-12
+      ],
+      "float32": [
+        3e-06,
+        3e-06
+      ]
+    },
+    "reference": "original Fortran bodies compiled with bounds checking",
+    "limitations": [
+      "Full-tile normalized layout only",
+      "No full transport conservation or GEOS science certification",
+      "No GPU or gradient qualification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0"
+  },
+  "heldout": null
+}
