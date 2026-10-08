@@ -1,0 +1,6 @@
+{
+  "sha256": "5d616435e6bed22003a9cb1aa9ec8c61e0011640013f17262587d2d189b08126",
+  "decision": "execute",
+  "reviewer": "supervising Codex assistant; not a human reviewer",
+  "notes": "Read the entire unchanged module. Only JAX imports and array operations; lax loops bounded by supplied small vertical dimension. No filesystem, network, subprocess, dynamic code execution or unbounded Python loops observed. Approval is for sandboxed evaluation only, not numerical correctness or complete resource safety. No edits made."
+}
