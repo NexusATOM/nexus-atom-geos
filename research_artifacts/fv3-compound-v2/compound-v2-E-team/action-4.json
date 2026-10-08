@@ -1,0 +1,74 @@
+{
+  "proposal": {
+    "rationale": "The supplied JAX candidate follows the scoped Fortran update sequence: both intermediate transports use the original q, order 10 uses order 8 internally, and mass_scale weights both flux directions. No concrete correction is supported. The recorded checks report passing results for candidate SHA-256 3fcae08a…, while the supplied candidate is identified as b57a7551…. Those results cannot establish agreement for this exact source. Retain the candidate and request four probes covering key branches and precisions. These are proposed checks, not validation claims.",
+    "constraints": [
+      "Use the uniform periodic Cartesian path with nested=True, grid_type=3, three halo cells, and no damping.",
+      "Preserve q's float32 or float64 dtype and evaluate real constants in that precision.",
+      "For order 10, use order 8 for both inner reconstructions and order 10 for both outer reconstructions.",
+      "Form both directional intermediate transports from the original q before averaging face values.",
+      "Apply mass_scale to both flux directions in mass mode.",
+      "Return C-order flattened x fluxes followed by y fluxes on JAX CPU."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 10,
+        "cx": 0.31,
+        "cy": -0.27,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.4,
+        "amplitude": 1.2,
+        "seed": 17
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 10,
+        "cx": -0.38,
+        "cy": 0.21,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": -0.2,
+        "amplitude": 2.0,
+        "seed": 411
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": 0.44,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 0.35,
+        "background": 0.1,
+        "amplitude": 1.8,
+        "seed": 9
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 1,
+        "cx": -0.25,
+        "cy": 0.34,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.25,
+        "amplitude": 2.8,
+        "seed": 618
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA repository work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 11.596294625007431,
+    "tokens": 40189,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

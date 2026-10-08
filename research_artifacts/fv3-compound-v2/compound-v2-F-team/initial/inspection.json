@@ -1,0 +1,6 @@
+{
+  "sha256": "37f724f85cb02cefcdf1e6051e4fee91042eb1bb4e50ea6ac7a70bd42d221c15",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Known controlled arithmetic-only substitutions to the completely inspected JAX source. No executable additions, I/O, dynamic code or oracle access. Execute in isolated numerical runner; source intentionally contains defects and is not certified correct."
+}

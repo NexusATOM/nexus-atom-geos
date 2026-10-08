@@ -1,0 +1,6 @@
+{
+  "sha256": "3fcae08af730d158e21ab1dc51726faa14b002717bacc1c7adce3b652a34c0cf",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read full generated source. JAX-only array operations, fixed slicing and interface checks; restored inner order and mass scaling, with no I/O, subprocess, dynamic execution or oracle access. Approve isolated execution of unchanged output, not numerical correctness."
+}

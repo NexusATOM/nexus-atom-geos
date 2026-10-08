@@ -1,0 +1,77 @@
+{
+  "proposal": {
+    "rationale": "The supplied candidate matches the qualified transport path: it uses three periodic halo cells, computes both transverse intermediate fields, uses order 8 for the inner reconstructions when the requested order is 10, and averages the corresponding face values before applying flux weights. Its output slices have the required x and y shapes. The recorded feedback reports four development cases and twelve probes with no reported failures for this candidate. No concrete discrepancy supports changing the source. The proposed probes target remaining combinations of zero flow, order 10 in float32 with mass weighting, and order 8 without mass weighting. They are requests for subsequent execution, not validation results.",
+    "constraints": [
+      "Retain checked_compute(q, *, order, cx, cy, mass_mode, mass_scale) and return one JAX CPU vector.",
+      "Flatten x fluxes of shape (n+1,m), then y fluxes of shape (n,m+1), in C order.",
+      "Use physical cells q[3:-3,3:-3] and the supplied three periodic halo cells.",
+      "Use unit grid metrics, nested=True, grid_type=3, and no damping.",
+      "For order 10, use order 8 for both inner reconstructions and order 10 for both outer reconstructions.",
+      "Compute both directional intermediate transports before flux averaging.",
+      "Apply cx and cy as flux weights, scaled by mass_scale when mass_mode=True.",
+      "Preserve input float32 or float64 precision, including coefficient evaluation.",
+      "Use JAX array arithmetic and retain LGPL provenance."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "constant",
+        "order": 10,
+        "cx": 0.0,
+        "cy": 0.45,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -1.75,
+        "amplitude": 0.0,
+        "seed": 321
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.39,
+        "cy": 0.4092,
+        "mass_mode": true,
+        "mass_scale": 1.3,
+        "background": -1.0,
+        "amplitude": 3.0,
+        "seed": 246810
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": -0.45,
+        "cy": 0.0,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.4,
+        "amplitude": 2.8,
+        "seed": 13579
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 5,
+        "cx": 0.02,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 0.2,
+        "background": -0.6,
+        "amplitude": 1.6,
+        "seed": 98765
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 13.47579295799369,
+    "tokens": 40245,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

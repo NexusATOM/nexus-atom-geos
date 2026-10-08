@@ -1,0 +1,1 @@
+I found three differences from the Fortran path: order 10 uses order 8 for the intermediate reconstructions, mass mode scales both flux directions, and each intermediate update subtracts the face fluxes in sequence. I’ll reflect those in the replacement source and propose probes for the affected cases.

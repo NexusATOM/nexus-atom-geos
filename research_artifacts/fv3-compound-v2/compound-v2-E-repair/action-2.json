@@ -1,0 +1,75 @@
+{
+  "proposal": {
+    "rationale": "The supplied candidate preserves the LGPL notice and the checked_compute interface. Its slices produce x fluxes of shape (n+1,m) and y fluxes of shape (n,m+1), then flatten them in C order. It performs both directional intermediate transports before flux averaging, uses inner order 8 when order is 10, and applies mass_scale to both flux weights in mass mode. It casts coefficients to the input precision for JAX arithmetic. The supplied report records four development cases and four requested probes passing for candidate SHA-256 03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b, with no reported numerical or physics failures. That is development evidence, not final acceptance. No concrete remaining discrepancy is evident from the supplied source, candidate, and report, so retain the candidate. The proposed probes cover order 8, two-dimensional order 5 transport, constant-state behavior, and a near-limit order 10 case; these probes have not been executed.",
+    "constraints": [
+      "Preserve LGPL provenance and the checked_compute signature.",
+      "Accept float32 or float64 input with three periodic halo cells on every side; keep arithmetic in the input precision.",
+      "Return JAX CPU x fluxes of shape (n+1,m), followed by y fluxes of shape (n,m+1), flattened in C order.",
+      "Preserve both directional intermediate transports and the Fortran flux averaging sequence.",
+      "Use inner order 8 for order 10 and the selected order for outer reconstructions.",
+      "In mass mode, apply mass_scale to both x and y flux weights.",
+      "Restrict the implementation to the specified uniform periodic Cartesian, nested, no-damping path."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": -0.38,
+        "cy": -0.29,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.15,
+        "amplitude": 2.4,
+        "seed": 847
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 5,
+        "cx": -0.34,
+        "cy": 0.43,
+        "mass_mode": true,
+        "mass_scale": 1.85,
+        "background": -0.35,
+        "amplitude": 1.6,
+        "seed": 129
+      },
+      {
+        "precision": "float64",
+        "pattern": "constant",
+        "order": 1,
+        "cx": 0.44,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 0.65,
+        "background": 1.25,
+        "amplitude": 0.0,
+        "seed": 0
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 10,
+        "cx": 0.447,
+        "cy": -0.448,
+        "mass_mode": true,
+        "mass_scale": 0.25,
+        "background": 0.7,
+        "amplitude": 1.2,
+        "seed": 611
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 15.2718273329956,
+    "tokens": 35541,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}
