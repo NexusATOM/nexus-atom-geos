@@ -1,7 +1,7 @@
 # Frozen exploratory FV3 study
 
 The checked-in [registration](fv3-study-registration.json) preserves the design
-as registered before execution. Actual outcomes are recorded separately; the
+as registered before execution. Actual outcomes are recorded separately;
 all eight registered trials now have terminal exported outcomes. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.

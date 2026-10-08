@@ -55,7 +55,9 @@
     "request.json": "0440de25a618f62e278e1c158a48bbac84ad4e6045697127d98744e3cf17659f",
     "development.json": "70de2625c80b16dc13bc4a29c8cbd982143775206e634313d0da9ff6a4fb81f9",
     "heldout.json": "4e8fbe69d4341957d5bfdf1cbfa1392740a093ad18d2e72d30ccb714e5d0dbde",
-    "inspection.json": "f1b373692dc52103384fcf571ef802bdf6db87a9db1a95e79a69fa51aeda4ffd"
+    "inspection.json": "f1b373692dc52103384fcf571ef802bdf6db87a9db1a95e79a69fa51aeda4ffd",
+    "responses/1.generate.txt": "ace4092c60757084ee5742b0a315ef366b26ae4a69ba6b44cd612e70005ddc67",
+    "agent-1-generate.json": "cb2f495da304cade24dcf540d8209199b41641a48a9c26f4ccb09f2a97fa0cf5"
   },
   "limitations": [
     "One trial, no superiority or cross-model generalization claim",
