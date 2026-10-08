@@ -1,0 +1,70 @@
+{
+  "trial": {
+    "condition": "single",
+    "id": "fv3-exploratory-v1-fillz-single-1",
+    "kernel": "fillz",
+    "repeat": 1,
+    "reviewers": []
+  },
+  "registration_sha256": "833710fd228ffd293ade71c66d66eb678792c54fa23fc80d0fbb3a53d5b1e2d6",
+  "candidate_runtime": "codex",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "status": "terminal",
+  "accepted": true,
+  "candidate_status": "validated",
+  "execution_status": "completed",
+  "error": null,
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "elapsed_seconds_including_inspection": 76.24374266700033,
+  "environment": {
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+    "dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "pydantic-ai": "2.42.0"
+    },
+    "geos_commit": "9121a9cb779fb7f0dcb4835b0d3e06c5987c2865",
+    "platform_commit": "d0ef8c259ec73074f72e83249f251b7bebbf691c"
+  },
+  "inference": {
+    "requested_model": "gpt-6-sol",
+    "returned_model": null,
+    "reasoning": "medium",
+    "billing": "subscription",
+    "cost_usd": null,
+    "request_sha256": "0440de25a618f62e278e1c158a48bbac84ad4e6045697127d98744e3cf17659f",
+    "usage": {
+      "input_tokens": 11502,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2760,
+      "reasoning_output_tokens": 1447
+    },
+    "wall_seconds": 51.1393778749989,
+    "isolation_verified": false,
+    "isolation_mode": "macos-protected-paths",
+    "isolation_profile_sha256": "903ca390f55867f148c805afc949b614ff7ea268c3c1568e4713562b46a0fe0f",
+    "cli_version": "codex-cli 0.155.1",
+    "token_limit_enforced": false
+  },
+  "consumed_calls": 1,
+  "candidate_attempts": 1,
+  "repairs": 0,
+  "artifact_sha256": {
+    "candidate.py": "5d616435e6bed22003a9cb1aa9ec8c61e0011640013f17262587d2d189b08126",
+    "request.json": "0440de25a618f62e278e1c158a48bbac84ad4e6045697127d98744e3cf17659f",
+    "development.json": "70de2625c80b16dc13bc4a29c8cbd982143775206e634313d0da9ff6a4fb81f9",
+    "heldout.json": "4e8fbe69d4341957d5bfdf1cbfa1392740a093ad18d2e72d30ccb714e5d0dbde",
+    "inspection.json": "f1b373692dc52103384fcf571ef802bdf6db87a9db1a95e79a69fa51aeda4ffd"
+  },
+  "limitations": [
+    "One trial, no superiority or cross-model generalization claim",
+    "APL coordinator uses scripted FunctionModel; candidate generation is live",
+    "Supervising Codex assistant inspected source before execution; no edits; not unattended",
+    "Tested macOS sandbox, but hard RAM limit unverified",
+    "Requested alias recorded; returned immutable model identifier unavailable",
+    "Subscription dollar cost unknown; generic ledger cost=0 is not a billing measurement",
+    "Timing includes inspection/evaluation; not kernel performance or speedup",
+    "Protected paths deny known copies; training-data contamination and unidentified copies not ruled out"
+  ]
+}

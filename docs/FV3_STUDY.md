@@ -1,7 +1,8 @@
 # Frozen exploratory FV3 study
 
-The checked-in [registration](fv3-study-registration.json) describes **unrun**
-experiments. Creating this file performs no inference and grants no additional
+The checked-in [registration](fv3-study-registration.json) preserves the design
+as registered before execution. Actual outcomes are recorded separately; the
+first live fillz/single trial has completed, while seven trials remain unrun. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.
 
@@ -44,9 +45,8 @@ results; use a new version and disclose the change.
 
 ## Remaining execution gates
 
-The registration is not yet a live study runner. Before running it, bind each
-trial to a persistent ledger and the APL dispatch path, verify protected paths,
-record exact platform/GEOS revisions and dependency versions, and retain all
+The launcher below binds trials to persistent ledgers and APL dispatch. Before
+each live run, verify protected paths and retain exact revisions, dependencies,
 prompts, proposals, errors and deterministic evidence. A global study wall-clock
 limit must not be confused with each trial's limit.
 
@@ -60,3 +60,69 @@ Current actual evidence is documented separately in the
 [subscription pilot](../research_artifacts/subscription-pilot-v1/README.md),
 [fillz reference qualification](FILLZ_REFERENCE.md) and
 [isolated evaluator](PPM_ISOLATED_EVALUATION.md).
+
+## Registered APL trial launcher
+
+`examples/research/apl_trial.py` now binds one registered trial to the pinned APL
+runner and persistent call ledger. Its coordinator uses scripted FunctionModel
+dispatch; candidate inference is a separate runtime. Do not describe this as a
+live-model APL planner. A terminal rejection is recorded as an outcome rather
+than raising a success-only demonstration assertion.
+
+For example, with the translation dependencies installed:
+
+```sh
+python examples/research/apl_trial.py \
+  --manifest docs/fv3-study-registration.json \
+  --trial fv3-exploratory-v1-fillz-combined-1 \
+  --output /tmp/fv3-study-controls \
+  --apl-checkout /path/to/Stateful-Orchestration \
+  --apl-demo /path/to/nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py \
+  --site-packages /path/to/jax/environment/lib/python3.13/site-packages
+```
+
+The default `offline-reject` runtime emits deliberately wrong code. This actual
+APL/Fortran/JAX negative control was run: eight scripted calls, two rejected
+candidates, 67 sealed component artifacts, one rejected unexecuted-success claim
+and unchanged terminal replay. It is not a model-generated study result.
+
+`--runtime codex` selects native ChatGPT subscription inference. It additionally
+requires repeated `--protected-path` arguments covering solution checkouts,
+installed copies, sessions/memories, prior candidates and reference evidence,
+and `--inspection-dir`. The output root, manifest and inspection directory are
+also protected. The current runtime protects only listed paths: a nonempty list
+alone is not proof of complete isolation. Review that inventory before launch.
+No API fallback or credit purchases are performed.
+
+Before executing each live development candidate the launcher writes
+`<sha256>.pending.json` in the inspection directory. An operator must inspect
+that exact source and write `<sha256>.review.json` within 120 seconds:
+
+```json
+{"sha256":"<candidate digest>","decision":"execute","reviewer":"<actual reviewer identity/type>","notes":"<scope and findings of inspection>"}
+```
+
+The gate verifies the digest and saves the record with candidate evidence.
+Inspection time counts against the trial deadline. Missing/rejected inspection
+fails the trial. This is an intervention, not a security certification; identify
+human versus supervising-assistant review accurately. Never edit a generated
+candidate to make it pass. The sandbox remains mandatory after inspection.
+
+Use a single output root per registration. Offline and live trials are separated
+under that root; an existing trial directory is never automatically replayed or
+overwritten. Interrupted trials retain their consumed reservations and require
+inspection of actual process state before classification. This launcher does
+not yet resume interrupted generation. A filesystem owner can duplicate roots;
+local ledgers are not a tamper-proof global account budget. Trial JSON preserves
+terminal/driver failure, call receipts, environment and revision metadata.
+Keep the output tree private: it contains APL source, prompts and oracle data.
+Publish only reviewed, sanitized evidence exports.
+
+## First live outcome
+
+The [fillz single-agent trial](../research_artifacts/fv3-exploratory-v1/fillz-single-1/README.md)
+passed both 14-case splits on its first candidate, using one subscription call
+and 14,262 reported input-plus-output tokens. No candidate edits or repairs were
+made. Supervising-assistant source inspection is recorded as intervention.
+Seven registered trials remain unrun; this result does not establish an advantage
+for any configuration. The earlier PPM pilot rejection remains separate evidence.
