@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed in the supplied code: the candidate follows the source’s top transfer, ascending interior sweep, bottom transfer, and final check over levels 2..km. No tests were run, so numerical agreement is unknown. One representation-level discrepancy is visible: the source leaves cells untouched when a transfer condition is false, while the candidate performs additions or subtractions of zero on some such cells. This can change the sign of an untouched negative zero; test sign bits if exact representation matters.\n\nProposed counterexamples: (1) With km=2 and unit dp, q=[-2,1] should become [0,-1]: the top deficit moves down, and the bottom deficit remains because the upper level has no positive mass. This checks insufficient-mass behavior without assuming all outputs become nonnegative. (2) With km=2, q=[0,-1] should retain the negative bottom value because the bottom condition is false and zfix is never set. (3) With km=4 and unit dp, q=[0,-2,0,4] exercises an interior deficit that cannot borrow locally but has positive mass across levels 2..km; the final rescaling should act only on those levels. (4) Unequal dp and adjacent deficits should expose implementations that transfer mixing ratio instead of mass, reverse the vertical sweep, or compute all updates from the original array. Include separate tracers and columns to check that their zfix flags and mass sums do not cross-contaminate.\n\nIndependent checks: compare each finite, non-overflowing column/tracer’s weighted total, sum(q*dp), before and after with a dtype-aware tolerance; verify the top level’s post-transfer value and that the final rescaling excludes it; and compare against a small scalar translation that mutates levels in source order. A uniform-positive field is a negative control: it should remain unchanged. Do not require nonnegativity when total available mass is insufficient. Float32 and float64 cases should be checked separately, including values near zero and strongly unequal positive thicknesses. These are proposed checks, not reported results or scientific validation."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 33.442076541999995,
+    "tokens": 16119,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

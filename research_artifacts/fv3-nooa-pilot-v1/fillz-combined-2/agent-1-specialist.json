@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "No definite indexing or branch discrepancy is apparent for finite inputs: the candidate maps Fortran level 1 to index 0, performs the top transfer before sequential interior transfers, handles the bottom separately, and excludes the first level from the conditional final rescaling. The per-column, per-tracer zfix state also matches the source. Insufficient mass may leave negative values when sum0 <= 0; that is source behavior and must be retained.\n\nPrecision remains an acceptance risk. The source declares default REAL, while the interface requires both float32 and float64; a float64 reference needs an explicitly matching Fortran build. JAX scatter updates and compiler optimization may change rounding despite the candidate's ordered sums, so bitwise equivalence is not established. The CPU result and dtype should be checked explicitly.\n\nProposed unrun checks: compare against a Fortran reference built at each matching precision, using stated tolerances; cover km=2, top-only deficits, interior deficits that borrow from one or both neighbors, bottom deficits, multiple sequential transfers, sum0 > 0 rescaling, and sum0 <= 0 insufficient mass. Check pressure-weighted column mass before and after, and verify that unrelated columns and tracers remain unchanged. Include extreme finite magnitudes to expose overflow or rounding differences. These checks establish software equivalence only; they do not certify Earth-system scientific validity. The candidate carries an LGPL attribution, but the required provenance format or accompanying license file is unspecified."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 30.46520608299761,
+    "tokens": 15769,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}
