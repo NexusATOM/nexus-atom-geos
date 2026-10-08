@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Inspection only; no tests were run. The candidate appears to follow the source’s top transfer, ascending interior sweep, bottom transfer, and conditional rescaling of levels 2..km. I found no definite algorithmic mismatch from the supplied text. Key counterexamples to superficial checks: (1) With km=2, dp=[1,1] and q=[-1,0], the top transfer leaves [0,-1]; the source does not guarantee nonnegative output when mass is insufficient. (2) With dp=[1,1,1,1] and q=[0,-2,0,5], no adjacent donor fixes level 2, but zfix triggers the nonlocal rescaling; expected output is [0,0,0,3]. A local-transfer-only translation would miss this. (3) Use unequal positive dp and adjacent negative levels to distinguish mass-weighted transfers and the ascending update order; mass conservation alone cannot detect reversed borrowing order. (4) A negative bottom level with a nonpositive level above does not set zfix at the bottom, so a blanket final clamp would disagree with the source. Check each column and tracer independently, preserve the top value during rescaling, and compare float32 and float64 results with tolerances appropriate to sequential rounding. As independent invariants, check weighted column mass conservation for finite, moderate inputs and unchanged all-nonnegative fields. Include negative controls that reverse the interior sweep, omit zfix, or rescale the top level; each may pass simpler positivity or mass checks. Hypotheses requiring verification include differences from JAX fusion/rounding near zero and behavior for extreme or nonfinite q; the supplied interface constrains dp to finite positive values but does not state a q finiteness constraint. Do not infer withheld reference outputs or claim scientific validation."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 36.43508912499965,
+    "tokens": 15860,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}
