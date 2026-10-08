@@ -48,7 +48,19 @@ def test_altered_export_is_rejected(tmp_path):
         module.analyze(manifest, tmp_path / "exports")
 
 
-def test_inspection_timeout_is_separate_from_numerical_rejection(tmp_path):
+@pytest.mark.parametrize(
+    "error,candidate_frame,outcome",
+    [
+        (
+            "TimeoutError: Candidate inspection was not recorded within 120 seconds",
+            False,
+            "supervision_timeout",
+        ),
+        ("SandboxExecutionError: incompatible shapes", True, "candidate_execution_failure"),
+        ("SandboxExecutionError: sandbox setup failed", False, "execution_or_transport_failure"),
+    ],
+)
+def test_operational_failures_are_not_numerical_rejections(tmp_path, error, candidate_frame, outcome):
     spec = specification(study_id="analysis-test", model="fixture")
     manifest = tmp_path / "registration.json"
     freeze(manifest, spec)
@@ -65,11 +77,12 @@ def test_inspection_timeout_is_separate_from_numerical_rejection(tmp_path):
                 status="terminal",
                 consumed_calls=1,
                 reported_tokens=100,
-                error="TimeoutError: Candidate inspection was not recorded within 120 seconds",
+                error=error,
+                diagnostic_candidate_frame_present=candidate_frame,
             )
         )
     )
     report = module.analyze(manifest, tmp_path / "exports")
-    assert report["trials"][0]["outcome"] == "supervision_timeout"
-    assert report["groups"][trial["condition"]]["outcomes"] == {"supervision_timeout": 1}
+    assert report["trials"][0]["outcome"] == outcome
+    assert report["groups"][trial["condition"]]["outcomes"] == {outcome: 1}
     assert report["groups"][trial["condition"]]["accepted"] == 0

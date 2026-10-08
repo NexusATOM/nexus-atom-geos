@@ -1,0 +1,13 @@
+{
+  "kind": "Derived registered-cohort analysis and figures",
+  "live_model_calls_for_analysis": 0,
+  "sha256": {
+    "fv3-role-comparison-v2/analysis.json": "0b19699761845ac40bed36d73e7c47c7d710ca6b931dfe69ece41399d1902561",
+    "fv3-complexity-v1/analysis.json": "d9be3f5443018b724a05591e9cca6a5024235f060a14cb5d0f25d2f461a5dea5",
+    "WORKFLOW_RESULTS.md": "fa8d519bc3b7fa09028d343e4a404838e5ec3aa26e71a3221c0b849141f8a4e7",
+    "TRANSLATION_EXPERIMENTS.md": "24f77dbf8f935402147c3be598ca67f449d44f5837a5fa5e280cd4ba9fedef64",
+    "workflow-comparison.png": "3e6ea9a510a750fd0d17be34afbf632169c464a1e85238578e0fd14d13738e3f",
+    "workflow-comparison.pdf": "87b19b21dc05d2b27e8c1e5fd0516f719fcfca4b5947d3207ea42b1a347afcc2",
+    "workflow-comparison.svg": "78445446877cb002524427779ea56784b36d8bd5b33a6c2f4362db19d8084cec"
+  }
+}

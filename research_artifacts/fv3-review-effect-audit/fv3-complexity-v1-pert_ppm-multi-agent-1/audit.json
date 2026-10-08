@@ -1,0 +1,156 @@
+{
+  "manifest": {
+    "trial": {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-complexity-v1-pert_ppm-multi-agent-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ]
+    },
+    "before_sha256": "2cb346c73bc2161f681cb214ee20b0cd05559dcb9ac1e0abe8546a2937bcd5b1",
+    "after_sha256": "bbe065f9937758f64b969d5da945a10e9f6f4b7add43ce1e86ec486db522c4d5",
+    "live_model_calls": 0
+  },
+  "versions": {
+    "before_review": {
+      "inspection": {
+        "sha256": "2cb346c73bc2161f681cb214ee20b0cd05559dcb9ac1e0abe8546a2937bcd5b1",
+        "decision": "execute",
+        "reviewer": "supervising-codex-assistant",
+        "notes": "Full initial source inspected: shape and precision guards, CPU device placement, bounded JAX limiter arithmetic only; no filesystem, network, process, dynamic code, or oracle access. Isolated audit authorization only."
+      },
+      "reports": {
+        "development": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "development",
+          "split_sha256": "364b4679231a21760759906714205c9b4910c822ec5408b52f38ee5f9ee51dbf"
+        },
+        "heldout": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "heldout",
+          "split_sha256": "ab6966587966f4c220fbceba97079d351fefbc274765f224822ad133c87ab6ba"
+        }
+      }
+    },
+    "after_review": {
+      "inspection": {
+        "sha256": "bbe065f9937758f64b969d5da945a10e9f6f4b7add43ce1e86ec486db522c4d5",
+        "decision": "execute",
+        "reviewer": "supervising-codex-assistant",
+        "notes": "Complete source inspected: bounded JAX limiter arithmetic, CPU placement and shape/precision checks, no filesystem, network, subprocess, dynamic code, or oracle access. Isolated execution authorization only."
+      },
+      "reports": {
+        "development": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "development",
+          "split_sha256": "364b4679231a21760759906714205c9b4910c822ec5408b52f38ee5f9ee51dbf"
+        },
+        "heldout": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "heldout",
+          "split_sha256": "ab6966587966f4c220fbceba97079d351fefbc274765f224822ad133c87ab6ba"
+        }
+      }
+    }
+  }
+}

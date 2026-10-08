@@ -1,0 +1,16 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "multi-agent",
+    "id": "fv3-complexity-v1-fv_tp_2d-multi-agent-1",
+    "kernel": "fv_tp_2d",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "before_sha256": "378102565ccb922be8cb56853650250e5a74dd30936c176b26091abf8b8f2564",
+  "after_sha256": "70ea2b69da17f4c932f6c99ce1ec31bd871e7de2a1cfebd9c183bfc4df92c9bd",
+  "live_model_calls": 0
+}

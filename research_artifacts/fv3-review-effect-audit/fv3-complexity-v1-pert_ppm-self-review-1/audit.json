@@ -1,0 +1,156 @@
+{
+  "manifest": {
+    "trial": {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-complexity-v1-pert_ppm-self-review-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ]
+    },
+    "before_sha256": "a1f55d96f10cf7fcc40aba18d1bbf9fc09f93f8b67b2907f332d4eef9f3a010b",
+    "after_sha256": "bff39a1200db04f6b5cd0eb61d06fc9b519015f88c825959be3b0817f22a087f",
+    "live_model_calls": 0
+  },
+  "versions": {
+    "before_review": {
+      "inspection": {
+        "sha256": "a1f55d96f10cf7fcc40aba18d1bbf9fc09f93f8b67b2907f332d4eef9f3a010b",
+        "decision": "execute",
+        "reviewer": "supervising-codex-assistant",
+        "notes": "Full initial source inspected: fixed JAX perturbation limiter arithmetic, no I/O, dynamic code, subprocess, or oracle access. Authorization for isolated audit only."
+      },
+      "reports": {
+        "development": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "development",
+          "split_sha256": "364b4679231a21760759906714205c9b4910c822ec5408b52f38ee5f9ee51dbf"
+        },
+        "heldout": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "heldout",
+          "split_sha256": "ab6966587966f4c220fbceba97079d351fefbc274765f224822ad133c87ab6ba"
+        }
+      }
+    },
+    "after_review": {
+      "inspection": {
+        "sha256": "bff39a1200db04f6b5cd0eb61d06fc9b519015f88c825959be3b0817f22a087f",
+        "decision": "execute",
+        "reviewer": "supervising-codex-assistant",
+        "notes": "Complete source inspected: bounded JAX limiter arithmetic only, no file, network, process, or oracle access. Isolated execution only, not numerical certification."
+      },
+      "reports": {
+        "development": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "development",
+          "split_sha256": "364b4679231a21760759906714205c9b4910c822ec5408b52f38ee5f9ee51dbf"
+        },
+        "heldout": {
+          "passed": true,
+          "cases": 16,
+          "failed_cases": [],
+          "numerical_failures": [],
+          "physics_failures": {},
+          "max_absolute_error": 0.0,
+          "tolerances": {
+            "float64": [
+              3e-12,
+              3e-12
+            ],
+            "float32": [
+              1.5e-05,
+              1.5e-05
+            ]
+          },
+          "policy": "fv3-complexity-v1",
+          "limitations": [
+            "Qualified routine-level inputs only; no full-model science certification",
+            "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+            "Tasks share FV3 source families and are not independent Earth-system models",
+            "Candidate origin must be reported separately; this function invokes no model",
+            "macOS local research isolation; hard RAM limit not verified"
+          ],
+          "candidate_jax": "0.8.0",
+          "split": "heldout",
+          "split_sha256": "ab6966587966f4c220fbceba97079d351fefbc274765f224822ad133c87ab6ba"
+        }
+      }
+    }
+  }
+}

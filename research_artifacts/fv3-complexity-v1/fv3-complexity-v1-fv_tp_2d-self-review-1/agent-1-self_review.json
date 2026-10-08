@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The slice ranges and directional sequence appear consistent with the supplied Fortran for orders 1, 5, 8, and 10, including order 8 for the inner passes when `order=10`. I see no clear indexing or flux averaging error from the supplied code.\n\nTwo details need attention if reference precision includes exact floating point behavior. For orders 1 and 5, Fortran adds the correction only when the limiter condition is true; `base + jnp.where(mask, correction, 0)` always performs an addition. Use `jnp.where(mask, base + correction, base)` to preserve that branch, including signed zero. The Fortran `sign(..., xt)` also preserves the sign of negative zero, whereas `jnp.where(xt < 0, -magnitude, magnitude)` does not; `jnp.copysign(magnitude, xt)` is closer.\n\nThe reference disables floating point contraction, while JAX/XLA may fuse multiply-add expressions. That could change low bits in the reconstruction and limiter comparisons. Request differential checks in both precisions around limiter thresholds and the order 10 `near_zero` threshold, with positive, negative, and zero Courant numbers and both mass modes. These are proposed checks; no numerical acceptance is established here."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 47.86599958300212,
+    "tokens": 33805,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

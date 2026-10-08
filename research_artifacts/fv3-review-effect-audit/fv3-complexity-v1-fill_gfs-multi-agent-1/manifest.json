@@ -1,0 +1,16 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "multi-agent",
+    "id": "fv3-complexity-v1-fill_gfs-multi-agent-1",
+    "kernel": "fill_gfs",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "before_sha256": "2b624eaea7bcb41774ae5f42443a0e559bb53622f483e7833d57726aa06f39e4",
+  "after_sha256": "673aab1bbc12a0a3d0a7962b80d9756a1626d4d45fde6ac8cc787ce7e94b6dbb",
+  "live_model_calls": 0
+}

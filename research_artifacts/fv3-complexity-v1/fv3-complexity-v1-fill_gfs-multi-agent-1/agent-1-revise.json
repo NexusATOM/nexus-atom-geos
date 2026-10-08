@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "source": "# Translated from FV3's fv_fill_mod, subroutine fill_gfs.\n# FV3 is distributed under the GNU Lesser General Public License,\n# version 3 or later, without warranty. See the original FV3 source\n# for the full license notice.\n\nimport jax\nimport jax.numpy as jnp\nfrom jax import lax\n\n\ndef checked_compute(q, pe, *, q_min):\n    \"\"\"Return the result of fill_gfs's two sequential vertical sweeps.\n\n    q has shape (im, km), pe has shape (im, km + 1), and all inputs use\n    the selected reference precision. The returned array has q's shape\n    and dtype and resides on a JAX CPU device.\n    \"\"\"\n    cpu = jax.devices(\"cpu\")[0]\n    with jax.default_device(cpu):\n        field = jax.device_put(jnp.asarray(q), cpu)\n        pressure = jax.device_put(jnp.asarray(pe, dtype=field.dtype), cpu)\n        minimum = jnp.asarray(q_min, dtype=field.dtype)\n        zero = jnp.asarray(0.0, dtype=field.dtype)\n        dp = pressure[:, :-1] - pressure[:, 1:]\n        km = field.shape[1]\n\n        # Fortran k = 1, ..., km - 1.\n        def bottom_up(k, current_field):\n            value = current_field[:, k]\n            neighbor = current_field[:, k + 1]\n            below_minimum = value < minimum\n            transfer = ((value - minimum) * dp[:, k]) / dp[:, k + 1]\n            current_field = current_field.at[:, k + 1].set(\n                jnp.where(below_minimum, neighbor + transfer, neighbor)\n            )\n            return current_field.at[:, k].set(\n                jnp.where(below_minimum, minimum, value)\n            )\n\n        field = lax.fori_loop(0, km - 1, bottom_up, field)\n\n        # Fortran k = km, ..., 2; this comparison uses zero, not q_min.\n        def top_down(step, current_field):\n            k = km - 1 - step\n            value = current_field[:, k]\n            neighbor = current_field[:, k - 1]\n            negative = value < zero\n            transfer = (value * dp[:, k]) / dp[:, k - 1]\n            current_field = current_field.at[:, k - 1].set(\n                jnp.where(negative, neighbor + transfer, neighbor)\n            )\n            return current_field.at[:, k].set(jnp.where(negative, zero, value))\n\n        return lax.fori_loop(0, km - 1, top_down, field)\n"
+  },
+  "rationale": "NOOA RepositoryAgent.translate; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 18.37233862499852,
+    "tokens": 16103,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

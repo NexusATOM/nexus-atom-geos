@@ -73,3 +73,9 @@ The [registered role comparison](docs/ROLE_COMPARISON.md) separates one-shot
 translation, numerical repair, single-role self-review and specialist/adversarial
 review. It uses common source, precision context and acceptance policies. Results
 must establish any advantage; the study does not assume multi-agent superiority.
+
+The [completed 28-trial evidence package](research_artifacts/TRANSLATION_EXPERIMENTS.md)
+adds limiter, sequential tracer-filling and coupled transport tasks, exact generated
+sources, physical-invariant checks, outcome/cost figures and independent audits.
+All three feedback/review workflows accepted 7/7 trials; these results support
+validation and repair but do not establish specialist-team superiority.

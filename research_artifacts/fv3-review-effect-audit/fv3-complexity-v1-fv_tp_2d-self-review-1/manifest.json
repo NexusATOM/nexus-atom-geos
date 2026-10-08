@@ -1,0 +1,16 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "self-review",
+    "id": "fv3-complexity-v1-fv_tp_2d-self-review-1",
+    "kernel": "fv_tp_2d",
+    "repeat": 1,
+    "reviewers": [
+      "self_review",
+      "self_review_second"
+    ]
+  },
+  "before_sha256": "e81947bcf8f194132c3a3bb586e7c3969bb9dba6a6a8344702633f52b3dd218f",
+  "after_sha256": "08602e547b49819ab7960d11911e659cdfa39ac7f2af7f84d3ba5ad907809589",
+  "live_model_calls": 0
+}

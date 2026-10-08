@@ -1,0 +1,278 @@
+{
+  "registration_sha256": "82acfa43be804b454aa4a56a1b9d59ab245f81e404b73d978593a478a87cd1b0",
+  "trials": [
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-complexity-v1-fv_tp_2d-single-repair-1",
+      "kernel": "fv_tp_2d",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 2,
+      "reported_tokens": 68698,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 249.33428683300008
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-complexity-v1-fv_tp_2d-one-shot-1",
+      "kernel": "fv_tp_2d",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "candidate_execution_failure",
+      "status": "terminal",
+      "accepted": false,
+      "error_type": null,
+      "error": "SandboxExecutionError: Sandbox process exited 1: .argv[0],run_name='__main__')\n                                                                                                                                                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"[local-path]\", line 14, in <module>\n    value = module.checked_compute(*inputs, **kwargs)\n  File \"[local-path]\", line 123, in checked_compute\n    fy_inner = _ppm(q, cy, inner_order, axis=1)\n  File \"[local-path]\", line 43, in _ppm\n    al = (7.0 / 12.0) * (q[1:-2] + q[2:-1]) + (-1.0 / 12.0) * (q[:-4] + q[3:])\n                                                               ~~~~~~~^~~~~~~\n  File \"[local-path]\", line 604, in deferring_binary_op\n    return binary_op(*args)\n  File \"[local-path]\", line 183, in __call__\n    return call(*args)\n  File \"[local-path]\", line 1238, in add\n    out = lax.add(x, y)\nTypeError: add got incompatible shapes for broadcasting: (10, 12), (11, 12).\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n",
+      "consumed_calls": 1,
+      "reported_tokens": 34323,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 116.15263724999386
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-complexity-v1-fill_gfs-self-review-1",
+      "kernel": "fill_gfs",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 61420,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 189.5787972909966
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-complexity-v1-fv_tp_2d-multi-agent-1",
+      "kernel": "fv_tp_2d",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 135350,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 284.2806506249981
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-complexity-v1-fill_gfs-one-shot-1",
+      "kernel": "fill_gfs",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 15656,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 102.8626100420006
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-complexity-v1-pert_ppm-single-repair-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 31436,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 95.18301016699843
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-complexity-v1-pert_ppm-one-shot-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 31857,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 89.48081212500256
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-complexity-v1-fill_gfs-single-repair-1",
+      "kernel": "fill_gfs",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 14908,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 55.45292941699881
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-complexity-v1-pert_ppm-self-review-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 126126,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 354.7067010000028
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-complexity-v1-fill_gfs-multi-agent-1",
+      "kernel": "fill_gfs",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 60943,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 130.7333856250043
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-complexity-v1-pert_ppm-multi-agent-1",
+      "kernel": "pert_ppm",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 126755,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 148.47229658300057
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-complexity-v1-fv_tp_2d-self-review-1",
+      "kernel": "fv_tp_2d",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 135711,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 276.92141654199804
+    }
+  ],
+  "groups": {
+    "one-shot": {
+      "registered": 3,
+      "completed": 3,
+      "accepted": 2,
+      "outcomes": {
+        "accepted": 2,
+        "candidate_execution_failure": 1
+      },
+      "calls": 3,
+      "known_tokens": 81836
+    },
+    "single-repair": {
+      "registered": 3,
+      "completed": 3,
+      "accepted": 3,
+      "outcomes": {
+        "accepted": 3
+      },
+      "calls": 4,
+      "known_tokens": 115042
+    },
+    "self-review": {
+      "registered": 3,
+      "completed": 3,
+      "accepted": 3,
+      "outcomes": {
+        "accepted": 3
+      },
+      "calls": 12,
+      "known_tokens": 323257
+    },
+    "multi-agent": {
+      "registered": 3,
+      "completed": 3,
+      "accepted": 3,
+      "outcomes": {
+        "accepted": 3
+      },
+      "calls": 12,
+      "known_tokens": 323048
+    }
+  },
+  "primary": {
+    "completed_pairs": 3,
+    "team_wins": 0,
+    "team_losses": 0,
+    "ties": 3,
+    "exact_discordant_pair_pvalue": 1.0
+  },
+  "interpretation": "Exploratory related-FV3-task sample. Pairing is by task/repeat, not a shared model seed. Missing trials are excluded explicitly. Completed supervision failures remain in workflow completion counts, separately classified; they are not numerical failures. The exact paired calculation treats blocks as independent and does not establish generalization across GEOS algorithms. No favorable stopping or retrospective trial exclusion."
+}
