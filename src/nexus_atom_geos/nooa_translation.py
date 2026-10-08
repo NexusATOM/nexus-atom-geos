@@ -24,6 +24,8 @@ class GEOSTranslationRuntime(AgentRuntime):
         roles = {
             "translation.generate": (RepositoryAgent, "translate"),
             "translation.revise": (RepositoryAgent, "translate"),
+            "translation.self_review": (RepositoryAgent, "review_translation"),
+            "translation.self_review_second": (RepositoryAgent, "review_translation"),
             "translation.specialist": (ValidationAgent, "review_translation"),
             "translation.adversarial": (AdversarialAgent, "review_translation"),
         }

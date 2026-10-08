@@ -12,6 +12,8 @@ from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
         ("generate", "source"),
         ("revise", "source"),
         ("specialist", "review"),
+        ("self_review", "review"),
+        ("self_review_second", "review"),
         ("adversarial", "review"),
     ],
 )

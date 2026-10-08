@@ -1,0 +1,298 @@
+"""Execute a registered NOOA integration pilot through the state-machine runner.
+
+Output includes private APL source and oracle data. Do not publish the output tree.
+Live candidates require explicit, hash-bound inspection records before execution.
+"""
+
+import argparse
+import asyncio
+import hashlib
+import importlib.metadata
+import importlib.util
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from nexus_atom_agents import AgentResult, BudgetedRuntime, CallLedger, CodexRuntime
+from nexus_atom_translation import Source, TranslationRequest
+from nexus_atom_translation.agentic import AgenticTranslationBackend
+
+from nexus_atom_geos.comparison_study import INTERFACES, specification
+from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
+from nexus_atom_geos.fillz.study import frozen_splits as fillz_splits
+from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
+from nexus_atom_geos.ppm.reference import REVISION
+from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint
+from nexus_atom_geos.ppm.study import frozen_splits as ppm_splits
+from nexus_atom_geos.research_study import load
+
+
+class DeliberateRejection:
+    async def execute(self, task, context, capabilities):
+        if task.id.endswith((".specialist", ".adversarial", ".self_review", ".self_review_second")):
+            proposal = {"review": "Offline negative-control fixture; not model reasoning."}
+        else:
+            proposal = {
+                "source": "import jax.numpy as jnp\ndef checked_compute(q,*args,**kw): return jnp.zeros_like(q)"
+            }
+        return AgentResult(
+            proposal=proposal, rationale="Deliberate offline rejection", runtime="offline-reject"
+        )
+
+
+class InspectedModel:
+    """An operator gate, not a substitute for sandbox isolation or a memory bound."""
+
+    def __init__(self, model, inspection_dir):
+        self.model, self.inspection_dir = model, inspection_dir
+
+    def __getattr__(self, name):
+        return getattr(self.model, name)
+
+    async def validate_development(self, directory, seconds, backend):
+        candidate = directory / backend.output_name
+        digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+        pending = self.inspection_dir / f"{digest}.pending.json"
+        pending.write_text(json.dumps({"candidate": str(candidate), "sha256": digest}))
+        approval = self.inspection_dir / f"{digest}.review.json"
+        # Parent TranslationService applies the overall trial deadline as well.
+        deadline = time.monotonic() + min(seconds, 120)
+        while not approval.exists():
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Candidate inspection was not recorded within 120 seconds")
+            await asyncio.sleep(0.5)
+        record = json.loads(approval.read_text())
+        if (
+            record.get("sha256") != digest
+            or record.get("decision") != "execute"
+            or not record.get("reviewer")
+            or not record.get("notes")
+        ):
+            raise ValueError("Explicit hash-bound reviewer/decision/notes required")
+        if hashlib.sha256(candidate.read_bytes()).hexdigest() != digest:
+            raise ValueError("Candidate changed after inspection")
+        (directory / "inspection.json").write_text(json.dumps(record, indent=2))
+        return await self.model.validate_development(directory, seconds, backend)
+
+    async def validate(self, directory, seconds, backend):
+        return await self.model.validate(directory, seconds, backend)
+
+
+async def main(args):
+    spec = load(args.manifest)
+    # Fail closed if source, evaluator, splits or supported settings drifted.
+    expected = specification(
+        study_id=spec["study_id"],
+        repeats=max(t["repeat"] for t in spec["trials"]),
+        model=spec["inference"]["requested_model"],
+        reasoning=spec["inference"]["reasoning"],
+    )
+    if spec != expected:
+        raise ValueError("Registration differs from the installed study implementation")
+    trial = next((t for t in spec["trials"] if t["id"] == args.trial), None)
+    if trial is None:
+        raise ValueError("Trial ID is not registered")
+    output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
+    output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.
+    (output / "registration.json").write_bytes(args.manifest.read_bytes())
+    limits = spec["per_trial_limits"]
+    ledger = CallLedger(
+        output / "calls.sqlite",
+        max_calls=limits["calls"],
+        configuration={
+            "registration_sha256": fingerprint(spec),
+            "trial": trial,
+            "runtime": args.runtime,
+            "inference": spec["inference"],
+        },
+    )
+    summary = {
+        "trial": trial,
+        "registration_sha256": fingerprint(spec),
+        "candidate_runtime": args.runtime,
+        "coordinator_runtime": "scripted FunctionModel through pinned APL",
+        "status": "preparing",
+        "accepted": False,
+        "live_study_result": args.runtime == "nooa",
+        "intervention": "hash-bound operator source inspection required"
+        if args.runtime == "nooa"
+        else "offline negative-control fixture",
+    }
+    physical_ledger = None
+    started = time.monotonic()
+    try:
+        summary["environment"] = {
+            "python": sys.version,
+            "dependencies": {
+                name: importlib.metadata.version(name)
+                for name in ("jax", "numpy", "pydantic-ai", "nooa", "litellm", "pydantic")
+            },
+            "geos_commit": subprocess.check_output(
+                ["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "HEAD"],
+                text=True,
+            ).strip(),
+            "platform_commit": subprocess.check_output(
+                ["git", "-C", str(args.apl_demo.resolve().parent), "rev-parse", "HEAD"], text=True
+            ).strip(),
+            "protected_paths": [str(p.resolve()) for p in args.protected_path],
+            "numerical_dependencies": {
+                distribution.metadata["Name"]: distribution.version
+                for distribution in importlib.metadata.distributions(path=[str(args.site_packages)])
+            },
+        }
+        installed = {
+            name.lower().replace("-", "_"): version
+            for name, version in summary["environment"]["numerical_dependencies"].items()
+        }
+        if installed != spec["numerical_dependencies"]:
+            raise ValueError(
+                "Numerical environment differs from the minimal registered dependency set"
+            )
+        name = trial["kernel"]
+        base = Path(sys.base_prefix)
+        options = dict(
+            python=base / "Resources/Python.app/Contents/MacOS/Python",
+            python_base=base,
+            site_packages=args.site_packages,
+        )
+        if name == "ppm":
+            model = IsolatedPPMStudyModel(
+                *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
+            )
+            from nexus_atom_geos.ppm.reference import DATA
+
+            source = DATA / "tp_core.F90"
+        else:
+            model = IsolatedFillzStudyModel(*fillz_splits(), **options)
+            from nexus_atom_geos.fillz.reference import DATA
+
+            source = DATA / "fv_fill.F90"
+        if args.runtime == "nooa":
+            if not args.protected_path or args.inspection_dir is None:
+                raise ValueError("Live trials require protected paths and an inspection directory")
+            args.inspection_dir.mkdir(parents=True, exist_ok=True)
+            model = InspectedModel(model, args.inspection_dir.resolve())
+            runtime = CodexRuntime(
+                spec["inference"]["requested_model"],
+                reasoning=spec["inference"]["reasoning"],
+                max_calls=limits["calls"],
+                timeout=spec["inference"]["timeout_seconds"],
+                protected_paths=tuple(args.protected_path)
+                + (args.output.resolve(), args.inspection_dir.resolve(), args.manifest.resolve()),
+            )
+        elif args.runtime == "offline-nooa":
+            from nooa.unifiedllm import FakeLLMClient
+
+            candidate = {
+                "source": "import jax.numpy as jnp\ndef checked_compute(q,*args,**kw): return jnp.zeros_like(q)"
+            }
+            review = {"review": "Scripted negative control; no model reasoning occurred."}
+            responses = []
+            for _ in range(trial["candidate_limit"]):
+                responses.append(json.dumps(candidate))
+                responses.extend(json.dumps(review) for _ in trial["reviewers"])
+                if trial["reviewers"]:
+                    responses.append(json.dumps(candidate))
+            runtime = GEOSTranslationRuntime(FakeLLMClient.with_code_responses(responses))
+        else:
+            runtime = DeliberateRejection()
+        physical_ledger = None
+        if args.runtime == "nooa":
+            from nexus_atom_agents.nooa_codex import CodexNOOAClient
+
+            if importlib.metadata.version("nooa") != spec["inference"]["nooa_version"]:
+                raise ValueError("NOOA version differs from registration")
+            physical_ledger = CallLedger(
+                output / "inference-calls.sqlite",
+                max_calls=limits["calls"],
+                configuration={
+                    "registration_sha256": fingerprint(spec),
+                    "trial": trial,
+                    "layer": "physical-inference",
+                },
+            )
+            client = CodexNOOAClient(
+                spec["inference"]["requested_model"],
+                directory=output / "inference",
+                transport=BudgetedRuntime(runtime, physical_ledger),
+            )
+            runtime = GEOSTranslationRuntime(client)
+        backend = AgenticTranslationBackend(
+            "registered-jax-study",
+            BudgetedRuntime(runtime, ledger),
+            interface=INTERFACES[name],
+            reviewers=tuple(trial["reviewers"]),
+            max_candidates=trial["candidate_limit"],
+        )
+        request = TranslationRequest(
+            request_id=trial["id"],
+            idempotency_key=trial["id"],
+            apl_run_id=spec["study_id"],
+            model=model.name,
+            backend=backend.name,
+            validation_policy=model.policy,
+            wall_seconds=limits["wall_seconds"],
+            source=Source(
+                path=source.name,
+                sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                revision=REVISION,
+            ),
+        )
+        module_spec = importlib.util.spec_from_file_location("platform_apl_trial", args.apl_demo)
+        demo = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(demo)
+        summary["apl_dispatch_sha256"] = hashlib.sha256(args.apl_demo.read_bytes()).hexdigest()
+        summary["status"] = "running"
+        (output / "trial.json").write_text(json.dumps(summary, indent=2))
+        async with asyncio.timeout(limits["wall_seconds"]):
+            report = await demo.main(
+                args.apl_checkout,
+                output,
+                request=request,
+                source=source,
+                models={model.name: model},
+                backends={backend.name: backend},
+                require_validated=False,
+                candidate_runtime=args.runtime,
+            )
+        result = report["result"]
+        summary.update(
+            status="terminal",
+            accepted=result["candidate_status"] == "validated" and result["target_met"],
+            candidate_status=result["candidate_status"],
+            execution_status=result["receipt"]["execution_status"],
+            error=result["error"],
+            apl_revision=report["apl_revision"],
+        )
+    except BaseException as exc:
+        summary.update(status="driver_failed", error_type=type(exc).__name__, error=str(exc)[:2000])
+        raise
+    finally:
+        summary["elapsed_seconds_including_inspection"] = time.monotonic() - started
+        summary["ledger"] = ledger.snapshot()
+        summary["physical_inference_ledger"] = (
+            physical_ledger.snapshot() if physical_ledger else None
+        )
+        (output / "trial.json").write_text(json.dumps(summary, indent=2))
+    print(
+        json.dumps({"trial": trial["id"], "accepted": summary["accepted"], "output": str(output)})
+    )
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--trial", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--apl-checkout", type=Path, required=True)
+    parser.add_argument("--apl-demo", type=Path, required=True)
+    parser.add_argument("--site-packages", type=Path, required=True)
+    parser.add_argument(
+        "--runtime", choices=["offline-reject", "offline-nooa", "nooa"], default="offline-reject"
+    )
+    parser.add_argument("--protected-path", type=Path, action="append", default=[])
+    parser.add_argument("--inspection-dir", type=Path)
+    asyncio.run(main(parser.parse_args()))
