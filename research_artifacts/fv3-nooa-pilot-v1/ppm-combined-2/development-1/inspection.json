@@ -1,0 +1,6 @@
+{
+  "sha256": "717df12e4e8bf9541dfc310be08504247d6675dc4ebc46577b5063af89a9b89c",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete reviewed proposal. JAX array operations, finite shape-dependent loops, CPU device context and scalar casting; no file, network, subprocess, dynamic execution or oracle access. Approve unchanged source only for the registered isolated numerical evaluation. Numerical fidelity including coefficient precision remains evaluator responsibility, not this inspection."
+}

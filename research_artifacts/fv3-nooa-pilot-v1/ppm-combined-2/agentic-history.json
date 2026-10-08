@@ -1,0 +1,35 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "717df12e4e8bf9541dfc310be08504247d6675dc4ebc46577b5063af89a9b89c",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-True-0-1-smooth",
+        "8x3-float64-0-True-0-1-positive",
+        "8x3-float64-0-True-0-1-signed",
+        "8x3-float64-0-True-0-2-constant",
+        "8x3-float64-0-True-0-2-smooth",
+        "8x3-float64-0-True-0-2-step",
+        "8x3-float64-0-True-0-2-positive",
+        "8x3-float64-0-True-0-2-signed",
+        "8x3-float64-0-True-0-3-smooth",
+        "8x3-float64-0-True-0-3-step",
+        "8x3-float64-0-True-0-3-positive",
+        "8x3-float64-0-True-0-3-signed",
+        "8x3-float64-0-True-0-4-smooth",
+        "8x3-float64-0-True-0-4-step",
+        "8x3-float64-0-True-0-4-positive",
+        "8x3-float64-0-True-0-4-signed",
+        "8x3-float64-0-True-0-5-smooth",
+        "8x3-float64-0-True-0-5-step",
+        "8x3-float64-0-True-0-5-positive",
+        "8x3-float64-0-True-0-5-signed"
+      ]
+    },
+    "review_roles": [
+      "specialist",
+      "adversarial"
+    ]
+  }
+]
