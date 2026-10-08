@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed in the supplied source and candidate: the main branch order is represented: top transfer, sequential interior borrowing, bottom borrowing, then a correction over levels 2..km only. The source does not guarantee nonnegative output. With km=2, dp=[1,1], and q=[-1,0], the top transfer leaves [0,-1]; zfix remains false, so the negative value remains. A check that requires every output to be nonnegative would reject source behavior. Conversely, checking only column mass could accept incorrect borrowing.\n\nProposed counterexamples, not executed: use q=[1,-0.5,1] with unit dp to check that borrowing from above resolves the deficit before the lower-neighbor condition is evaluated; the lower level must remain unchanged. Use q=[0,-2,1] to check insufficient mass: after local borrowing, sum0 over levels 2..km is negative, so the final correction is skipped. Use a positive top value alongside negatives below it to detect an implementation that incorrectly includes level 1 in the final rescaling. Vary dp strongly to distinguish mixing-ratio conservation from the source’s pressure-weighted transfers.\n\nPrecision and boundary hypotheses: near-zero residuals can change comparisons against zero and therefore change zfix or the final correction; compare float32 and float64 separately under the stated compiler settings, including values near representable boundaries. Confirm whether the interface requires q and dp to have the same dtype: the candidate casts dp to q’s dtype, which can alter a mixed-precision input. For nonfinite q, comparison and min/max behavior needs an explicit policy before treating agreement as expected. Independent checks should compare each branch-sensitive output with the compiled reference and check pressure-weighted column mass within a dtype-appropriate tolerance. These checks are proposed only; no test or validation was performed."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 42.149938791997556,
+    "tokens": 16015,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

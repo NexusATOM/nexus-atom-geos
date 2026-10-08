@@ -1,0 +1,216 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "self-review",
+    "id": "fv3-role-comparison-v2-ppm-self-review-2",
+    "kernel": "ppm",
+    "repeat": 2,
+    "reviewers": [
+      "self_review",
+      "self_review_second"
+    ]
+  },
+  "registration_sha256": "5f710111067c4b700635b72a41fba28c81bd19a0acc2e688ad15339ed2921daa",
+  "candidate_runtime": "nooa",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "status": "terminal",
+  "accepted": true,
+  "candidate_status": "validated",
+  "execution_status": "completed",
+  "error_type": null,
+  "error": null,
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "elapsed_seconds_including_inspection": 319.02180174999376,
+  "intervention": "hash-bound operator source inspection required",
+  "environment": {
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+    "dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "pydantic-ai": "2.42.0",
+      "nooa": "0.0.10",
+      "litellm": "1.104.2",
+      "pydantic": "2.13.5"
+    },
+    "geos_commit": "9fff19566dc986ca223b1b309f04f2ad96618774",
+    "platform_commit": "f25d05d48eb46bf70de9e5a01cf2538c6adac963",
+    "numerical_dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "opt_einsum": "3.4.0",
+      "jaxlib": "0.8.0",
+      "ml_dtypes": "0.6.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "inference": [
+    {
+      "task_id": "dd81a12efe0f473ab1fc5adf2dd54e49",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "74f25290c06b87cc38064a1d076c84b3e1f7ad3af6815d9f4a47ec64b3a30418",
+      "usage": {
+        "input_tokens": 34952,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5768,
+        "reasoning_output_tokens": 840
+      },
+      "wall_seconds": 64.14764995899895,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1dd6f2b86394ba267aa006b8cac245d8f77f44108d79a70097f1688dd1dde5c3",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "response_contract": "typed-object",
+      "response_schema_sha256": "c988a1e38823f9335a101f4045636a29f52ad9be97975d341d6d718a13e13748",
+      "observed_completion_usage": {
+        "input_tokens": 34952,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5768,
+        "reasoning_output_tokens": 840
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "6adae55c2cda4a49be471c1118b1d707",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "bb81a1e4e7e1ad4cacd5b9153a23c9d1413862faae5adddc2caa3e0ba411db73",
+      "usage": {
+        "input_tokens": 34447,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2312,
+        "reasoning_output_tokens": 2070
+      },
+      "wall_seconds": 42.57187779200467,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1dd6f2b86394ba267aa006b8cac245d8f77f44108d79a70097f1688dd1dde5c3",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "response_contract": "typed-object",
+      "response_schema_sha256": "d4d31ec76de8da1cbcba5e24f9693ea47550a58564f572e60edc7fbdf0ff866f",
+      "observed_completion_usage": {
+        "input_tokens": 34447,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2312,
+        "reasoning_output_tokens": 2070
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "83e42af3595d41e48abfaad0a0b87480",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "45ff35274e89e8e78eae6536ec84925b6b10802041a759c87650559f45c3043e",
+      "usage": {
+        "input_tokens": 34443,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2310,
+        "reasoning_output_tokens": 2070
+      },
+      "wall_seconds": 39.57275483400008,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1dd6f2b86394ba267aa006b8cac245d8f77f44108d79a70097f1688dd1dde5c3",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "response_contract": "typed-object",
+      "response_schema_sha256": "d4d31ec76de8da1cbcba5e24f9693ea47550a58564f572e60edc7fbdf0ff866f",
+      "observed_completion_usage": {
+        "input_tokens": 34443,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2310,
+        "reasoning_output_tokens": 2070
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "680640a4f9634a37b60ef79f06509bed",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "f3eede55ead84d879f229d747b9d9e61c5991135d744b1f37bde605b81fd8ee6",
+      "usage": {
+        "input_tokens": 29425,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6846,
+        "reasoning_output_tokens": 1967
+      },
+      "wall_seconds": 89.15288445799524,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1dd6f2b86394ba267aa006b8cac245d8f77f44108d79a70097f1688dd1dde5c3",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "response_contract": "typed-object",
+      "response_schema_sha256": "c988a1e38823f9335a101f4045636a29f52ad9be97975d341d6d718a13e13748",
+      "observed_completion_usage": {
+        "input_tokens": 29425,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6846,
+        "reasoning_output_tokens": 1967
+      },
+      "observed_usage_source": "saved turn.completed event"
+    }
+  ],
+  "consumed_calls": 4,
+  "logical_agent_calls": 4,
+  "call_accounting": "physical inference reservations including parsing failures; logical agent steps recorded separately",
+  "reported_tokens": 150503,
+  "calls_with_unknown_usage": 0,
+  "dollar_cost": null,
+  "artifact_sha256": {
+    "candidate.py": "2c6d9f063e6fe25e669004c2514577c7a3bebae052f43992e98dca48c979fb66",
+    "validation.json": "018bc3419c12ddb94c6878b61881ef17e8178ab4f5a0243eed45e8dd6bbf2f9d",
+    "agentic-history.json": "53658b5d99b5bed38c4bde8cfbdbd9febe9cfb4a24ec95e85482ffc79eead3c9",
+    "split-manifest.json": "12f39a7f4e44cfb7a257e440a7e15a545478686d537fa2c0f20a8de0edf4b3b1",
+    "agent-1-revise.json": "aac4d7c3d6183e1302547df62c292225463f02981e58be0987e4c466811f99c2",
+    "agent-1-self_review_second.json": "0f802fd82abdf4a251c825977ea07f71086169c2460d2fdfe5393a3f979291ef",
+    "agent-1-generate.json": "000d762c10375bff2774fc9bb17af9189b85eb1102d98763cdb53e93c83799e4",
+    "agent-1-self_review.json": "8418f6f6e51806774d2b91055702ec25b6aa585a6ef61a37011112c22d72b578",
+    "development-1/candidate.py": "2c6d9f063e6fe25e669004c2514577c7a3bebae052f43992e98dca48c979fb66",
+    "development-1/validation.json": "2b92aff84c0f4efe9de271b60549de84d243375b452323f041d1afd4c9e6a547",
+    "development-1/inspection.json": "655775076a3eedce3da16940f253eff271f421852541b113b7cda79bc1c94d75",
+    "requests/inference-004.json": "74f25290c06b87cc38064a1d076c84b3e1f7ad3af6815d9f4a47ec64b3a30418",
+    "requests/inference-003.json": "bb81a1e4e7e1ad4cacd5b9153a23c9d1413862faae5adddc2caa3e0ba411db73",
+    "requests/inference-002.json": "45ff35274e89e8e78eae6536ec84925b6b10802041a759c87650559f45c3043e",
+    "requests/inference-001.json": "f3eede55ead84d879f229d747b9d9e61c5991135d744b1f37bde605b81fd8ee6",
+    "responses/inference-004.txt": "9c9019c54b921c72d3418dd49ba8a402cb8b97df2e928b351c26259441453a4c",
+    "responses/inference-003.txt": "71b440646e2d0e2d80b677821398d4c93ba312cbcc18c0b7901b4c594f41911d",
+    "responses/inference-002.txt": "b255d70e64315154e488d516e4996ad127714d86d17e69b46413115ff16fb145",
+    "responses/inference-001.txt": "cad663f3bffad10401c6d5a23990159aa9fc58e523c71cb9fdfe981ac1967aa0"
+  },
+  "limitations": [
+    "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ]
+}

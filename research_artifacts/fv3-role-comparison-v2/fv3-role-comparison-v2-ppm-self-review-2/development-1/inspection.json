@@ -1,0 +1,6 @@
+{
+  "sha256": "2c6d9f063e6fe25e669004c2514577c7a3bebae052f43992e98dca48c979fb66",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Full source read: bounded JAX arithmetic, array indexing and input checks; no filesystem/network/process/dynamic execution or oracle access. Approve isolated execution, not numerical correctness."
+}

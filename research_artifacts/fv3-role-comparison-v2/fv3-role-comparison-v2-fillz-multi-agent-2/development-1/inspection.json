@@ -1,0 +1,6 @@
+{
+  "sha256": "e100969bf605982878d8351b2b36553f367e739efbdf1cfc7c96373a4da2a201",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source inspected: JAX imports, bounded shape loops and numerical operations only; no filesystem/network/process/dynamic execution or oracle access. Approval for isolated execution, not numerical certification."
+}

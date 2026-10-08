@@ -1,0 +1,6 @@
+{
+  "sha256": "40d3a2cfc4e927c0481e346b4b21f48a64f165c1394b0c94cb6cd7c35a67060c",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source reviewed: jax.numpy-only numerical implementation with loops bounded by tile shapes, validation and scalar parameter branches. No file, network, subprocess, dynamic-code or oracle access. Unedited source approved only for isolated evaluation."
+}

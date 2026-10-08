@@ -1,0 +1,6 @@
+{
+  "sha256": "08afc77e49a864caf696d163b164c2a130ffcccd0b121ba2eb6f9c45de35eb11",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read full source: JAX CPU placement and finite positive input checks, loops bounded by tracer and vertical dimensions, no filesystem/network/process/dynamic-code or oracle access. Unmodified code may run in isolated evaluator; correctness remains evaluator-owned."
+}

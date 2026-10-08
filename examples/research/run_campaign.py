@@ -78,7 +78,7 @@ def main(args):
             "unauthorized",
             "not logged in",
         )
-        if any(marker in raw.lower() for marker in markers):
+        if any(marker in (raw + "\n" + (summary.get("error") or "")).lower() for marker in markers):
             raise RuntimeError("External inference capacity/access failure; remaining trials unrun")
         if proc.returncode:
             raise RuntimeError("Driver failed; investigate before resuming remaining trials")

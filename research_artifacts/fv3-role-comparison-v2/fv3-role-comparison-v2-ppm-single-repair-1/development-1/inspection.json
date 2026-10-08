@@ -1,0 +1,6 @@
+{
+  "sha256": "4710d20b5146cf3e3148fc640c7cb62ce88833c8ac4ea7e409dc9fdc74ebcf2d",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read entire module: NumPy limited to input type/finite/range validation; kernel arithmetic is JAX with tile-bounded loops. No filesystem/network/subprocess/dynamic execution/oracle access. Allow isolated evaluation of unchanged source; not a numerical acceptance decision."
+}
