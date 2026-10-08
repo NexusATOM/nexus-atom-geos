@@ -1,0 +1,19 @@
+{
+  "kind": "scripted-agentic-apl-ppm",
+  "live_model_calls": 0,
+  "candidate_origin": "first: deliberate zero output; second: developer-reviewed existing port",
+  "split": {
+    "policy": "fv3-ppm-split-v1",
+    "development_sha256": "59d6695f305bfa264b87917e9443410570da9f917a56862fa73d86fed62ae21e",
+    "heldout_sha256": "f9184eea1ef360a06063e970338b7cfdadd0afefb8edbadc2ec44c61c4b536be",
+    "development_cases": 16,
+    "heldout_cases": 16,
+    "source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26"
+  },
+  "calls": 8,
+  "reviewers": [
+    "specialist",
+    "adversarial"
+  ],
+  "publication_translation_success": false
+}

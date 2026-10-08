@@ -37,3 +37,26 @@ python -m pytest tests/test_ppm_isolated.py -q
 Use a Python.org framework interpreter with JAX installed for this specific integration test. The runtime API accepts an explicitly tested alternative layout. Default tests skip actual sandbox execution when the opt-in is absent. The tested host used macOS 26.6.2, Python 3.13, JAX 0.8.0 and GNU Fortran. No speedup or full-matrix claim follows from these eight cases.
 
 Still required for publication: frozen independent development/held-out cases, actual source-generated candidates, bounded repair paths, model-context isolation, a runtime with appropriate memory controls, durable evidence ingestion and matched-condition repeated experiments. Keep the reviewed-port regression separate from live-agent results.
+
+## Frozen split and full APL repair demonstration
+
+`IsolatedPPMStudyModel` now binds separate development/held-out inputs to the agentic translation service. It snapshots canonical case data, rejects duplicate IDs and overlapping numerical inputs even if IDs were renamed, checks the pinned Fortran source, and incorporates split/runtime hashes into the adapter version. The caller's later list mutations do not change frozen cases.
+
+The pilot has 16 development cases (8×3 interior tile, seed 1907, positive/signed fields) and 16 held-out cases (11×4 tile, seed 271828, smooth/step fields). Both include axes x/y, float32/64 and orders 2/9 with nested-grid handling. It is a plumbing pilot, not a full branch-coverage or model-generalization study. `frozen_splits(pilot=False)` provides 1,368 cases per split covering all supported orders and grid modes; those larger split suites have not yet been executed through this new workflow.
+
+With the platform's `research/agentic-translation` implementation installed, run the scripted end-to-end example:
+
+```sh
+python examples/ppm/agentic_apl_demo.py \
+  --apl-checkout /path/to/Stateful-Orchestration \
+  --apl-demo /path/to/nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py \
+  --site-packages /path/to/jax/environment/site-packages \
+  --output /tmp/new-private-ppm-apl-run \
+  --reviewers specialist adversarial
+```
+
+The actual pinned APL runner uses a scripted orchestration model. The proposal runtime deliberately supplies an incorrect zero-output implementation, then the existing developer-reviewed port. Eight scripted role calls exercise generation, both reviews, revision and numerical repair. Development validation rejects the first candidate; the replacement passes development and then held-out evaluation. The run also verifies completed-request resume and rejects an unexecuted success claim. All arrays and source artifacts stay in component evidence, not APL shared-state summaries.
+
+Observed run: eight scripted calls, 16+16 frozen cases, validated final candidate, 93 sealed artifacts, and one rejected unexecuted-success claim. The [sanitized evidence record](ppm-scripted-split-evidence.json) explicitly sets `live_model_calls: 0` and `publication_translation_success: false`. This proves an integrated control path, not autonomous translation quality or statistical superiority of reviewers.
+
+The output directory includes private APL source, held-out arrays and oracle results. Do not publish it wholesale or make it readable to a live model. Only inspected, sanitized evidence should be committed. The publication study must freeze its final split and budget configuration before confirmatory trials; revising cases after inspecting failures creates a new exploratory study version.

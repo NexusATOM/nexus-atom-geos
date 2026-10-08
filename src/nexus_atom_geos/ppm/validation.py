@@ -16,8 +16,8 @@ ORDERS = tuple(range(1, 14)) + tuple(range(-6, 0))
 TOLERANCES = {"float64": (2e-12, 2e-12), "float32": (3e-6, 3e-6)}
 
 
-def _cases(n, m, quick=False):
-    rng = np.random.default_rng(1907)
+def _cases(n, m, quick=False, seed=1907):
+    rng = np.random.default_rng(seed)
     # Same non-square physical field is transposed for y; original x and y are
     # both compiled independently, so symmetry is not substituted for an oracle.
     k = np.arange(n + 6)[:, None]
