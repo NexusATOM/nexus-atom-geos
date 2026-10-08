@@ -1,0 +1,6 @@
+{
+  "sha256": "d1fd10f1cef0600800009a31ae8ec9bca962893e97f911e08fc579f7ed830864",
+  "decision": "execute",
+  "reviewer": "supervising-assistant",
+  "notes": "Read complete source. Pure bounded JAX reconstruction and flux arithmetic, explicit shape and dtype validation. No I/O, subprocess, network, oracle reads or dynamic code evaluation. Numerical outcomes remain executor-controlled."
+}

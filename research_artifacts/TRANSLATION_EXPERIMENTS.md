@@ -119,3 +119,15 @@ Live reruns use `run_campaign.py` and require the configured inference runtime,
 compiler, numerical environment, pinned local orchestration checkout, and
 explicit source-inspection supervision. Reruns receive a new study identity;
 they must not overwrite these registered observations.
+
+## Separate executable-probe pilot
+
+The completed [shared-proposal mechanism pilot](fv3-mechanism-v1/README.md) retains
+all eight registered outcomes: three accepted repairs and five contract failures,
+with 28 physical calls and 986,000 reported tokens. It is not pooled with the
+28 fresh-translation trials. One team trace shows an agent-requested counterexample
+missed by smoke tests, repair after executed feedback, and 128 final passes.
+General repair and independent proposals also correct the same authored mutation;
+this is not comparative superiority. The [analysis](fv3-mechanism-v1/analysis.json)
+and all exact responses, candidates and evidence are hash-checked. Subsequent
+interface corrections have 19 focused passing tests, without new live outcomes.

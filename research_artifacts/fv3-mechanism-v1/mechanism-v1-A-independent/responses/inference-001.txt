@@ -1,0 +1,63 @@
+{
+  "rationale": "The candidate follows the specified two directional transports and averages the resulting fluxes. The supplied development feedback reports four passing cases with zero maximum absolute error; it does not establish final acceptance. No concrete discrepancy is evident from the supplied evidence, so retain the candidate and probe limiting, precision, mass weighting, and constant state behavior.",
+  "constraints": [
+    "Use three periodic halo cells around at least 6×6 physical cells.",
+    "Return x fluxes of shape (n+1,m), then y fluxes of shape (n,m+1), flattened in C order.",
+    "Preserve the input's float32 or float64 precision, including reference precision for constants.",
+    "Use inner order 8 when the requested outer order is 10.",
+    "Compute the y intermediate transport before the outer x reconstruction, and the x intermediate transport before the outer y reconstruction.",
+    "Apply optional mass flux weights only when mass_mode is true; omit damping.",
+    "Keep all kernel arithmetic in JAX and preserve LGPL provenance."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.43,
+      "cy": -0.41,
+      "mass_mode": true,
+      "mass_scale": 1.73,
+      "background": 0.2,
+      "amplitude": 2.4,
+      "seed": 7319
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": -0.44,
+      "cy": 0.39,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": -0.3,
+      "amplitude": 2.7,
+      "seed": 408
+    },
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 5,
+      "cx": -0.27,
+      "cy": -0.34,
+      "mass_mode": true,
+      "mass_scale": 0.37,
+      "background": 0.05,
+      "amplitude": 1.8,
+      "seed": 92741
+    },
+    {
+      "precision": "float64",
+      "pattern": "constant",
+      "order": 1,
+      "cx": 0.31,
+      "cy": 0.22,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": 1.125,
+      "amplitude": 0,
+      "seed": 0
+    }
+  ],
+  "source": null
+}

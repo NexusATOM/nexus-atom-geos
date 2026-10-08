@@ -31,7 +31,8 @@ class EvidenceWorker(Agent):
         General: perform any of these duties using the same checklist and tools.
 
         Probes execute after this response against the returned source, or the
-        current source if source is null. A probe result tests agreement with
+        current source if source is null. Null explicitly retains the supplied
+        candidate in every workflow, including independent proposals. A probe result tests agreement with
         original Fortran plus trusted invariants; the agent cannot set a pass
         flag or alter tolerances. Return [] when no probes are justified. Never
         claim final validation, infer hidden tests or request filesystem access.

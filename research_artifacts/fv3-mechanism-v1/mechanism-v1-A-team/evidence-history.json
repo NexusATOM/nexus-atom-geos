@@ -1,0 +1,278 @@
+[
+  {
+    "step": 1,
+    "role": "architecture",
+    "constraints": [
+      "Use physical cells q[3:-3,3:-3] from a three-cell periodic halo array; n,m >= 6.",
+      "Return x fluxes shaped (n+1,m), then y fluxes shaped (n,m+1), flattened in C order as one JAX CPU vector.",
+      "Use the original sequential intermediate transports and flux averaging; order 10 uses inner order 8.",
+      "For mass_mode=True, weight final fluxes by cx*mass_scale and cy*mass_scale; otherwise use cx and cy.",
+      "Preserve input float32 or float64 and evaluate coefficients in the corresponding reference precision.",
+      "The qualified scope is nested=True, grid_type=3, uniform unit metrics, and no damping.",
+      "Preserve LGPL provenance and the checked_compute interface."
+    ],
+    "rationale": "The supplied four-case development report records agreement with the Fortran reference, with maximum absolute error 0.0. The candidate follows the scoped transport path: inner y reconstruction feeds the x intermediate state, inner x reconstruction feeds the y intermediate state, and each final flux averages inner and outer reconstructions before applying its flux weight. Order 10 uses order 8 for both inner reconstructions. The periodic, nested Cartesian scope bypasses corner copying, boundary-specific reconstruction, and damping. No concrete discrepancy is established by the supplied evidence, so retain the current source. The proposed probes target signed Courant directions, limiter behavior, mass weighting, and both precisions; their results are pending.",
+    "requested_probes": [
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 1,
+        "cx": 0.31,
+        "cy": -0.27,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.4,
+        "amplitude": 1.3,
+        "seed": 17
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 5,
+        "cx": -0.42,
+        "cy": 0.35,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": 0.2,
+        "amplitude": 2.1,
+        "seed": 29
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 8,
+        "cx": -0.36,
+        "cy": -0.39,
+        "mass_mode": false,
+        "mass_scale": 0.8,
+        "background": -0.3,
+        "amplitude": 1.8,
+        "seed": 103
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 10,
+        "cx": 0.44,
+        "cy": -0.41,
+        "mass_mode": true,
+        "mass_scale": 0.35,
+        "background": 0.05,
+        "amplitude": 2.7,
+        "seed": 211
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 14.777531874991837,
+      "tokens": 33423,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  },
+  {
+    "step": 2,
+    "role": "validation",
+    "constraints": [
+      "Use q with three periodic halo cells on each side and physical shape n\u00d7m, where n,m\u22656.",
+      "Return one JAX CPU vector containing C-order flattened x fluxes of shape (n+1,m), followed by y fluxes of shape (n,m+1).",
+      "Preserve the sequential directional intermediate transports and final flux averaging; order 10 uses inner order 8.",
+      "Apply cx*mass_scale and cy*mass_scale to final fluxes in mass mode; otherwise apply cx and cy.",
+      "Preserve float32 or float64 input precision, including reference-precision coefficient evaluation.",
+      "Scope is nested=True, grid_type=3, unit Cartesian metrics, and no damping.",
+      "Preserve LGPL provenance and the checked_compute interface."
+    ],
+    "rationale": "The supplied feedback reports agreement with the Fortran reference for four development cases and four earlier probes, with maximum absolute error 0.0. That evidence does not establish final acceptance. No concrete discrepancy is identified, so retain the current source. The proposed probes add a constant-field flux check, a zero-x-transport case, and new random and smooth cases across both precisions, limiter orders, Courant signs, and mass weighting. Their results are pending.",
+    "requested_probes": [
+      {
+        "precision": "float64",
+        "pattern": "constant",
+        "order": 10,
+        "cx": 0.27,
+        "cy": -0.33,
+        "mass_mode": true,
+        "mass_scale": 1.8,
+        "background": 1.25,
+        "amplitude": 0.0,
+        "seed": 401
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 10,
+        "cx": -0.45,
+        "cy": 0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.15,
+        "amplitude": 2.6,
+        "seed": 402
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 5,
+        "cx": 0.0,
+        "cy": -0.43,
+        "mass_mode": true,
+        "mass_scale": 0.2,
+        "background": 0.03,
+        "amplitude": 2.9,
+        "seed": 403
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": -0.19,
+        "cy": 0.41,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 1.7,
+        "amplitude": 0.85,
+        "seed": 404
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 8,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 13.4909109579894,
+      "tokens": 34077,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  },
+  {
+    "step": 3,
+    "role": "adversarial",
+    "constraints": [
+      "Use the three-cell periodic halos around an n\u00d7m physical field, with n,m \u2265 6.",
+      "Return one JAX CPU vector: C-order x fluxes of shape (n+1,m), followed by y fluxes of shape (n,m+1).",
+      "Preserve both sequential directional intermediate transports and final flux averaging; order 10 uses inner order 8.",
+      "Apply cx*mass_scale and cy*mass_scale to final fluxes in mass mode; otherwise apply cx and cy.",
+      "Preserve float32 or float64 and evaluate coefficients in the corresponding reference precision.",
+      "Scope is nested=True, grid_type=3, unit Cartesian metrics, and no damping.",
+      "Preserve LGPL provenance and the checked_compute interface."
+    ],
+    "rationale": "The recorded development and probe reports for the unchanged candidate show agreement with the Fortran reference in their tested cases, with maximum absolute error 0.0. They do not establish final acceptance. I found no concrete discrepancy in the supplied source. The proposed probes target cases that could expose missed branch or boundary behavior: zero y Courant number, opposing transport directions, discontinuities, and random fields in both precisions. Their results are pending.",
+    "requested_probes": [
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 1,
+        "cx": -0.44,
+        "cy": 0.43,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.7,
+        "amplitude": 2.8,
+        "seed": 751
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 5,
+        "cx": 0.41,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 1.95,
+        "background": 1.3,
+        "amplitude": 1.6,
+        "seed": 752
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 8,
+        "cx": 0.39,
+        "cy": -0.42,
+        "mass_mode": true,
+        "mass_scale": 0.07,
+        "background": -0.2,
+        "amplitude": 2.9,
+        "seed": 753
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 10,
+        "cx": -0.45,
+        "cy": 0.0,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.0,
+        "amplitude": 3.0,
+        "seed": 754
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 12,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 16.637191417001304,
+      "tokens": 35259,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  }
+]

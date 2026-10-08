@@ -1,0 +1,63 @@
+{
+  "rationale": "The supplied feedback lists four development cases and twelve probes for the unchanged candidate, with no reported discrepancies. The source follows the scoped directional update sequence, flux averaging, and order 10 inner order 8 rule. No concrete correction is supported by the supplied evidence, so retain the candidate. The proposed probes examine zero transport, small amplitude limiter behavior, and mass scaling. Their results are pending; this does not establish final acceptance.",
+  "constraints": [
+    "Use three periodic halo cells around an n×m physical field, with n,m ≥ 6.",
+    "Return one JAX CPU vector containing C-order flattened x fluxes of shape (n+1,m), then y fluxes of shape (n,m+1).",
+    "Preserve both sequential directional intermediate transports and final flux averaging; order 10 uses inner order 8.",
+    "Weight final fluxes by cx*mass_scale and cy*mass_scale in mass mode, otherwise by cx and cy.",
+    "Preserve float32 or float64 input precision and evaluate coefficients in that precision.",
+    "Scope is nested=True, grid_type=3, unit Cartesian metrics, and no damping.",
+    "Preserve LGPL provenance and the checked_compute interface."
+  ],
+  "probes": [
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.0,
+      "cy": 0.0,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.2,
+      "amplitude": 2.0,
+      "seed": 805
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 10,
+      "cx": -0.37,
+      "cy": 0.31,
+      "mass_mode": true,
+      "mass_scale": 1.37,
+      "background": 0.0,
+      "amplitude": 1.0,
+      "seed": 806
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": 0.0,
+      "cy": -0.45,
+      "mass_mode": true,
+      "mass_scale": 1.99,
+      "background": 0.05,
+      "amplitude": 2.5,
+      "seed": 807
+    },
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 5,
+      "cx": 0.45,
+      "cy": 0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.8,
+      "amplitude": 1.0,
+      "seed": 808
+    }
+  ],
+  "source": null
+}

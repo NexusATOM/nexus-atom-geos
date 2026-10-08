@@ -9,6 +9,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class TransportProbe(BaseModel):
+    """Data-only transport probe. Require abs(cx) + abs(cy) < 0.9.
+
+    Both coefficients individually lie in [-0.45, 0.45], but choosing both at
+    either signed endpoint is invalid. The combined constraint is strict.
+    """
+
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
 
     precision: Literal["float32", "float64"]
@@ -67,4 +73,7 @@ class TransportAction(BaseModel):
     rationale: str = Field(max_length=12000)
     constraints: list[str] = Field(max_length=12)
     probes: list[TransportProbe] = Field(max_length=4)
-    source: str | None = Field(max_length=262144)
+    source: str | None = Field(
+        max_length=262144,
+        description="Complete replacement source, or null to explicitly retain the supplied candidate in any workflow.",
+    )

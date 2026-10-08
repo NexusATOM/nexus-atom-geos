@@ -40,3 +40,19 @@ registered 180 seconds. Raw output contains private orchestration files and
 oracle data: publish only allowlisted source, actions, summaries and reports.
 This pilot can identify mechanisms, but cannot establish general multi-agent
 superiority, new physics, or full-GEOS readiness.
+
+## Completed pilot and subsequent fixes
+
+The [complete results](../research_artifacts/fv3-mechanism-v1/README.md) retain all
+eight outcomes: three acceptances, four probe-contract failures and one
+proposal-contract failure, using 28 calls and 986,000 reported tokens. The team
+mutation trial supplies one executed counterexample-to-repair trace; general
+repair and independent proposals also correct that same mutation. No team
+superiority is established.
+
+After completion, the interface was revised to expose the combined Courant
+constraint, give null a consistent retain-source meaning, and return probe IDs
+with their original parameters. Nineteen focused tests pass. These fixes have no
+new live evaluation. The frozen manifest intentionally rejects this revised code;
+use GEOS commit `a6ff01c` and platform commit `9db631f` to replay the original
+protocol. Any corrected live study requires a new identity and registration.

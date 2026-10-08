@@ -1,0 +1,76 @@
+{
+  "proposal": {
+    "rationale": "The recorded development report and four prior probes passed for the corrected candidate hash, but they do not establish final acceptance. The supplied code requires three periodic halo cells, dtype-specific coefficients, sequential transverse flux updates, order 8 for the inner passes when order is 10, and averaging before flux weighting. No further source change is justified by the supplied evidence. These probes add a constant-field invariant, a one-direction transport case, and new discontinuous and random fields across both precisions and weighting modes.",
+    "constraints": [
+      "Use q[3:-3,3:-3] as the physical domain with three periodic halo cells.",
+      "Preserve float32 or float64 throughout, including literal coefficients.",
+      "For order 10, use order 8 in both inner reconstructions.",
+      "Compute both transverse intermediate transports in Fortran update order.",
+      "Average inner and outer reconstructed face values before applying flux weights.",
+      "Use mass flux weights only when mass_mode is true.",
+      "Return C-order flattened x fluxes followed by y fluxes on JAX CPU.",
+      "Preserve FV3 LGPL provenance."
+    ],
+    "probes": [
+      {
+        "precision": "float32",
+        "pattern": "constant",
+        "order": 5,
+        "cx": 0.41,
+        "cy": -0.32,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": -0.6,
+        "amplitude": 0.0,
+        "seed": 12
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 1,
+        "cx": 0.0,
+        "cy": -0.43,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.25,
+        "amplitude": 1.6,
+        "seed": 204
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": -0.44,
+        "cy": 0.39,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -1.2,
+        "amplitude": 2.5,
+        "seed": 731
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.43,
+        "cy": -0.42,
+        "mass_mode": true,
+        "mass_scale": 0.37,
+        "background": 0.05,
+        "amplitude": 2.8,
+        "seed": 48219
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 15.271307542003342,
+    "tokens": 33998,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

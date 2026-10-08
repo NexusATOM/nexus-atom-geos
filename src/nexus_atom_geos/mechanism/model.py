@@ -52,7 +52,7 @@ class MechanismModel(IsolatedComplexityModel):
         ]
         assert len(self.smoke) == 4
         self.version = (
-            "mechanism-v1-"
+            "mechanism-v2-"
             + hashlib.sha256(json.dumps(self.smoke, sort_keys=True).encode()).hexdigest()
         )
 
@@ -115,13 +115,19 @@ class MechanismModel(IsolatedComplexityModel):
         return await self.checked(directory, seconds, backend, self.smoke, "smoke")
 
     async def probe_development(self, directory, seconds, backend, probes):
-        cases = {}
+        cases, requests = {}, {}
         for raw in probes:
-            case = TransportProbe.model_validate(raw).case()
+            probe = TransportProbe.model_validate(raw)
+            case = probe.case()
             cases[case["id"]] = case
+            requests[case["id"]] = probe.model_dump(mode="json")
         if not cases or len(cases) > 32:
             raise ValueError("One to 32 distinct accumulated probes required")
-        return await self.checked(directory, seconds, backend, list(cases.values()), "probes")
+        report = await self.checked(directory, seconds, backend, list(cases.values()), "probes")
+        # Return the exact data request beside its ID, never reference arrays.
+        report["probe_requests"] = requests
+        (directory / "probes.json").write_text(json.dumps(report, indent=2, allow_nan=False))
+        return report
 
     async def validate(self, directory, seconds, backend):
         # Preserve the full independent final split; no agent can call this tool.

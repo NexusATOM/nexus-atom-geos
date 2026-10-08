@@ -69,3 +69,42 @@ def test_no_agent_defined_threshold_or_success_flag():
         TransportAction.model_validate(
             dict(rationale="done", constraints=[], probes=[], source=None, passed=True)
         )
+
+
+def test_agent_visible_schema_explains_correlated_constraint_and_retention():
+    schema = TransportAction.model_json_schema()
+    assert "abs(cx) + abs(cy) < 0.9" in schema["$defs"]["TransportProbe"]["description"]
+    assert "null to explicitly retain" in schema["properties"]["source"]["description"]
+    # Documentation does not weaken the scientific-domain validator.
+    with pytest.raises(ValidationError):
+        TransportProbe.model_validate(probe(cx=-0.45, cy=0.45))
+
+
+@pytest.mark.asyncio
+async def test_failed_probe_feedback_identifies_exact_request_without_oracle(tmp_path):
+    from nexus_atom_translation.evidence_workflow import feedback
+
+    from nexus_atom_geos.mechanism.model import MechanismModel
+
+    class Fixture(MechanismModel):
+        async def checked(self, directory, seconds, backend, specs, name):
+            return dict(
+                passed=False,
+                cases=len(specs),
+                failed_cases=[specs[0]["id"]],
+                oracle="PRIVATE_REFERENCE_ARRAYS",
+            )
+
+    model = Fixture(
+        inspection_dir=tmp_path / "inspections",
+        python=tmp_path / "python",
+        python_base=tmp_path,
+        site_packages=tmp_path / "site-packages",
+    )
+    report = await model.probe_development(tmp_path, 10, None, [probe()])
+    public = feedback(report)
+    identity = public["failed_cases"][0]
+    assert public["probe_requests"][identity] == TransportProbe.model_validate(probe()).model_dump()
+    assert set(public["probe_requests"][identity]) == set(probe())
+    assert "PRIVATE_REFERENCE_ARRAYS" not in str(public)
+    assert "q" not in public["probe_requests"][identity]

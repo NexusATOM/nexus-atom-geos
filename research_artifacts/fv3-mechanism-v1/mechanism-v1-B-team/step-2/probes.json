@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "cases": 8,
+  "failed_cases": [
+    "probe-eaa80e402911e78209b96101d763cf2962e9371352040a3bc87d043672309ab8"
+  ],
+  "numerical_failures": [
+    "probe-eaa80e402911e78209b96101d763cf2962e9371352040a3bc87d043672309ab8"
+  ],
+  "physics_failures": {},
+  "max_absolute_error": 0.00797128677368164,
+  "tolerances": {
+    "float64": [
+      3e-12,
+      3e-12
+    ],
+    "float32": [
+      1.5e-05,
+      1.5e-05
+    ]
+  },
+  "policy": "fv3-complexity-v1",
+  "limitations": [
+    "Qualified routine-level inputs only; no full-model science certification",
+    "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+    "Tasks share FV3 source families and are not independent Earth-system models",
+    "Candidate origin must be reported separately; this function invokes no model",
+    "macOS local research isolation; hard RAM limit not verified"
+  ],
+  "candidate_jax": "0.8.0"
+}

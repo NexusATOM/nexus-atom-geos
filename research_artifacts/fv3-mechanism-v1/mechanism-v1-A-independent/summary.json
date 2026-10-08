@@ -1,0 +1,81 @@
+{
+  "trial": {
+    "arm": "independent",
+    "case": "A",
+    "id": "mechanism-v1-A-independent"
+  },
+  "registration_sha256": "781ee8b5a767d07716ad707f56787eb054597fd1e215c8fdddbe51254c9f9d47",
+  "candidate_runtime": "NOOA evidence worker",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "status": "terminal",
+  "accepted": false,
+  "candidate_status": "not_proposed",
+  "execution_status": null,
+  "error_type": null,
+  "error": "ValueError: Independent sampling must produce a complete candidate",
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "elapsed_seconds_including_inspection": 27.38952650000283,
+  "intervention": null,
+  "diagnostic_candidate_frame_present": false,
+  "environment": {},
+  "inference": [
+    {
+      "task_id": "b27e4b416d824abd83fc8a78974b2768",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "3d7dd6af0f3e06a97176af5bf9d12edda0084ebf4bd33794b176476dedeb2b31",
+      "usage": {
+        "input_tokens": 32566,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1158,
+        "reasoning_output_tokens": 569
+      },
+      "wall_seconds": 19.896518082998227,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "9109f9fac10ac3703fa31d426370291ffdc26ad97cba756200e77724daf5dd02",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "response_contract": "typed-object",
+      "response_schema_sha256": "847fb975ff1638e57d0eb3b2eaaf2db51fb2af79127768a534db923232938e60",
+      "observed_completion_usage": {
+        "input_tokens": 32566,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1158,
+        "reasoning_output_tokens": 569
+      },
+      "observed_usage_source": "saved turn.completed event"
+    }
+  ],
+  "consumed_calls": 1,
+  "reported_tokens": 33724,
+  "calls_with_unknown_usage": 0,
+  "dollar_cost": null,
+  "artifact_sha256": {
+    "requests/inference-001.json": "3d7dd6af0f3e06a97176af5bf9d12edda0084ebf4bd33794b176476dedeb2b31",
+    "responses/inference-001.txt": "4c3966073b3a63569a60e488848637a63782685a81ec8ffc950ee8c978daf17e",
+    "action-1.json": "8ef6f388ac1b9e99e746ab9f3d4c1361fcbde4892c6e55fcac14e10e569a9fbc",
+    "initial/candidate.py": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+    "initial/evidence.json": "2a976a61b81d3c18990be7cb1f5ddcb26f0ad51b6d7d8b021d550e1169768ceb",
+    "initial/smoke.json": "ddae38530288a97fd8c76eb9072d78f4c14b97b6d1c1c706998cd1725c3594d4",
+    "initial/inspection.json": "d9fd0cf009026d08200d6ced0f87379a6d443ffccd3f0b1bf68b12f85d3d788b"
+  },
+  "limitations": [
+    "Shared-proposal seeded-defect/retention pilot, not a new translation or independent model replication",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ],
+  "candidate_origin": "previous accepted candidate",
+  "live_model_result": true,
+  "logical_actions": 1
+}

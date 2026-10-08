@@ -196,8 +196,9 @@ the specialist agents and `geos-agent` CLI, while `nexus_atom_geos` supplies the
 ATOM plugin. You can use the agent CLI without running Controller. Do not install
 the old `nexus-geos-agent` distribution alongside this package: it owns the same
 import/CLI names. Existing agent session databases remain the same format;
-Controller experiment stores are a separate interface. No bridge to another
-team's orchestrator is yet tested. See [readiness](READINESS.md) and
+Controller experiment stores are a separate interface. The separate Stateful-Orchestration adapter has been exercised through scripted
+coordinator dispatch with live translation/review inference. That evidence does
+not establish an autonomous live-model project planner. See [readiness](READINESS.md) and
 [migration coverage](MIGRATION.md).
 
 ## Model-independent inference and optional adversarial review
