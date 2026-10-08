@@ -185,3 +185,15 @@ class GEOSResult(Contract):
     proposal: PatchProposal | None = None
     scientific_validation: Literal["not_run"] = "not_run"
     limitations: tuple[str, ...] = ()
+
+
+class TranslationCandidate(Contract):
+    """Generated module; numerical acceptance belongs to external evaluators."""
+
+    source: str = Field(min_length=1, max_length=262144)
+
+
+class TranslationCritique(Contract):
+    """Bounded advisory text; may request checks but cannot report their success."""
+
+    review: str = Field(min_length=1, max_length=16384)
