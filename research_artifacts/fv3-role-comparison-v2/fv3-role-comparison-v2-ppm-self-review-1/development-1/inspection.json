@@ -1,0 +1,6 @@
+{
+  "sha256": "1af08392d2813bff02f78660a828ddfcd7b13640cbf18e517936c6bbb8db426d",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Inspected complete candidate: only JAX imports, CPU device selection, shape/precision checks and bounded tile arithmetic; no file, process, network or oracle access. Authorizes isolated evaluation only, not numerical or scientific acceptance. No edits."
+}

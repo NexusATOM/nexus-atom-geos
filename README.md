@@ -66,3 +66,10 @@ without performance stages. See [regression usage](docs/USAGE.md#regression-chec
 ## Offline FV3 PPM → JAX case
 
 The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).
+
+## Controlled translation comparison
+
+The [registered role comparison](docs/ROLE_COMPARISON.md) separates one-shot
+translation, numerical repair, single-role self-review and specialist/adversarial
+review. It uses common source, precision context and acceptance policies. Results
+must establish any advantage; the study does not assume multi-agent superiority.

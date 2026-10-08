@@ -66,6 +66,8 @@ def export_trial(root, output):
                     "isolation_profile_sha256",
                     "cli_version",
                     "token_limit_enforced",
+                    "response_contract",
+                    "response_schema_sha256",
                 )
             }
         )
@@ -145,7 +147,7 @@ def export_trial(root, output):
         name: hashlib.sha256(content).hexdigest() for name, content in data.items()
     }
     summary["limitations"] = [
-        "One trial per condition; no statistical superiority or cross-model generalization claim",
+        "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",
         "Inspection intervention retained; no unattended-execution claim",
         "macOS hard RAM bound unverified; protected paths cover known copies only",

@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The reconstruction formulas, face indexing, and cubed-sphere boundary ranges appear consistent with the supplied xppm/yppm source. I do not see a clear branch omission for the requested orders, but several details need attention before claiming numerical equivalence:\n\n- The reference uses `-ffp-contract=off`. JAX/XLA may contract multiply-add operations or reassociate expressions. Request comparisons against the specified Fortran builds for both float32 and float64, especially at boundary faces and in the order-10 limiter. Those checks have not been performed here.\n- `sign(a, b)` tests `b < 0`, which loses the sign of negative zero. Fortran `SIGN` uses the sign bit. Use `jnp.signbit(b)` if signed-zero behavior matters to the comparison.\n- In branches that conditionally add a correction, the candidate always computes `donor + jnp.where(use, correction, zero)`. When `use` is false, adding positive zero can change a negative-zero donor. Select between `donor + correction` and `donor` instead.\n- `checked_compute` checks shapes and dtypes but does not check the stated `|c| <= 1` and `spacing > 0` input bounds. Add those checks if the interface requires rejection of invalid inputs.\n\nUseful proposed cases are zero Courant numbers with signed-zero donors, limiter thresholds near equality, both precision modes, all requested orders, and both boundary modes. No numerical acceptance is established by this review."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 62.09132920799311,
+    "tokens": 36233,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}
