@@ -16,6 +16,6 @@ four NOOA role calls. Its held-out comparison had no mass or nonnegativity
 failures. Supervising-assistant source inspection occurred before execution;
 this is not independent human scientific approval.
 
-Host timing note: local platform/GEOS regression checks ran during the first
-trial. Elapsed times include inspection and are workflow observations, not
+Host timing note: local platform/GEOS regression checks ran during the first two
+trials. Elapsed times include inspection and are workflow observations, not
 controlled inference or numerical performance benchmarks.

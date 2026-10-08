@@ -1,0 +1,41 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "3bdf212d77dd1436ee374bb062bb5b619026696a4ea983ebde3be6720ca84be2",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-False-0-1-smooth",
+        "8x3-float64-0-False-0-1-positive",
+        "8x3-float64-0-False-0-1-signed",
+        "8x3-float64-0-False-0-2-smooth",
+        "8x3-float64-0-False-0-2-positive",
+        "8x3-float64-0-False-0-2-signed",
+        "8x3-float64-0-False-0-3-smooth",
+        "8x3-float64-0-False-0-3-positive",
+        "8x3-float64-0-False-0-3-signed",
+        "8x3-float64-0-False-0-4-smooth",
+        "8x3-float64-0-False-0-4-positive",
+        "8x3-float64-0-False-0-4-signed",
+        "8x3-float64-0-False-0-5-smooth",
+        "8x3-float64-0-False-0-5-positive",
+        "8x3-float64-0-False-0-5-signed",
+        "8x3-float64-0-False-0-6-smooth",
+        "8x3-float64-0-False-0-6-positive",
+        "8x3-float64-0-False-0-6-signed",
+        "8x3-float64-0-False-0-7-smooth",
+        "8x3-float64-0-False-0-7-positive"
+      ]
+    },
+    "review_roles": []
+  },
+  {
+    "attempt": 2,
+    "candidate_sha256": "9a433da80105d73fcd3a27b9182026697080e94d4e0b3140758ebc4afee62209",
+    "development": {
+      "passed": true,
+      "failed_cases": []
+    },
+    "review_roles": []
+  }
+]

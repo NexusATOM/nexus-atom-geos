@@ -1,0 +1,6 @@
+{
+  "sha256": "9a433da80105d73fcd3a27b9182026697080e94d4e0b3140758ebc4afee62209",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read entire repaired source. JAX arithmetic, input validation, CPU selection and shape-bounded loops only; no filesystem, network, subprocess, dynamic execution or reference access. Approve exact unchanged candidate for registered isolated numerical evaluation; not independent human science review or numerical acceptance."
+}
