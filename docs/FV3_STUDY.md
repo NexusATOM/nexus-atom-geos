@@ -2,7 +2,7 @@
 
 The checked-in [registration](fv3-study-registration.json) preserves the design
 as registered before execution. Actual outcomes are recorded separately; the
-fillz/single trial passed and fillz/specialist trial failed; six trials remain unrun. Creating this file performs no inference and grants no additional
+four fillz trials are terminal; all four PPM trials remain unrun. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.
 
@@ -124,7 +124,7 @@ The [fillz single-agent trial](../research_artifacts/fv3-exploratory-v1/fillz-si
 passed both 14-case splits on its first candidate, using one subscription call
 and 14,262 reported input-plus-output tokens. No candidate edits or repairs were
 made. Supervising-assistant source inspection is recorded as intervention.
-Six registered trials remain unrun; this result does not establish an advantage
+Four registered PPM trials remain unrun; this result does not establish an advantage
 for any configuration. The earlier PPM pilot rejection remains separate evidence.
 
 
@@ -144,3 +144,10 @@ The output directory must be new. Review every export before publication. Exact
 requests, final responses and candidates are preserved; local-path-bearing text
 fails export rather than being silently rewritten. Failed receipts remain failed
 when token observations can be recovered from saved completion events.
+
+
+The remaining fillz outcomes are now retained: adversarial review failed the
+revision response contract after three calls (42,091 reported tokens); combined
+review passed both 14-case splits after four calls (58,660 tokens), with recorded
+supervising-assistant inspection and no source edits. See [the result table](FV3_RESULTS.md).
+These are four individual outcomes, not a statistically established ranking.
