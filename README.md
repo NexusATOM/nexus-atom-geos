@@ -15,7 +15,7 @@ This runs a real local engineering lifecycle on a **synthetic Python kernel**, n
 
 The plugin supports prepared file proposals and configured local/NOOA agents with explicit source targets. It imports mepo layouts through the preserved repository registry and rejects dirty baselines, stale source hashes, path escapes and changes outside selected agent targets. Commands run in detached worktrees. Baseline/candidate commands and Slurm resources can differ, while experiment identity and data must remain comparable. Slurm benchmarks require fresh application timing files; queue time is never treated as compute speedup.
 
-This repository is the canonical home of the GEOS Agent. It includes all six NOOA
+This repository is the canonical home of the GEOS Agent. It includes all seven core NOOA
 specialists, source tools, durable sessions, and the `geos-agent` CLI, alongside
 the `nexus_atom_geos` plugin. You can use the agent CLI without running ATOM
 Controller. [Agent usage](docs/AGENTS.md) explains the roles and tool composition;

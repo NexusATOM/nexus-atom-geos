@@ -173,6 +173,7 @@ class WorkflowRunner:
 
             if llm and usable:
                 from geos_agents.agents import (
+                    AdversarialAgent,
                     ArchitectureAgent,
                     CUDAAgent,
                     PerformanceAgent,
@@ -261,6 +262,16 @@ class WorkflowRunner:
                     )
                     self._check_proposal(proposal, files)
                     trace.artifact("proposal.json", proposal)
+                if task.adversarial_review:
+                    assessments["adversarial"] = await invoke(
+                        "AdversarialAgent",
+                        AdversarialAgent(llm=llm).review,
+                        task,
+                        contexts,
+                        dict(assessments),
+                        plan,
+                        proposal,
+                    )
             else:
                 for context in contexts:
                     assessments[context.repository] = Assessment(

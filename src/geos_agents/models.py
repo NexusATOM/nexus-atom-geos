@@ -49,6 +49,7 @@ class GEOSTask(Contract):
     constraints: tuple[str, ...] = ("preserve scientific meaning",)
     max_repositories: int = Field(default=3, ge=1, le=8)
     objective_tags: tuple[ObjectiveTag, ...] = Field(default=(), max_length=8)
+    adversarial_review: bool = False
     specialists: tuple[SpecialistProfile, ...] = Field(default=(), max_length=8)
 
     @field_validator("specialists")

@@ -531,10 +531,11 @@ class GEOSSession:
                             import os
 
                             os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
-                            from nooa.unifiedllm.registry import get_llm_client
+                            from nexus_atom_agents import create_nooa_client
 
-                            llm_factory = get_llm_client
-                        llm = llm_factory(request.model)
+                            llm = create_nooa_client(request.model, directory=output / "inference")
+                        else:
+                            llm = llm_factory(request.model)
                     if request.kind == "work":
                         runner = EngineeringRunner(
                             registry, output, session_context=self.context(request)

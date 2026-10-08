@@ -170,3 +170,40 @@ async def test_unknown_active_repository_rejected_before_model_calls(tmp_path):
     with pytest.raises(ValueError, match="not bound"):
         await runner.execute(task, llm=client)
     assert client.call_count == 0
+
+
+@pytest.mark.asyncio
+async def test_named_adversary_is_optional_and_checks_evidence(tmp_path):
+    from nooa.unifiedllm import FakeLLMClient
+
+    registry = RepositoryRegistry.from_file(DEMO)
+    response = Assessment(summary="Scripted assessment", findings=()).model_dump_json()
+    task = GEOSTask(
+        description="Inspect pressure", repositories=("fvdycore",), adversarial_review=True
+    )
+    runner = WorkflowRunner(registry, tmp_path)
+    client = FakeLLMClient.with_code_responses([response] * 4)
+    result = await runner.execute(task, llm=client)
+    assert client.call_count == 4
+    assert "adversarial" in result.assessments
+    assert result.scientific_validation == "not_run"
+    assert "AdversarialAgent" in json.dumps(client.last_messages)
+
+    invalid = Assessment(
+        summary="Unsupported conclusion",
+        findings=({"summary": "unknown", "evidence_ids": ("absent",)},),
+    ).model_dump_json()
+    client = FakeLLMClient.with_code_responses([response] * 3 + [invalid])
+    with pytest.raises(ValueError, match="unavailable evidence"):
+        await runner.execute(task, llm=client)
+    assert not (runner.last_trace.directory / "result.json").exists()
+
+
+def test_cli_preserves_adversarial_selection():
+    from geos_agents.cli import parser
+    from geos_agents.specialists import task_specialists
+
+    args = parser().parse_args(
+        ["investigate", "Inspect pressure", "--workspace", str(DEMO), "--adversarial-review"]
+    )
+    assert task_specialists(args)["adversarial_review"] is True

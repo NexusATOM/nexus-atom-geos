@@ -1,8 +1,8 @@
 # How to use and orchestrate the GEOS agents
 
-There are six built-in NOOA roles. Five provide specialist reasoning and the sixth,
+There are seven core NOOA roles. Six provide specialist reasoning and the coordinator,
 `GEOSAgent`, invokes a bounded workflow. They are composable Python objects;
-they are not six background services or six separate model providers. The default
+they are not seven background services or seven separate model providers. The default
 workflow invokes selected specialists sequentially with the same model client.
 
 Optional [repository and science-objective profiles](SPECIALISTS.md) add scoped
@@ -17,6 +17,7 @@ reviewers through `ProfileSpecialistAgent`, with explicit selection and saved co
 | `CUDAAgent` | `plan` | Assess GPU porting issues such as precision, data layout, transfers and halos |
 | `PerformanceAgent` | `plan`, `diagnose` | Propose measurements, or interpret supplied measured timing evidence |
 | `ValidationAgent` | `review` | Identify gaps in a proposed software/numerical/scientific validation plan |
+| `AdversarialAgent` | `review` | Challenge source, proposed changes and validation assumptions; propose counterexamples with checked citations |
 | `GEOSAgent` | `solve` | Delegate a task to `WorkflowRunner` using its NOOA client |
 
 Specialists return typed `Assessment` objects; `propose` returns `PatchProposal`.
@@ -193,3 +194,28 @@ import/CLI names. Existing agent session databases remain the same format;
 Controller experiment stores are a separate interface. No bridge to another
 team's orchestrator is yet tested. See [readiness](READINESS.md) and
 [migration coverage](MIGRATION.md).
+
+## Model-independent inference and optional adversarial review
+
+All roles accept a NOOA `UnifiedLLM` client. Provider credentials and transport
+settings belong to that client; role definitions and acceptance policies stay
+independent of the selected model. Add `--adversarial-review` to include the named
+adversary after normal review (and after a proposal, when present). Its findings
+are advisory and citation-checked. They do not automatically execute suggested
+tests or revise a candidate. The flag is saved with session task requests.
+
+An optional native coding-model client can supply inference beneath NOOA:
+
+```sh
+geos-agent investigate 'Inspect pressure_log and challenge validation assumptions' \
+  --workspace examples/legacy/demo/workspace.yaml --repo fvdycore \
+  --adversarial-review --model codex-chatgpt/YOUR_MODEL
+```
+
+Replace `YOUR_MODEL` with your configured model. This is an optional transport, not a replacement for NOOA. It requires
+native sign-in and audited CLI 0.155.1; there is no API fallback. The shared client
+allows eight inference attempts per workflow/task, including NOOA parsing
+retries. Receipts are saved under the output's `inference` directory. Sessions
+create a new client per task; use an outer durable campaign budget for studies.
+Ordinary NOOA provider/model routes and direct Python client injection remain
+supported. This example performs source review, not numerical validation.

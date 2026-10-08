@@ -21,12 +21,18 @@ def load_specialists(path: Path | None):
 
 
 def add_specialist_arguments(parser):
+    parser.add_argument(
+        "--adversarial-review",
+        action="store_true",
+        help="Challenge source, proposal and validation assumptions",
+    )
     parser.add_argument("--specialists", type=Path, help="Optional YAML specialist profiles")
     parser.add_argument("--objective-tag", action="append", default=[])
 
 
 def task_specialists(args):
     return {
+        "adversarial_review": getattr(args, "adversarial_review", False),
         "specialists": load_specialists(args.specialists),
         "objective_tags": tuple(args.objective_tag),
     }
