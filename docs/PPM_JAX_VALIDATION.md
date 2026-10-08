@@ -15,6 +15,8 @@ The reference used original `xppm`, `yppm`, `pert_ppm` bodies and module constan
 
 The PPM and routine-context suite passed **19 tests**, including the full matrix, wrong-output/nonfinite/missing-case negative controls, unsupported inputs, explicit precision handling, complete dependency packets, and the limited manufactured periodic-update invariants. The 16 non-matrix kernel tests also passed against the installed wheel after moving to the nondeprecated JAX precision context API. The Controller translation regression suite passed **18 tests**, including the existing AXPY APL example after generalizing its request/registry inputs. A further adapter test passed, verifying that candidate execution cannot overwrite the recorded reference unnoticed (20 focused tests total across these runs). These test counts describe different suites; the 2,736 comparisons are inside one matrix test.
 
+The broader GEOS regression run passed **108 tests**, with **1 optional-JAX module skipped**, and **92.12% GEOS Agent coverage** (80% required). That JAX module was exercised separately in the focused environment above. Ruff, formatting, repository documentation links, migration-history checks and source/wheel builds passed. The wheel includes pinned reference source and license files.
+
 ## Timing evidence
 
 [Machine-readable summary](ppm-validation.json) records the environment and result. Small qualification tiles produced a median resident-input JAX dispatch of about **7.50 microseconds**, measured with synchronization. The median first host call was about **34.0 microseconds**, including validation/transfer and compilation on cache misses. The median Fortran process time was about **3.08 milliseconds**, including process launch and text I/O.
