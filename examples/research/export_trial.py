@@ -157,7 +157,7 @@ def export_trial(root, output):
     ]
     if trial.get("candidate_runtime") == "nooa":
         summary["limitations"][0] = (
-            "Two-kernel integration pilot; repeated trials do not establish GEOS-wide or cross-model superiority"
+            "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims"
         )
     output.mkdir(parents=True, exist_ok=False)
     for name, content in data.items():

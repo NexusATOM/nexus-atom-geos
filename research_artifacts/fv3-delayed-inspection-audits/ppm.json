@@ -1,0 +1,86 @@
+{
+  "original_trial": {
+    "candidate_limit": 1,
+    "condition": "one-shot",
+    "id": "fv3-role-comparison-v2-ppm-one-shot-2",
+    "kernel": "ppm",
+    "repeat": 2,
+    "reviewers": []
+  },
+  "original_registration_sha256": "5f710111067c4b700635b72a41fba28c81bd19a0acc2e688ad15339ed2921daa",
+  "original_accepted": false,
+  "original_error": "TimeoutError: Candidate inspection was not recorded within 120 seconds",
+  "candidate_sha256": "62229810f2302c9cdd7373a1133085469116d6b5089b7e6a9ce4e12b4cfaa945",
+  "classification": "post-hoc delayed numerical audit; excluded from registered completion results",
+  "live_model_calls": 0,
+  "inspection": {
+    "sha256": "62229810f2302c9cdd7373a1133085469116d6b5089b7e6a9ce4e12b4cfaa945",
+    "decision": "execute",
+    "reviewer": "supervising-codex-assistant",
+    "notes": "Full unchanged source inspected after original trial closed. Bounded numerical JAX code and NumPy input checks only; no filesystem/network/process/dynamic execution or reference access. Supplemental isolated audit only; original timeout outcome remains unchanged."
+  },
+  "development": {
+    "passed": true,
+    "cases": 16,
+    "max_absolute_error": 0.0,
+    "failed_cases": [],
+    "max_error_by_precision": {
+      "float64": 0.0,
+      "float32": 0.0
+    },
+    "policy": "fv3-ppm-full-tile-v1",
+    "tolerances": {
+      "float64": [
+        2e-12,
+        2e-12
+      ],
+      "float32": [
+        3e-06,
+        3e-06
+      ]
+    },
+    "reference": "original Fortran bodies compiled with bounds checking",
+    "limitations": [
+      "Full-tile normalized layout only",
+      "No full transport conservation or GEOS science certification",
+      "No GPU or gradient qualification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0",
+    "split": "development",
+    "split_sha256": "59d6695f305bfa264b87917e9443410570da9f917a56862fa73d86fed62ae21e"
+  },
+  "heldout": {
+    "passed": true,
+    "cases": 16,
+    "max_absolute_error": 0.0,
+    "failed_cases": [],
+    "max_error_by_precision": {
+      "float64": 0.0,
+      "float32": 0.0
+    },
+    "policy": "fv3-ppm-full-tile-v1",
+    "tolerances": {
+      "float64": [
+        2e-12,
+        2e-12
+      ],
+      "float32": [
+        3e-06,
+        3e-06
+      ]
+    },
+    "reference": "original Fortran bodies compiled with bounds checking",
+    "limitations": [
+      "Full-tile normalized layout only",
+      "No full transport conservation or GEOS science certification",
+      "No GPU or gradient qualification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0",
+    "split": "heldout",
+    "split_sha256": "f9184eea1ef360a06063e970338b7cfdadd0afefb8edbadc2ec44c61c4b536be"
+  }
+}

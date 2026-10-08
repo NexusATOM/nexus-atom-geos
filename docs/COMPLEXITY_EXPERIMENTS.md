@@ -28,7 +28,9 @@ routines, not three independent models or new physical parameterizations.
 Each task has four arms: one-shot, single-agent numerical repair, two general
 self-reviews plus revision, and validation/adversarial specialist reviews plus
 revision. The last two have identical four-call round structure and two-candidate
-ceilings. All use the same NOOA client, model, compiler context and numerical
+ceilings. The specialist arm invokes RepositoryAgent for generation/revision,
+ValidationAgent for specialist review, and AdversarialAgent for independent
+challenge. It does not invoke all seven available GEOS roles. All use the same NOOA client, model, compiler context and numerical
 inputs. One repetition per task/arm gives **12 new trials**, with an upper bound
 of **96 physical inference calls**. Actual call and token use must be reported.
 This exploratory extension cannot establish a statistically reliable complexity
@@ -68,3 +70,11 @@ reference is corrupted identically. A separate scripted NOOA negative-control
 run exercises orchestration and isolated candidate rejection; it is not counted
 as a live experiment. Kernel invariants complement numerical equivalence; they
 do not certify full-model climate, hydrology or energy budgets.
+
+## Delayed inspection audit
+
+`examples/research/audit_delayed_candidate.py` can evaluate an unchanged candidate
+from a completed inspection-timeout trial after explicit source inspection. It
+makes zero inference calls and writes a separate post-hoc record. Such results
+must never overwrite the frozen trial outcome or be pooled into its primary
+completion rate. They distinguish candidate correctness from supervisor latency.

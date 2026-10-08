@@ -1,0 +1,82 @@
+{
+  "original_trial": {
+    "candidate_limit": 1,
+    "condition": "one-shot",
+    "id": "fv3-role-comparison-v2-fillz-one-shot-2",
+    "kernel": "fillz",
+    "repeat": 2,
+    "reviewers": []
+  },
+  "original_registration_sha256": "5f710111067c4b700635b72a41fba28c81bd19a0acc2e688ad15339ed2921daa",
+  "original_accepted": false,
+  "original_error": "TimeoutError: Candidate inspection was not recorded within 120 seconds",
+  "candidate_sha256": "89c86b0c3e0542a35e1ad97b40dab586c450bd573ff22dddf27c94f4f029789b",
+  "classification": "post-hoc delayed numerical audit; excluded from registered completion results",
+  "live_model_calls": 0,
+  "inspection": {
+    "sha256": "89c86b0c3e0542a35e1ad97b40dab586c450bd573ff22dddf27c94f4f029789b",
+    "decision": "execute",
+    "reviewer": "supervising-codex-assistant",
+    "notes": "Full unchanged source inspected after original trial closed. Bounded numerical JAX code and NumPy input checks only; no filesystem/network/process/dynamic execution or reference access. Supplemental isolated audit only; original timeout outcome remains unchanged."
+  },
+  "development": {
+    "passed": true,
+    "cases": 14,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "conservation_failures": [],
+    "nonnegative_failures": [],
+    "max_absolute_error": 0.0,
+    "policy": "fv3-fillz-default-v1",
+    "tolerances": {
+      "float64": [
+        3e-12,
+        3e-12
+      ],
+      "float32": [
+        8e-06,
+        8e-06
+      ]
+    },
+    "limitations": [
+      "Default branch only; DEV_GFS_PHYS undefined",
+      "Insufficient column mass can leave negative values in the original routine",
+      "Kernel checks only; no full-model science certification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0",
+    "split": "development",
+    "split_sha256": "5f2ef7757626aa24ce2bce497d57b3ad0e5c9938b94df54da631cfa405b1ce66"
+  },
+  "heldout": {
+    "passed": true,
+    "cases": 14,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "conservation_failures": [],
+    "nonnegative_failures": [],
+    "max_absolute_error": 0.0,
+    "policy": "fv3-fillz-default-v1",
+    "tolerances": {
+      "float64": [
+        3e-12,
+        3e-12
+      ],
+      "float32": [
+        8e-06,
+        8e-06
+      ]
+    },
+    "limitations": [
+      "Default branch only; DEV_GFS_PHYS undefined",
+      "Insufficient column mass can leave negative values in the original routine",
+      "Kernel checks only; no full-model science certification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0",
+    "split": "heldout",
+    "split_sha256": "18f73241200e70dd32d0cee8df0673ed5772074477fb629336fdd80a446a4a54"
+  }
+}

@@ -46,3 +46,30 @@ def test_altered_export_is_rejected(tmp_path):
     )
     with pytest.raises(AssertionError):
         module.analyze(manifest, tmp_path / "exports")
+
+
+def test_inspection_timeout_is_separate_from_numerical_rejection(tmp_path):
+    spec = specification(study_id="analysis-test", model="fixture")
+    manifest = tmp_path / "registration.json"
+    freeze(manifest, spec)
+    trial = spec["trials"][0]
+    root = tmp_path / "exports" / trial["id"]
+    root.mkdir(parents=True)
+    (root / "summary.json").write_text(
+        json.dumps(
+            dict(
+                registration_sha256=fingerprint(spec),
+                trial=trial,
+                artifact_sha256={},
+                accepted=False,
+                status="terminal",
+                consumed_calls=1,
+                reported_tokens=100,
+                error="TimeoutError: Candidate inspection was not recorded within 120 seconds",
+            )
+        )
+    )
+    report = module.analyze(manifest, tmp_path / "exports")
+    assert report["trials"][0]["outcome"] == "supervision_timeout"
+    assert report["groups"][trial["condition"]]["outcomes"] == {"supervision_timeout": 1}
+    assert report["groups"][trial["condition"]]["accepted"] == 0

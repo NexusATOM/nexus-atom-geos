@@ -1,0 +1,11 @@
+{
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "python": "3.13.1",
+  "gfortran_version": "GNU Fortran (Homebrew GCC 16.2.0) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "geos_setup_commit": "9fff19566dc986ca223b1b309f04f2ad96618774",
+  "platform_commit": "f25d05d48eb46bf70de9e5a01cf2538c6adac963",
+  "registration_sha256": "82acfa43be804b454aa4a56a1b9d59ab245f81e404b73d978593a478a87cd1b0",
+  "note": "Host/compiler identity; per-trial records retain inference and numerical dependency versions. No hardware acceleration benchmark is claimed."
+}

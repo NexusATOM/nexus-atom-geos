@@ -24,7 +24,9 @@ def analyze(manifest, exports):
         assert summary["registration_sha256"] == fingerprint(spec)
         assert summary["trial"] == trial
         for name, digest in summary["artifact_sha256"].items():
-            assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
+            artifact = (root / name).resolve()
+            assert artifact.is_relative_to(root.resolve())
+            assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
         generated = set()
         for response in (root / "responses").glob("*.txt"):
             data = json.loads(response.read_text())
@@ -34,12 +36,27 @@ def analyze(manifest, exports):
             assert hashlib.sha256(candidate.read_bytes()).hexdigest() in generated
         if summary["accepted"]:
             report = json.loads((root / "validation.json").read_text())
-            assert report["passed"] and not report["failed_cases"]
+            assert report["passed"] is True and not report["failed_cases"]
+            assert "validation.json" in summary["artifact_sha256"]
+            assert report["split"] == "heldout"
+            assert report["split_sha256"] == spec["kernels"][trial["kernel"]]["heldout_sha256"]
             assert report["cases"] == spec["kernels"][trial["kernel"]]["heldout_cases"]
         assert summary["consumed_calls"] <= spec["per_trial_limits"]["calls"]
+        error = summary.get("error") or ""
+        if summary["accepted"]:
+            outcome = "accepted"
+        elif "inspection was not recorded" in error:
+            outcome = "supervision_timeout"
+        elif summary.get("candidate_status") == "rejected":
+            outcome = "heldout_rejection"
+        elif "Development validation failed" in error:
+            outcome = "development_rejection"
+        else:
+            outcome = "execution_or_transport_failure"
         rows.append(
             {
                 **trial,
+                "outcome": outcome,
                 **{
                     k: summary.get(k)
                     for k in (
@@ -63,6 +80,10 @@ def analyze(manifest, exports):
             registered=len(selected),
             completed=len(done),
             accepted=sum(r["accepted"] for r in done),
+            outcomes={
+                kind: sum(r["outcome"] == kind for r in done)
+                for kind in sorted({r["outcome"] for r in done})
+            },
             calls=sum(r["consumed_calls"] for r in done),
             known_tokens=sum(r["reported_tokens"] for r in done),
         )
@@ -99,7 +120,7 @@ def analyze(manifest, exports):
             ties=ties,
             exact_discordant_pair_pvalue=pvalue,
         ),
-        interpretation="Exploratory two-algorithm sample. Pairing is by task/repeat, not a shared model seed. Missing trials are excluded explicitly. The exact paired calculation treats blocks as independent and does not establish generalization across GEOS algorithms. No favorable stopping or retrospective trial exclusion.",
+        interpretation="Exploratory related-FV3-task sample. Pairing is by task/repeat, not a shared model seed. Missing trials are excluded explicitly. Completed supervision failures remain in workflow completion counts, separately classified; they are not numerical failures. The exact paired calculation treats blocks as independent and does not establish generalization across GEOS algorithms. No favorable stopping or retrospective trial exclusion.",
     )
 
 
