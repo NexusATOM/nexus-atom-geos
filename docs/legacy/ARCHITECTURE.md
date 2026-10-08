@@ -12,7 +12,7 @@ as an evidence-driven Python library and CLI. NVIDIA's package is named **NOOA**
 ## Decisions
 
 1. **Real NOOA agents.** GEOSAgent coordinates ArchitectureAgent, RepositoryAgent,
-   CUDAAgent, ValidationAgent, and PerformanceAgent. Selected typed methods use
+   AccelerationAgent, ValidationAgent, and PerformanceAgent. Selected typed methods use
    `PredictStrategy`; deterministic Python handles discovery, context, commands,
    patch application, and numerical comparisons. No LLM-generated Python is
    executed by this release.

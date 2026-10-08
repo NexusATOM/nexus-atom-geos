@@ -80,7 +80,7 @@ have file/count/byte limits. Large files and excluded directories may be missed.
 Use the Python ContextLoader API to adjust scan limits.
 
 Per-repository NOOA agents receive isolated context. ArchitectureAgent synthesizes
-their findings. GPU workflows add CUDAAgent and PerformanceAgent. ValidationAgent
+their findings. GPU workflows add AccelerationAgent and PerformanceAgent. ValidationAgent
 reviews validation gaps. Each generation method has two schema-validation attempts
 and a 120-second outer timeout (configurable via `--call-timeout`). This is not a
 dollar budget; generation output is capped at 4,096 tokens for assessments and

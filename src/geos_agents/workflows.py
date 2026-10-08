@@ -173,9 +173,9 @@ class WorkflowRunner:
 
             if llm and usable:
                 from geos_agents.agents import (
+                    AccelerationAgent,
                     AdversarialAgent,
                     ArchitectureAgent,
-                    CUDAAgent,
                     PerformanceAgent,
                     ProfileSpecialistAgent,
                     RepositoryAgent,
@@ -227,7 +227,7 @@ class WorkflowRunner:
                     and re.search(r"\b(gpu|cuda)\b", task.description, re.IGNORECASE)
                 ):
                     assessments["cuda"] = await invoke(
-                        "CUDAAgent", CUDAAgent(llm=llm).plan, task, contexts
+                        "AccelerationAgent", AccelerationAgent(llm=llm).plan, task, contexts
                     )
                     if not self.measurements:
                         assessments["performance"] = await invoke(
