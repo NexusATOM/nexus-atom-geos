@@ -28,6 +28,14 @@ def parser() -> argparse.ArgumentParser:
 
     register(commands)
     commands.add_parser("catalog", help="show curated GEOS repository responsibilities")
+    packet = commands.add_parser(
+        "routine-context", help="complete Fortran routines and same-file CALL dependencies"
+    )
+    packet.add_argument("--root", type=Path, required=True)
+    packet.add_argument("--file", required=True)
+    packet.add_argument("--routine", action="append", required=True)
+    packet.add_argument("--max-chars", type=int, default=100000)
+
     init = commands.add_parser("init", help="import existing GEOSgcm mepo components")
     init.add_argument("--mepo", type=Path, required=True, help="GEOSgcm fixture directory")
     init.add_argument("--output", type=Path, default=Path("workspace.yaml"))
@@ -161,6 +169,16 @@ def main(argv: list[str] | None = None) -> int:
             from geos_agents.session_cli import handle
 
             return handle(args)
+        if args.command == "routine-context":
+            from geos_agents.fortran import routine_packet
+
+            print(
+                json.dumps(
+                    routine_packet(args.root, args.file, args.routine, max_chars=args.max_chars),
+                    indent=2,
+                )
+            )
+            return 0
         if args.command == "catalog":
             print(json.dumps([s.model_dump(mode="json") for s in CATALOG], indent=2))
         elif args.command == "init":

@@ -7,11 +7,12 @@ name = "nexus-atom-geos"
 version = "0.1.0"
 description = "Nexus ATOM geos: autonomous Earth-model orchestration"
 readme = "README.md"
-license = "Apache-2.0"
+license = "Apache-2.0 AND LGPL-3.0-or-later"
 requires-python = ">=3.12,<3.14"
 dependencies = ["nexus-atom-core>=0.1,<0.2", "nexus-atom-hpc>=0.1,<0.2", "nexus-atom-science>=0.1,<0.2", "nexus-atom-agents>=0.1,<0.2", "PyYAML>=6,<7"]
 
 [project.optional-dependencies]
+translation = ["jax[cpu]==0.8.0", "nexus-atom-controller[translation]>=0.1,<0.2"]
 plots = ["nexus-atom-science[plots]>=0.1,<0.2"]
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "pytest-cov>=6,<8", "ruff>=0.14,<1", "build>=1,<2"]
 nooa = ["nooa==0.0.10"]

@@ -1,0 +1,3 @@
+# FV3 reference and derived JAX translation
+
+`tp_core.F90` is unmodified GEOS-ESM/GFDL_atmos_cubed_sphere source at the revision in provenance.json. Its original copyright notices and LGPL-3.0-or-later header are retained. See LICENSE.md. The JAX translation in ../kernel.py is derived from these routines and is also LGPL-3.0-or-later; the repository Apache license does not override that license. The standalone extraction changes the module wrapper and exposes the private routines to a test driver; routine bodies and constants remain unchanged. This is a Nexus translation and qualification example, not an upstream-endorsed port.

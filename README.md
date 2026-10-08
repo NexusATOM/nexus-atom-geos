@@ -60,3 +60,7 @@ Configured `software_checks: [test, sanitize]` add required baseline/candidate c
 
 Use `workflow: regression` for baseline/candidate software and scientific comparisons
 without performance stages. See [regression usage](docs/USAGE.md#regression-checks-without-an-optimization-objective).
+
+## Offline FV3 PPM → JAX case
+
+The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).

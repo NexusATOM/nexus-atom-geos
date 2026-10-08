@@ -1,0 +1,47 @@
+{
+  "upstream_revision": "019ce53fa646442ba026a3ebc3512709a6f04612",
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "validation": {
+    "cases": 2736,
+    "failed_cases": [],
+    "limitations": [
+      "Full-tile normalized layout only",
+      "No full transport conservation or GEOS science certification",
+      "No GPU or gradient qualification",
+      "Reviewed port; not autonomous translation success"
+    ],
+    "max_absolute_error": 2.384185791015625e-07,
+    "max_error_by_precision": {
+      "float32": 2.384185791015625e-07,
+      "float64": 4.440892098500626e-16
+    },
+    "passed": true,
+    "policy": "fv3-ppm-full-tile-v1",
+    "reference": "original Fortran bodies compiled with bounds checking",
+    "tolerances": {
+      "float32": [
+        3e-06,
+        3e-06
+      ],
+      "float64": [
+        2e-12,
+        2e-12
+      ]
+    }
+  },
+  "environment": {
+    "jax": "0.8.0",
+    "python": "3.13.1",
+    "devices": [
+      "TFRT_CPU_0"
+    ]
+  },
+  "false_completion_claims_rejected": 1,
+  "completed_resume_unchanged": true,
+  "timing_scope": "first_call_seconds includes host validation/transfer and compilation on cache miss; steady_seconds are five synchronized resident-input dispatches after warmup; no speedup ratio",
+  "median_jax_resident_dispatch_seconds": 7.499998901039362e-06,
+  "median_first_host_call_seconds": 3.4021000828943215e-05,
+  "median_fortran_process_seconds": 0.003083187999436632,
+  "speedup_ratio": null,
+  "warning": "Different timing scopes; no speedup comparison. Small qualification tiles only."
+}

@@ -30,6 +30,8 @@ jobs:
               repo='nexus-atom-'+name
               if not pathlib.Path(repo).exists():
                   subprocess.run(['git','clone','--depth','1','https://github.com/NexusATOM/'+repo+'.git',repo],check=True)
+      - name: Install independent Fortran oracle
+        run: sudo apt-get update && sudo apt-get install -y gfortran
       - name: Install workspace and test dependencies
         run: >-
           python -m pip install
@@ -39,6 +41,7 @@ jobs:
           -e './nexus-atom-hpc[dev]'
           -e './nexus-atom-science[dev,netcdf,plots]'
           -e './nexus-atom-geos[dev,nooa]'
+          'jax[cpu]==0.8.0'
       - run: ruff check src tests examples/*.py examples/legacy/*.py scripts
         working-directory: nexus-atom-geos
       - run: ruff format --check src tests examples/*.py examples/legacy/*.py scripts
