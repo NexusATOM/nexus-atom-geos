@@ -1,0 +1,64 @@
+{
+  "base_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+  "cases": {
+    "C": {
+      "file": "C.py",
+      "sha256": "ddffc8f394f2e2eb0865877de5de552b3592f600c2eb7927c26ecd0587e2f11a",
+      "defect_families": [
+        "mass"
+      ],
+      "changed_expressions": 1
+    },
+    "D": {
+      "file": "D.py",
+      "sha256": "9a5a9fcd9d26baeee3cae7191fe9ecab5f8058bbe7cde3e5a4231325ff63ffca",
+      "defect_families": [
+        "order"
+      ],
+      "changed_expressions": 1
+    },
+    "E": {
+      "file": "E.py",
+      "sha256": "b57a7551969e31ff284d3f5bb274a6f8c859f37df3f3f59f5f61e0062d872984",
+      "defect_families": [
+        "mass",
+        "order"
+      ],
+      "changed_expressions": 2
+    },
+    "F": {
+      "file": "F.py",
+      "sha256": "37f724f85cb02cefcdf1e6051e4fee91042eb1bb4e50ea6ac7a70bd42d221c15",
+      "defect_families": [
+        "mass",
+        "order",
+        "arithmetic"
+      ],
+      "changed_expressions": 4
+    }
+  },
+  "changes": {
+    "mass": [
+      [
+        "x_weight = cx * mass_scale",
+        "x_weight = cx"
+      ]
+    ],
+    "order": [
+      [
+        "inner_order = 8 if order == 10 else order",
+        "inner_order = order"
+      ]
+    ],
+    "arithmetic": [
+      [
+        "q_i = (q[:, 3:-3] + fyy[:, :-1]) - fyy[:, 1:]",
+        "q_i = q[:, 3:-3] + cy * (fy_inner[:, :-1] - fy_inner[:, 1:])"
+      ],
+      [
+        "q_j = (q[3:-3, :] + fx1[:-1, :]) - fx1[1:, :]",
+        "q_j = q[3:-3, :] + cx * (fx_inner[:-1, :] - fx_inner[1:, :])"
+      ]
+    ]
+  }
+}
