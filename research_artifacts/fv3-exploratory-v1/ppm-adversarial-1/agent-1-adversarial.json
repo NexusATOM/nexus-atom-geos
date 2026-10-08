@@ -1,0 +1,29 @@
+{
+  "proposal": {
+    "review": [
+      "The candidate appears to cover the listed order branches and full-tile boundary formulas, but equivalence has not been established.",
+      "The header omits the original copyright and LGPL notice required by the supplied provenance instruction.",
+      "The function does not explicitly place its output on a CPU device, so the CPU-output requirement depends on JAX's default device."
+    ],
+    "proposed_changes": [
+      "Include the original LGPL notice with the translated source in distributions.",
+      "Explicitly place the returned JAX array on a CPU device."
+    ],
+    "counterexamples_to_check": [
+      "Order -5 with a negative reconstructed face mean, to exercise clipping before the positivity constraint.",
+      "Orders 7, 9, 12, and 13 at both cubed-sphere edges with nonuniform spacing and a negative cell mean.",
+      "Orders 3 and 4 where limiter comparisons are exactly equal, for both signs of c.",
+      "Axis 1 on a non-square tile to check transposition and output shape."
+    ]
+  },
+  "rationale": "This is a bounded source review based only on the supplied text. No code was run, and no numerical or scientific validation is claimed.",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 39.47149045799961,
+    "tokens": 32254,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "codex-chatgpt"
+}

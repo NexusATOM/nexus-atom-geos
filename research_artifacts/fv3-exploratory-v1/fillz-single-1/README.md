@@ -26,3 +26,5 @@ Held-out maximum absolute error was 2.384185791015625e-7 across float32/float64
 cases under the separately specified precision tolerances. This is numerical
 kernel evidence, not full GEOS science acceptance, gradient fidelity, GPU
 qualification or a measured speedup.
+
+Final audit supplement (8 October 2026): the exact original model response and parsed agent result were added from the retained private run. Their proposal source exactly matches the existing candidate. The candidate, request, numerical reports and original trial outcome are unchanged; this is not another model call or a response repair.

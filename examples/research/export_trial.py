@@ -20,6 +20,8 @@ def export_trial(root, output):
         raise ValueError("Expected exactly one trial experiment")
     experiment = experiments[0]
     selected = {}
+    if (root / "protocol-note.json").is_file():
+        selected["protocol-note.json"] = root / "protocol-note.json"
     for name in ("candidate.py", "validation.json", "agentic-history.json", "split-manifest.json"):
         path = experiment / name
         if path.is_file():

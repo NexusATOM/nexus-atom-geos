@@ -1,0 +1,41 @@
+{
+  "kind": "fixed-candidate-replay",
+  "model_calls": 0,
+  "registration_sha256": "833710fd228ffd293ade71c66d66eb678792c54fa23fc80d0fbb3a53d5b1e2d6",
+  "candidate_sha256": "967ac8daa8cbe3bb0681492e2a315b2c8617da8d0a494952dd1bc4f50b5ad863",
+  "split": "heldout",
+  "status": "completed",
+  "counts_as_new_agent_trial": false,
+  "evaluation": {
+    "passed": true,
+    "cases": 1368,
+    "max_absolute_error": 1.1920928955078125e-07,
+    "failed_cases": [],
+    "max_error_by_precision": {
+      "float64": 0.0,
+      "float32": 1.1920928955078125e-07
+    },
+    "policy": "fv3-ppm-full-tile-v1",
+    "tolerances": {
+      "float64": [
+        2e-12,
+        2e-12
+      ],
+      "float32": [
+        3e-06,
+        3e-06
+      ]
+    },
+    "reference": "original Fortran bodies compiled with bounds checking",
+    "limitations": [
+      "Full-tile normalized layout only",
+      "No full transport conservation or GEOS science certification",
+      "No GPU or gradient qualification",
+      "Candidate origin must be reported separately; this function invokes no model",
+      "macOS local research isolation; hard RAM limit not verified"
+    ],
+    "candidate_jax": "0.8.0",
+    "split": "heldout",
+    "split_sha256": "884a71ea75924124512a22b42e93e79134357626190729be868ada709a558f75"
+  }
+}

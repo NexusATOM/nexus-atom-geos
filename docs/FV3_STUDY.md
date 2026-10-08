@@ -1,8 +1,8 @@
 # Frozen exploratory FV3 study
 
 The checked-in [registration](fv3-study-registration.json) preserves the design
-as registered before execution. Actual outcomes are recorded separately; the
-four fillz trials are terminal; all four PPM trials remain unrun. Creating this file performs no inference and grants no additional
+as registered before execution. Actual outcomes are recorded separately;
+all eight registered trials now have terminal exported outcomes. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.
 
@@ -124,8 +124,8 @@ The [fillz single-agent trial](../research_artifacts/fv3-exploratory-v1/fillz-si
 passed both 14-case splits on its first candidate, using one subscription call
 and 14,262 reported input-plus-output tokens. No candidate edits or repairs were
 made. Supervising-assistant source inspection is recorded as intervention.
-Four registered PPM trials remain unrun; this result does not establish an advantage
-for any configuration. The earlier PPM pilot rejection remains separate evidence.
+The full registered outcomes are now available in FV3_RESULTS.md; no statistical
+advantage for any configuration has been established. The earlier PPM pilot rejection remains separate evidence.
 
 
 The [fillz specialist trial](../research_artifacts/fv3-exploratory-v1/fillz-specialist-1/README.md)
@@ -151,3 +151,18 @@ revision response contract after three calls (42,091 reported tokens); combined
 review passed both 14-case splits after four calls (58,660 tokens), with recorded
 supervising-assistant inspection and no source edits. See [the result table](FV3_RESULTS.md).
 These are four individual outcomes, not a statistically established ranking.
+
+
+The [registered PPM single-agent trial](../research_artifacts/fv3-exploratory-v1/ppm-single-1/README.md)
+now demonstrates a live bounded repair: the first candidate failed 12 development
+checks, and the second passed all 1,368 development and 1,368 held-out checks.
+Two calls reported 69,457 tokens. Both candidates and inspections are retained,
+with no reviewer edits and no held-out feedback into repair.
+
+
+## Completed registered comparison
+
+All eight trials are now terminal; see [the complete results and protocol note](FV3_RESULTS.md).
+The registration file stays unchanged as the pre-run design. Four trials passed
+finite numerical checks and four failed response contracts. Publication artifacts
+and the final evidence audit remain separate completion requirements.

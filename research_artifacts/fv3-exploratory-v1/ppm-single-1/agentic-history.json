@@ -1,0 +1,33 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "0bc1c8057a66daee0f672d0ef6974eecc86ece3ebee0a48ae4289cb934c86c6b",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-False-0-6-positive",
+        "8x3-float64-0-False-0-6-signed",
+        "8x3-float64-0-False-0--6-positive",
+        "8x3-float64-1-False-0-6-positive",
+        "8x3-float64-1-False-0-6-signed",
+        "8x3-float64-1-False-0--6-positive",
+        "8x3-float32-0-False-0-6-positive",
+        "8x3-float32-0-False-0-6-signed",
+        "8x3-float32-0-False-0--6-positive",
+        "8x3-float32-1-False-0-6-positive",
+        "8x3-float32-1-False-0-6-signed",
+        "8x3-float32-1-False-0--6-positive"
+      ]
+    },
+    "review_roles": []
+  },
+  {
+    "attempt": 2,
+    "candidate_sha256": "967ac8daa8cbe3bb0681492e2a315b2c8617da8d0a494952dd1bc4f50b5ad863",
+    "development": {
+      "passed": true,
+      "failed_cases": []
+    },
+    "review_roles": []
+  }
+]

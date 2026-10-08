@@ -1,0 +1,5 @@
+{
+  "trial": "fv3-exploratory-v1-ppm-combined-1",
+  "kind": "protected-path-inventory-note",
+  "details": "A fixed-candidate PPM replay created a temporary candidate copy outside the explicit protected roots while this trial was running. The replay has completed and its files were moved under the protected study root. Source-only prompts did not identify that replay path, and native tool activity is disabled and rejected, but the transient copy was not explicitly denied by the recorded filesystem profile. Do not claim exhaustive filesystem withholding for this trial."
+}
