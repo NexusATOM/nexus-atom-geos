@@ -2,7 +2,7 @@
 
 The checked-in [registration](fv3-study-registration.json) preserves the design
 as registered before execution. Actual outcomes are recorded separately; the
-first live fillz/single trial has completed, while seven trials remain unrun. Creating this file performs no inference and grants no additional
+fillz/single trial passed and fillz/specialist trial failed; six trials remain unrun. Creating this file performs no inference and grants no additional
 billing authorization. It does not replace the exhausted two-call subscription
 pilot ledger or retrospectively reclassify that pilot's rejected PPM proposal.
 
@@ -124,5 +124,23 @@ The [fillz single-agent trial](../research_artifacts/fv3-exploratory-v1/fillz-si
 passed both 14-case splits on its first candidate, using one subscription call
 and 14,262 reported input-plus-output tokens. No candidate edits or repairs were
 made. Supervising-assistant source inspection is recorded as intervention.
-Seven registered trials remain unrun; this result does not establish an advantage
+Six registered trials remain unrun; this result does not establish an advantage
 for any configuration. The earlier PPM pilot rejection remains separate evidence.
+
+
+The [fillz specialist trial](../research_artifacts/fv3-exploratory-v1/fillz-specialist-1/README.md)
+failed the revision response contract before numerical evaluation. All three
+calls remain consumed; saved completion events report 43,725 tokens. The response
+was not repaired or rerun. This failure remains part of the comparison.
+
+Export a terminal trial without copying private APL code or oracle arrays:
+
+```sh
+python examples/research/export_trial.py \
+  --trial-root /tmp/fv3-study/live/TRIAL-ID --output /tmp/reviewed-export
+```
+
+The output directory must be new. Review every export before publication. Exact
+requests, final responses and candidates are preserved; local-path-bearing text
+fails export rather than being silently rewritten. Failed receipts remain failed
+when token observations can be recovered from saved completion events.

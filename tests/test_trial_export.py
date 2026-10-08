@@ -1,0 +1,82 @@
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location(
+    "export_trial", Path(__file__).parents[1] / "examples/research/export_trial.py"
+)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def fixture(tmp_path, *, status="terminal", candidate="def compute(): return 1\n"):
+    root = tmp_path / "private"
+    experiment = root / "component/experiments/one"
+    experiment.mkdir(parents=True)
+    (root / "trial.json").write_text(
+        json.dumps({"status": status, "ledger": {"consumed_calls": 0}})
+    )
+    (experiment / "candidate.py").write_text(candidate)
+    (experiment / "reference.json").write_text("PRIVATE ORACLE")
+    (root / "apl-source").mkdir()
+    (root / "apl-source/private.py").write_text("PRIVATE APL")
+    return root
+
+
+def test_export_preserves_candidate_bytes_without_oracles_or_apl(tmp_path):
+    root = fixture(tmp_path)
+    out = tmp_path / "public"
+    summary = module.export_trial(root, out)
+    assert (out / "candidate.py").read_bytes() == b"def compute(): return 1\n"
+    assert (
+        summary["artifact_sha256"]["candidate.py"]
+        == hashlib.sha256((out / "candidate.py").read_bytes()).hexdigest()
+    )
+    assert not any(b"PRIVATE" in f.read_bytes() for f in out.rglob("*") if f.is_file())
+    assert summary["dollar_cost"] is None
+    with pytest.raises(FileExistsError):
+        module.export_trial(root, out)
+
+
+@pytest.mark.parametrize(
+    "status,candidate", [("running", "ok"), ("terminal", "# /Users/operator/secret")]
+)
+def test_incomplete_or_local_path_export_fails_before_writing(tmp_path, status, candidate):
+    root = fixture(tmp_path, status=status, candidate=candidate)
+    out = tmp_path / "public"
+    with pytest.raises(ValueError):
+        module.export_trial(root, out)
+    assert not out.exists()
+
+
+def test_failed_response_keeps_failure_but_reports_observed_usage(tmp_path):
+    root = fixture(tmp_path)
+    state = json.loads((root / "trial.json").read_text())
+    state["ledger"]["consumed_calls"] = 2  # One missing receipt remains unknown.
+    (root / "trial.json").write_text(json.dumps(state))
+    record = root / "component/experiments/one/agent-records/codex-failed"
+    record.mkdir(parents=True)
+    (record / "receipt.json").write_text(
+        json.dumps({"task_id": "exp.1.revise", "status": "failed", "usage": None})
+    )
+    (record / "request.json").write_text("{}")
+    response = '{"proposal_json":"raw code, not a JSON object"}'
+    (record / "events.jsonl").write_text(
+        "\n".join(
+            json.dumps(event)
+            for event in [
+                {"type": "item.completed", "item": {"type": "agent_message", "text": response}},
+                {"type": "turn.completed", "usage": {"input_tokens": 10, "output_tokens": 5}},
+            ]
+        )
+    )
+    out = tmp_path / "export"
+    summary = module.export_trial(root, out)
+    assert summary["reported_tokens"] == 15
+    assert summary["calls_with_unknown_usage"] == 1
+    assert summary["inference"][0]["status"] == "failed"
+    assert summary["inference"][0]["usage"] is None
+    assert (out / "responses/1.revise.txt").read_text() == response
