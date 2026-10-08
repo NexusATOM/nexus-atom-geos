@@ -1,0 +1,6 @@
+{
+  "sha256": "0bc1c8057a66daee0f672d0ef6974eecc86ece3ebee0a48ae4289cb934c86c6b",
+  "decision": "execute",
+  "reviewer": "supervising Codex assistant; not a human reviewer",
+  "notes": "Read the entire unchanged PPM candidate. Only jax.numpy import, bounded shape-derived arrays, indexing, arithmetic and branch logic observed. No filesystem, network, subprocess, dynamic code execution or unbounded loops. Approve sandboxed evaluation only; no numerical-correctness or complete resource-safety claim. No edits made."
+}

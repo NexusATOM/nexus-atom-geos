@@ -1,0 +1,6 @@
+{
+  "sha256": "967ac8daa8cbe3bb0681492e2a315b2c8617da8d0a494952dd1bc4f50b5ad863",
+  "decision": "execute",
+  "reviewer": "supervising Codex assistant; not a human reviewer",
+  "notes": "Compared the complete repair against the fully inspected first candidate. Only changes are two limiter-condition expressions, one right-boundary mask slice, and removal of a docstring. No new imports, I/O, process access, dynamic execution or unbounded allocation/loops. Approve isolated evaluation only, not numerical correctness. Candidate was not edited by the reviewer."
+}
