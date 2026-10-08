@@ -80,3 +80,29 @@ def test_failed_response_keeps_failure_but_reports_observed_usage(tmp_path):
     assert summary["inference"][0]["status"] == "failed"
     assert summary["inference"][0]["usage"] is None
     assert (out / "responses/1.revise.txt").read_text() == response
+
+
+def test_nooa_export_accounts_physical_calls_and_preserves_response(tmp_path):
+    root = fixture(tmp_path)
+    state = json.loads((root / "trial.json").read_text())
+    state.update(candidate_runtime="nooa", physical_inference_ledger={"consumed_calls": 2})
+    state["ledger"]["consumed_calls"] = 1
+    (root / "trial.json").write_text(json.dumps(state))
+    record = root / "inference/codex-test"
+    record.mkdir(parents=True)
+    (record / "receipt.json").write_text(
+        json.dumps({"task_id": "opaqueid", "call_number": 1, "status": "completed"})
+    )
+    (record / "request.json").write_text('{"evidence":{"messages":[]}}')
+    (record / "events.jsonl").write_text(
+        json.dumps({"type": "turn.completed", "usage": {"input_tokens": 8, "output_tokens": 3}})
+    )
+    out = tmp_path / "export-nooa"
+    summary = module.export_trial(root, out)
+    assert summary["consumed_calls"] == 2
+    assert summary["logical_agent_calls"] == 1
+    assert summary["reported_tokens"] == 11
+    assert summary["calls_with_unknown_usage"] == 1
+    assert (out / "requests/inference-001.json").read_bytes() == (
+        record / "request.json"
+    ).read_bytes()

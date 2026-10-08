@@ -35,9 +35,17 @@ def export_trial(root, output):
                 selected[f"{directory.name}/{name}"] = path
     inference = []
     observed = {}
-    for directory in sorted((experiment / "agent-records").glob("codex-*")):
+    directories = list((experiment / "agent-records").glob("codex-*"))
+    directories.extend((root / "inference").glob("codex-*"))
+    for directory in sorted(directories):
         receipt = json.loads((directory / "receipt.json").read_text())
-        role = receipt["task_id"].split(".", 1)[1]
+        role = (
+            receipt["task_id"].split(".", 1)[1]
+            if "." in receipt["task_id"]
+            else f"inference-{receipt['call_number']:03d}"
+        )
+        if f"requests/{role}.json" in selected:
+            raise ValueError("Duplicate inference evidence identity")
         selected[f"requests/{role}.json"] = directory / "request.json"
         inference.append(
             {
@@ -116,7 +124,13 @@ def export_trial(root, output):
         if key != "protected_paths"
     }
     summary["inference"] = inference
-    summary["consumed_calls"] = trial["ledger"]["consumed_calls"]
+    physical = trial.get("physical_inference_ledger")
+    summary["consumed_calls"] = (physical or trial["ledger"])["consumed_calls"]
+    if physical is not None:
+        summary["logical_agent_calls"] = trial["ledger"]["consumed_calls"]
+        summary["call_accounting"] = (
+            "physical inference reservations including parsing failures; logical agent steps recorded separately"
+        )
     summary["reported_tokens"] = sum(
         r["observed_completion_usage"]["input_tokens"]
         + r["observed_completion_usage"]["output_tokens"]
@@ -139,6 +153,10 @@ def export_trial(root, output):
         "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
         "Trial time includes inspection and evaluation, not a kernel speedup measurement",
     ]
+    if trial.get("candidate_runtime") == "nooa":
+        summary["limitations"][0] = (
+            "Two-kernel integration pilot; repeated trials do not establish GEOS-wide or cross-model superiority"
+        )
     output.mkdir(parents=True, exist_ok=False)
     for name, content in data.items():
         path = output / name
