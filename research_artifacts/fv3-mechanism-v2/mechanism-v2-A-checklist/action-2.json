@@ -1,0 +1,75 @@
+{
+  "proposal": {
+    "rationale": "The recorded development and probe reports each show four passing cases for the supplied candidate. Those cases cover every supported order once, but leave useful combinations untested. The proposed probes target a zero x velocity, opposite precision for each order, negative values near a discontinuity, and both mass-flux modes. They are requests for execution against the retained candidate, not claims of validation.",
+    "constraints": [
+      "Retain the supplied LGPL provenance and checked_compute interface.",
+      "Use float32 or float64 arithmetic matching the input array, including literal coefficients.",
+      "Treat the three halo cells on each side as periodic and return C-order flattened x fluxes followed by y fluxes.",
+      "Compute both directional intermediate transports before averaging their inner and outer face values.",
+      "For order 10, use order 8 for the inner reconstructions.",
+      "Apply mass_scale through the optional mass-flux weights only in mass mode.",
+      "Use the specified uniform Cartesian metrics, nested grid behavior, and no damping."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 1,
+        "cx": 0.0,
+        "cy": 0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.3,
+        "amplitude": 2.4,
+        "seed": 409
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 5,
+        "cx": 0.44,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 1.95,
+        "background": -1.1,
+        "amplitude": 2.7,
+        "seed": 73
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 8,
+        "cx": -0.44,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 0.12,
+        "background": -0.2,
+        "amplitude": 2.9,
+        "seed": 824
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 10,
+        "cx": 0.44,
+        "cy": 0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.15,
+        "amplitude": 2.6,
+        "seed": 551
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 13.158250374995987,
+    "tokens": 35395,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

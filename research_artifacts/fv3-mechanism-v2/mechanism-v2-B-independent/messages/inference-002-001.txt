@@ -1,0 +1,1 @@
+I found a change in the arithmetic sequence: the candidate combines the two transverse fluxes before adding them to each cell, while the Fortran updates the cell one flux at a time. I’ll restore that sequence and propose probes that exercise both transport directions, orders, and precisions.

@@ -1,0 +1,6 @@
+{
+  "sha256": "2bb06e58b9b94afac80af8692a165e077ed98828d1892d4eb50b14b7a9011250",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete unchanged starting source for v2. Contains only JAX numerical array operations, fixed slices and bounded interface checks; no I/O, subprocess, dynamic execution or oracle access. Approve isolated execution; not a correctness judgment."
+}

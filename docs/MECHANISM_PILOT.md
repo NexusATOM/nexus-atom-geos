@@ -71,3 +71,12 @@ All outcomes, including unrun trials and infrastructure failures, will be retain
 No new trial starts after 22:00 UTC on 8 October 2026. Further difficult-case
 experiments require a distinct registration before inference; none is implicitly
 part of this eight-trial replication.
+
+### Completed corrected-interface results
+
+The [v2 evidence archive](../research_artifacts/fv3-mechanism-v2/README.md) retains
+7/8 accepted outcomes, one transport failure, 30 calls and 1,101,903 tokens. The
+three earlier interface problems did not recur in these eight observations. A
+new progress-message parsing defect was fixed after the campaign and checked
+against the original response without resuming or rescoring its failed trial.
+The subsequent compound-v2 protocol includes that fix.

@@ -1,0 +1,62 @@
+{
+  "rationale": "The supplied development report records four passing cases with zero reported error for the current candidate. That evidence supports retaining it, but does not establish final acceptance. The candidate appears to preserve the two directional intermediate transports, order 10's inner order 8, flux averaging, optional mass-flux weighting, and dtype-specific constants. The proposed probes target other combinations of order, sign, precision, field pattern, and mass mode. Their results are pending.",
+  "constraints": [
+    "Use the periodic three-cell halos and physical cells q[3:-3, 3:-3].",
+    "Preserve float32 or float64 throughout JAX arithmetic, including literal coefficients.",
+    "Compute y-intermediate then x-outer, and x-intermediate then y-outer, before averaging fluxes.",
+    "Use inner order 8 when the requested outer order is 10.",
+    "Apply cx and cy flux weights, or cx*mass_scale and cy*mass_scale in mass mode.",
+    "Return flattened C-order x fluxes followed by y fluxes; exclude damping."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": -0.43,
+      "cy": 0.31,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": -0.2,
+      "amplitude": 2.3,
+      "seed": 271828
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": 0.44,
+      "cy": -0.44,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": 0.1,
+      "amplitude": 1.8,
+      "seed": 314159
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 5,
+      "cx": -0.37,
+      "cy": -0.29,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": -0.6,
+      "amplitude": 1.1,
+      "seed": 161803
+    },
+    {
+      "precision": "float32",
+      "pattern": "constant",
+      "order": 1,
+      "cx": 0,
+      "cy": 0.45,
+      "mass_mode": true,
+      "mass_scale": 0.6,
+      "background": 1.25,
+      "amplitude": 0,
+      "seed": 42
+    }
+  ],
+  "source": null
+}

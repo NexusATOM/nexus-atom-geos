@@ -1,0 +1,62 @@
+{
+  "rationale": "The recorded development report and eight probe reports show no numerical or physical failures for the supplied candidate. The source slices align with the three-cell halos, order 10 uses order 8 for both inner reconstructions, and the transverse updates precede flux averaging as specified. No concrete discrepancy supports changing the candidate. The proposed probes cover additional zero-velocity, sign, precision, and low-amplitude cases; their outcomes are unknown. These reports do not establish final acceptance.",
+  "constraints": [
+    "Use the uniform periodic Cartesian path with three halo cells, unit geometry, nested=True, grid_type=3, and no damping.",
+    "Support orders 1, 5, 8, and 10; order 10 uses order 8 for inner reconstructions.",
+    "Preserve sequential transverse updates and average directional fluxes before applying flux weights.",
+    "Apply mass_scale through optional mass fluxes only when mass_mode=True.",
+    "Return a JAX CPU vector containing C-order flattened fx followed by fy, preserving input float32 or float64 precision and reference-precision constants.",
+    "Retain LGPL provenance."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.0,
+      "cy": 0.0,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.6,
+      "amplitude": 2.4,
+      "seed": 7331
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": -0.43,
+      "cy": 0.42,
+      "mass_mode": true,
+      "mass_scale": 1.95,
+      "background": -1.2,
+      "amplitude": 2.6,
+      "seed": 48151
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 10,
+      "cx": -0.45,
+      "cy": -0.449,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.0,
+      "amplitude": 1.0,
+      "seed": 28657
+    },
+    {
+      "precision": "float32",
+      "pattern": "constant",
+      "order": 8,
+      "cx": -0.31,
+      "cy": -0.27,
+      "mass_mode": true,
+      "mass_scale": 0.05,
+      "background": -1.75,
+      "amplitude": 0.0,
+      "seed": 91
+    }
+  ],
+  "source": null
+}
