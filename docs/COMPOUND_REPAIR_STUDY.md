@@ -45,3 +45,12 @@ Forty-two focused tests pass, with one existing opt-in sandbox test skipped.
 The unchanged cases, randomized order and limits are frozen under `compound-v2`.
 The v1 registration is retained as superseded before execution, not silently
 rewritten or counted as observed evidence.
+
+## Completed outcomes
+
+All eight v2 trials completed before publication preparation. Both workflows
+repaired all four mutants: four paired ties, no exclusive team or general wins.
+The 32 calls report 1,195,586 tokens. Exact final accepted source was already
+present after action one in every trial. See
+[complete outcomes](../research_artifacts/fv3-compound-v2/README.md) for every
+trial, measured effort and interpretation limits.

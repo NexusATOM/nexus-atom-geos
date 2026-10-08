@@ -131,3 +131,20 @@ General repair and independent proposals also correct the same authored mutation
 this is not comparative superiority. The [analysis](fv3-mechanism-v1/analysis.json)
 and all exact responses, candidates and evidence are hash-checked. Subsequent
 interface corrections have 19 focused passing tests, without new live outcomes.
+
+## Separately registered shared-proposal follow-ups
+
+- [Original mechanism pilot](fv3-mechanism-v1/README.md): 3/8 accepted; five
+  contract failures retained. One executed team counterexample-to-repair trace.
+- [Corrected-interface replication](fv3-mechanism-v2/README.md): 7/8 accepted,
+  30 calls, 1,101,903 tokens. Earlier Courant/null-retention failures do not recur;
+  one transport failure remains failed despite a subsequent successful parser replay.
+- [Compound-defect comparison](fv3-compound-v2/README.md): 8/8 accepted,
+  32 calls, 1,195,586 tokens; four general/team ties. In every trial the final
+  accepted source is already present after the first action.
+- [Starting-source qualification](fv3-compound-v1-starts/README.md): all four
+  mutations pass physical checks but fail 64, 16, 72 and 75 reference cases.
+
+These studies retain separate registrations and are not pooled with the 28
+fresh translations. Compound-v1 was superseded before inference and contributes
+no observed trials. No multi-agent superiority is demonstrated.

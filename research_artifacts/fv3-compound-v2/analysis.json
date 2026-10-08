@@ -119,24 +119,48 @@
       "arm": "repair",
       "case": "C",
       "id": "compound-v2-C-repair",
-      "status": "unrun-or-unexported",
-      "accepted": null
+      "status": "terminal",
+      "accepted": true,
+      "origin": "explicitly authored compound-study mutation",
+      "calls": 4,
+      "tokens": 149395,
+      "unknown_usage": 0,
+      "error": null,
+      "failure_category": "accepted",
+      "probes_requested_in_completed_actions": 14,
+      "distinct_failing_probes": 0,
+      "failing_probe_actions": 0,
+      "revisions": 1,
+      "final_candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "elapsed_seconds": 147.58386625000276
     },
     {
       "arm": "repair",
       "case": "F",
       "id": "compound-v2-F-repair",
-      "status": "unrun-or-unexported",
-      "accepted": null
+      "status": "terminal",
+      "accepted": true,
+      "origin": "explicitly authored compound-study mutation",
+      "calls": 4,
+      "tokens": 149219,
+      "unknown_usage": 0,
+      "error": null,
+      "failure_category": "accepted",
+      "probes_requested_in_completed_actions": 16,
+      "distinct_failing_probes": 0,
+      "failing_probe_actions": 0,
+      "revisions": 1,
+      "final_candidate_sha256": "13f7a6cab4050fb89bf8b3a076efdda4767d8165d08af13f7f2c3b6f1cc41fe6",
+      "elapsed_seconds": 156.92250950000016
     }
   ],
-  "completed": 6,
-  "accepted": 6,
+  "completed": 8,
+  "accepted": 8,
   "interpretation": "Four correlated repair cases, one observation per arm. Defect count is a construction label, not an established difficulty scale. Reuses a previously studied final split. No significance, fresh-translation, cross-model generalization or population-superiority claim.",
   "paired": {
     "team_wins": 0,
     "repair_wins": 0,
-    "ties": 2,
-    "incomplete": 2
+    "ties": 4,
+    "incomplete": 0
   }
 }
