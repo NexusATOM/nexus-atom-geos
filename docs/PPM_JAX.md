@@ -27,16 +27,16 @@ These tolerances are engineering qualification thresholds, not GEOS science-owne
 
 ## Install and run
 
-Use Python 3.12/3.13, GNU Fortran on PATH, and the sibling Nexus checkouts. The Controller must include the offline translation implementation from PR #5; the generic APL example extension is on its integration branch. No credentials or model configuration are required for component execution.
+Use Python 3.12/3.13, GNU Fortran on PATH, and the sibling Nexus checkouts. The consolidated platform main branch includes the merged translation service and generic APL example. No credentials or model configuration are required for component execution.
 
 From the workspace root:
 
 ```bash
 python3 -m venv .ppm-venv
 .ppm-venv/bin/python -m pip install \
-  -e ./nexus-atom-core -e ./nexus-atom-hpc \
-  -e ./nexus-atom-science -e ./nexus-atom-agents \
-  -e './nexus-atom-controller[dev,translation,apl-test]' \
+  -e ./nexus-atom/packages/nexus-atom-core -e ./nexus-atom/packages/nexus-atom-hpc \
+  -e ./nexus-atom/packages/nexus-atom-science -e ./nexus-atom/packages/nexus-atom-agents \
+  -e './nexus-atom/packages/nexus-atom-controller[dev,translation,apl-test]' \
   -e './nexus-atom-geos[dev,translation]'
 
 JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu .ppm-venv/bin/python \
@@ -51,7 +51,7 @@ For the actual local APL orchestrator with a scripted model, choose a fresh outp
 JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu .ppm-venv/bin/python \
   -m nexus_atom_geos.ppm.demo --output /tmp/fv3-ppm-apl \
   --apl-checkout Stateful-Orchestration \
-  --apl-demo nexus-atom-controller/examples/translation/apl_demo.py
+  --apl-demo nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py
 ```
 
 The example first rejects an unexecuted success claim, delegates the registered PPM request, validates original Fortran versus JAX, then verifies completed-result reuse. APL source is exported from the authorized local checkout to the output directory. Do not commit that private source or its transcripts. No APL pushes occur.

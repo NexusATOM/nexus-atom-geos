@@ -1,3 +1,5 @@
+> Shared dependencies now live in [NexusATOM/nexus-atom](https://github.com/NexusATOM/nexus-atom). Clone that repository and run `python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos` from it. The five old shared repositories are retired; historical installation commands below are superseded. GEOS remains in this canonical repository.
+
 # Nexus ATOM GEOS Agent and Model Plugin
 
 The first ATOM model plugin and the flagship modernization workflow. It exposes `geos.inspect`, `build`, `test`, `sanitize`, `run`, `profile`, `benchmark`, `optimize`, `repair`, `reproduce`, `validate` and `diagnose` through Core capabilities. The shared controller never imports GEOS compilation logic.
@@ -38,7 +40,7 @@ python3 -m venv .venv
 .venv/bin/atom plugins
 ```
 
-Run package tests with `python -m pytest tests` after installing the `dev` extra and sibling dependencies. The GEOS legacy tests also require the `nooa` extra; GEOS integration tests require the controller. CI tests Python 3.12 and 3.13 and builds wheel/sdist artifacts. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom-controller/blob/main/docs/ARCHITECTURE.md).
+Run package tests with `python -m pytest tests` after installing the `dev` extra and sibling dependencies. The GEOS legacy tests also require the `nooa` extra; GEOS integration tests require the controller. CI tests Python 3.12 and 3.13 and builds wheel/sdist artifacts. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom/blob/main/packages/nexus-atom-controller/docs/ARCHITECTURE.md).
 
 Apache-2.0. This is an independent implementation for model orchestration, not an official NASA model distribution or endorsement.
 
