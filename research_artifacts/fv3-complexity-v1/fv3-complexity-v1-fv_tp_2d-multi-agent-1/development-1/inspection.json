@@ -1,0 +1,6 @@
+{
+  "sha256": "70ea2b69da17f4c932f6c99ce1ec31bd871e7de2a1cfebd9c183bfc4df92c9bd",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Full candidate read. JAX arithmetic, bounded slicing and array composition only; no filesystem/network/process/dynamic execution or reference access. Authorize isolated validation of exact model bytes without correctness feedback."
+}

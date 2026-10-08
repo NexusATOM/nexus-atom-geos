@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "source": "\"\"\"JAX translation of pert_ppm from the FV3 dynamical core.\n\nThe original FV3 source is distributed under the GNU Lesser General Public\nLicense, version 3 or (at your option) any later version.\n\"\"\"\n\nimport jax.numpy as jnp\n\n\ndef checked_compute(a0, al, ar, *, iv):\n    \"\"\"Return updated left and right PPM perturbations as a (2, n) JAX array.\"\"\"\n    if iv not in (0, 1):\n        raise ValueError(\"iv must be 0 or 1\")\n\n    dtype = jnp.result_type(a0, al, ar)\n    a0 = jnp.asarray(a0, dtype=dtype)\n    al = jnp.asarray(al, dtype=dtype)\n    ar = jnp.asarray(ar, dtype=dtype)\n\n    zero = jnp.asarray(0.0, dtype=dtype)\n    one = jnp.asarray(1.0, dtype=dtype)\n    two = jnp.asarray(2.0, dtype=dtype)\n    three = jnp.asarray(3.0, dtype=dtype)\n\n    if iv == 0:\n        quarter = jnp.asarray(0.25, dtype=dtype)\n        r12 = jnp.asarray(1.0 / 12.0, dtype=dtype)\n\n        a4 = -three * (ar + al)\n        da1 = ar - al\n        curved = jnp.abs(da1) < -a4\n        divisor = jnp.where(curved, a4, one)\n        fmin = a0 + (quarter / divisor) * (da1 ** 2) + a4 * r12\n        repair = (a0 > zero) & curved & (fmin < zero)\n        flatten = repair & (ar > zero) & (al > zero)\n        repair_right = repair & ~flatten & (da1 > zero)\n        repair_left = repair & ~flatten & ~(da1 > zero)\n        clear = (a0 <= zero) | flatten\n\n        updated_al = jnp.where(clear, zero,\n                               jnp.where(repair_left, -two * ar, al))\n        updated_ar = jnp.where(clear, zero,\n                               jnp.where(repair_right, -two * al, ar))\n    else:\n        opposite = al * ar < zero\n        da1 = al - ar\n        da2 = da1 ** 2\n        a6da = (three * (al + ar)) * da1\n        repair_right = opposite & (a6da < -da2)\n        repair_left = opposite & ~repair_right & (a6da > da2)\n\n        updated_al = jnp.where(opposite,\n                               jnp.where(repair_left, -two * ar, al), zero)\n        updated_ar = jnp.where(opposite,\n                               jnp.where(repair_right, -two * al, ar), zero)\n\n    return jnp.stack((updated_al, updated_ar), axis=0)\n"
+  },
+  "rationale": "NOOA RepositoryAgent.translate; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 31.41180987500411,
+    "tokens": 31080,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

@@ -47,6 +47,8 @@ def analyze(manifest, exports):
             outcome = "accepted"
         elif "inspection was not recorded" in error:
             outcome = "supervision_timeout"
+        elif "SandboxExecutionError" in error and summary.get("diagnostic_candidate_frame_present"):
+            outcome = "candidate_execution_failure"
         elif summary.get("candidate_status") == "rejected":
             outcome = "heldout_rejection"
         elif "Development validation failed" in error:

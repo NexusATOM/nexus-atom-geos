@@ -26,7 +26,12 @@ def render(reports, output):
             "| Task | Workflow | Accepted / completed | Calls | Known tokens | Other outcomes |",
             "|---|---|---:|---:|---:|---|",
         ]
-        for task in dict.fromkeys(r["kernel"] for r in data["trials"]):
+        for task in sorted(
+            {r["kernel"] for r in data["trials"]},
+            key=lambda name: {"fillz": 0, "ppm": 1, "pert_ppm": 2, "fill_gfs": 3, "fv_tp_2d": 4}[
+                name
+            ],
+        ):
             for arm in ARMS:
                 rows = [r for r in data["trials"] if r["kernel"] == task and r["condition"] == arm]
                 completed = [r for r in rows if r["accepted"] is not None]
@@ -53,6 +58,7 @@ def render(reports, output):
         "- Token and call counts describe inference effort. Trial wall time includes supervision and evaluation, not kernel acceleration.",
         "- The specialist arm uses generation/revision plus validation and adversarial review, not every available GEOS role.",
         "- Related FV3 entrypoints do not establish transfer to ECCO, ModelE or LIS.",
+        "- One requested model alias is studied; model-independent interfaces do not constitute a cross-model evaluation.",
         "- No full-model science certification, GPU speedup, new physics or state-of-the-art superiority follows from these results.",
         "",
     ]

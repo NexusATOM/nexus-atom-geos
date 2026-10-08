@@ -1,0 +1,6 @@
+{
+  "sha256": "e14471b3fb339b8d9bd1bd34038e047de3d57d04660cb07d55d7f8e114da7acc",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read entire coupled transport candidate: JAX numerical operations, fixed-size slicing and shape checks only; no filesystem/network/process/dynamic code or oracle access. Approve isolated evaluation of unchanged bytes, not physics or numerical certification."
+}

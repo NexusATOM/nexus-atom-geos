@@ -78,3 +78,25 @@ from a completed inspection-timeout trial after explicit source inspection. It
 makes zero inference calls and writes a separate post-hoc record. Such results
 must never overwrite the frozen trial outcome or be pooled into its primary
 completion rate. They distinguish candidate correctness from supervisor latency.
+
+## Supplemental mechanism audits
+
+Two audits use no new inference and do not replace registered trial outcomes:
+
+- `audit_transport_arithmetic.py` changes only two arithmetic expressions in a
+  copy of an accepted transport candidate. It compares source-order and factored
+  forms on both frozen splits. This is a controlled, explicitly authored mutation,
+  not a model-generated candidate or evidence of new physics.
+- `audit_review_effect.py` replays the exact initial and revised source from the
+  first candidate round of **all six** reviewed extension trials. Selection is
+  fixed regardless of outcomes, including both self-review and specialist-team
+  arms. This tests whether the observed revision changed correctness, without
+  pretending that independent trials shared an initial candidate or model seed.
+
+Per-task source contexts differ in length. Resource comparisons should primarily
+be made within a task; context volume is not itself a measure of algorithmic
+complexity. Failed candidate execution is distinct from transport or agent
+communication failure. The frozen backend retries numerical rejections, but an
+exception during candidate execution currently terminates the trial; runtime-error
+repair is a framework improvement to qualify separately, not retrofit into these
+registered outcomes.

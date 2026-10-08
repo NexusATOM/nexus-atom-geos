@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "For the qualified periodic, nested grid, I find no clear indexing or branch mismatch: the three-cell halo slices produce the requested face shapes; both directional intermediate transports and the flux average are present; order 10 uses order 8 internally. The supplied orders do not reach a `pert_ppm` call when `nested=True` and `grid_type=3`.\n\nOne concrete floating-point difference remains: for orders 1 and 5, the source computes a correction and adds it to the upstream value once, while `_ppm` first computes the corrected flux, subtracts the upstream value, then adds it again. Remove that subtract-and-add step by selecting the source correction directly. The source also uses a compiler with contraction disabled; JAX expression evaluation may differ in rounding even after this change. Check that literals and constant expressions take the input precision, especially for float64.\n\nRequest reference comparisons in both precisions, all four orders and both mass modes. Include positive, negative and zero Courant values; unequal grid dimensions; periodic seams; flat fields and extrema near limiter thresholds. Compare each flux array before concatenation, with the specified compiler flags and an explicit bitwise or numerical acceptance rule. Check constant-field transport and the flux-divergence conservation identity separately. These checks have not been run, and software agreement would not establish Earth-system scientific validity."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 62.17452941599913,
+    "tokens": 33665,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

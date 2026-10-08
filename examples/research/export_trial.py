@@ -7,7 +7,15 @@ bytes; local-path-bearing text fails export rather than being silently redacted.
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
+
+
+def public_diagnostic(error):
+    """Redact local paths in diagnostic metadata, never candidate/response bytes."""
+    if not isinstance(error, str):
+        return error
+    return re.sub(r"/(?:Users|private/tmp|var/folders)/[^\s\"']+", "[local-path]", error)
 
 
 def export_trial(root, output):
@@ -120,6 +128,17 @@ def export_trial(root, output):
             "intervention",
         )
     }
+    if isinstance(summary.get("error"), str):
+        raw_error = summary["error"]
+        summary["diagnostic_candidate_frame_present"] = bool(
+            re.search(r'File "[^"\n]*/candidate\.py", line', raw_error)
+        )
+        summary["error"] = public_diagnostic(raw_error)
+        if summary["error"] != raw_error:
+            summary["private_error_sha256"] = hashlib.sha256(raw_error.encode()).hexdigest()
+            summary["diagnostic_redaction"] = (
+                "Local paths redacted in error metadata only; original private trial unchanged"
+            )
     summary["environment"] = {
         key: value
         for key, value in trial.get("environment", {}).items()

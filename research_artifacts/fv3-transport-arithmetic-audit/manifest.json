@@ -1,0 +1,21 @@
+{
+  "kind": "post-hoc controlled arithmetic audit",
+  "live_model_calls": 0,
+  "source_candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+  "mutation_sha256": "2bb06e58b9b94afac80af8692a165e077ed98828d1892d4eb50b14b7a9011250",
+  "replacements": {
+    "q_i = (q[:, 3:-3] + fyy[:, :-1]) - fyy[:, 1:]": "q_i = q[:, 3:-3] + cy * (fy_inner[:, :-1] - fy_inner[:, 1:])",
+    "q_j = (q[3:-3, :] + fx1[:-1, :]) - fx1[1:, :]": "q_j = q[3:-3, :] + cx * (fx_inner[:-1, :] - fx_inner[1:, :])"
+  },
+  "split_manifest": {
+    "policy": "fv3-fv_tp_2d-split-v1",
+    "development_sha256": "70e03e56d7bab92874ad85cb27ac201e0457dc0ebec42ca3458a9d65ce37e7c8",
+    "heldout_sha256": "98679c10711514de17ec180599e2caccdcd4cb55007f20f5ed941449c57141eb",
+    "development_cases": 128,
+    "heldout_cases": 128,
+    "source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26"
+  },
+  "scope": "Both frozen splits, both precisions; not a registered agent trial",
+  "hypothesis": "Factoring transverse flux divergence can alter numerical outputs despite algebraic equivalence",
+  "inspection": "Supervising assistant inspected the complete base source and these two arithmetic-only replacements"
+}

@@ -106,3 +106,17 @@ def test_nooa_export_accounts_physical_calls_and_preserves_response(tmp_path):
     assert (out / "requests/inference-001.json").read_bytes() == (
         record / "request.json"
     ).read_bytes()
+
+
+def test_error_metadata_redacts_paths_without_changing_private_record(tmp_path):
+    root = fixture(tmp_path)
+    path = root / "trial.json"
+    state = json.loads(path.read_text())
+    error = 'TypeError in "/private/tmp/case/candidate.py": incompatible shapes'
+    state["error"] = error
+    path.write_text(json.dumps(state))
+    summary = module.export_trial(root, tmp_path / "public")
+    assert "/private/tmp" not in summary["error"]
+    assert "incompatible shapes" in summary["error"]
+    assert summary["private_error_sha256"] == hashlib.sha256(error.encode()).hexdigest()
+    assert json.loads(path.read_text())["error"] == error

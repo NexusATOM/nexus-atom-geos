@@ -1,0 +1,6 @@
+{
+  "sha256": "505789aab16fc74e72f01f6a3d521270eb46ee8b31eb5f0cb907ec2d63508f61",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Entire limiter source inspected: JAX scalar conditions and vector arithmetic only, with finite shape-bounded operations. No I/O, subprocess, dynamic code or oracle access. Execute unchanged under isolation; numerical acceptance remains separate."
+}

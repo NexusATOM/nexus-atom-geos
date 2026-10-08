@@ -18,6 +18,7 @@ COLORS = {
     "development_rejection": "#b12a37",
     "supervision_timeout": "#c8871a",
     "execution_or_transport_failure": "#79559b",
+    "candidate_execution_failure": "#9e4b25",
     "unrun": "#aaaeb4",
 }
 SYMBOLS = {
@@ -26,6 +27,7 @@ SYMBOLS = {
     "development_rejection": "N",
     "supervision_timeout": "S",
     "execution_or_transport_failure": "E",
+    "candidate_execution_failure": "C",
     "unrun": "?",
 }
 
@@ -34,7 +36,12 @@ def plot(paths, output):
     groups = []
     for path in paths:
         data = json.loads(path.read_text())
-        for task in dict.fromkeys(row["kernel"] for row in data["trials"]):
+        for task in sorted(
+            {row["kernel"] for row in data["trials"]},
+            key=lambda name: {"fillz": 0, "ppm": 1, "pert_ppm": 2, "fill_gfs": 3, "fv_tp_2d": 4}[
+                name
+            ],
+        ):
             groups.append((task, [r for r in data["trials"] if r["kernel"] == task]))
     fig, (left, right) = plt.subplots(
         1,
@@ -110,7 +117,7 @@ def plot(paths, output):
     fig.text(
         0.02,
         0.005,
-        "P = passed; N = numerical rejection; S = supervision timeout; E = execution/transport failure; ? = unrun.\nRelated FV3 tasks; no full-model or GPU-speedup claim. Delayed audits do not replace registered outcomes.",
+        "P = passed; N = numerical rejection; S = supervision timeout; C = candidate runtime failure; E = other execution/transport failure; ? = unrun.\nRelated FV3 tasks; no full-model or GPU-speedup claim. Delayed audits do not replace registered outcomes.",
         fontsize=8,
     )
     output.parent.mkdir(parents=True, exist_ok=True)
