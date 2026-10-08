@@ -2,7 +2,7 @@
 
 The research module `nexus_atom_geos.ppm.isolated.evaluate` compares a supplied candidate against the pinned original Fortran xppm/yppm routines while keeping reference outputs outside the candidate process. It does not generate code, invoke a model, choose an evaluation split or certify a GEOS simulation.
 
-This work depends on the platform's `nexus_atom_hpc.sandbox` module, merged in [platform PR #8](https://github.com/NexusATOM/nexus-atom/pull/8). Install matching platform/GEOS revisions; the tested platform commit is `22b8729f61bd14633e194139d439a6f778855609`. The implementation currently supports a macOS local research runner; it has tested file/network/process restrictions and CPU/wall/output limits, but **no verified hard RAM cap**.
+This work depends on the platform's `nexus_atom_hpc.sandbox` module, merged in [platform PR #8](https://github.com/NexusATOM/nexus-atom-translate/pull/8). Install matching platform/GEOS revisions; the tested platform commit is `22b8729f61bd14633e194139d439a6f778855609`. The implementation currently supports a macOS local research runner; it has tested file/network/process restrictions and CPU/wall/output limits, but **no verified hard RAM cap**.
 
 ## Interface
 

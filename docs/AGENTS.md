@@ -183,10 +183,10 @@ live agent object or an automatic all-to-all agent conversation.
 
 ## Orchestration with NexusATOM
 
-The [ATOM Agents package](https://github.com/NexusATOM/nexus-atom/blob/main/packages/nexus-atom-agents/docs/USAGE.md)
+The [ATOM Agents package](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-agents/docs/USAGE.md)
 provides NOOA/OpenAI/local proposal backends and `AgentRouter` for explicit
 capability-to-backend routing. These backends are distinct from the six GEOS
-specialist roles. The [ATOM Controller](https://github.com/NexusATOM/nexus-atom/tree/main/packages/nexus-atom-controller)
+specialist roles. The [ATOM Controller](https://github.com/NexusATOM/nexus-atom-translate/tree/main/packages/nexus-atom-controller)
 plans and executes registered capabilities, while evaluators assess recorded
 results. Selecting ATOM's generic NOOA backend does not automatically invoke
 all six GEOS specialists.

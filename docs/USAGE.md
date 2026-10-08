@@ -1,6 +1,6 @@
 # Using the GEOS plugin
 
-Start with the [small model-independent example](https://github.com/NexusATOM/nexus-atom/blob/main/packages/nexus-atom-controller/docs/QUICKSTART.md) to understand the process. The GEOS plugin is the next step when you have a real site configuration.
+Start with the [small model-independent example](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-controller/docs/QUICKSTART.md) to understand the process. The GEOS plugin is the next step when you have a real site configuration.
 
 ## Commands and capabilities
 
