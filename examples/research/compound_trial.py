@@ -14,6 +14,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from compound_registration import specification
 from nexus_atom_agents import BudgetedRuntime, CallLedger, CodexRuntime
 from nexus_atom_agents.nooa_codex import CodexNOOAClient
 from nexus_atom_translation import Source, TranslationRequest
@@ -22,7 +23,6 @@ from nexus_atom_translation.evidence_workflow import EvidenceTranslationBackend
 from nexus_atom_geos.complexity.reference import source_path
 from nexus_atom_geos.mechanism.agents import EvidenceRuntime
 from nexus_atom_geos.mechanism.model import MechanismModel
-from compound_registration import specification
 from nexus_atom_geos.ppm.reference import REVISION
 from nexus_atom_geos.ppm.study import fingerprint
 from nexus_atom_geos.research_study import load
