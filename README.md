@@ -65,6 +65,11 @@ without performance stages. See [regression usage](docs/USAGE.md#regression-chec
 
 ## Offline FV3 PPM → JAX case
 
+For a model-generated translation through the local APL orchestrator and NOOA,
+start with the [step-by-step PPM orchestration tutorial](docs/GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
+It includes reproducible metrics extraction and an interactive agent-handoff
+viewer built from hash-checked trial evidence.
+
 The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).
 
 ## Controlled translation comparison

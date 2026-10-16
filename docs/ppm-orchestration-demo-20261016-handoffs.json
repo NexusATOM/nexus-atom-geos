@@ -1,0 +1,83 @@
+{
+  "schema": "atom-ppm-handoff-timeline-v1",
+  "trial": {
+    "condition": "combined",
+    "id": "ppm-orchestration-demo-20261016-ppm-combined-1",
+    "kernel": "ppm",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "accepted": true,
+  "logical_order_only": true,
+  "agentic_attempts_recorded": 1,
+  "physical_inference_calls": 4,
+  "logical_agent_calls": 4,
+  "reported_tokens": 151854,
+  "workflow_wall_seconds_including_inspection": 304.18199037500017,
+  "events": [
+    {
+      "from": "Operator",
+      "to": "APL orchestrator",
+      "label": "Registered PPM translation request",
+      "detail": "ppm-orchestration-demo-20261016-ppm-combined-1"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "RepositoryAgent",
+      "label": "Attempt 1: Generate JAX candidate",
+      "detail": "Candidate text: 13288 bytes; SHA-256 d72b3a757087f09a\u2026"
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "ValidationAgent",
+      "label": "Attempt 1: Review numerical behavior",
+      "detail": "Critique recorded: 1566 bytes"
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "AdversarialAgent",
+      "label": "Attempt 1: Challenge candidate assumptions",
+      "detail": "Critique recorded: 2194 bytes"
+    },
+    {
+      "from": "Reviewers",
+      "to": "RepositoryAgent",
+      "label": "Attempt 1: Revise after critiques",
+      "detail": "Candidate text: 13034 bytes; SHA-256 641e4ac261b8420f\u2026"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "label": "Attempt 1: development passed",
+      "detail": "1368 cases; 0 failed"
+    },
+    {
+      "from": "Held-out evaluator",
+      "to": "APL orchestrator",
+      "label": "Held-out acceptance",
+      "detail": "1368 cases; 0 failed; max absolute error 1.1920928955078125e-07"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "Operator",
+      "label": "Accepted",
+      "detail": "Candidate status: validated"
+    }
+  ],
+  "apl_orchestration": {
+    "apl_report_sha256": "75305f6be792caac96d6de565f7c3ecb074327f18d18c11ddd50a757e51159e5",
+    "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+    "request_id": "ppm-orchestration-demo-20261016-ppm-combined-1",
+    "request_sha256": "770eda946533908e5e381bfe97f67804933066266ad74e6491dfa83ac7dd0db6",
+    "execution_status": "completed",
+    "candidate_status": "validated",
+    "target_met": true,
+    "rejected_unexecuted_success_claims": 1,
+    "completed_resume_unchanged": true,
+    "numerical_passed": true,
+    "numerical_max_absolute_error": 1.1920928955078125e-07
+  }
+}
