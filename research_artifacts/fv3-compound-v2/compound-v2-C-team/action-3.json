@@ -1,0 +1,74 @@
+{
+  "proposal": {
+    "rationale": "The supplied reports record four passing development cases and eight passing probes for the current candidate, with no reported numerical or physics failures. I found no concrete discrepancy in the scoped periodic, uniform, no-damping path, so I retain the candidate. The proposed probes target remaining gaps: order 10 with zero x transport, order 8 with zero y transport, order 5 with both velocities active in float32 mass mode, and order 1 near the strict combined Courant limit. These are requests for further checks, not claims of validation.",
+    "constraints": [
+      "Keep checked_compute(q, *, order, cx, cy, mass_mode, mass_scale) and return x fluxes followed by y fluxes, flattened in C order on JAX CPU.",
+      "Use three periodic halo cells per side; physical cells are q[3:-3, 3:-3].",
+      "Preserve the input float32 or float64 precision, including Fortran constant evaluation in that precision.",
+      "For order 10, use order 8 for both inner transports and order 10 for both outer transports.",
+      "Preserve the sequential transverse updates and average each directional flux pair before applying its flux weight.",
+      "Preserve LGPL provenance and use JAX for kernel arithmetic."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.0,
+        "cy": 0.37,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.15,
+        "amplitude": 2.3,
+        "seed": 84127
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 8,
+        "cx": -0.36,
+        "cy": 0.0,
+        "mass_mode": true,
+        "mass_scale": 1.93,
+        "background": -0.6,
+        "amplitude": 1.7,
+        "seed": 27182
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 5,
+        "cx": 0.32,
+        "cy": 0.41,
+        "mass_mode": true,
+        "mass_scale": 2.0,
+        "background": -1.8,
+        "amplitude": 3.0,
+        "seed": 314159
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 1,
+        "cx": -0.449,
+        "cy": -0.4499,
+        "mass_mode": false,
+        "mass_scale": 0.7,
+        "background": 0.35,
+        "amplitude": 1.9,
+        "seed": 6538
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA adversarial work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 21.948165416004485,
+    "tokens": 38068,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

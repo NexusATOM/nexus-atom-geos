@@ -1,0 +1,16 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "self-review",
+    "id": "fv3-complexity-v1-pert_ppm-self-review-1",
+    "kernel": "pert_ppm",
+    "repeat": 1,
+    "reviewers": [
+      "self_review",
+      "self_review_second"
+    ]
+  },
+  "before_sha256": "a1f55d96f10cf7fcc40aba18d1bbf9fc09f93f8b67b2907f332d4eef9f3a010b",
+  "after_sha256": "bff39a1200db04f6b5cd0eb61d06fc9b519015f88c825959be3b0817f22a087f",
+  "live_model_calls": 0
+}

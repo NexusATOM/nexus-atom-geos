@@ -49,6 +49,7 @@ class GEOSTask(Contract):
     constraints: tuple[str, ...] = ("preserve scientific meaning",)
     max_repositories: int = Field(default=3, ge=1, le=8)
     objective_tags: tuple[ObjectiveTag, ...] = Field(default=(), max_length=8)
+    adversarial_review: bool = False
     specialists: tuple[SpecialistProfile, ...] = Field(default=(), max_length=8)
 
     @field_validator("specialists")
@@ -184,3 +185,15 @@ class GEOSResult(Contract):
     proposal: PatchProposal | None = None
     scientific_validation: Literal["not_run"] = "not_run"
     limitations: tuple[str, ...] = ()
+
+
+class TranslationCandidate(Contract):
+    """Generated module; numerical acceptance belongs to external evaluators."""
+
+    source: str = Field(min_length=1, max_length=262144)
+
+
+class TranslationCritique(Contract):
+    """Bounded advisory text; may request checks but cannot report their success."""
+
+    review: str = Field(min_length=1, max_length=16384)

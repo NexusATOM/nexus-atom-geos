@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "source": "# Derived from FV3's fv_fill_mod, fill_gfs.\n# FV3 is distributed under the GNU Lesser General Public License,\n# version 3 or (at your option) any later version.\n\nimport jax\nimport jax.numpy as jnp\nfrom jax import lax\n\n\ndef checked_compute(q, pe, *, q_min):\n    \"\"\"Apply the two sequential vertical sweeps of FV3 fill_gfs.\"\"\"\n    q = jnp.asarray(q)\n    pe = jnp.asarray(pe, dtype=q.dtype)\n    q_min = jnp.asarray(q_min, dtype=q.dtype)\n    zero = jnp.asarray(0.0, dtype=q.dtype)\n    dp = pe[:, :-1] - pe[:, 1:]\n    km = q.shape[1]\n\n    def bottom_up(k, state):\n        lower = state[:, k]\n        upper = state[:, k + 1]\n        needs_fill = lower < q_min\n\n        deficit = lax.optimization_barrier(lower - q_min)\n        mass = lax.optimization_barrier(deficit * dp[:, k])\n        correction = lax.optimization_barrier(mass / dp[:, k + 1])\n        new_upper = upper + correction\n\n        state = state.at[:, k + 1].set(jnp.where(needs_fill, new_upper, upper))\n        state = state.at[:, k].set(jnp.where(needs_fill, q_min, lower))\n        return state\n\n    q = lax.fori_loop(0, km - 1, bottom_up, q)\n\n    def top_down(step, state):\n        k = km - 1 - step\n        upper = state[:, k]\n        lower = state[:, k - 1]\n        needs_fill = upper < zero\n\n        mass = lax.optimization_barrier(upper * dp[:, k])\n        correction = lax.optimization_barrier(mass / dp[:, k - 1])\n        new_lower = lower + correction\n\n        state = state.at[:, k - 1].set(jnp.where(needs_fill, new_lower, lower))\n        state = state.at[:, k].set(jnp.where(needs_fill, zero, upper))\n        return state\n\n    return lax.fori_loop(0, km - 1, top_down, q)\n"
+  },
+  "rationale": "NOOA RepositoryAgent.translate; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 37.055830040997535,
+    "tokens": 15258,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

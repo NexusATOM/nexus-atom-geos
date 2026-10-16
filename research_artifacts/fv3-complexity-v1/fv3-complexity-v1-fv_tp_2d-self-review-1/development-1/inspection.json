@@ -1,0 +1,6 @@
+{
+  "sha256": "08602e547b49819ab7960d11911e659cdfa39ac7f2af7f84d3ba5ad907809589",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source inspected: fixed directional JAX reconstruction and coupled flux calculation, shape/precision guards and CPU placement, no I/O, subprocess, dynamic execution, or oracle access. Isolated execution authorization only."
+}

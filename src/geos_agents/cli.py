@@ -150,11 +150,13 @@ async def _workflow(args) -> tuple[object, WorkflowRunner]:
     if args.model:
         # Prevent a LiteLLM price-table refresh from adding unrelated network I/O.
         os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
-        from nooa.unifiedllm.registry import get_llm_client
+        from nexus_atom_agents import create_nooa_client
 
         from geos_agents.agents import GEOSAgent
 
-        agent = GEOSAgent(runner, llm=get_llm_client(args.model))
+        agent = GEOSAgent(
+            runner, llm=create_nooa_client(args.model, directory=args.output / "inference")
+        )
         result = await agent.solve(task)
     else:
         result = await runner.execute(task)
@@ -254,9 +256,9 @@ async def _engineering(args) -> dict:
     llm = None
     if args.model and args.execute:
         os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
-        from nooa.unifiedllm.registry import get_llm_client
+        from nexus_atom_agents import create_nooa_client
 
-        llm = get_llm_client(args.model)
+        llm = create_nooa_client(args.model, directory=args.output / "inference")
     task = GEOSTask(
         description=args.task,
         **task_specialists(args),

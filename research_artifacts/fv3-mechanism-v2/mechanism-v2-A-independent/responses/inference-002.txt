@@ -1,0 +1,62 @@
+{
+  "rationale": "The candidate follows the scoped Fortran path: it computes both directional intermediate transports, uses order 8 for the inner passes when the requested order is 10, then averages and weights the fluxes. Its array slices appear consistent with three halo cells and the required (n+1, m) and (n, m+1) outputs. The supplied development report covers four cases with no reported discrepancies, but it does not establish broader agreement. Retain the candidate and probe mixed flow signs, limiter behavior, precision, and mass weighting.",
+  "constraints": [
+    "Use the supplied LGPL provenance and checked_compute interface.",
+    "Keep all transport arithmetic in JAX and preserve the input float32 or float64 precision.",
+    "Use periodic three-cell halos on the scoped uniform Cartesian grid.",
+    "Preserve the Fortran sequence of transverse updates, reconstruction, flux averaging, and optional mass weighting.",
+    "Use inner order 8 and outer order 10 when order is 10.",
+    "Return x fluxes followed by y fluxes, each flattened in C order."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.41,
+      "cy": -0.37,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": 0.2,
+      "amplitude": 2.3,
+      "seed": 8317
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 8,
+      "cx": -0.33,
+      "cy": 0.44,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": -0.4,
+      "amplitude": 1.6,
+      "seed": 127
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 1,
+      "cx": -0.45,
+      "cy": -0.43,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": 0.1,
+      "amplitude": 2.8,
+      "seed": 56
+    },
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 5,
+      "cx": 0.0,
+      "cy": 0.39,
+      "mass_mode": true,
+      "mass_scale": 0.35,
+      "background": 0.7,
+      "amplitude": 1.9,
+      "seed": 902
+    }
+  ],
+  "source": null
+}

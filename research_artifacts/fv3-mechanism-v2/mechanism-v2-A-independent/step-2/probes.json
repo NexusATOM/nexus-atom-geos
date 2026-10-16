@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "cases": 4,
+  "failed_cases": [],
+  "numerical_failures": [],
+  "physics_failures": {},
+  "max_absolute_error": 0.0,
+  "tolerances": {
+    "float64": [
+      3e-12,
+      3e-12
+    ],
+    "float32": [
+      1.5e-05,
+      1.5e-05
+    ]
+  },
+  "policy": "fv3-complexity-v1",
+  "limitations": [
+    "Qualified routine-level inputs only; no full-model science certification",
+    "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+    "Tasks share FV3 source families and are not independent Earth-system models",
+    "Candidate origin must be reported separately; this function invokes no model",
+    "macOS local research isolation; hard RAM limit not verified"
+  ],
+  "candidate_jax": "0.8.0",
+  "probe_requests": {
+    "probe-e774758feb67e5cbd37ba7d42fdfb059786eb337ff1a4466fba7f8bb6d7672a1": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.41,
+      "cy": -0.37,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": 0.2,
+      "amplitude": 2.3,
+      "seed": 8317
+    },
+    "probe-d0304ae1c14dda9817b331b7f6c0fb32c9f1c45a0318fd796f44a9e7f7f4ecb8": {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 8,
+      "cx": -0.33,
+      "cy": 0.44,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.4,
+      "amplitude": 1.6,
+      "seed": 127
+    },
+    "probe-a73749522574cdee1b8e8323c86bf23fba80cd4dd989de26273a9229f3e89c81": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 1,
+      "cx": -0.45,
+      "cy": -0.43,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.1,
+      "amplitude": 2.8,
+      "seed": 56
+    },
+    "probe-f88443fb13fad9ab5dcbebc45a7a8363fb43315ce5491b56692cfbef76849ce1": {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 5,
+      "cx": 0.0,
+      "cy": 0.39,
+      "mass_mode": true,
+      "mass_scale": 0.35,
+      "background": 0.7,
+      "amplitude": 1.9,
+      "seed": 902
+    }
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "32875e6daceb2b2af23e4f3d3ee8b15ca5c4af440e68e5c967ac7d8a6c301c2e",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-False-0-1-smooth",
+        "8x3-float64-0-False-0-1-positive",
+        "8x3-float64-0-False-0-1-signed",
+        "8x3-float64-0-False-0-2-smooth",
+        "8x3-float64-0-False-0-2-positive",
+        "8x3-float64-0-False-0-2-signed",
+        "8x3-float64-0-False-0-3-smooth",
+        "8x3-float64-0-False-0-3-positive",
+        "8x3-float64-0-False-0-4-smooth",
+        "8x3-float64-0-False-0-4-positive",
+        "8x3-float64-0-False-0-5-smooth",
+        "8x3-float64-0-False-0-5-positive",
+        "8x3-float64-0-False-0-5-signed",
+        "8x3-float64-0-False-0-6-smooth",
+        "8x3-float64-0-False-0-6-positive",
+        "8x3-float64-0-False-0-6-signed",
+        "8x3-float64-0-False-0-7-smooth",
+        "8x3-float64-0-False-0-8-smooth",
+        "8x3-float64-0-False-0-9-smooth",
+        "8x3-float64-0-False-0-10-smooth"
+      ]
+    },
+    "review_roles": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  {
+    "attempt": 2,
+    "candidate_sha256": "940403d3d8dcacdf240acbe720bba5bf7ee4b95488d1aec61611bb5a4018b7cd",
+    "development": {
+      "passed": true,
+      "failed_cases": []
+    },
+    "review_roles": [
+      "specialist",
+      "adversarial"
+    ]
+  }
+]

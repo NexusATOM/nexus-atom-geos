@@ -1,0 +1,35 @@
+{
+  "registration_sha256": "82acfa43be804b454aa4a56a1b9d59ab245f81e404b73d978593a478a87cd1b0",
+  "qualification": "Offline before any live extension candidate",
+  "tests_passed": 7,
+  "test_file_sha256": "fd4e7f1ee78bb560d7326ecb18b80ff9f44516bd068e1a1c9ebcd6d0dea4e496",
+  "original_fortran_cases": {
+    "pert_ppm": {
+      "development": 16,
+      "heldout": 16
+    },
+    "fill_gfs": {
+      "development": 20,
+      "heldout": 20
+    },
+    "fv_tp_2d": {
+      "development": 128,
+      "heldout": 128
+    }
+  },
+  "precisions": [
+    "float32",
+    "float64"
+  ],
+  "offline_nooa": {
+    "status": "terminal",
+    "accepted": false,
+    "error": "ValueError: Development validation failed after the candidate budget was exhausted",
+    "scripted_calls": 2,
+    "live_model_calls": 0
+  },
+  "limitations": [
+    "Qualification is not live agent performance",
+    "No full-model physics certification"
+  ]
+}

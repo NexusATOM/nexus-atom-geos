@@ -1,0 +1,74 @@
+{
+  "proposal": {
+    "rationale": "The supplied development report records four passing cases with zero maximum absolute error. The candidate preserves the required two directional intermediate transports, uses order 8 for the inner transports when hord is 10, and averages the inner and outer face values before applying the selected flux weights. No concrete discrepancy is established by the supplied evidence. The proposed probes cover all four orders, both precisions, mixed velocity signs, mass weighting, and a constant-field invariant. They request further development evidence, not final acceptance.",
+    "constraints": [
+      "Use only the uniform periodic Cartesian, nested=True, grid_type=3, no-damping path.",
+      "Accept a NumPy q array with three periodic halo cells per side and at least 6 by 6 physical cells.",
+      "Preserve float32 or float64 throughout, including literal constants and constant expressions.",
+      "Compute both directional intermediate transports before flux averaging; order 10 uses inner order 8.",
+      "Return one JAX CPU vector containing C-order flattened fx followed by fy.",
+      "Preserve the supplied interface and LGPL provenance."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.41,
+        "cy": -0.33,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": -0.2,
+        "amplitude": 2.4,
+        "seed": 19031
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": -0.37,
+        "cy": 0.42,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.25,
+        "amplitude": 1.8,
+        "seed": 281
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 5,
+        "cx": -0.29,
+        "cy": -0.31,
+        "mass_mode": true,
+        "mass_scale": 0.6,
+        "background": 0.1,
+        "amplitude": 1.5,
+        "seed": 740
+      },
+      {
+        "precision": "float32",
+        "pattern": "constant",
+        "order": 1,
+        "cx": 0.421,
+        "cy": -0.421,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 1.25,
+        "amplitude": 0.0,
+        "seed": 0
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 20.385778541996842,
+    "tokens": 33870,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

@@ -1,0 +1,247 @@
+{
+  "live_model_calls": 0,
+  "cases": {
+    "control": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "smoke": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0"
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0"
+      },
+      "final": {
+        "passed": true,
+        "cases": 128,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0",
+        "split": "heldout",
+        "split_sha256": "98679c10711514de17ec180599e2caccdcd4cb55007f20f5ed941449c57141eb"
+      }
+    },
+    "mutation": {
+      "candidate_sha256": "2bb06e58b9b94afac80af8692a165e077ed98828d1892d4eb50b14b7a9011250",
+      "smoke": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0"
+      },
+      "probes": {
+        "passed": false,
+        "cases": 4,
+        "failed_cases": [
+          "probe-1545d2fe02e04b4ebb4f9f05ab4a021065d706cc61da00356f00142e5899fbfd",
+          "probe-e2a8db8619ce39787b71adde64df6de6ffce258d87e34971f30d06a9a14773d8"
+        ],
+        "numerical_failures": [
+          "probe-1545d2fe02e04b4ebb4f9f05ab4a021065d706cc61da00356f00142e5899fbfd",
+          "probe-e2a8db8619ce39787b71adde64df6de6ffce258d87e34971f30d06a9a14773d8"
+        ],
+        "physics_failures": {},
+        "max_absolute_error": 0.0007305741310119629,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0"
+      },
+      "final": {
+        "passed": false,
+        "cases": 128,
+        "failed_cases": [
+          "fv_tp_2d-heldout-float32-5-0-0-discontinuous",
+          "fv_tp_2d-heldout-float32-5-0-1-discontinuous",
+          "fv_tp_2d-heldout-float32-5-1-0-discontinuous",
+          "fv_tp_2d-heldout-float32-5-1-1-discontinuous",
+          "fv_tp_2d-heldout-float64-5-0-0-discontinuous",
+          "fv_tp_2d-heldout-float64-5-0-1-discontinuous"
+        ],
+        "numerical_failures": [
+          "fv_tp_2d-heldout-float64-5-0-0-discontinuous",
+          "fv_tp_2d-heldout-float64-5-0-1-discontinuous",
+          "fv_tp_2d-heldout-float32-5-0-0-discontinuous",
+          "fv_tp_2d-heldout-float32-5-0-1-discontinuous",
+          "fv_tp_2d-heldout-float32-5-1-0-discontinuous",
+          "fv_tp_2d-heldout-float32-5-1-1-discontinuous"
+        ],
+        "physics_failures": {},
+        "max_absolute_error": 0.002237170934677124,
+        "tolerances": {
+          "float64": [
+            3e-12,
+            3e-12
+          ],
+          "float32": [
+            1.5e-05,
+            1.5e-05
+          ]
+        },
+        "policy": "fv3-complexity-v1",
+        "limitations": [
+          "Qualified routine-level inputs only; no full-model science certification",
+          "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+          "Tasks share FV3 source families and are not independent Earth-system models",
+          "Candidate origin must be reported separately; this function invokes no model",
+          "macOS local research isolation; hard RAM limit not verified"
+        ],
+        "candidate_jax": "0.8.0",
+        "split": "heldout",
+        "split_sha256": "98679c10711514de17ec180599e2caccdcd4cb55007f20f5ed941449c57141eb"
+      }
+    }
+  },
+  "probes": [
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.2,
+      "cy": 0.15,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.1,
+      "amplitude": 0.9,
+      "seed": 0
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.2,
+      "cy": 0.15,
+      "mass_mode": true,
+      "mass_scale": 0.7,
+      "background": 0.1,
+      "amplitude": 0.9,
+      "seed": 0
+    },
+    {
+      "precision": "float64",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.2,
+      "cy": 0.15,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.1,
+      "amplitude": 0.9,
+      "seed": 0
+    },
+    {
+      "precision": "float64",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.2,
+      "cy": 0.15,
+      "mass_mode": true,
+      "mass_scale": 0.7,
+      "background": 0.1,
+      "amplitude": 0.9,
+      "seed": 0
+    }
+  ]
+}

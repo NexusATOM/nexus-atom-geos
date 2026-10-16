@@ -1,0 +1,6 @@
+{
+  "sha256": "977e9845d294ffce4d1abc16b809f53374b565f704af0c2c301f21f042384f57",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source inspected: JAX numerical expressions and two shape-bounded vertical loops, no external I/O, process, dynamic execution or oracle access. Isolated evaluation of unmodified generated source authorized."
+}

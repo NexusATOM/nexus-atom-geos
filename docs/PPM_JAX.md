@@ -2,6 +2,11 @@
 
 This case ports the pinned `xppm`, `yppm` and required `pert_ppm` behavior to JAX CPU and checks it against compiled original Fortran. It is a reviewed implementation of these particular routines, **not a general Fortran translator or a measurement of autonomous agent translation ability**. APL can delegate the complete qualification through the existing translation request/result boundary.
 
+For a **model-generated** translation with NOOA roles, actual APL delegation,
+recorded calls and an interactive handoff view, use the
+[PPM orchestration tutorial](GEOS_PPM_ORCHESTRATION_TUTORIAL.md). The reviewed
+implementation on this page is a separate offline control.
+
 ## Supported interface and qualification matrix
 
 Upstream: GEOS-ESM/GFDL_atmos_cubed_sphere at `019ce53fa646442ba026a3ebc3512709a6f04612`, `model/tp_core.F90`. The source, SHA-256 manifest, upstream license and notices ship in `nexus_atom_geos/ppm/upstream`. Original routine bodies and module constants are extracted verbatim into a minimal module. The wrapper exposes originally private routines without changing their bodies. GNU Fortran bounds checks are enabled; double precision uses explicit default-real promotion flags recorded with the build.

@@ -1,0 +1,353 @@
+{
+  "registration_sha256": "5f710111067c4b700635b72a41fba28c81bd19a0acc2e688ad15339ed2921daa",
+  "trials": [
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-role-comparison-v2-ppm-self-review-1",
+      "kernel": "ppm",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 147013,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 360.81984729100077
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-role-comparison-v2-fillz-self-review-1",
+      "kernel": "fillz",
+      "repeat": 1,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 68366,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 254.20431741599896
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-role-comparison-v2-fillz-single-repair-1",
+      "kernel": "fillz",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 16909,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 102.03336354099883
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-role-comparison-v2-fillz-multi-agent-1",
+      "kernel": "fillz",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 66726,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 284.7919156249991
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-role-comparison-v2-ppm-single-repair-1",
+      "kernel": "ppm",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 36605,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 194.0096833330026
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-role-comparison-v2-ppm-multi-agent-1",
+      "kernel": "ppm",
+      "repeat": 1,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 150427,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 396.99678641699575
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-role-comparison-v2-ppm-one-shot-1",
+      "kernel": "ppm",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "heldout_rejection",
+      "status": "terminal",
+      "accepted": false,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 35544,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 208.46910875000322
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-role-comparison-v2-fillz-one-shot-1",
+      "kernel": "fillz",
+      "repeat": 1,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 17834,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 169.58643120899796
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-role-comparison-v2-fillz-self-review-2",
+      "kernel": "fillz",
+      "repeat": 2,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 66688,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 209.55040154200105
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-role-comparison-v2-fillz-one-shot-2",
+      "kernel": "fillz",
+      "repeat": 2,
+      "reviewers": [],
+      "outcome": "supervision_timeout",
+      "status": "terminal",
+      "accepted": false,
+      "error_type": null,
+      "error": "TimeoutError: Candidate inspection was not recorded within 120 seconds",
+      "consumed_calls": 1,
+      "reported_tokens": 17761,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 201.62318199999572
+    },
+    {
+      "candidate_limit": 1,
+      "condition": "one-shot",
+      "id": "fv3-role-comparison-v2-ppm-one-shot-2",
+      "kernel": "ppm",
+      "repeat": 2,
+      "reviewers": [],
+      "outcome": "supervision_timeout",
+      "status": "terminal",
+      "accepted": false,
+      "error_type": null,
+      "error": "TimeoutError: Candidate inspection was not recorded within 120 seconds",
+      "consumed_calls": 1,
+      "reported_tokens": 37580,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 225.4961256250026
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-role-comparison-v2-fillz-multi-agent-2",
+      "kernel": "fillz",
+      "repeat": 2,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 68780,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 255.36596737500076
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-role-comparison-v2-ppm-single-repair-2",
+      "kernel": "ppm",
+      "repeat": 2,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 2,
+      "reported_tokens": 80007,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 382.4193039170059
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "single-repair",
+      "id": "fv3-role-comparison-v2-fillz-single-repair-2",
+      "kernel": "fillz",
+      "repeat": 2,
+      "reviewers": [],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 1,
+      "reported_tokens": 17398,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 82.81741849999526
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "self-review",
+      "id": "fv3-role-comparison-v2-ppm-self-review-2",
+      "kernel": "ppm",
+      "repeat": 2,
+      "reviewers": [
+        "self_review",
+        "self_review_second"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 4,
+      "reported_tokens": 150503,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 319.02180174999376
+    },
+    {
+      "candidate_limit": 2,
+      "condition": "multi-agent",
+      "id": "fv3-role-comparison-v2-ppm-multi-agent-2",
+      "kernel": "ppm",
+      "repeat": 2,
+      "reviewers": [
+        "specialist",
+        "adversarial"
+      ],
+      "outcome": "accepted",
+      "status": "terminal",
+      "accepted": true,
+      "error_type": null,
+      "error": null,
+      "consumed_calls": 8,
+      "reported_tokens": 307659,
+      "calls_with_unknown_usage": 0,
+      "elapsed_seconds_including_inspection": 611.6066170000049
+    }
+  ],
+  "groups": {
+    "one-shot": {
+      "registered": 4,
+      "completed": 4,
+      "accepted": 1,
+      "outcomes": {
+        "accepted": 1,
+        "heldout_rejection": 1,
+        "supervision_timeout": 2
+      },
+      "calls": 4,
+      "known_tokens": 108719
+    },
+    "single-repair": {
+      "registered": 4,
+      "completed": 4,
+      "accepted": 4,
+      "outcomes": {
+        "accepted": 4
+      },
+      "calls": 5,
+      "known_tokens": 150919
+    },
+    "self-review": {
+      "registered": 4,
+      "completed": 4,
+      "accepted": 4,
+      "outcomes": {
+        "accepted": 4
+      },
+      "calls": 16,
+      "known_tokens": 432570
+    },
+    "multi-agent": {
+      "registered": 4,
+      "completed": 4,
+      "accepted": 4,
+      "outcomes": {
+        "accepted": 4
+      },
+      "calls": 20,
+      "known_tokens": 593592
+    }
+  },
+  "primary": {
+    "completed_pairs": 4,
+    "team_wins": 0,
+    "team_losses": 0,
+    "ties": 4,
+    "exact_discordant_pair_pvalue": 1.0
+  },
+  "interpretation": "Exploratory related-FV3-task sample. Pairing is by task/repeat, not a shared model seed. Missing trials are excluded explicitly. Completed supervision failures remain in workflow completion counts, separately classified; they are not numerical failures. The exact paired calculation treats blocks as independent and does not establish generalization across GEOS algorithms. No favorable stopping or retrospective trial exclusion."
+}

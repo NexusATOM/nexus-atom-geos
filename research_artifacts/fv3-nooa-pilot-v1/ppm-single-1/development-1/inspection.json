@@ -1,0 +1,6 @@
+{
+  "sha256": "3bdf212d77dd1436ee374bb062bb5b619026696a4ea983ebde3be6720ca84be2",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete candidate. Only JAX imports, bounded shape-dependent loops, array arithmetic, CPU device selection and input checks. No filesystem, network, subprocess, dynamic execution or oracle access. Approve unchanged bytes for registered isolated numerical execution only; not human scientific approval or numerical acceptance."
+}

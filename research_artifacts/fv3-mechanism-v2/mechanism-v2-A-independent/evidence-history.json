@@ -1,0 +1,569 @@
+[
+  {
+    "step": 1,
+    "role": "general",
+    "constraints": [
+      "Use the periodic three-cell halos and physical cells q[3:-3, 3:-3].",
+      "Preserve float32 or float64 throughout JAX arithmetic, including literal coefficients.",
+      "Compute y-intermediate then x-outer, and x-intermediate then y-outer, before averaging fluxes.",
+      "Use inner order 8 when the requested outer order is 10.",
+      "Apply cx and cy flux weights, or cx*mass_scale and cy*mass_scale in mass mode.",
+      "Return flattened C-order x fluxes followed by y fluxes; exclude damping."
+    ],
+    "rationale": "The supplied development report records four passing cases with zero reported error for the current candidate. That evidence supports retaining it, but does not establish final acceptance. The candidate appears to preserve the two directional intermediate transports, order 10's inner order 8, flux averaging, optional mass-flux weighting, and dtype-specific constants. The proposed probes target other combinations of order, sign, precision, field pattern, and mass mode. Their results are pending.",
+    "requested_probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": -0.43,
+        "cy": 0.31,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": -0.2,
+        "amplitude": 2.3,
+        "seed": 271828
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 8,
+        "cx": 0.44,
+        "cy": -0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.1,
+        "amplitude": 1.8,
+        "seed": 314159
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 5,
+        "cx": -0.37,
+        "cy": -0.29,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.6,
+        "amplitude": 1.1,
+        "seed": 161803
+      },
+      {
+        "precision": "float32",
+        "pattern": "constant",
+        "order": 1,
+        "cx": 0.0,
+        "cy": 0.45,
+        "mass_mode": true,
+        "mass_scale": 0.6,
+        "background": 1.25,
+        "amplitude": 0.0,
+        "seed": 42
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "probe_requests": {
+          "probe-aac1e25256edb697068cb127bd59273d577bbf93f040e6be2f65558859f1ac5e": {
+            "precision": "float64",
+            "pattern": "random",
+            "order": 10,
+            "cx": -0.43,
+            "cy": 0.31,
+            "mass_mode": true,
+            "mass_scale": 1.7,
+            "background": -0.2,
+            "amplitude": 2.3,
+            "seed": 271828
+          },
+          "probe-fe79cb9c83530a4d8a27daa20eb73e18c8b8ae8487b3d27328776016cb1056ca": {
+            "precision": "float32",
+            "pattern": "discontinuous",
+            "order": 8,
+            "cx": 0.44,
+            "cy": -0.44,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": 0.1,
+            "amplitude": 1.8,
+            "seed": 314159
+          },
+          "probe-be1e3e3672a2271d2b5fc98e0f4168efa6266544fc76783fd87cb092d52e74da": {
+            "precision": "float64",
+            "pattern": "smooth",
+            "order": 5,
+            "cx": -0.37,
+            "cy": -0.29,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": -0.6,
+            "amplitude": 1.1,
+            "seed": 161803
+          },
+          "probe-e6605e8a68c09941d7ecc7b268dd71a7201885e766bea2c9143a45412d726cdc": {
+            "precision": "float32",
+            "pattern": "constant",
+            "order": 1,
+            "cx": 0.0,
+            "cy": 0.45,
+            "mass_mode": true,
+            "mass_scale": 0.6,
+            "background": 1.25,
+            "amplitude": 0.0,
+            "seed": 42
+          }
+        }
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 18.463617834000615,
+      "tokens": 34176,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  },
+  {
+    "step": 2,
+    "role": "general",
+    "constraints": [
+      "Use the supplied LGPL provenance and checked_compute interface.",
+      "Keep all transport arithmetic in JAX and preserve the input float32 or float64 precision.",
+      "Use periodic three-cell halos on the scoped uniform Cartesian grid.",
+      "Preserve the Fortran sequence of transverse updates, reconstruction, flux averaging, and optional mass weighting.",
+      "Use inner order 8 and outer order 10 when order is 10.",
+      "Return x fluxes followed by y fluxes, each flattened in C order."
+    ],
+    "rationale": "The candidate follows the scoped Fortran path: it computes both directional intermediate transports, uses order 8 for the inner passes when the requested order is 10, then averages and weights the fluxes. Its array slices appear consistent with three halo cells and the required (n+1, m) and (n, m+1) outputs. The supplied development report covers four cases with no reported discrepancies, but it does not establish broader agreement. Retain the candidate and probe mixed flow signs, limiter behavior, precision, and mass weighting.",
+    "requested_probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.41,
+        "cy": -0.37,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": 0.2,
+        "amplitude": 2.3,
+        "seed": 8317
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": -0.33,
+        "cy": 0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.4,
+        "amplitude": 1.6,
+        "seed": 127
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 1,
+        "cx": -0.45,
+        "cy": -0.43,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.1,
+        "amplitude": 2.8,
+        "seed": 56
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 5,
+        "cx": 0.0,
+        "cy": 0.39,
+        "mass_mode": true,
+        "mass_scale": 0.35,
+        "background": 0.7,
+        "amplitude": 1.9,
+        "seed": 902
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "probe_requests": {
+          "probe-e774758feb67e5cbd37ba7d42fdfb059786eb337ff1a4466fba7f8bb6d7672a1": {
+            "precision": "float64",
+            "pattern": "random",
+            "order": 10,
+            "cx": 0.41,
+            "cy": -0.37,
+            "mass_mode": true,
+            "mass_scale": 1.7,
+            "background": 0.2,
+            "amplitude": 2.3,
+            "seed": 8317
+          },
+          "probe-d0304ae1c14dda9817b331b7f6c0fb32c9f1c45a0318fd796f44a9e7f7f4ecb8": {
+            "precision": "float64",
+            "pattern": "smooth",
+            "order": 8,
+            "cx": -0.33,
+            "cy": 0.44,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": -0.4,
+            "amplitude": 1.6,
+            "seed": 127
+          },
+          "probe-a73749522574cdee1b8e8323c86bf23fba80cd4dd989de26273a9229f3e89c81": {
+            "precision": "float32",
+            "pattern": "discontinuous",
+            "order": 1,
+            "cx": -0.45,
+            "cy": -0.43,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": 0.1,
+            "amplitude": 2.8,
+            "seed": 56
+          },
+          "probe-f88443fb13fad9ab5dcbebc45a7a8363fb43315ce5491b56692cfbef76849ce1": {
+            "precision": "float32",
+            "pattern": "random",
+            "order": 5,
+            "cx": 0.0,
+            "cy": 0.39,
+            "mass_mode": true,
+            "mass_scale": 0.35,
+            "background": 0.7,
+            "amplitude": 1.9,
+            "seed": 902
+          }
+        }
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 16.76585937499476,
+      "tokens": 34022,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  },
+  {
+    "step": 3,
+    "role": "general",
+    "constraints": [
+      "Keep q shaped (n+6,m+6), with three periodic halo cells on each side and n,m>=6.",
+      "Return x fluxes shaped (n+1,m), then y fluxes shaped (n,m+1), flattened in C order.",
+      "Use JAX arithmetic on CPU and preserve the input's float32 or float64 precision.",
+      "For order 10, use order 8 for both inner reconstructions and order 10 for both outer reconstructions.",
+      "Compute both directional intermediate transports before averaging their face values.",
+      "Use cx*mass_scale and cy*mass_scale as optional mass fluxes only when mass_mode is true.",
+      "Keep the LGPL provenance and the checked_compute interface."
+    ],
+    "rationale": "The supplied development feedback reports four passing cases with zero maximum absolute error, but it does not identify their patterns or branches. The candidate appears to preserve both directional intermediate transports, the order-10 inner-order switch, and flux averaging. No concrete discrepancy is established from the supplied evidence, so retain the candidate and probe additional branches. These probes request development evidence only; they do not establish final acceptance.",
+    "requested_probes": [
+      {
+        "precision": "float32",
+        "pattern": "constant",
+        "order": 1,
+        "cx": 0.31,
+        "cy": -0.27,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": 1.25,
+        "amplitude": 0.0,
+        "seed": 11
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 5,
+        "cx": -0.42,
+        "cy": 0.36,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.2,
+        "amplitude": 2.4,
+        "seed": 29
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 8,
+        "cx": -0.37,
+        "cy": -0.41,
+        "mass_mode": true,
+        "mass_scale": 0.6,
+        "background": -0.4,
+        "amplitude": 1.8,
+        "seed": 731
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 10,
+        "cx": 0.43,
+        "cy": -0.39,
+        "mass_mode": true,
+        "mass_scale": 1.3,
+        "background": 0.7,
+        "amplitude": 1.1,
+        "seed": 2026
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "probe_requests": {
+          "probe-c6db9026092e758cf6e42b64f9fb9d7f7f4f7a1d44478a21ad0a72653a7accb2": {
+            "precision": "float32",
+            "pattern": "constant",
+            "order": 1,
+            "cx": 0.31,
+            "cy": -0.27,
+            "mass_mode": true,
+            "mass_scale": 1.7,
+            "background": 1.25,
+            "amplitude": 0.0,
+            "seed": 11
+          },
+          "probe-803a6895571031e31375bb6ad61e485e812e6eafc5a0caa456eecd8b1f0bf825": {
+            "precision": "float64",
+            "pattern": "discontinuous",
+            "order": 5,
+            "cx": -0.42,
+            "cy": 0.36,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": 0.2,
+            "amplitude": 2.4,
+            "seed": 29
+          },
+          "probe-e82a1ca3144c297818b5f802338b13ba3b13f50b1ae61b20b99d602d0eaef1e7": {
+            "precision": "float32",
+            "pattern": "random",
+            "order": 8,
+            "cx": -0.37,
+            "cy": -0.41,
+            "mass_mode": true,
+            "mass_scale": 0.6,
+            "background": -0.4,
+            "amplitude": 1.8,
+            "seed": 731
+          },
+          "probe-e6cfeff44857ef575f05652f6946b4c3d923602973bc3c6dcdfbf7982cd0b862": {
+            "precision": "float64",
+            "pattern": "smooth",
+            "order": 10,
+            "cx": 0.43,
+            "cy": -0.39,
+            "mass_mode": true,
+            "mass_scale": 1.3,
+            "background": 0.7,
+            "amplitude": 1.1,
+            "seed": 2026
+          }
+        }
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 17.615439417000744,
+      "tokens": 33975,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  },
+  {
+    "step": 4,
+    "role": "general",
+    "constraints": [
+      "Use only the uniform periodic Cartesian, nested=True, grid_type=3, no-damping path.",
+      "Preserve three periodic halo cells and physical-cell indexing.",
+      "Preserve float32 or float64 throughout, including coefficient evaluation.",
+      "Compute both directional intermediate transports in the Fortran update order.",
+      "Use inner order 8 when the requested outer order is 10.",
+      "Apply mass-flux weights only when mass_mode is true.",
+      "Return x fluxes followed by y fluxes, each flattened in C order.",
+      "Preserve FV3 LGPL provenance and the checked_compute interface."
+    ],
+    "rationale": "The supplied candidate follows the scoped dependency chain: yppm feeds the first transverse update and xppm outer flux; xppm feeds the second transverse update and yppm outer flux. It applies the original directional flux averaging, including the order-10 inner-order-8 rule and optional mass-flux weights. The supplied development report records four comparisons with zero reported maximum absolute error. That evidence is limited to those development cases, so no source change is justified from the supplied record. The proposed probes target remaining combinations of order, precision, velocity direction, mass weighting, and field structure. No final acceptance is inferred.",
+    "requested_probes": [
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 1,
+        "cx": 0.43,
+        "cy": -0.41,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.2,
+        "amplitude": 1.7,
+        "seed": 7
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 5,
+        "cx": -0.37,
+        "cy": 0.42,
+        "mass_mode": true,
+        "mass_scale": 0.27,
+        "background": -0.4,
+        "amplitude": 1.3,
+        "seed": 581
+      },
+      {
+        "precision": "float32",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": -0.44,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 1.9,
+        "background": 1.2,
+        "amplitude": 0.8,
+        "seed": 19
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 10,
+        "cx": 0.45,
+        "cy": 0.43,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.8,
+        "amplitude": 2.5,
+        "seed": 103
+      }
+    ],
+    "evidence": {
+      "candidate_sha256": "03ddf313c9a30498ee62f55feabaa51a6448a210f278513656863b3a3f323a5b",
+      "development": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0
+      },
+      "probes": {
+        "passed": true,
+        "cases": 4,
+        "failed_cases": [],
+        "numerical_failures": [],
+        "physics_failures": {},
+        "max_absolute_error": 0.0,
+        "probe_requests": {
+          "probe-3d122f751b020ea1297a896e1c2264a240ad9016c57e52b2709f9b10ee65e7ba": {
+            "precision": "float32",
+            "pattern": "discontinuous",
+            "order": 1,
+            "cx": 0.43,
+            "cy": -0.41,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": 0.2,
+            "amplitude": 1.7,
+            "seed": 7
+          },
+          "probe-f26b3e7069f40b42a5baabb83e7a47d16db5bcf6115335b6df95b99f08124904": {
+            "precision": "float64",
+            "pattern": "random",
+            "order": 5,
+            "cx": -0.37,
+            "cy": 0.42,
+            "mass_mode": true,
+            "mass_scale": 0.27,
+            "background": -0.4,
+            "amplitude": 1.3,
+            "seed": 581
+          },
+          "probe-f42a24fc5953d32039cc3c1f44d5a52ab20795cd276956a278b476579151071a": {
+            "precision": "float32",
+            "pattern": "smooth",
+            "order": 8,
+            "cx": -0.44,
+            "cy": -0.44,
+            "mass_mode": true,
+            "mass_scale": 1.9,
+            "background": 1.2,
+            "amplitude": 0.8,
+            "seed": 19
+          },
+          "probe-28643152c0a8ba6755a2f6696bacf9e33330a632c8cb216ac997591dfa9963a9": {
+            "precision": "float64",
+            "pattern": "discontinuous",
+            "order": 10,
+            "cx": 0.45,
+            "cy": 0.43,
+            "mass_mode": false,
+            "mass_scale": 1.0,
+            "background": -0.8,
+            "amplitude": 2.5,
+            "seed": 103
+          }
+        }
+      },
+      "passed": true
+    },
+    "usage": {
+      "experiments": 0,
+      "tasks": 0,
+      "wall_seconds": 14.290336208010558,
+      "tokens": 33826,
+      "cost": 0.0,
+      "gpu_seconds": 0.0
+    }
+  }
+]

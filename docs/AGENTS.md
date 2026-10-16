@@ -1,8 +1,8 @@
 # How to use and orchestrate the GEOS agents
 
-There are six built-in NOOA roles. Five provide specialist reasoning and the sixth,
+There are seven core NOOA roles. Six provide specialist reasoning and the coordinator,
 `GEOSAgent`, invokes a bounded workflow. They are composable Python objects;
-they are not six background services or six separate model providers. The default
+they are not seven background services or seven separate model providers. The default
 workflow invokes selected specialists sequentially with the same model client.
 
 Optional [repository and science-objective profiles](SPECIALISTS.md) add scoped
@@ -14,10 +14,16 @@ reviewers through `ProfileSpecialistAgent`, with explicit selection and saved co
 |---|---|---|
 | `RepositoryAgent` | `investigate`, `propose` | Analyze bounded source evidence; propose complete replacement contents for explicitly selected files |
 | `ArchitectureAgent` | `synthesize` | Combine repository assessments and evidence across the GEOS federation |
-| `CUDAAgent` | `plan` | Assess GPU porting issues such as precision, data layout, transfers and halos |
+| `AccelerationAgent` | `plan` | Plan backend-specific acceleration (e.g. CUDA, JAX or Julia), including precision, layout, transfers and halos |
 | `PerformanceAgent` | `plan`, `diagnose` | Propose measurements, or interpret supplied measured timing evidence |
 | `ValidationAgent` | `review` | Identify gaps in a proposed software/numerical/scientific validation plan |
+| `AdversarialAgent` | `review` | Challenge source, proposed changes and validation assumptions; propose counterexamples with checked citations |
 | `GEOSAgent` | `solve` | Delegate a task to `WorkflowRunner` using its NOOA client |
+
+`CUDAAgent` remains a compatibility alias for `AccelerationAgent`. Existing
+`gpu-port` CLI routing and the `cuda` assessment key remain compatible;
+new traces identify the role as `AccelerationAgent`. Backend support must still
+be established through execution and validation, not the role name.
 
 Specialists return typed `Assessment` objects; `propose` returns `PatchProposal`.
 Pydantic validates those records. NOOA's `PredictStrategy` performs the reasoning
@@ -36,7 +42,7 @@ python examples/legacy/run_agents_demo.py
 The demo uses NOOA's actual agent dispatch with five scripted `FakeLLMClient`
 responses. It prints the specialist sequence and paths to `result.json` and the
 trace. It makes no provider calls and executes no model; it shows how the pieces
-connect. The five calls are Repository → Architecture → CUDA → Performance →
+connect. The five calls are Repository → Architecture → Acceleration → Performance →
 Validation. `GEOSAgent` coordinates them without an extra generation call.
 
 For ordinary source inspection without any reasoning calls:
@@ -61,7 +67,7 @@ This performs reasoning over the synthetic source fixture. For actual GEOS, use
 `geos-agent init --mepo /path/to/GEOSgcm --output workspace.local.yaml` and select
 the relevant repositories from that profile. `investigate` and `explain` use
 repository, architecture and validation reasoning; `gpu-port` additionally uses
-CUDA and performance planning. `implement` proposes edits to explicit `--file
+acceleration and performance planning. `implement` proposes edits to explicit `--file
 REPOSITORY:path` targets; GPU/CUDA tasks also invoke the relevant specialists.
 Without `--model`, these workflows inventory evidence rather than call a model.
 
@@ -177,10 +183,10 @@ live agent object or an automatic all-to-all agent conversation.
 
 ## Orchestration with NexusATOM
 
-The [ATOM Agents package](https://github.com/NexusATOM/nexus-atom/blob/main/packages/nexus-atom-agents/docs/USAGE.md)
+The [ATOM Agents package](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-agents/docs/USAGE.md)
 provides NOOA/OpenAI/local proposal backends and `AgentRouter` for explicit
 capability-to-backend routing. These backends are distinct from the six GEOS
-specialist roles. The [ATOM Controller](https://github.com/NexusATOM/nexus-atom/tree/main/packages/nexus-atom-controller)
+specialist roles. The [ATOM Controller](https://github.com/NexusATOM/nexus-atom-translate/tree/main/packages/nexus-atom-controller)
 plans and executes registered capabilities, while evaluators assess recorded
 results. Selecting ATOM's generic NOOA backend does not automatically invoke
 all six GEOS specialists.
@@ -190,6 +196,32 @@ the specialist agents and `geos-agent` CLI, while `nexus_atom_geos` supplies the
 ATOM plugin. You can use the agent CLI without running Controller. Do not install
 the old `nexus-geos-agent` distribution alongside this package: it owns the same
 import/CLI names. Existing agent session databases remain the same format;
-Controller experiment stores are a separate interface. No bridge to another
-team's orchestrator is yet tested. See [readiness](READINESS.md) and
+Controller experiment stores are a separate interface. The separate Stateful-Orchestration adapter has been exercised through scripted
+coordinator dispatch with live translation/review inference. That evidence does
+not establish an autonomous live-model project planner. See [readiness](READINESS.md) and
 [migration coverage](MIGRATION.md).
+
+## Model-independent inference and optional adversarial review
+
+All roles accept a NOOA `UnifiedLLM` client. Provider credentials and transport
+settings belong to that client; role definitions and acceptance policies stay
+independent of the selected model. Add `--adversarial-review` to include the named
+adversary after normal review (and after a proposal, when present). Its findings
+are advisory and citation-checked. They do not automatically execute suggested
+tests or revise a candidate. The flag is saved with session task requests.
+
+An optional native coding-model client can supply inference beneath NOOA:
+
+```sh
+geos-agent investigate 'Inspect pressure_log and challenge validation assumptions' \
+  --workspace examples/legacy/demo/workspace.yaml --repo fvdycore \
+  --adversarial-review --model codex-chatgpt/YOUR_MODEL
+```
+
+Replace `YOUR_MODEL` with your configured model. This is an optional transport, not a replacement for NOOA. It requires
+native sign-in and audited CLI 0.155.1; there is no API fallback. The shared client
+allows eight inference attempts per workflow/task, including NOOA parsing
+retries. Receipts are saved under the output's `inference` directory. Sessions
+create a new client per task; use an outer durable campaign budget for studies.
+Ordinary NOOA provider/model routes and direct Python client injection remain
+supported. This example performs source review, not numerical validation.

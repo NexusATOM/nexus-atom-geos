@@ -1,0 +1,64 @@
+{
+  "rationale": "The supplied reports record four passing development cases and eight passing probes for candidate SHA-256 d59749d00186d11de63a20f73ff234ce7bb4ec8a16c72fd0137578817753b09f. The supplied candidate has a different stated initial hash, so those reports alone do not establish its behavior. Source inspection shows the required inner order 8 for order 10, both directional intermediate updates, flux averaging, and mass scaling. No concrete defect justifies replacing the source. The proposed probes target combinations absent from the recorded cases: float64 order 8, float32 order 5, float64 order 10 with mass weighting, and float64 order 1 with mass weighting. They also exercise mixed velocity signs, discontinuities, and near-limit Courant sums. These probes have not yet run.",
+  "constraints": [
+    "Input q has three periodic halo cells per side; physical cells are q[3:-3,3:-3].",
+    "Use nested=True, grid_type=3, unit metrics, lim_fac=1.5, and no damping.",
+    "Preserve float32 or float64 arithmetic, including coefficient evaluation.",
+    "For order 10, use order 8 for both intermediate reconstructions.",
+    "Compute both directional intermediate transports before averaging inner and outer face values.",
+    "In mass mode, weight x and y fluxes by cx*mass_scale and cy*mass_scale.",
+    "Return one JAX CPU vector of C-order flattened x fluxes followed by y fluxes.",
+    "Preserve FV3 LGPL provenance."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 8,
+      "cx": -0.44,
+      "cy": 0.43,
+      "mass_mode": true,
+      "mass_scale": 0.73,
+      "background": -0.2,
+      "amplitude": 2.7,
+      "seed": 227
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.43,
+      "cy": -0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.7,
+      "amplitude": 2.5,
+      "seed": 431
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 10,
+      "cx": -0.39,
+      "cy": -0.44,
+      "mass_mode": true,
+      "mass_scale": 1.87,
+      "background": 0.35,
+      "amplitude": 1.6,
+      "seed": 614
+    },
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.45,
+      "cy": -0.42,
+      "mass_mode": true,
+      "mass_scale": 0.12,
+      "background": 0.1,
+      "amplitude": 2.2,
+      "seed": 883
+    }
+  ],
+  "source": null
+}

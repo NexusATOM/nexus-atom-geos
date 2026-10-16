@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The reconstruction indices and order branches appear consistent with the supplied xppm/yppm source, but two interface and numerical concerns remain:\n\n1. `checked_compute` converts inputs to JAX arrays without placing them on a CPU device. On a system whose default JAX device is a GPU, the result may violate the requested JAX CPU output interface. Place inputs or the result explicitly on `jax.devices('cpu')[0]`.\n2. The reference specifies `-ffp-contract=off`, while JAX/XLA may fuse or reorder arithmetic in expressions such as the PPM face correction and boundary interpolation. Preserve the requested dtype as done here, then compare representative boundary, limiter, and Courant sign cases against the reference at both precisions; do not assume bitwise agreement from the formulas alone.\n\nIf JIT compatibility is expected, the Python `bool(jnp.all(...))` input checks will also fail when `checked_compute` receives tracers. Keep those checks outside a jitted kernel or specify that this wrapper accepts concrete inputs only. No numerical acceptance is established by this review."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 39.5717655000044,
+    "tokens": 36753,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

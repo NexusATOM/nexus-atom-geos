@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "cases": 16,
+  "failed_cases": [],
+  "numerical_failures": [],
+  "physics_failures": {},
+  "max_absolute_error": 0.0,
+  "tolerances": {
+    "float64": [
+      3e-12,
+      3e-12
+    ],
+    "float32": [
+      1.5e-05,
+      1.5e-05
+    ]
+  },
+  "policy": "fv3-complexity-v1",
+  "limitations": [
+    "Qualified routine-level inputs only; no full-model science certification",
+    "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+    "Tasks share FV3 source families and are not independent Earth-system models",
+    "Candidate origin must be reported separately; this function invokes no model",
+    "macOS local research isolation; hard RAM limit not verified"
+  ],
+  "candidate_jax": "0.8.0",
+  "probe_requests": {
+    "probe-4ce8d9414dff1fdfadf8a21b009416266fb50383da50462642e21ab24744bf44": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.37,
+      "cy": -0.28,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": 0.2,
+      "amplitude": 1.3,
+      "seed": 48271
+    },
+    "probe-08b4c32900b4021920fd9ba1d6f3672f160848182326ae629229825d844aea23": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 10,
+      "cx": -0.41,
+      "cy": 0.32,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.4,
+      "amplitude": 2.1,
+      "seed": 91
+    },
+    "probe-577e6fd8f3b73730635f23b5177838a64d25762ae292b07c4a3fdfcf579e3f1d": {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 8,
+      "cx": -0.23,
+      "cy": -0.39,
+      "mass_mode": true,
+      "mass_scale": 0.65,
+      "background": 0.7,
+      "amplitude": 0.8,
+      "seed": 777
+    },
+    "probe-d24fa2c76961a1d58f479493efedbaf61cec14f9f89f988fe41832dfd9e0e0a1": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.44,
+      "cy": 0.31,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.1,
+      "amplitude": 2.5,
+      "seed": 1234
+    },
+    "probe-3562a7fbc67d0ec30193124801bb587e23064a1934329ac28e217ea8e53218d0": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.43,
+      "cy": -0.35,
+      "mass_mode": true,
+      "mass_scale": 1.4,
+      "background": -0.2,
+      "amplitude": 1.8,
+      "seed": 271828
+    },
+    "probe-1ecba35d93ca745463f0301298924377f74fece169029f691308deb3540eec35": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 1,
+      "cx": -0.44,
+      "cy": 0.39,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.3,
+      "amplitude": 2.4,
+      "seed": 314159
+    },
+    "probe-8cc36c87680ffb7a0ffebbf6a0e3de831865229243f9332fd10011b8acd54f42": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 5,
+      "cx": -0.31,
+      "cy": -0.42,
+      "mass_mode": true,
+      "mass_scale": 0.37,
+      "background": -0.7,
+      "amplitude": 1.1,
+      "seed": 161803
+    },
+    "probe-2a643254c08140801edf7e05e77659f7ba07e17f28e9905bcc3e197b9121eb68": {
+      "precision": "float32",
+      "pattern": "constant",
+      "order": 8,
+      "cx": 0.45,
+      "cy": -0.44,
+      "mass_mode": true,
+      "mass_scale": 1.9,
+      "background": 1.25,
+      "amplitude": 0.0,
+      "seed": 42
+    },
+    "probe-e5586272560d3665db9fd73644914efff0a227a5797723ccad8f537a85c61f0a": {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 8,
+      "cx": -0.45,
+      "cy": 0.43,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.8,
+      "amplitude": 2.7,
+      "seed": 80808
+    },
+    "probe-bcac85fd3f9d8259ec43da13aa7047aab1ec4844739ab6e07931d9d7cad9eae3": {
+      "precision": "float64",
+      "pattern": "discontinuous",
+      "order": 10,
+      "cx": 0.44,
+      "cy": 0.45,
+      "mass_mode": true,
+      "mass_scale": 0.05,
+      "background": -1.1,
+      "amplitude": 2.9,
+      "seed": 10010
+    },
+    "probe-6a6cbe19765eea1c6a8fac7d5a7085811595f8a09bd0deb5c1792ede1d355188": {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 5,
+      "cx": 0.0,
+      "cy": -0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.6,
+      "amplitude": 1.7,
+      "seed": 50505
+    },
+    "probe-7c628ce3ab94ad335b1277818cc7d5f5001c7bc39049be16c33226db859c21d4": {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.45,
+      "cy": 0.0,
+      "mass_mode": true,
+      "mass_scale": 2.0,
+      "background": -0.3,
+      "amplitude": 2.2,
+      "seed": 10101
+    },
+    "probe-5cc4e37df7c039558a70d1087305c32cea16f9c2c55db9bce7e7645c2927b739": {
+      "precision": "float64",
+      "pattern": "constant",
+      "order": 10,
+      "cx": 0.0,
+      "cy": 0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -1.75,
+      "amplitude": 0.0,
+      "seed": 321
+    },
+    "probe-4b9096f7f41abaae734fa438940c32dfc0ab059fdfcf10c646f36ccc309d63f7": {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.39,
+      "cy": 0.4092,
+      "mass_mode": true,
+      "mass_scale": 1.3,
+      "background": -1.0,
+      "amplitude": 3.0,
+      "seed": 246810
+    },
+    "probe-b88f329584ff97d07ad1f7c192c1de074bee582d00b9e20119868f93e1d4b2b1": {
+      "precision": "float64",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": -0.45,
+      "cy": 0.0,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.4,
+      "amplitude": 2.8,
+      "seed": 13579
+    },
+    "probe-9c1ff3ade951e100ae66caa4cdf9d518e13f4905d152eb3d949bd93cd8a85d47": {
+      "precision": "float32",
+      "pattern": "smooth",
+      "order": 5,
+      "cx": 0.02,
+      "cy": -0.44,
+      "mass_mode": true,
+      "mass_scale": 0.2,
+      "background": -0.6,
+      "amplitude": 1.6,
+      "seed": 98765
+    }
+  }
+}

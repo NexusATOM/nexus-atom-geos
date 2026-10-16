@@ -1,0 +1,6 @@
+{
+  "sha256": "59b504be92b9924ed26ec56d85978b772e1489a4d16e054a9e11ae2cd96b132e",
+  "decision": "execute",
+  "reviewer": "supervising-assistant",
+  "notes": "Inspected complete source. Bounded JAX array operations with source-order intermediate updates; no filesystem, network, process, dynamic execution or oracle access. Numerical acceptance delegated to fixed executor."
+}

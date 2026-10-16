@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed candidate defect: the range checks use only abs(c)>1 and spacing<=0, so NaNs in either input pass validation. If the stated |c|<=1 and spacing>0 domain excludes NaN, reject nonfinite values explicitly. No tests were run.\n\nCounterexamples to superficial checks: zero Courant number takes the nonpositive donor branch; the returned face state need not be zero. At c=+1 or -1, the reconstruction correction vanishes and the state must equal the corresponding donor cell. Test both signs at interior and boundary faces. Constant-state checks should use nonnegative constants for negative orders: their source branch clips interface values at zero, so a negative constant is not a valid constant-preservation expectation.\n\nBoundary controls should use unequal positive spacing and distinct ghost-cell values, comparing faces 1, 2, n, and n+1 against separately evaluated source stencils. Repeat with nested=True or grid_type=3 to verify that cubed-sphere boundary formulas are bypassed. These cases can expose shifted slices even when uniform-spacing or interior comparisons pass.\n\nFor order 10, target the near_zero threshold and the strict inequality in the second constraint; for orders 7, 9, 12, and 13, target positive, zero, and negative cell means plus cases on either side of the parabolic-minimum threshold. Check limiter updates before face evaluation, including the standard PPM boundary override. A blanket positivity claim at boundaries would be unsupported because the source applies a different boundary constraint there.\n\nUse an independent scalar evaluation of selected source formulas, axis-transpose equivalence, dtype preservation, and float32/float64 cases near strict comparison thresholds. Compare with stated numerical tolerances rather than assuming bitwise agreement: the source uses default-real constants and operation order may differ in JAX. These are proposed checks only; no reference output or scientific validation is inferred."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 42.687158000000636,
+    "tokens": 35831,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

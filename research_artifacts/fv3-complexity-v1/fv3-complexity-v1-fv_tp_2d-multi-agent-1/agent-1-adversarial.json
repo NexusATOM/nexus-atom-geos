@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "No test was run. From the supplied code, the candidate appears to preserve the two directional intermediate transports, the order 10 inner order 8 rule, and final flux averaging. The main unresolved risk is numerical equivalence: the reference disables floating point contraction, while JAX compilation may fuse or rearrange arithmetic. The source also evaluates constants in the selected Fortran real precision. Compare both float32 and float64 on cases near limiter thresholds and cancellation, using the stated compiler flags; check the output dtype as well as values.\n\nRequest independent face by face checks for each order. Use asymmetric two dimensional q with both cx and cy nonzero so omitting either intermediate update, swapping axes, or multiplying by velocity twice cannot pass. Repeat with positive and negative velocities, including values close to zero and to the allowed Courant bound. Compare selected interior and periodic seam faces against a separately indexed reading of the source formulas. In particular, verify that c>0 selects the left cell and c<=0 selects the right cell; a zero velocity final flux alone cannot expose a wrong zero branch because the final multiplier is zero.\n\nProbe limiter decisions with local profiles on both sides of the order 1 smoothness test, the order 5 bl*br<0 test, the order 8 slope cap, and the order 10 near_zero and curvature tests. Include exact equality and slight perturbations around each strict inequality. These are hypotheses about vulnerable branches, not observed defects. For order 10, check the dq offsets independently: pmp_2 uses dq(i-1), lac_2 uses dq(i-2), pmp_1 uses -dq(i), and lac_1 uses dq(i+1).\n\nUseful negative controls are constant q, a one axis varying field with the transverse velocity set to zero, then a genuinely two dimensional field with both velocities active. Constant fields should yield face flux q*cx and q*cy, scaled by mass_scale only in mass mode. The latter case is needed because constant and one axis cases can let an incorrect directional update pass. Also compare mass_mode=True and False with the same q and velocities: the source uses cx and cy in the intermediate transports in both modes, while optional mass fluxes alter only final flux scaling. Check periodic seam equality and telescoping of flux divergence over physical cells as independent invariants, while recognizing that these alone cannot establish correct reconstruction or limiter behavior. The supplied reference outputs are unavailable, so none of these checks has a reported outcome."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 39.42123312500189,
+    "tokens": 33038,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

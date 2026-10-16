@@ -1,0 +1,6 @@
+{
+  "sha256": "2bb06e58b9b94afac80af8692a165e077ed98828d1892d4eb50b14b7a9011250",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Full arithmetic-mutant source inspected: fixed JAX reconstruction and flux arithmetic only, no filesystem, network, subprocess, dynamic execution, or oracle access. Isolated probe qualification and execution only, not correctness certification."
+}

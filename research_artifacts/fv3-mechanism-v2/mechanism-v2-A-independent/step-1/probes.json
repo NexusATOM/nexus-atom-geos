@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "cases": 4,
+  "failed_cases": [],
+  "numerical_failures": [],
+  "physics_failures": {},
+  "max_absolute_error": 0.0,
+  "tolerances": {
+    "float64": [
+      3e-12,
+      3e-12
+    ],
+    "float32": [
+      1.5e-05,
+      1.5e-05
+    ]
+  },
+  "policy": "fv3-complexity-v1",
+  "limitations": [
+    "Qualified routine-level inputs only; no full-model science certification",
+    "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+    "Tasks share FV3 source families and are not independent Earth-system models",
+    "Candidate origin must be reported separately; this function invokes no model",
+    "macOS local research isolation; hard RAM limit not verified"
+  ],
+  "candidate_jax": "0.8.0",
+  "probe_requests": {
+    "probe-aac1e25256edb697068cb127bd59273d577bbf93f040e6be2f65558859f1ac5e": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": -0.43,
+      "cy": 0.31,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": -0.2,
+      "amplitude": 2.3,
+      "seed": 271828
+    },
+    "probe-fe79cb9c83530a4d8a27daa20eb73e18c8b8ae8487b3d27328776016cb1056ca": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": 0.44,
+      "cy": -0.44,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.1,
+      "amplitude": 1.8,
+      "seed": 314159
+    },
+    "probe-be1e3e3672a2271d2b5fc98e0f4168efa6266544fc76783fd87cb092d52e74da": {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 5,
+      "cx": -0.37,
+      "cy": -0.29,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.6,
+      "amplitude": 1.1,
+      "seed": 161803
+    },
+    "probe-e6605e8a68c09941d7ecc7b268dd71a7201885e766bea2c9143a45412d726cdc": {
+      "precision": "float32",
+      "pattern": "constant",
+      "order": 1,
+      "cx": 0.0,
+      "cy": 0.45,
+      "mass_mode": true,
+      "mass_scale": 0.6,
+      "background": 1.25,
+      "amplitude": 0.0,
+      "seed": 42
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "sha256": "5c93194fc8870287f7d4e55b5840db724fe8a78cb41b41676e251a84f1d8429d",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Inspected complete unchanged source: numpy is used only for dtype checks; numerical operations use JAX/lax with shape-bounded loops. No filesystem, network, subprocess, dynamic execution or reference access. Execute only in registered restrictive sandbox. This is source inspection, not independent scientific approval or an acceptance decision."
+}

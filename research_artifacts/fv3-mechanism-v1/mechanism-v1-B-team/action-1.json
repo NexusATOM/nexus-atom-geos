@@ -1,0 +1,76 @@
+{
+  "proposal": {
+    "rationale": "The supplied development report records four passing cases with zero reported error, but it does not establish coverage of both precisions, all orders, or steep gradients. The candidate has a concrete update-order discrepancy: Fortran computes each transverse state as ((q * 1) + upstream_flux) - downstream_flux, after multiplying each reconstructed face value by its transport coefficient. The candidate instead computes q + coefficient * (upstream_face_value - downstream_face_value). These are algebraically equivalent but can round differently, especially in float32. The probes target that discrepancy and exercise limiter behavior. No new check is claimed here.",
+    "constraints": [
+      "The qualified path uses periodic three-cell halos, nested=True, grid_type=3, uniform unit metrics, and no damping.",
+      "The output concatenates C-order flattened x fluxes of shape (n+1,m) and y fluxes of shape (n,m+1).",
+      "Order 10 uses order 8 for both inner reconstructions and order 10 for both outer reconstructions.",
+      "The y intermediate transport precedes outer x reconstruction; the x intermediate transport precedes outer y reconstruction.",
+      "Each intermediate face flux is multiplied by its transport coefficient before the sequential cell update.",
+      "Both directional results are averaged with their inner fluxes, then weighted by the optional mass fluxes when mass_mode is true.",
+      "Float32 and float64 arithmetic and literal coefficients must follow their corresponding reference precision.",
+      "The supplied LGPL provenance and checked_compute interface must be retained."
+    ],
+    "probes": [
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.37,
+        "cy": -0.41,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.17,
+        "amplitude": 2.6,
+        "seed": 731
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": -0.29,
+        "cy": 0.33,
+        "mass_mode": true,
+        "mass_scale": 1.7,
+        "background": 0.23,
+        "amplitude": 1.4,
+        "seed": 1903
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 5,
+        "cx": -0.44,
+        "cy": 0.43,
+        "mass_mode": true,
+        "mass_scale": 0.6,
+        "background": -0.4,
+        "amplitude": 2.8,
+        "seed": 52
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 1,
+        "cx": 0.31,
+        "cy": 0.28,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 1.1,
+        "amplitude": 0.9,
+        "seed": 404
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA architecture work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 17.910034083004575,
+    "tokens": 33772,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

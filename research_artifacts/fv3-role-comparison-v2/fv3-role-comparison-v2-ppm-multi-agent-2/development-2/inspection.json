@@ -1,0 +1,6 @@
+{
+  "sha256": "940403d3d8dcacdf240acbe720bba5bf7ee4b95488d1aec61611bb5a4018b7cd",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete revised source inspected: bounded JAX numerical arrays and NumPy validation only. No filesystem/network/process/dynamic execution or oracle access. Approve isolated execution of exact bytes, without numerical certification."
+}

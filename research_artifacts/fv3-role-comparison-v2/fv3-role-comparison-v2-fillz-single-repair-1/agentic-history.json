@@ -1,0 +1,11 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "2a221089ac4d5ac349a349a479c875ba2411a0b7349857b6548202f227356cdc",
+    "development": {
+      "passed": true,
+      "failed_cases": []
+    },
+    "review_roles": []
+  }
+]

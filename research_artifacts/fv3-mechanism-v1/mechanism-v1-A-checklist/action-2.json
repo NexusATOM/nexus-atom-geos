@@ -1,0 +1,76 @@
+{
+  "proposal": {
+    "rationale": "The supplied reports record passing development and probe cases with zero reported maximum absolute error for the current candidate. This is development evidence only. The candidate appears to preserve the required directional sequence: y reconstruction feeds the x outer transport, x reconstruction feeds the y outer transport, and each final flux averages its inner and outer face values before applying the selected weight. For order 10, the inner reconstructions use order 8. No concrete discrepancy is established by the supplied evidence, so no source replacement is proposed. The probes target remaining counterexamples: a discontinuity under order 10 limiting, zero x transport, mixed signs with order 1, and float32 mass weighting under order 5. They request further numerical comparison and applicable physical invariant checks without implying final acceptance.",
+    "constraints": [
+      "Use the uniform periodic Cartesian path with nested=True, grid_type=3, and no damping.",
+      "Treat q as a NumPy array with three periodic halo cells on every side and at least 6 by 6 physical cells.",
+      "Preserve q's float32 or float64 precision, including coefficient evaluation.",
+      "Compute both directional intermediate transports and original flux averaging; order 10 uses inner order 8.",
+      "Apply cx and cy as flux weights, or cx*mass_scale and cy*mass_scale when mass_mode is true.",
+      "Return one JAX CPU vector containing C-order flattened fx followed by fy.",
+      "Preserve the supplied checked_compute interface and LGPL provenance.",
+      "Treat recorded development reports as evidence only; do not infer final validation."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 10,
+        "cx": -0.44,
+        "cy": 0.44,
+        "mass_mode": true,
+        "mass_scale": 1.95,
+        "background": 0.03,
+        "amplitude": 2.9,
+        "seed": 93107
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 8,
+        "cx": 0.0,
+        "cy": -0.45,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.7,
+        "amplitude": 2.7,
+        "seed": 50519
+      },
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 1,
+        "cx": -0.43,
+        "cy": 0.02,
+        "mass_mode": true,
+        "mass_scale": 0.15,
+        "background": 0.4,
+        "amplitude": 1.9,
+        "seed": 712041
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 5,
+        "cx": 0.45,
+        "cy": -0.44,
+        "mass_mode": true,
+        "mass_scale": 1.99,
+        "background": 0.02,
+        "amplitude": 3.0,
+        "seed": 378021
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 11.668612749999738,
+    "tokens": 33953,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

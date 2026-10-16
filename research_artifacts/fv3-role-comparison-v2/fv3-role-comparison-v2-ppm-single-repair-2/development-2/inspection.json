@@ -1,0 +1,6 @@
+{
+  "sha256": "0d7331f6b2175f9cb8cce143dbef64d085a86125fef025a8f39df5faf15ec4f5",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read entire second candidate. Bounded NumPy validation and JAX numerical arrays only; no external I/O, dynamic execution, process or oracle access. Isolated execution approved without modifying source or certifying correctness."
+}

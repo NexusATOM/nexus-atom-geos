@@ -1,0 +1,6 @@
+{
+  "sha256": "d59749d00186d11de63a20f73ff234ce7bb4ec8a16c72fd0137578817753b09f",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read full generated source. Only JAX numerical operations, slicing and interface checks; source-order updates, mass factor and inner order restored. No I/O, subprocess, dynamic execution or oracle access. Approve isolated unchanged execution; deterministic checks decide correctness."
+}

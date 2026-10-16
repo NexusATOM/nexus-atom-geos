@@ -1,0 +1,6 @@
+{
+  "sha256": "fce22bfd195376dee874127992a7786d44da6e8384203e9b5996f794649192e0",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read entire source: only JAX/JAX NumPy/lax imports, jitted array arithmetic and shape-bounded vertical loops. No file, network, subprocess, dynamic execution or reference access. Approve unchanged source for registered isolated numerical checks only; not numerical acceptance or independent human scientific review."
+}

@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The index mapping appears consistent for the stated full tile: q(k) maps to array index k+2, face k maps to c[k-1], and the cubed-sphere boundary formulas and order-specific limiter branches have corresponding candidate paths. I do not see a definite omitted branch in the supplied candidate.\n\nOne concrete precision discrepancy remains: the source defines `near_zero` as the real literal `1.E-25`, while order 10 computes it as `T(1) / T(10)**25`. Those operations need not round to the same float32 or float64 value, so the three-slope threshold can select a different limiter branch. Use a constant rounded directly to the reference precision. Keep the other source parameters rounded in that precision as well; JAX compilation and expression ordering still need comparison against the stated gfortran builds.\n\nProposed checks, none run: compare every order and both axes against the compiled source in float32 and float64, including nested and cubed-sphere edges, positive and negative Courant values, zero Courant, and values near each limiter inequality. In particular, construct order-10 slopes immediately around `1.E-25`, and check signed-zero and near-zero behavior of `SIGN` versus `jnp.copysign`. Compare face values under the required acceptance tolerance, with bitwise comparison only if that is an explicit requirement. Separately check constant-field preservation, boundedness and positivity where the source scheme promises them, and flux-based conservation in the complete transport step. Matching this reconstruction routine would establish software equivalence for the tested cases, not Earth-system scientific validity."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 43.495276916000876,
+    "tokens": 36320,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

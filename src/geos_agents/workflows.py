@@ -173,8 +173,9 @@ class WorkflowRunner:
 
             if llm and usable:
                 from geos_agents.agents import (
+                    AccelerationAgent,
+                    AdversarialAgent,
                     ArchitectureAgent,
-                    CUDAAgent,
                     PerformanceAgent,
                     ProfileSpecialistAgent,
                     RepositoryAgent,
@@ -226,7 +227,7 @@ class WorkflowRunner:
                     and re.search(r"\b(gpu|cuda)\b", task.description, re.IGNORECASE)
                 ):
                     assessments["cuda"] = await invoke(
-                        "CUDAAgent", CUDAAgent(llm=llm).plan, task, contexts
+                        "AccelerationAgent", AccelerationAgent(llm=llm).plan, task, contexts
                     )
                     if not self.measurements:
                         assessments["performance"] = await invoke(
@@ -261,6 +262,16 @@ class WorkflowRunner:
                     )
                     self._check_proposal(proposal, files)
                     trace.artifact("proposal.json", proposal)
+                if task.adversarial_review:
+                    assessments["adversarial"] = await invoke(
+                        "AdversarialAgent",
+                        AdversarialAgent(llm=llm).review,
+                        task,
+                        contexts,
+                        dict(assessments),
+                        plan,
+                        proposal,
+                    )
             else:
                 for context in contexts:
                     assessments[context.repository] = Assessment(

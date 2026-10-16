@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "cases": 8,
+  "failed_cases": [],
+  "numerical_failures": [],
+  "physics_failures": {},
+  "max_absolute_error": 0.0,
+  "tolerances": {
+    "float64": [
+      3e-12,
+      3e-12
+    ],
+    "float32": [
+      1.5e-05,
+      1.5e-05
+    ]
+  },
+  "policy": "fv3-complexity-v1",
+  "limitations": [
+    "Qualified routine-level inputs only; no full-model science certification",
+    "fv_tp_2d: periodic uniform Cartesian geometry, nested=true, grid_type=3, no damping, orders 1/5/8/10",
+    "Tasks share FV3 source families and are not independent Earth-system models",
+    "Candidate origin must be reported separately; this function invokes no model",
+    "macOS local research isolation; hard RAM limit not verified"
+  ],
+  "candidate_jax": "0.8.0",
+  "probe_requests": {
+    "probe-ac3a21d4ce9e54b8437ed42862e3d5051238a6022f459fd6e650e7e354e6c839": {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.43,
+      "cy": -0.41,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.2,
+      "amplitude": 2.5,
+      "seed": 17
+    },
+    "probe-4c4e3b0b185fa66674d7f29d8d38c0afac4f19aa30ebce0c6d53e837d5515041": {
+      "precision": "float64",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": -0.44,
+      "cy": 0.37,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": -0.3,
+      "amplitude": 2.2,
+      "seed": 41
+    },
+    "probe-fb0e59044b8f518ebf50b7ce19a704920c25ce20f8892282b8ee209f4d4fccc3": {
+      "precision": "float32",
+      "pattern": "smooth",
+      "order": 8,
+      "cx": -0.29,
+      "cy": -0.39,
+      "mass_mode": true,
+      "mass_scale": 0.65,
+      "background": 0.8,
+      "amplitude": 1.4,
+      "seed": 103
+    },
+    "probe-6cbff7280a380be8e0ad729e800a34254ac5f12cf47e6105d0238324b9229f67": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.34,
+      "cy": 0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": -0.7,
+      "amplitude": 2.8,
+      "seed": 271
+    },
+    "probe-de0e436a83691f2e6114bd60323bc681873801e8dad45d1fa509600fe5281bbb": {
+      "precision": "float64",
+      "pattern": "constant",
+      "order": 10,
+      "cx": -0.44,
+      "cy": 0.45,
+      "mass_mode": true,
+      "mass_scale": 1.85,
+      "background": -1.3,
+      "amplitude": 0.0,
+      "seed": 701
+    },
+    "probe-0b5f1617c291f1303c7bac1a4d41fcfecab7a247fa5e49f775dca315c44d5de6": {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0.0,
+      "cy": -0.45,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 1.9,
+      "amplitude": 3.0,
+      "seed": 809
+    },
+    "probe-c246268d9cf28343ba9c3a9e94e048fb465e2082b21e9854d69e51ca95cee4dc": {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 5,
+      "cx": 0.45,
+      "cy": 0.44,
+      "mass_mode": true,
+      "mass_scale": 0.05,
+      "background": -1.5,
+      "amplitude": 3.0,
+      "seed": 907
+    },
+    "probe-2f31c77b8c8f15e9ebe3a6709ef3e584bed42d42df16345ada917e283481124c": {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 8,
+      "cx": -0.45,
+      "cy": 0.44,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.0,
+      "amplitude": 3.0,
+      "seed": 997
+    }
+  }
+}

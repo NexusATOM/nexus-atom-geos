@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The supplied development feedback reports failures across several float64, nested, low-order cases, including constant-field order 2. These are reported outcomes, not checks performed here. Under the stated mapping q(-2:n+3) and c(1:n+1), the candidate's main face and stencil slices appear aligned with the source; the feedback alone does not identify an indexing error. First reduce the constant-field order-2 case: compare al at every required face, then the positive and nonpositive Courant branches, against a direct transcription of the supplied Fortran expressions. A constant field should reconstruct to that constant at every face, so this case can expose coefficient or floating-point differences without limiter effects.\n\nPrecision needs an explicit reference contract. The source declares default-real arrays and parameters, while the interface requires both float32 and float64. The candidate evaluates fractional coefficients as Python floats before casting them to q.dtype; a Fortran build using default-real parameters may round those coefficients differently. JAX may also fuse or reassociate expressions. Specify the Fortran compiler and real-kind settings, then compare intermediate values and final fluxes using an agreed tolerance; do not infer scientific validity from numerical agreement.\n\nCheck branch and boundary coverage with targeted counterexamples: c=0 and c=±1; orders 1, 2, 3, 4, 5, -5, 6, 7, 8, 9, 10, 11, 12, and 13; smooth, stepped, positive, and signed q; nested true/false with grid_type 0/3; both axes and unequal dimension lengths; nonuniform spacing near both cubed-sphere edges. In particular verify the order-10 clipping, order-7 conditional correction, positive-definite perturbation, and the three-cell boundary overwrites against the source. Verify that the transposed axis-1 path preserves the same logical index mapping. The candidate uses functional updates for source in-place limiter steps; compare intermediate bl/br after each step where branches activate. Preserve the LGPL provenance and report software equivalence separately from conservation, positivity, or Earth-system validity."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 43.868904875002045,
+    "tokens": 36752,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

@@ -7,7 +7,15 @@ bytes; local-path-bearing text fails export rather than being silently redacted.
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
+
+
+def public_diagnostic(error):
+    """Redact local paths in diagnostic metadata, never candidate/response bytes."""
+    if not isinstance(error, str):
+        return error
+    return re.sub(r"/(?:Users|private/tmp|var/folders)/[^\s\"']+", "[local-path]", error)
 
 
 def export_trial(root, output):
@@ -35,9 +43,17 @@ def export_trial(root, output):
                 selected[f"{directory.name}/{name}"] = path
     inference = []
     observed = {}
-    for directory in sorted((experiment / "agent-records").glob("codex-*")):
+    directories = list((experiment / "agent-records").glob("codex-*"))
+    directories.extend((root / "inference").glob("codex-*"))
+    for directory in sorted(directories):
         receipt = json.loads((directory / "receipt.json").read_text())
-        role = receipt["task_id"].split(".", 1)[1]
+        role = (
+            receipt["task_id"].split(".", 1)[1]
+            if "." in receipt["task_id"]
+            else f"inference-{receipt['call_number']:03d}"
+        )
+        if f"requests/{role}.json" in selected:
+            raise ValueError("Duplicate inference evidence identity")
         selected[f"requests/{role}.json"] = directory / "request.json"
         inference.append(
             {
@@ -58,6 +74,8 @@ def export_trial(root, output):
                     "isolation_profile_sha256",
                     "cli_version",
                     "token_limit_enforced",
+                    "response_contract",
+                    "response_schema_sha256",
                 )
             }
         )
@@ -84,8 +102,18 @@ def export_trial(root, output):
             raise ValueError("Invalid observed usage")
         inference[-1]["observed_completion_usage"] = usage
         inference[-1]["observed_usage_source"] = "saved turn.completed event" if usage else None
-        if len(finals) == 1:
-            observed[f"responses/{role}.txt"] = finals[0].encode()
+        if finals:
+            # Preserve every message if progress prose preceded the payload.
+            # Export is observational: it never changes a failed runtime outcome.
+            if len(finals) > 1:
+                for index, message in enumerate(finals, 1):
+                    observed[f"messages/{role}-{index:03d}.txt"] = message.encode()
+            try:
+                final_object = json.loads(finals[-1])
+            except json.JSONDecodeError:
+                final_object = None
+            if len(finals) == 1 or isinstance(final_object, dict):
+                observed[f"responses/{role}.txt"] = finals[-1].encode()
     data = {name: source.read_bytes() for name, source in selected.items()}
     data.update(observed)
     # These are user/environment paths, not numerical evidence. Fail before writes.
@@ -110,13 +138,30 @@ def export_trial(root, output):
             "intervention",
         )
     }
+    if isinstance(summary.get("error"), str):
+        raw_error = summary["error"]
+        summary["diagnostic_candidate_frame_present"] = bool(
+            re.search(r'File "[^"\n]*/candidate\.py", line', raw_error)
+        )
+        summary["error"] = public_diagnostic(raw_error)
+        if summary["error"] != raw_error:
+            summary["private_error_sha256"] = hashlib.sha256(raw_error.encode()).hexdigest()
+            summary["diagnostic_redaction"] = (
+                "Local paths redacted in error metadata only; original private trial unchanged"
+            )
     summary["environment"] = {
         key: value
         for key, value in trial.get("environment", {}).items()
         if key != "protected_paths"
     }
     summary["inference"] = inference
-    summary["consumed_calls"] = trial["ledger"]["consumed_calls"]
+    physical = trial.get("physical_inference_ledger")
+    summary["consumed_calls"] = (physical or trial["ledger"])["consumed_calls"]
+    if physical is not None:
+        summary["logical_agent_calls"] = trial["ledger"]["consumed_calls"]
+        summary["call_accounting"] = (
+            "physical inference reservations including parsing failures; logical agent steps recorded separately"
+        )
     summary["reported_tokens"] = sum(
         r["observed_completion_usage"]["input_tokens"]
         + r["observed_completion_usage"]["output_tokens"]
@@ -131,7 +176,7 @@ def export_trial(root, output):
         name: hashlib.sha256(content).hexdigest() for name, content in data.items()
     }
     summary["limitations"] = [
-        "One trial per condition; no statistical superiority or cross-model generalization claim",
+        "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",
         "Inspection intervention retained; no unattended-execution claim",
         "macOS hard RAM bound unverified; protected paths cover known copies only",
@@ -139,6 +184,10 @@ def export_trial(root, output):
         "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
         "Trial time includes inspection and evaluation, not a kernel speedup measurement",
     ]
+    if trial.get("candidate_runtime") == "nooa":
+        summary["limitations"][0] = (
+            "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims"
+        )
     output.mkdir(parents=True, exist_ok=False)
     for name, content in data.items():
         path = output / name

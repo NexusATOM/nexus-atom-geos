@@ -1,0 +1,6 @@
+{
+  "sha256": "aed9c70a976c7e8c6b591d434eee4ee8042407e789f6daf145ab5444220152db",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete candidate. NumPy is used for input validation and JAX/lax for kernel arithmetic; loops bounded by input levels. No filesystem, network, subprocess, dynamic execution or oracle access. Approve unchanged hash for registered isolated numerical execution only; not scientific or numerical acceptance."
+}

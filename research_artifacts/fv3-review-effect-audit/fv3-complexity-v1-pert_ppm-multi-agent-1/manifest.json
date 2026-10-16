@@ -1,0 +1,16 @@
+{
+  "trial": {
+    "candidate_limit": 2,
+    "condition": "multi-agent",
+    "id": "fv3-complexity-v1-pert_ppm-multi-agent-1",
+    "kernel": "pert_ppm",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "before_sha256": "2cb346c73bc2161f681cb214ee20b0cd05559dcb9ac1e0abe8546a2937bcd5b1",
+  "after_sha256": "bbe065f9937758f64b969d5da945a10e9f6f4b7add43ce1e86ec486db522c4d5",
+  "live_model_calls": 0
+}

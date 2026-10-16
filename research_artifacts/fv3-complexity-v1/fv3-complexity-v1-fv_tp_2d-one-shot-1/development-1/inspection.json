@@ -1,0 +1,6 @@
+{
+  "sha256": "d2e64480c886fa5665101f43b34d3f48ae91bc28fceca4afdd18c1f691269f23",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Entire source inspected: fixed array slices and JAX numerical operations; no filesystem/network/process/dynamic execution or oracle access. Execute unchanged in isolation; runtime and numerical acceptance remain evaluator decisions."
+}

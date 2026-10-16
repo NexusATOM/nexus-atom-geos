@@ -1,0 +1,70 @@
+{
+  "registration_sha256": "435515adea1f577baba1c3ddf4a2cbf9086893dd8cdfd0c62004c180f04384da",
+  "trials": [
+    {
+      "arm": "team",
+      "case": "C",
+      "id": "compound-v1-C-team",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "team",
+      "case": "E",
+      "id": "compound-v1-E-team",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "team",
+      "case": "F",
+      "id": "compound-v1-F-team",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "repair",
+      "case": "D",
+      "id": "compound-v1-D-repair",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "repair",
+      "case": "E",
+      "id": "compound-v1-E-repair",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "team",
+      "case": "D",
+      "id": "compound-v1-D-team",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "repair",
+      "case": "C",
+      "id": "compound-v1-C-repair",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    },
+    {
+      "arm": "repair",
+      "case": "F",
+      "id": "compound-v1-F-repair",
+      "status": "unrun-or-unexported",
+      "accepted": null
+    }
+  ],
+  "completed": 0,
+  "accepted": 0,
+  "interpretation": "Four correlated repair cases, one observation per arm. Defect count is a construction label, not an established difficulty scale. Reuses a previously studied final split. No significance, fresh-translation, cross-model generalization or population-superiority claim.",
+  "paired": {
+    "team_wins": 0,
+    "repair_wins": 0,
+    "ties": 0,
+    "incomplete": 4
+  }
+}

@@ -27,12 +27,12 @@ jobs:
           PLATFORM_TOKEN: ${{ secrets.ATOM_PLATFORM_READ_TOKEN }}
         run: |
           if [ -z "$PLATFORM_TOKEN" ]; then
-            echo "Configure ATOM_PLATFORM_READ_TOKEN with contents:read on NexusATOM/nexus-atom."
+            echo "Configure ATOM_PLATFORM_READ_TOKEN with contents:read on NexusATOM/nexus-atom-translate."
             exit 1
           fi
       - uses: actions/checkout@v4
         with:
-          repository: NexusATOM/nexus-atom
+          repository: NexusATOM/nexus-atom-translate
           path: nexus-atom
           token: ${{ secrets.ATOM_PLATFORM_READ_TOKEN }}
           persist-credentials: false
@@ -48,9 +48,9 @@ jobs:
           -e './nexus-atom/packages/nexus-atom-science[dev,netcdf,plots]'
           -e './nexus-atom-geos[dev,nooa]'
           'jax[cpu]==0.8.0'
-      - run: ruff check src tests examples/*.py examples/legacy/*.py scripts
+      - run: ruff check src tests examples/*.py examples/legacy/*.py examples/ppm/*.py scripts
         working-directory: nexus-atom-geos
-      - run: ruff format --check src tests examples/*.py examples/legacy/*.py scripts
+      - run: ruff format --check src tests examples/*.py examples/legacy/*.py examples/ppm/*.py scripts
         working-directory: nexus-atom-geos
       - run: python -m pytest tests -q --cov=geos_agents --cov-fail-under=80
         working-directory: nexus-atom-geos

@@ -1,0 +1,6 @@
+{
+  "sha256": "bff39a1200db04f6b5cd0eb61d06fc9b519015f88c825959be3b0817f22a087f",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source inspected: bounded JAX limiter arithmetic only, no file, network, process, or oracle access. Isolated execution only, not numerical certification."
+}

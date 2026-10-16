@@ -1,0 +1,64 @@
+{
+  "rationale": "The supplied development feedback reports four passing cases with zero recorded error, but gives no case details and records no probe results. The candidate follows the specified two directional intermediate transports, uses order 8 for the inner transport when order is 10, and averages the fluxes before applying the transport weights. No concrete discrepancy is established by the supplied evidence, so retain the candidate and request targeted probes. These probes are proposed checks; their results are not yet known.",
+  "constraints": [
+    "Input q has shape (n+6, m+6), with n,m >= 6 and three periodic halo cells per side; physical cells are q[3:-3,3:-3].",
+    "Compute on the uniform periodic Cartesian path with nested=True, grid_type=3, unit area and spacing, lim_fac=1.5, and no damping.",
+    "Support orders 1, 5, 8, and 10; order 10 uses order 8 for both inner reconstructions.",
+    "Preserve the source's sequential transverse updates, directional reconstructions, and flux averaging.",
+    "Return one JAX CPU vector containing C-order flattened fx with shape (n+1,m), then fy with shape (n,m+1).",
+    "Preserve input float32 or float64 precision, including evaluation of constants in the reference precision.",
+    "Apply mass_scale only through the optional mass flux weights when mass_mode=True.",
+    "Preserve the supplied LGPL provenance."
+  ],
+  "probes": [
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.41,
+      "cy": -0.37,
+      "mass_mode": true,
+      "mass_scale": 1.7,
+      "background": 0.2,
+      "amplitude": 2.3,
+      "seed": 104729
+    },
+    {
+      "precision": "float32",
+      "pattern": "discontinuous",
+      "order": 8,
+      "cx": -0.44,
+      "cy": 0.43,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": -0.4,
+      "amplitude": 1.9,
+      "seed": 271828
+    },
+    {
+      "precision": "float64",
+      "pattern": "smooth",
+      "order": 5,
+      "cx": -0.29,
+      "cy": -0.34,
+      "mass_mode": true,
+      "mass_scale": 0.35,
+      "background": 0.75,
+      "amplitude": 1.2,
+      "seed": 314159
+    },
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 1,
+      "cx": 0,
+      "cy": 0.45,
+      "mass_mode": false,
+      "mass_scale": 1,
+      "background": -1.1,
+      "amplitude": 2.8,
+      "seed": 161803
+    }
+  ],
+  "source": null
+}

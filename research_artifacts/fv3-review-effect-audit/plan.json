@@ -1,0 +1,16 @@
+{
+  "kind": "post-hoc review-effect audit",
+  "registered_study": "fv3-complexity-v1",
+  "trials": [
+    "fv3-complexity-v1-fill_gfs-self-review-1",
+    "fv3-complexity-v1-fv_tp_2d-multi-agent-1",
+    "fv3-complexity-v1-pert_ppm-self-review-1",
+    "fv3-complexity-v1-fill_gfs-multi-agent-1",
+    "fv3-complexity-v1-pert_ppm-multi-agent-1",
+    "fv3-complexity-v1-fv_tp_2d-self-review-1"
+  ],
+  "selection": "Every self-review and specialist-team trial, first candidate round only; no outcome-based selection",
+  "comparison": "Exact generated source before review versus exact revised source after review, before numerical feedback",
+  "live_model_calls": 0,
+  "scope": "Descriptive paired audit; does not replace registered outcomes or prove general role superiority"
+}

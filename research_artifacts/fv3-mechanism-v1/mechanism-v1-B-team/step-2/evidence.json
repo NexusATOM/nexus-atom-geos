@@ -1,0 +1,24 @@
+{
+  "candidate_sha256": "2bb06e58b9b94afac80af8692a165e077ed98828d1892d4eb50b14b7a9011250",
+  "development": {
+    "passed": true,
+    "cases": 4,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "physics_failures": {},
+    "max_absolute_error": 0.0
+  },
+  "probes": {
+    "passed": false,
+    "cases": 8,
+    "failed_cases": [
+      "probe-eaa80e402911e78209b96101d763cf2962e9371352040a3bc87d043672309ab8"
+    ],
+    "numerical_failures": [
+      "probe-eaa80e402911e78209b96101d763cf2962e9371352040a3bc87d043672309ab8"
+    ],
+    "physics_failures": {},
+    "max_absolute_error": 0.00797128677368164
+  },
+  "passed": false
+}

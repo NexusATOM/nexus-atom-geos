@@ -1,4 +1,4 @@
-> Shared dependencies now live in [NexusATOM/nexus-atom](https://github.com/NexusATOM/nexus-atom). Clone that repository and run `python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos` from it. The five old shared repositories are retired; historical installation commands below are superseded. GEOS remains in this canonical repository.
+> Shared dependencies now live in [NexusATOM/nexus-atom-translate](https://github.com/NexusATOM/nexus-atom-translate). Clone that repository and run `python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos` from it. The five old shared repositories are retired; historical installation commands below are superseded. GEOS remains in this canonical repository.
 
 # Nexus ATOM GEOS Agent and Model Plugin
 
@@ -15,7 +15,7 @@ This runs a real local engineering lifecycle on a **synthetic Python kernel**, n
 
 The plugin supports prepared file proposals and configured local/NOOA agents with explicit source targets. It imports mepo layouts through the preserved repository registry and rejects dirty baselines, stale source hashes, path escapes and changes outside selected agent targets. Commands run in detached worktrees. Baseline/candidate commands and Slurm resources can differ, while experiment identity and data must remain comparable. Slurm benchmarks require fresh application timing files; queue time is never treated as compute speedup.
 
-This repository is the canonical home of the GEOS Agent. It includes all six NOOA
+This repository is the canonical home of the GEOS Agent. It includes all seven core NOOA
 specialists, source tools, durable sessions, and the `geos-agent` CLI, alongside
 the `nexus_atom_geos` plugin. You can use the agent CLI without running ATOM
 Controller. [Agent usage](docs/AGENTS.md) explains the roles and tool composition;
@@ -40,7 +40,7 @@ python3 -m venv .venv
 .venv/bin/atom plugins
 ```
 
-Run package tests with `python -m pytest tests` after installing the `dev` extra and sibling dependencies. The GEOS legacy tests also require the `nooa` extra; GEOS integration tests require the controller. CI tests Python 3.12 and 3.13 and builds wheel/sdist artifacts. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom/blob/main/packages/nexus-atom-controller/docs/ARCHITECTURE.md).
+Run package tests with `python -m pytest tests` after installing the `dev` extra and sibling dependencies. The GEOS legacy tests also require the `nooa` extra; GEOS integration tests require the controller. CI tests Python 3.12 and 3.13 and builds wheel/sdist artifacts. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-controller/docs/ARCHITECTURE.md).
 
 Apache-2.0. This is an independent implementation for model orchestration, not an official NASA model distribution or endorsement.
 
@@ -65,4 +65,22 @@ without performance stages. See [regression usage](docs/USAGE.md#regression-chec
 
 ## Offline FV3 PPM → JAX case
 
+For a model-generated translation through the local APL orchestrator and NOOA,
+start with the [step-by-step PPM orchestration tutorial](docs/GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
+It includes reproducible metrics extraction and an interactive agent-handoff
+viewer built from hash-checked trial evidence.
+
 The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).
+
+## Controlled translation comparison
+
+The [registered role comparison](docs/ROLE_COMPARISON.md) separates one-shot
+translation, numerical repair, single-role self-review and specialist/adversarial
+review. It uses common source, precision context and acceptance policies. Results
+must establish any advantage; the study does not assume multi-agent superiority.
+
+The [completed 28-trial evidence package](research_artifacts/TRANSLATION_EXPERIMENTS.md)
+adds limiter, sequential tracer-filling and coupled transport tasks, exact generated
+sources, physical-invariant checks, outcome/cost figures and independent audits.
+All three feedback/review workflows accepted 7/7 trials; these results support
+validation and repair but do not establish specialist-team superiority.

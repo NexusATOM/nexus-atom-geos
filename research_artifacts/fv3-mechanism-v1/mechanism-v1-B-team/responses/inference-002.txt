@@ -1,0 +1,63 @@
+{
+  "rationale": "The supplied report records one numerical failure among four requested probes, with maximum absolute error 0.00797128677368164. The failed case is identified only by a hash, so its parameters and cause cannot be established from the report. The candidate also combines each pair of transverse fluxes before multiplying by the velocity, while Fortran multiplies each face flux separately and updates the cell in sequence. That difference can affect rounding. These probes isolate the x and y paths for order 10, compare its order 8 inner reconstruction under combined transport, and check whether the discrepancy depends on precision. They request new evidence; they do not establish agreement or final validation.",
+  "constraints": [
+    "Use the supplied periodic, uniform Cartesian domain with three halo cells, nested=True, grid_type=3, and no damping.",
+    "Preserve the checked_compute interface and LGPL provenance.",
+    "Return C-order flattened x fluxes followed by y fluxes.",
+    "Order 10 uses order 8 for both inner reconstructions and order 10 for both outer reconstructions.",
+    "Preserve the Fortran sequence of face-flux multiplication, transverse cell updates, flux averaging, and optional mass weighting.",
+    "Evaluate coefficients in the corresponding float32 or float64 reference precision.",
+    "Keep |cx| + |cy| < 1 for every probe."
+  ],
+  "probes": [
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.37,
+      "cy": 0.0,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.17,
+      "amplitude": 2.6,
+      "seed": 731
+    },
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.0,
+      "cy": -0.41,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.17,
+      "amplitude": 2.6,
+      "seed": 731
+    },
+    {
+      "precision": "float32",
+      "pattern": "random",
+      "order": 8,
+      "cx": 0.37,
+      "cy": -0.41,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.17,
+      "amplitude": 2.6,
+      "seed": 731
+    },
+    {
+      "precision": "float64",
+      "pattern": "random",
+      "order": 10,
+      "cx": 0.37,
+      "cy": -0.41,
+      "mass_mode": false,
+      "mass_scale": 1.0,
+      "background": 0.17,
+      "amplitude": 2.6,
+      "seed": 731
+    }
+  ],
+  "source": null
+}

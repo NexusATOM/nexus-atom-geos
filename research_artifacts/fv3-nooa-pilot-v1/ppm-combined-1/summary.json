@@ -1,0 +1,152 @@
+{
+  "trial": {
+    "condition": "combined",
+    "id": "fv3-nooa-pilot-v1-ppm-combined-1",
+    "kernel": "ppm",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "registration_sha256": "a184dae6289dd2503eacc70ff4c7f461ae98b908e385751cb0788f9a5982b0d9",
+  "candidate_runtime": "nooa",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "status": "terminal",
+  "accepted": false,
+  "candidate_status": "not_proposed",
+  "execution_status": "failed",
+  "error_type": null,
+  "error": "TimeoutError: ",
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "elapsed_seconds_including_inspection": 482.56417554100335,
+  "intervention": "hash-bound operator source inspection required",
+  "environment": {
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+    "dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "pydantic-ai": "2.42.0",
+      "nooa": "0.0.10",
+      "litellm": "1.104.2",
+      "pydantic": "2.13.5"
+    },
+    "geos_commit": "34c0b1a0aee5b148d3cf50ce5ebbb42da0dd0792",
+    "platform_commit": "946c7f27a14d4147730e9885a283f8c4a1d4e1e1",
+    "numerical_dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "opt_einsum": "3.4.0",
+      "jaxlib": "0.8.0",
+      "ml_dtypes": "0.6.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "inference": [
+    {
+      "task_id": "a79861e846ce47efa9aef9bb850284f0",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "686b2d3487af9644f9cb52d9c0309e8e83f90faefdd51cfb04724284fc1b76c3",
+      "usage": {
+        "input_tokens": 33740,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2512,
+        "reasoning_output_tokens": 2127
+      },
+      "wall_seconds": 46.93519908400049,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1ecb8e23edd68c8d5be1fe2aa0ec37f1bb305af8070b2e6cdbd5b5aab135a12d",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": {
+        "input_tokens": 33740,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2512,
+        "reasoning_output_tokens": 2127
+      },
+      "observed_usage_source": "saved turn.completed event"
+    },
+    {
+      "task_id": "ac5467c2da7b4a0d8326e94b849eba22",
+      "status": "failed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "020706a7dc24f8a0b122c4fc8ee576bccb4df5081440eaba859d9c88b760bc3e",
+      "usage": null,
+      "wall_seconds": 300.06876199999533,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1ecb8e23edd68c8d5be1fe2aa0ec37f1bb305af8070b2e6cdbd5b5aab135a12d",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": null,
+      "observed_usage_source": null
+    },
+    {
+      "task_id": "c817ab41970f47b891620df968bdec46",
+      "status": "completed",
+      "requested_model": "gpt-6-sol",
+      "returned_model": null,
+      "reasoning": "medium",
+      "billing": "subscription",
+      "cost_usd": null,
+      "request_sha256": "7e1f6994f1650a78577613148e0d94e555b180be2fda9117866670eeb5db30a8",
+      "usage": {
+        "input_tokens": 29113,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8084,
+        "reasoning_output_tokens": 3100
+      },
+      "wall_seconds": 133.38462874999823,
+      "isolation_verified": false,
+      "isolation_mode": "macos-protected-paths",
+      "isolation_profile_sha256": "1ecb8e23edd68c8d5be1fe2aa0ec37f1bb305af8070b2e6cdbd5b5aab135a12d",
+      "cli_version": "codex-cli 0.155.1",
+      "token_limit_enforced": false,
+      "observed_completion_usage": {
+        "input_tokens": 29113,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8084,
+        "reasoning_output_tokens": 3100
+      },
+      "observed_usage_source": "saved turn.completed event"
+    }
+  ],
+  "consumed_calls": 3,
+  "logical_agent_calls": 3,
+  "call_accounting": "physical inference reservations including parsing failures; logical agent steps recorded separately",
+  "reported_tokens": 73449,
+  "calls_with_unknown_usage": 1,
+  "dollar_cost": null,
+  "artifact_sha256": {
+    "agent-1-generate.json": "bee40209ff05718bd36d62c60d88fd83fd3d7b4137f44402fa2fadc8298d695b",
+    "agent-1-specialist.json": "b5741d3f6e8f9d9132567210b8d63c7da000a14d9cce40c6fd035a0911a81328",
+    "requests/inference-002.json": "686b2d3487af9644f9cb52d9c0309e8e83f90faefdd51cfb04724284fc1b76c3",
+    "requests/inference-003.json": "020706a7dc24f8a0b122c4fc8ee576bccb4df5081440eaba859d9c88b760bc3e",
+    "requests/inference-001.json": "7e1f6994f1650a78577613148e0d94e555b180be2fda9117866670eeb5db30a8",
+    "responses/inference-002.txt": "0ffe922b6c4e8ad971462b311df493784ed5a544115097bbf29f148aeaf10213",
+    "responses/inference-001.txt": "6a9bf052131de98090152f9969f3b151b5a08432b2dc863f7f0dbc803070c76b"
+  },
+  "limitations": [
+    "Two-kernel integration pilot; repeated trials do not establish GEOS-wide or cross-model superiority",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ]
+}

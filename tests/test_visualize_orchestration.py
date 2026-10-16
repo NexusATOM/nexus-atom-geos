@@ -1,0 +1,81 @@
+"""The handoff viewer must reflect and verify retained agent evidence."""
+
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "examples/ppm/visualize_orchestration.py"
+SPEC = importlib.util.spec_from_file_location("visualize_orchestration", SCRIPT)
+viewer = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(viewer)
+EXPORT = ROOT / "research_artifacts/fv3-nooa-pilot-v1/ppm-single-1"
+NEW_EXPORT = ROOT / "research_artifacts/ppm-orchestration-demo-20261016/ppm-combined-1"
+
+
+def test_viewer_shows_recorded_two_attempt_translation_without_source():
+    timeline = viewer.timeline(EXPORT)
+    assert timeline["accepted"] is True
+    assert timeline["agentic_attempts_recorded"] == 2
+    assert [e["label"] for e in timeline["events"] if "development" in e["label"]] == [
+        "Attempt 1: development failed",
+        "Attempt 2: development passed",
+    ]
+    html = viewer.page(timeline)
+    assert "Play handoffs" in html
+    assert "import jax" not in html
+
+
+def test_viewer_rejects_tampered_agent_record(tmp_path):
+    copy = tmp_path / "trial"
+    shutil.copytree(EXPORT, copy)
+    record = copy / "agent-1-generate.json"
+    record.write_bytes(record.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="Artifact hash mismatch"):
+        viewer.timeline(copy)
+
+
+def test_fresh_combined_view_contains_both_review_handoffs():
+    data = viewer.timeline(NEW_EXPORT)
+    assert data["accepted"] is True
+    assert data["logical_agent_calls"] == 4
+    assert any(event["to"] == "ValidationAgent" for event in data["events"])
+    assert any(event["to"] == "AdversarialAgent" for event in data["events"])
+    assert any(
+        "index" in event["detail"].lower()
+        for event in data["events"]
+        if event["to"] in {"ValidationAgent", "AdversarialAgent"}
+    )
+    assert any(event["label"] == "Attempt 1: development passed" for event in data["events"])
+
+
+def test_apl_projection_checks_receipt_and_artifact_hashes(tmp_path):
+    summary = json.loads((NEW_EXPORT / "summary.json").read_text())
+    report = {
+        "apl_revision": summary["apl_revision"],
+        "rejected_unexecuted_success_claims": 1,
+        "completed_resume_unchanged": True,
+        "result": {
+            "receipt": {
+                "request_id": summary["trial"]["id"],
+                "request_sha256": "a" * 64,
+                "execution_status": "completed",
+            },
+            "candidate_status": "validated",
+            "target_met": True,
+            "artifacts": [
+                {"path": "candidate.py", "sha256": summary["artifact_sha256"]["candidate.py"]}
+            ],
+            "evaluations": [{"evaluator": "translation.numerical", "passed": True, "metrics": {}}],
+        },
+    }
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report))
+    assert viewer.timeline(NEW_EXPORT, path)["apl_orchestration"]["numerical_passed"] is True
+    report["result"]["artifacts"][0]["sha256"] = "0" * 64
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="APL artifact hash disagrees"):
+        viewer.timeline(NEW_EXPORT, path)

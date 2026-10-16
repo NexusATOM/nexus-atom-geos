@@ -1,0 +1,6 @@
+{
+  "sha256": "2a1ce1ae49fa5f5c26416278a2c3ef179997b120813cecbe8649e174934b5737",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Complete source inspected: only jax.numpy and array-dimension-bounded numerical loops. No file/network/process/dynamic evaluation or oracle access. Exact source unchanged; approval is for isolated execution, not correctness."
+}

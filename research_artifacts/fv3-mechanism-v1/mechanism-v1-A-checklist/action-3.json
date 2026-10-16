@@ -1,0 +1,75 @@
+{
+  "proposal": {
+    "rationale": "The supplied reports record no discrepancy for the current candidate across four development cases and eight probe cases. The code follows the specified transport sequence: each inner reconstruction contributes to the opposite directional intermediate field, and each final flux averages inner and outer reconstructions before weighting. Order 10 uses order 8 for the inner reconstructions. No source change is justified by the supplied evidence. The proposed probes target remaining edge cases: zero flow, a discontinuity with a negative background, small mixed-sign Courant numbers, and mass weighting near its upper scale. Their results would provide development evidence only.",
+    "constraints": [
+      "Use the uniform periodic Cartesian path with nested=True, grid_type=3, and no damping.",
+      "Accept a NumPy q array with three periodic halo cells on each side and at least 6 by 6 physical cells.",
+      "Preserve float32 or float64 precision in data and coefficient evaluation.",
+      "Compute both directional intermediate transports; order 10 uses inner order 8.",
+      "Average inner and outer face values before applying cx and cy, or their mass-scaled weights.",
+      "Return one JAX CPU vector containing C-order flattened fx followed by fy.",
+      "Preserve the checked_compute interface and LGPL provenance."
+    ],
+    "probes": [
+      {
+        "precision": "float64",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.0,
+        "cy": 0.0,
+        "mass_mode": true,
+        "mass_scale": 1.73,
+        "background": -0.4,
+        "amplitude": 2.6,
+        "seed": 602117
+      },
+      {
+        "precision": "float32",
+        "pattern": "discontinuous",
+        "order": 5,
+        "cx": -0.449,
+        "cy": 0.449,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -1.8,
+        "amplitude": 0.35,
+        "seed": 81420
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": 0.00013,
+        "cy": -0.00017,
+        "mass_mode": true,
+        "mass_scale": 0.02,
+        "background": 1.9,
+        "amplitude": 0.001,
+        "seed": 312771
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 1,
+        "cx": 0.44,
+        "cy": 0.45,
+        "mass_mode": true,
+        "mass_scale": 2.0,
+        "background": -1.1,
+        "amplitude": 2.8,
+        "seed": 925603
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 15.794917249993887,
+    "tokens": 35076,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}

@@ -1,0 +1,20 @@
+{
+  "candidate_sha256": "59b504be92b9924ed26ec56d85978b772e1489a4d16e054a9e11ae2cd96b132e",
+  "development": {
+    "passed": true,
+    "cases": 4,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "physics_failures": {},
+    "max_absolute_error": 0.0
+  },
+  "probes": {
+    "passed": true,
+    "cases": 4,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "physics_failures": {},
+    "max_absolute_error": 0.0
+  },
+  "passed": true
+}

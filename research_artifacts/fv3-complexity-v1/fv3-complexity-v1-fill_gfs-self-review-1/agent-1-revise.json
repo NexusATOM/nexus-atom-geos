@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "source": "# Derived from FV3's fv_fill_mod, subroutine fill_gfs.\n# FV3 is distributed under the GNU Lesser General Public License,\n# version 3 or (at your option) any later version.\n\nimport jax.numpy as jnp\nfrom jax import lax\n\n\ndef checked_compute(q, pe, *, q_min):\n    \"\"\"Apply fill_gfs to a column array in the precision of q.\n\n    q and pe have shapes (im, km) and (im, km + 1), respectively.\n    q's dtype selects the reference precision (float32 or float64).\n    \"\"\"\n    q = jnp.asarray(q)\n    pe = jnp.asarray(pe, dtype=q.dtype)\n    q_min = jnp.asarray(q_min, dtype=q.dtype)\n    zero = jnp.asarray(0.0, dtype=q.dtype)\n    dp = lax.optimization_barrier(pe[:, :-1] - pe[:, 1:])\n    km = q.shape[1]\n\n    def bottom_up(k, state):\n        current = state[:, k]\n        next_level = state[:, k + 1]\n        needs_fill = current < q_min\n\n        deficit = lax.optimization_barrier(current - q_min)\n        mass = lax.optimization_barrier(deficit * dp[:, k])\n        correction = lax.optimization_barrier(mass / dp[:, k + 1])\n        updated_next = next_level + correction\n\n        state = state.at[:, k + 1].set(\n            jnp.where(needs_fill, updated_next, next_level)\n        )\n        state = state.at[:, k].set(jnp.where(needs_fill, q_min, current))\n        return state\n\n    q = lax.fori_loop(0, km - 1, bottom_up, q)\n\n    def top_down(step, state):\n        k = km - 1 - step\n        current = state[:, k]\n        previous_level = state[:, k - 1]\n        needs_fill = current < zero\n\n        mass = lax.optimization_barrier(current * dp[:, k])\n        correction = lax.optimization_barrier(mass / dp[:, k - 1])\n        updated_previous = previous_level + correction\n\n        state = state.at[:, k - 1].set(\n            jnp.where(needs_fill, updated_previous, previous_level)\n        )\n        state = state.at[:, k].set(jnp.where(needs_fill, zero, current))\n        return state\n\n    return lax.fori_loop(0, km - 1, top_down, q)\n"
+  },
+  "rationale": "NOOA RepositoryAgent.translate; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 24.53845091599942,
+    "tokens": 15724,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

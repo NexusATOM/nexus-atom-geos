@@ -1,0 +1,6 @@
+{
+  "sha256": "2a221089ac4d5ac349a349a479c875ba2411a0b7349857b6548202f227356cdc",
+  "decision": "execute",
+  "reviewer": "supervising-codex-assistant",
+  "notes": "Read complete module: only JAX/lax arithmetic, shape/type checks and loops bounded by supplied array dimensions. No I/O, subprocess, network, dynamic code or oracle access. Allow isolated evaluator execution only; exact source unchanged."
+}

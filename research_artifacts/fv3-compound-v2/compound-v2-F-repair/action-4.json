@@ -1,0 +1,75 @@
+{
+  "proposal": {
+    "rationale": "The supplied report records four development cases and twelve probes passing for the current candidate, with no reported numerical or physical failures. Source inspection shows that the candidate preserves the directional intermediate updates, uses order 8 for both inner reconstructions when order is 10, applies mass_scale to both flux directions in mass mode, and returns the required C-order flattened flux vector. Its coefficient construction follows the input precision. I found no concrete discrepancy requiring a source change. The proposed probes cover additional order, precision, sign, and mass-mode combinations. Their results are not yet known, and the recorded checks do not establish final acceptance.",
+    "constraints": [
+      "Preserve LGPL provenance and the checked_compute interface.",
+      "Use JAX arithmetic for the periodic Cartesian, nested grid path without damping.",
+      "Preserve float32 and float64 precision, including coefficients.",
+      "Use order 8 for both inner reconstructions when order is 10.",
+      "Complete both directional intermediate updates before flux averaging.",
+      "Apply mass_scale to both final flux directions only in mass mode.",
+      "Return one JAX CPU vector with C-order flattened x fluxes followed by y fluxes."
+    ],
+    "probes": [
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 10,
+        "cx": 0.08,
+        "cy": -0.07,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -0.4,
+        "amplitude": 2.6,
+        "seed": 247
+      },
+      {
+        "precision": "float64",
+        "pattern": "smooth",
+        "order": 8,
+        "cx": 0.31,
+        "cy": -0.42,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.6,
+        "amplitude": 1.4,
+        "seed": 583
+      },
+      {
+        "precision": "float32",
+        "pattern": "random",
+        "order": 5,
+        "cx": -0.02,
+        "cy": 0.45,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": -1.2,
+        "amplitude": 3.0,
+        "seed": 391
+      },
+      {
+        "precision": "float64",
+        "pattern": "discontinuous",
+        "order": 1,
+        "cx": 0.45,
+        "cy": -0.44,
+        "mass_mode": false,
+        "mass_scale": 1.0,
+        "background": 0.0,
+        "amplitude": 2.3,
+        "seed": 864
+      }
+    ],
+    "source": null
+  },
+  "rationale": "NOOA general work product; acceptance belongs to executed checks",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 11.709216917006415,
+    "tokens": 40174,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa-evidence-worker"
+}
