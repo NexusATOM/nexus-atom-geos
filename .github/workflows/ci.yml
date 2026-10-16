@@ -48,9 +48,9 @@ jobs:
           -e './nexus-atom/packages/nexus-atom-science[dev,netcdf,plots]'
           -e './nexus-atom-geos[dev,nooa]'
           'jax[cpu]==0.8.0'
-      - run: ruff check src tests examples/*.py examples/legacy/*.py scripts
+      - run: ruff check src tests examples/*.py examples/legacy/*.py examples/ppm/*.py scripts
         working-directory: nexus-atom-geos
-      - run: ruff format --check src tests examples/*.py examples/legacy/*.py scripts
+      - run: ruff format --check src tests examples/*.py examples/legacy/*.py examples/ppm/*.py scripts
         working-directory: nexus-atom-geos
       - run: python -m pytest tests -q --cov=geos_agents --cov-fail-under=80
         working-directory: nexus-atom-geos

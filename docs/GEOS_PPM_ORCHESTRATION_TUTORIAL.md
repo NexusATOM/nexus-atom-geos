@@ -131,8 +131,9 @@ open /tmp/ppm-handoffs.html
 hash, development and held-out split hashes, candidate hash, and reconciled
 call/token totals before writing the metrics JSON. The viewer verifies artifact
 hashes and plays the **logical handoff order**; it does not fabricate per-agent
-timestamps. It embeds counts, roles and hashes, never prompts, candidate source,
-review text, private APL source or oracle arrays. A combined trial can be viewed
+timestamps. It displays the already public, hash-checked specialist critique
+text and candidate hashes, but never prompts, candidate source, private APL
+source or oracle arrays. A combined trial can be viewed
 by replacing the export path with a retained `ppm-combined-*` export, including
 one that failed; a failure must remain labeled as such.
 For a private fresh run, pass `--apl-report /path/to/private/report.json` to the

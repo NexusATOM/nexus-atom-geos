@@ -44,6 +44,11 @@ def test_fresh_combined_view_contains_both_review_handoffs():
     assert data["logical_agent_calls"] == 4
     assert any(event["to"] == "ValidationAgent" for event in data["events"])
     assert any(event["to"] == "AdversarialAgent" for event in data["events"])
+    assert any(
+        "index" in event["detail"].lower()
+        for event in data["events"]
+        if event["to"] in {"ValidationAgent", "AdversarialAgent"}
+    )
     assert any(event["label"] == "Attempt 1: development passed" for event in data["events"])
 
 

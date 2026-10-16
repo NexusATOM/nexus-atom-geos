@@ -60,7 +60,9 @@ def test_altered_export_is_rejected(tmp_path):
         ("SandboxExecutionError: sandbox setup failed", False, "execution_or_transport_failure"),
     ],
 )
-def test_operational_failures_are_not_numerical_rejections(tmp_path, error, candidate_frame, outcome):
+def test_operational_failures_are_not_numerical_rejections(
+    tmp_path, error, candidate_frame, outcome
+):
     spec = specification(study_id="analysis-test", model="fixture")
     manifest = tmp_path / "registration.json"
     freeze(manifest, spec)
