@@ -44,7 +44,9 @@ def apl_projection(report_path, summary, export=None):
         if name in shared and shared[name] != digest:
             raise ValueError(f"APL artifact hash disagrees with export: {name}")
     numerical = [e for e in result["evaluations"] if e["evaluator"] == "translation.numerical"]
-    if len(numerical) != 1 or bool(numerical[0]["passed"]) != bool(summary["accepted"]):
+    if len(numerical) != 1 or bool(numerical[0]["passed"]) != (
+        summary.get("candidate_status") == "validated"
+    ):
         raise ValueError("APL numerical evaluation disagrees with exported trial")
     projection = {
         "apl_report_sha256": hashlib.sha256(raw).hexdigest(),
@@ -202,48 +204,82 @@ def timeline(export_dir, apl_report=None):
                     ),
                 }
             )
-        response = read_verified(export, summary, "agent-optimization-acceleration.json")
-        if response is not None:
-            sender = performance_reviewer if performance is not None else "RepositoryAgent"
-            events.append(
-                {
-                    "from": sender,
-                    "to": optimizer,
-                    "worker": optimizer,
-                    "participants": [sender, optimizer],
-                    "label": "Propose accelerated JAX candidate",
-                    "detail": "Baseline SHA-256 "
-                    + optimization["baseline_sha256"][:16]
-                    + "…; optimized SHA-256 "
-                    + optimization.get("candidate_sha256", "unavailable")[:16]
-                    + "…",
-                }
+        attempts = optimization.get("attempts") or [optimization]
+        numbered = optimization.get("max_optimization_attempts", 1) > 1
+        for number, attempt in enumerate(attempts, 1):
+            label = f"optimization-{number}" if numbered else "optimization"
+            if number > 1:
+                prior = attempts[number - 2]
+                events.append(
+                    {
+                        "from": "CPU performance evaluator",
+                        "to": optimizer,
+                        "worker": "CPU performance evaluator",
+                        "participants": ["CPU performance evaluator", optimizer],
+                        "label": f"Attempt {number}: measured feedback to optimizer",
+                        "detail": f"Previous status {prior['status']}; ratio {prior.get('speedup', 'unmeasured')}×",
+                    }
+                )
+            response = read_verified(export, summary, f"agent-{label}-acceleration.json")
+            if response is not None:
+                sender = (
+                    performance_reviewer
+                    if number == 1 and performance is not None
+                    else "CPU performance evaluator"
+                )
+                events.append(
+                    {
+                        "from": sender,
+                        "to": optimizer,
+                        "worker": optimizer,
+                        "participants": [sender, optimizer],
+                        "label": (
+                            f"Attempt {number}: propose accelerated JAX candidate"
+                            if numbered
+                            else "Propose accelerated JAX candidate"
+                        ),
+                        "detail": "Baseline SHA-256 "
+                        + optimization["baseline_sha256"][:16]
+                        + "…; optimized SHA-256 "
+                        + attempt.get("candidate_sha256", "unavailable")[:16]
+                        + "…",
+                    }
+                )
+            evaluation = read_verified(
+                export,
+                summary,
+                f"optimization-development{f'-{number}' if numbered else ''}/validation.json",
             )
-        measurement = read_verified(export, summary, "performance-comparison.json")
-        if measurement is not None:
-            events.append(
-                {
-                    "from": "CPU performance evaluator",
-                    "to": "APL orchestrator",
-                    "worker": "CPU performance evaluator",
-                    "participants": ["CPU performance evaluator", "APL orchestrator"],
-                    "label": "Performance gate: " + optimization["status"],
-                    "detail": f"Worst paired ratio {measurement['speedup']:.3f}×; target {optimization['minimum_speedup']:.1f}×",
-                }
+            if evaluation is not None:
+                events.append(
+                    {
+                        "from": "Fortran + JAX evaluator",
+                        "to": "APL orchestrator",
+                        "worker": "Fortran + JAX evaluator",
+                        "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
+                        "label": (
+                            f"Attempt {number}: optimized development "
+                            if numbered
+                            else "Optimized candidate: development "
+                        )
+                        + ("passed" if evaluation["passed"] else "failed"),
+                        "detail": f"{evaluation['cases']} cases; {len(evaluation['failed_cases'])} failed",
+                    }
+                )
+            measurement = read_verified(
+                export, summary, f"performance-comparison{f'-{number}' if numbered else ''}.json"
             )
-        evaluation = read_verified(export, summary, "optimization-development/validation.json")
-        if evaluation is not None:
-            events.append(
-                {
-                    "from": "Fortran + JAX evaluator",
-                    "to": "APL orchestrator",
-                    "worker": "Fortran + JAX evaluator",
-                    "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
-                    "label": "Optimized candidate: development "
-                    + ("passed" if evaluation["passed"] else "failed"),
-                    "detail": f"{evaluation['cases']} cases; {len(evaluation['failed_cases'])} failed",
-                }
-            )
+            if measurement is not None:
+                events.append(
+                    {
+                        "from": "CPU performance evaluator",
+                        "to": "APL orchestrator",
+                        "worker": "CPU performance evaluator",
+                        "participants": ["CPU performance evaluator", "APL orchestrator"],
+                        "label": "Performance gate: " + attempt["status"],
+                        "detail": f"Worst paired ratio {measurement['speedup']:.3f}×; target {optimization['minimum_speedup']:.1f}×",
+                    }
+                )
     heldout = read_verified(export, summary, "validation.json")
     if heldout is not None:
         events.append(
@@ -264,7 +300,7 @@ def timeline(export_dir, apl_report=None):
             "participants": ["APL orchestrator", "Operator"],
             "label": (
                 "Numerical translation accepted"
-                if summary["accepted"]
+                if summary.get("candidate_status") == "validated"
                 else "Numerical translation not accepted"
             ),
             "detail": (
@@ -320,6 +356,7 @@ def timeline(export_dir, apl_report=None):
         "schema": "atom-ppm-handoff-timeline-v1",
         "trial": trial,
         "accepted": summary["accepted"],
+        "numerical_accepted": summary.get("candidate_status") == "validated",
         "logical_order_only": True,
         "agentic_attempts_recorded": len(history),
         "physical_inference_calls": summary.get("consumed_calls"),

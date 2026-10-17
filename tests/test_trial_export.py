@@ -138,7 +138,44 @@ def test_profiled_trial_exports_measurement_summaries_without_oracle_arrays(tmp_
     summary = module.export_trial(root, out)
     assert summary["optimization"]["minimum_speedup"] == 3.0
     assert summary["performance_target_met"] is False
-    assert summary["accepted_scope"].startswith("numerical translation")
+    assert "numerical translation" in summary["accepted_scope"]
     assert (out / "performance-comparison/pair-01/summary.json").exists()
     assert not (out / "performance-comparison/pair-01/private-oracle.json").exists()
     assert "resident-input JAX CPU timing" in summary["limitations"][-1]
+
+
+def test_goal_loop_export_keeps_every_measured_attempt(tmp_path):
+    root = fixture(tmp_path)
+    experiment = root / "component/experiments/one"
+    (experiment / "optimization.json").write_text(
+        json.dumps(
+            {
+                "status": "performance_accepted",
+                "minimum_speedup": 3.0,
+                "max_optimization_attempts": 2,
+                "attempts": [
+                    {"attempt": 1, "status": "performance_rejected", "speedup": 0.8},
+                    {"attempt": 2, "status": "performance_accepted", "speedup": 3.2},
+                ],
+            }
+        )
+    )
+    for number in (1, 2):
+        development = experiment / f"optimization-development-{number}"
+        development.mkdir()
+        (development / "candidate.py").write_text(f"def compute(): return {number}\n")
+        comparison = experiment / f"performance-comparison-{number}"
+        (comparison / "pair-01").mkdir(parents=True)
+        (comparison / "pair-01/summary.json").write_text('{"ratio":1.0}')
+        (experiment / f"performance-comparison-{number}.json").write_text(
+            json.dumps({"speedup": 0.8 if number == 1 else 3.2})
+        )
+    out = tmp_path / "public"
+    summary = module.export_trial(root, out)
+    assert summary["performance_target_met"] is True
+    assert summary["accepted_scope"].startswith("combined numerical")
+    assert len(summary["optimization"]["attempts"]) == 2
+    for number in (1, 2):
+        assert (out / f"optimization-development-{number}/candidate.py").is_file()
+        assert (out / f"performance-comparison-{number}.json").is_file()
+        assert (out / f"performance-comparison-{number}/pair-01/summary.json").is_file()

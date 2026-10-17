@@ -12,14 +12,22 @@ def test_profile_study_has_matched_model_budget_and_measured_selection():
     assert spec["schema"] == "atom-ppm-profile-study-v1"
     assert {trial["condition"] for trial in spec["trials"]} == {"single", "combined"}
     assert len({trial["id"] for trial in spec["trials"]}) == 2
-    assert spec["per_trial_limits"]["calls"] == 10
+    assert spec["per_trial_limits"]["calls"] == 12
     assert spec["optimization"]["minimum_speedup"] == 3.0
+    assert spec["optimization"]["max_optimization_attempts"] == 3
     assert "measured baseline profile" in spec["optimization"]["objective"]
     assert "Target at least 3x" in spec["optimization"]["objective"]
     by_condition = {trial["condition"]: trial for trial in spec["trials"]}
     assert "AccelerationAgent" in by_condition["combined"]["objective"]
     assert "RepositoryAgent" in by_condition["single"]["objective"]
     assert spec["optimization"]["heldout_feedback"] is False
+
+
+def test_profile_study_can_register_a_single_goal_loop_followup():
+    spec = specification(study_id="goal-fixture", model="gpt-6-sol", conditions=("combined",))
+    assert spec["profile_conditions"] == ["combined"]
+    assert [trial["condition"] for trial in spec["trials"]] == ["combined"]
+    assert spec["maximum_study_calls"] == 12
 
 
 @pytest.mark.asyncio

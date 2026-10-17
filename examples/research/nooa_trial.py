@@ -207,6 +207,8 @@ async def main(args):
     )
     if specification_factory is specification:
         arguments["repeats"] = max(t["repeat"] for t in spec["trials"])
+    elif specification_factory is profile_specification:
+        arguments["conditions"] = tuple(spec.get("profile_conditions", ("single", "combined")))
     expected = specification_factory(**arguments)
     if spec != expected:
         raise ValueError("Registration differs from the installed study implementation")
@@ -364,6 +366,9 @@ async def main(args):
                 "objective", spec.get("optimization", {}).get("objective")
             ),
             minimum_speedup=spec.get("optimization", {}).get("minimum_speedup", 1.05),
+            max_optimization_attempts=spec.get("optimization", {}).get(
+                "max_optimization_attempts", 1
+            ),
         )
         request = TranslationRequest(
             request_id=trial["id"],
