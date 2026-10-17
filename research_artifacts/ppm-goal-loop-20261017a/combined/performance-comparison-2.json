@@ -1,0 +1,19 @@
+{
+  "comparable": true,
+  "speedup": 1.061835049162311,
+  "run_ratios": [
+    1.1770651644284278,
+    1.0953586212587016,
+    1.061835049162311,
+    1.2071417091182242
+  ],
+  "policy": "all four order-balanced run geometric means must exceed the threshold",
+  "cases_sha256": "3c07e28c4a82df0b58874e1a3d8a8ed55efdfe90e18fb75d7293baef3e6514cd",
+  "baseline_sha256": "39bc2fdc65e71da8ec85d6ef52fa80f6c01e52629f2f3bd06b3b256172bbb04c",
+  "optimized_sha256": "e05df76594da70fcbf6ab7c1ae650e36590e6edf7609910e35e326cc2be0f89d",
+  "optimized_profiling_numerical_check": {
+    "passed": true,
+    "cases": 8,
+    "max_absolute_error": 0.0
+  }
+}

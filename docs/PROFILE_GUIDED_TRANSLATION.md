@@ -43,6 +43,22 @@ The completed outcome and both interactive handoff views are in the
 candidate preserved the tested numbers but missed the target; the promotion
 gate retained the accepted baseline.
 
+## Goal-aware follow-up
+
+The platform now supports up to three measured optimization proposals within a
+new registered request. A missed 3× comparison is passed to the next
+AccelerationAgent proposal together with the previous candidate and numerical
+development feedback. A distinct timing and validation record is retained for
+each proposal. The APL-facing `target_met` result now stays false when the
+numerical translation passes but the measured performance goal does not. This
+does not make 3× inevitable: the workflow stops at a verified 3× result or a
+published attempt, call, or wall-time bound. The completed single-proposal
+pilot remains unchanged; any follow-up requires a new frozen registration.
+
+The first [goal-aware follow-up](PPM_GOAL_LOOP_RESULT.md) exercised all three
+optimization proposals. Its best measured ratio was 1.062×, and the APL-facing
+goal result remained false as required.
+
 ## EvidenceCuratorAgent
 
 An optional **eighth** NOOA role, `EvidenceCuratorAgent`, can inspect completed,

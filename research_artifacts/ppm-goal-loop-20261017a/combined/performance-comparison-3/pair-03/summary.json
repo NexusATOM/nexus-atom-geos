@@ -1,0 +1,39 @@
+{
+  "order": [
+    "baseline",
+    "optimized"
+  ],
+  "ratio": 0.9762328169431581,
+  "case_ratios": {
+    "32x8-float64-0-True-0-9-smooth": 0.5946170940113266,
+    "32x8-float64-1-True-0-9-smooth": 1.573436225877432,
+    "32x8-float32-0-True-0-9-smooth": 0.970512072398944,
+    "32x8-float32-1-True-0-9-smooth": 1.056405586038043,
+    "64x16-float64-0-True-0-9-smooth": 0.8636442279617826,
+    "64x16-float64-1-True-0-9-smooth": 0.7887166674314064,
+    "64x16-float32-0-True-0-9-smooth": 0.9575672930295682,
+    "64x16-float32-1-True-0-9-smooth": 1.318511308367426
+  },
+  "samples": {
+    "baseline": {
+      "32x8-float64-0-True-0-9-smooth": 7.853999704821035e-06,
+      "32x8-float64-1-True-0-9-smooth": 1.0916500286839437e-05,
+      "32x8-float32-0-True-0-9-smooth": 6.187499820953235e-06,
+      "32x8-float32-1-True-0-9-smooth": 3.52100005329703e-06,
+      "64x16-float64-0-True-0-9-smooth": 1.4915999599907082e-05,
+      "64x16-float64-1-True-0-9-smooth": 2.3332999717240455e-05,
+      "64x16-float32-0-True-0-9-smooth": 2.0208500245644245e-05,
+      "64x16-float32-1-True-0-9-smooth": 2.1646000277542043e-05
+    },
+    "optimized": {
+      "32x8-float64-0-True-0-9-smooth": 1.3208499694883358e-05,
+      "32x8-float64-1-True-0-9-smooth": 6.937999842193676e-06,
+      "32x8-float32-0-True-0-9-smooth": 6.375500106514664e-06,
+      "32x8-float32-1-True-0-9-smooth": 3.3330002224829514e-06,
+      "64x16-float64-0-True-0-9-smooth": 1.7271000160690164e-05,
+      "64x16-float64-1-True-0-9-smooth": 2.95835002361855e-05,
+      "64x16-float32-0-True-0-9-smooth": 2.1104000097693643e-05,
+      "64x16-float32-1-True-0-9-smooth": 1.6417000097135315e-05
+    }
+  }
+}

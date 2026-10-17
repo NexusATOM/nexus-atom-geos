@@ -124,7 +124,9 @@ def test_optimization_trial_shows_acceleration_after_baseline_gate():
 def test_profile_view_distinguishes_numerical_acceptance_from_missed_speedup():
     data = viewer.timeline(PROFILE_EXPORT)
     assert data["accepted"] is True
-    assert any(event["label"] == "Performance gate: performance_rejected" for event in data["events"])
+    assert any(
+        event["label"] == "Performance gate: performance_rejected" for event in data["events"]
+    )
     final = data["events"][-1]
     assert final["label"] == "Numerical translation accepted"
     assert "3× performance target missed" in final["detail"]
@@ -201,3 +203,61 @@ def test_profiled_view_names_actual_optimization_roles_and_timing_gate(
     assert any(
         event["label"] == "Performance gate: performance_rejected" for event in data["events"]
     )
+
+
+def test_goal_loop_view_shows_feedback_and_each_acceleration_attempt(tmp_path):
+    attempts = [
+        {
+            "attempt": 1,
+            "status": "performance_rejected",
+            "candidate_sha256": "b" * 64,
+            "speedup": 0.8,
+        },
+        {
+            "attempt": 2,
+            "status": "performance_accepted",
+            "candidate_sha256": "c" * 64,
+            "speedup": 3.2,
+        },
+    ]
+    records = {
+        "optimization.json": {
+            "baseline_sha256": "a" * 64,
+            "minimum_speedup": 3.0,
+            "max_optimization_attempts": 2,
+            "attempts": attempts,
+        },
+        "agent-optimization-1-acceleration.json": {"proposal": {"source": "first"}},
+        "agent-optimization-2-acceleration.json": {"proposal": {"source": "second"}},
+        "performance-comparison-1.json": {"speedup": 0.8},
+        "performance-comparison-2.json": {"speedup": 3.2},
+    }
+    hashes = {}
+    for name, value in records.items():
+        path = tmp_path / name
+        path.write_text(json.dumps(value))
+        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (tmp_path / "summary.json").write_text(
+        json.dumps(
+            {
+                "trial": {
+                    "id": "goal-fixture",
+                    "kernel": "ppm",
+                    "optimization_role": "AccelerationAgent",
+                },
+                "accepted": True,
+                "candidate_status": "validated",
+                "performance_target_met": True,
+                "artifact_sha256": hashes,
+            }
+        )
+    )
+    data = viewer.timeline(tmp_path)
+    labels = [event["label"] for event in data["events"]]
+    assert (
+        labels.index("Attempt 1: propose accelerated JAX candidate")
+        < labels.index("Attempt 2: measured feedback to optimizer")
+        < labels.index("Attempt 2: propose accelerated JAX candidate")
+    )
+    assert labels.count("Performance gate: performance_rejected") == 1
+    assert labels.count("Performance gate: performance_accepted") == 1

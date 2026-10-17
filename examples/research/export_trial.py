@@ -50,13 +50,16 @@ def export_trial(root, output):
             path = directory / name
             if path.is_file():
                 selected[f"{directory.name}/{name}"] = path
-    optimization_development = experiment / "optimization-development"
-    for name in ("candidate.py", "validation.json", "inspection.json"):
-        path = optimization_development / name
-        if path.is_file():
-            selected[f"optimization-development/{name}"] = path
-    for path in sorted((experiment / "performance-comparison").glob("pair-*/summary.json")):
+    for directory in sorted(experiment.glob("optimization-development*")):
+        if directory.is_dir():
+            for name in ("candidate.py", "validation.json", "inspection.json"):
+                path = directory / name
+                if path.is_file():
+                    selected[f"{directory.name}/{name}"] = path
+    for path in sorted(experiment.glob("performance-comparison*/pair-*/summary.json")):
         selected[str(path.relative_to(experiment))] = path
+    for path in sorted(experiment.glob("performance-comparison-*.json")):
+        selected[path.name] = path
     inference = []
     observed = {}
     directories = list((experiment / "agent-records").glob("codex-*"))
@@ -203,10 +206,24 @@ def export_trial(root, output):
                 "minimum_speedup",
                 "speedup",
                 "comparable",
+                "max_optimization_attempts",
+                "attempts",
             )
         }
-        summary["performance_target_met"] = optimization.get("status") == "promoted"
-        summary["accepted_scope"] = "numerical translation; performance target reported separately"
+        summary["performance_target_met"] = optimization.get("status") == "performance_accepted"
+        measured_attempts = [
+            item["speedup"]
+            for item in optimization.get("attempts", [])
+            if type(item.get("speedup")) in (int, float) and item.get("comparable") is True
+        ]
+        if measured_attempts:
+            summary["best_measured_speedup"] = max(measured_attempts)
+        summary["numerical_accepted"] = summary.get("candidate_status") == "validated"
+        summary["accepted_scope"] = (
+            "combined numerical and measured performance goal"
+            if optimization.get("max_optimization_attempts") is not None
+            else "historical numerical translation; performance target reported separately"
+        )
     summary["limitations"] = [
         "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",

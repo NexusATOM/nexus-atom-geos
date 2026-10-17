@@ -1,0 +1,54 @@
+{
+  "baseline_sha256": "39bc2fdc65e71da8ec85d6ef52fa80f6c01e52629f2f3bd06b3b256172bbb04c",
+  "status": "performance_rejected",
+  "objective": "Translate the pinned GEOS FV3 xppm/yppm routines to JAX while preserving all registered numerical behavior. Plan for CPU acceleration from the first proposal, then let the AccelerationAgent propose bounded optimized candidates after development acceptance. Revalidate it before held-out evaluation. Expose compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac) as the resident-input JAX compute path and checked_compute as the validated API. Measure Fortran and JAX on identical resident inputs; never claim a speedup from process-launch or compilation timings. Supply measured baseline profile to the optimizer. Target at least 3x faster resident-input JAX execution than the numerically accepted JAX baseline on the registered CPU profiling cases, without changing scientific behavior. Measure rather than assert the result; select a revision only when all four order-balanced paired CPU timing runs show at least 3x speedup after numerical development acceptance.",
+  "minimum_speedup": 3.0,
+  "max_optimization_attempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_sha256": "97511a43720bc9c6427622d80b75b79749c81289aacc4d546367fed93f91ed77",
+      "development_passed": true,
+      "status": "performance_rejected",
+      "development_feedback": {
+        "passed": true,
+        "failed_cases": []
+      },
+      "speedup": 0.871339735713517,
+      "comparable": true
+    },
+    {
+      "attempt": 2,
+      "candidate_sha256": "e05df76594da70fcbf6ab7c1ae650e36590e6edf7609910e35e326cc2be0f89d",
+      "development_passed": true,
+      "status": "performance_rejected",
+      "development_feedback": {
+        "passed": true,
+        "failed_cases": []
+      },
+      "speedup": 1.061835049162311,
+      "comparable": true
+    },
+    {
+      "attempt": 3,
+      "candidate_sha256": "ce90b46d363796914d87aa8cb1b5c28763654881b3b95abee89fba6218c2a56a",
+      "development_passed": true,
+      "status": "performance_rejected",
+      "development_feedback": {
+        "passed": true,
+        "failed_cases": []
+      },
+      "speedup": 0.879248025031929,
+      "comparable": true
+    }
+  ],
+  "performance_review": "The supplied warm, synchronized resident-input JAX CPU profile reports medians of 6.708 \u00b5s (32x8-float64-0-True-0-9-smooth), 6.146 \u00b5s (32x8-float64-1-True-0-9-smooth), 7.480 \u00b5s (32x8-float32-0-True-0-9-smooth), and 3.313 \u00b5s (32x8-float32-1-True-0-9-smooth). The corresponding 64x16 cases report 14.833, 22.438, 19.083, and 19.875 \u00b5s, respectively. These are whole-compute medians across different cases, not trial spread or a kernel breakdown. The profile supplies no per-trial distribution, so it does not establish a bottleneck.\n\nOne concrete direction is to specialize the order-9, nested path so `_pert_ppm` results feed flux construction directly, removing the full-range `.at[lo:stop].set(...)` updates in that path while preserving the limiter formulas, dtype, output shape, and `compute`/`checked_compute` signatures. Reducing intermediate array work is a hypothesis; XLA may already eliminate those updates. Inspect the compiled CPU computation and stage timings, then compare the numerically accepted baseline and candidate using warm, synchronized, resident-input, order-balanced paired runs on identical hardware. Recheck registered numerical behavior before held-out evaluation. The supplied measurements establish neither an achieved speedup nor behavior outside the listed cases; select a revision only if all four required paired timing runs measure at least 3\u00d7 speedup.",
+  "candidate_sha256": "ce90b46d363796914d87aa8cb1b5c28763654881b3b95abee89fba6218c2a56a",
+  "development_feedback": {
+    "passed": true,
+    "failed_cases": []
+  },
+  "development_passed": true,
+  "speedup": 0.879248025031929,
+  "comparable": true
+}
