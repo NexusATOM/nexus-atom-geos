@@ -120,3 +120,23 @@ def test_error_metadata_redacts_paths_without_changing_private_record(tmp_path):
     assert "incompatible shapes" in summary["error"]
     assert summary["private_error_sha256"] == hashlib.sha256(error.encode()).hexdigest()
     assert json.loads(path.read_text())["error"] == error
+
+
+def test_profiled_trial_exports_measurement_summaries_without_oracle_arrays(tmp_path):
+    root = fixture(tmp_path)
+    experiment = root / "component/experiments/one"
+    (experiment / "development-profile.json").write_text('{"candidate_sha256":"abc"}')
+    (experiment / "performance-comparison.json").write_text('{"speedup":0.88,"comparable":true}')
+    (experiment / "optimization.json").write_text(
+        '{"status":"performance_rejected","minimum_speedup":3.0,"speedup":0.88}'
+    )
+    pair = experiment / "performance-comparison/pair-01"
+    pair.mkdir(parents=True)
+    (pair / "summary.json").write_text('{"ratio":0.88}')
+    (pair / "private-oracle.json").write_text("PRIVATE ORACLE")
+    out = tmp_path / "public"
+    summary = module.export_trial(root, out)
+    assert summary["optimization"]["minimum_speedup"] == 3.0
+    assert (out / "performance-comparison/pair-01/summary.json").exists()
+    assert not (out / "performance-comparison/pair-01/private-oracle.json").exists()
+    assert "resident-input JAX CPU timing" in summary["limitations"][-1]
