@@ -1,0 +1,150 @@
+{
+  "schema": "atom-ppm-scale-offline-probe-v1",
+  "status": "performance_rejected",
+  "candidate_origin": "operator-authored slope rewrite of prior AccelerationAgent proposal 2",
+  "live_nooa_calls": 0,
+  "apl_orchestration_executed": false,
+  "registered_live_trial_executed": false,
+  "target_speedup": 3.0,
+  "candidate_sha256": "ae575ada70ccf1778da7afcefe8c6929a742f17d09829ff85d7350048f038ab3",
+  "baseline_sha256": "39bc2fdc65e71da8ec85d6ef52fa80f6c01e52629f2f3bd06b3b256172bbb04c",
+  "scale_cases_sha256": "17ff6b2dfca0372bae8985a4d9d9a8b83811d7ccadc6fa6ae8685bb774f30abb",
+  "numerical_validation": {
+    "development": {
+      "passed": true,
+      "cases": 1368,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "max_error_by_precision": {
+        "float32": 1.1920928955078125e-07,
+        "float64": 4.440892098500626e-16
+      },
+      "tolerances": {
+        "float32": [
+          3e-06,
+          3e-06
+        ],
+        "float64": [
+          2e-12,
+          2e-12
+        ]
+      }
+    },
+    "heldout": {
+      "passed": true,
+      "cases": 1368,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_error_by_precision": {
+        "float32": 2.384185791015625e-07,
+        "float64": 4.440892098500626e-16
+      },
+      "tolerances": {
+        "float32": [
+          3e-06,
+          3e-06
+        ],
+        "float64": [
+          2e-12,
+          2e-12
+        ]
+      }
+    },
+    "scale": {
+      "passed": true,
+      "cases": 8,
+      "max_absolute_error": 0.0,
+      "max_error_by_precision": {
+        "float32": 0.0,
+        "float64": 0.0
+      },
+      "tolerances": {
+        "float32": [
+          3e-06,
+          3e-06
+        ],
+        "float64": [
+          2e-12,
+          2e-12
+        ]
+      }
+    }
+  },
+  "timing": {
+    "scope": "warmed resident-input JAX CPU; block_until_ready; no compile or transfer",
+    "paired_order": [
+      [
+        "baseline",
+        "optimized"
+      ],
+      [
+        "optimized",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "optimized"
+      ],
+      [
+        "optimized",
+        "baseline"
+      ]
+    ],
+    "run_geometric_mean_ratios": [
+      1.3867965323223546,
+      1.303396656591725,
+      1.3214229169452363,
+      1.3596128480351943
+    ],
+    "conservative_ratio_by_resolution": {
+      "256x64": 1.236276123151942,
+      "512x128": 1.3741613322460764
+    },
+    "gate_ratio": 1.236276123151942,
+    "per_case_ratios_by_run": [
+      {
+        "256x64-float32-0-True-0-9-smooth-scale": 1.1404039588894672,
+        "256x64-float32-1-True-0-9-smooth-scale": 1.9038933716422561,
+        "256x64-float64-0-True-0-9-smooth-scale": 1.0277456743085869,
+        "256x64-float64-1-True-0-9-smooth-scale": 1.4047651144717774,
+        "512x128-float32-0-True-0-9-smooth-scale": 1.3197047547183782,
+        "512x128-float32-1-True-0-9-smooth-scale": 1.7054655726140264,
+        "512x128-float64-0-True-0-9-smooth-scale": 1.332864362773211,
+        "512x128-float64-1-True-0-9-smooth-scale": 1.4548076376757002
+      },
+      {
+        "256x64-float32-0-True-0-9-smooth-scale": 1.025209673881862,
+        "256x64-float32-1-True-0-9-smooth-scale": 1.5167094984895655,
+        "256x64-float64-0-True-0-9-smooth-scale": 1.0026830424852153,
+        "256x64-float64-1-True-0-9-smooth-scale": 1.4982460935468835,
+        "512x128-float32-0-True-0-9-smooth-scale": 1.198151966518045,
+        "512x128-float32-1-True-0-9-smooth-scale": 1.5003411523526557,
+        "512x128-float64-0-True-0-9-smooth-scale": 1.395727243737838,
+        "512x128-float64-1-True-0-9-smooth-scale": 1.4211777926795366
+      },
+      {
+        "256x64-float32-0-True-0-9-smooth-scale": 1.2148246290827216,
+        "256x64-float32-1-True-0-9-smooth-scale": 1.6074785835706433,
+        "256x64-float64-0-True-0-9-smooth-scale": 0.9652338389538487,
+        "256x64-float64-1-True-0-9-smooth-scale": 1.3770123319316738,
+        "512x128-float32-0-True-0-9-smooth-scale": 1.166564371281014,
+        "512x128-float32-1-True-0-9-smooth-scale": 1.6291983731385287,
+        "512x128-float64-0-True-0-9-smooth-scale": 1.225744715394515,
+        "512x128-float64-1-True-0-9-smooth-scale": 1.5375272337517034
+      },
+      {
+        "256x64-float32-0-True-0-9-smooth-scale": 1.075094558118151,
+        "256x64-float32-1-True-0-9-smooth-scale": 1.8689731049327698,
+        "256x64-float64-0-True-0-9-smooth-scale": 0.9615808513018358,
+        "256x64-float64-1-True-0-9-smooth-scale": 1.4202200219347219,
+        "512x128-float32-0-True-0-9-smooth-scale": 1.3382918330839049,
+        "512x128-float32-1-True-0-9-smooth-scale": 1.697289840987166,
+        "512x128-float64-0-True-0-9-smooth-scale": 1.2734880858231272,
+        "512x128-float64-1-True-0-9-smooth-scale": 1.4710559839442339
+      }
+    ]
+  },
+  "limitations": [
+    "CPU-only component experiment, not GEOS-wide acceleration",
+    "Operator-authored candidate is not an AccelerationAgent success",
+    "No full transport or long-integration scientific validation"
+  ]
+}

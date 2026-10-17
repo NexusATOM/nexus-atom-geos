@@ -15,6 +15,19 @@ are disjoint from both numerical splits and the first timing study. The 3×
 threshold applies to the conservative result at **each resolution**. This is
 a component-level CPU experiment, not a whole-GEOS or GPU speedup claim.
 
+## Offline engineering probe
+
+Before the live continuation, an operator-authored slope rewrite of the prior
+AccelerationAgent's second proposal was tested locally. It passed 1,368
+development and 1,368 held-out comparisons with compiled Fortran, plus all
+eight fine-tile comparisons. Four paired CPU runs measured a conservative
+**1.24×** improvement at 256×64 and **1.37×** at 512×128. The worst-resolution
+gate is **1.24×**, so the 3× target remains unmet. A separate no-scatter
+rewrite measured 0.95× and was discarded. The retained source and sanitized
+measurements are in the [offline probe](../research_artifacts/ppm-scale-20261017b/summary.json).
+This probe made no NOOA model calls and did not execute the APL orchestration.
+It must not be cited as an autonomous agent success.
+
 Register a fresh study ID before the live run:
 
 ```sh
