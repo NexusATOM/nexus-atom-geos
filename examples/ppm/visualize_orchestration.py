@@ -25,7 +25,7 @@ def read_verified(export, summary, name):
     return json.loads(path.read_text())
 
 
-def apl_projection(report_path, summary):
+def apl_projection(report_path, summary, export=None):
     """Publish only a verified, path-free projection of the APL result JSON."""
     path = Path(report_path)
     raw = path.read_bytes()
@@ -46,7 +46,7 @@ def apl_projection(report_path, summary):
     numerical = [e for e in result["evaluations"] if e["evaluator"] == "translation.numerical"]
     if len(numerical) != 1 or bool(numerical[0]["passed"]) != bool(summary["accepted"]):
         raise ValueError("APL numerical evaluation disagrees with exported trial")
-    return {
+    projection = {
         "apl_report_sha256": hashlib.sha256(raw).hexdigest(),
         "apl_revision": report["apl_revision"],
         "request_id": receipt["request_id"],
@@ -59,6 +59,13 @@ def apl_projection(report_path, summary):
         "numerical_passed": numerical[0]["passed"],
         "numerical_max_absolute_error": numerical[0]["metrics"].get("max_absolute_error"),
     }
+    if export is not None:
+        optimization = read_verified(export, summary, "optimization.json")
+        if optimization is not None:
+            if report.get("orchestration_objective") != optimization.get("objective"):
+                raise ValueError("APL objective disagrees with registered optimization")
+            projection["orchestration_objective"] = report["orchestration_objective"]
+    return projection
 
 
 def timeline(export_dir, apl_report=None):
@@ -88,7 +95,7 @@ def timeline(export_dir, apl_report=None):
         {
             int(name.split("-")[1])
             for name in summary["artifact_sha256"]
-            if name.startswith("agent-") and name.endswith(".json")
+            if name.startswith("agent-") and name.endswith(".json") and name.split("-")[1].isdigit()
         }
     )
     for attempt in attempts:
@@ -152,6 +159,37 @@ def timeline(export_dir, apl_report=None):
                     "detail": f"{evaluation['cases']} cases; {len(evaluation['failed_cases'])} failed",
                 }
             )
+    optimization = read_verified(export, summary, "optimization.json")
+    if optimization is not None:
+        response = read_verified(export, summary, "agent-optimization-acceleration.json")
+        if response is not None:
+            events.append(
+                {
+                    "from": "RepositoryAgent",
+                    "to": "AccelerationAgent",
+                    "worker": "AccelerationAgent",
+                    "participants": ["RepositoryAgent", "AccelerationAgent"],
+                    "label": "Propose accelerated JAX candidate",
+                    "detail": "Baseline SHA-256 "
+                    + optimization["baseline_sha256"][:16]
+                    + "…; optimized SHA-256 "
+                    + optimization.get("candidate_sha256", "unavailable")[:16]
+                    + "…",
+                }
+            )
+        evaluation = read_verified(export, summary, "optimization-development/validation.json")
+        if evaluation is not None:
+            events.append(
+                {
+                    "from": "Fortran + JAX evaluator",
+                    "to": "APL orchestrator",
+                    "worker": "Fortran + JAX evaluator",
+                    "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
+                    "label": "Optimized candidate: development "
+                    + ("passed" if evaluation["passed"] else "failed"),
+                    "detail": f"{evaluation['cases']} cases; {len(evaluation['failed_cases'])} failed",
+                }
+            )
     heldout = read_verified(export, summary, "validation.json")
     if heldout is not None:
         events.append(
@@ -184,6 +222,11 @@ def timeline(export_dir, apl_report=None):
         ("RepositoryAgent", "agent", "Generates the JAX candidate and revises it after review."),
         ("ValidationAgent", "agent", "Checks the proposal for numerical and boundary risks."),
         ("AdversarialAgent", "agent", "Challenges assumptions and seeks counterexamples."),
+        (
+            "AccelerationAgent",
+            "agent",
+            "Proposes a distinct optimized JAX candidate after development acceptance.",
+        ),
         (
             "Fortran + JAX evaluator",
             "evaluation",
@@ -228,7 +271,7 @@ def timeline(export_dir, apl_report=None):
         "events": events,
     }
     if apl_report is not None:
-        data["apl_orchestration"] = apl_projection(apl_report, summary)
+        data["apl_orchestration"] = apl_projection(apl_report, summary, export)
     return data
 
 

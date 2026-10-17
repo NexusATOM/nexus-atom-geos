@@ -16,6 +16,8 @@ MANIFEST = ROOT / "docs/fv3-study-registration.json"
 EXPORT = ROOT / "research_artifacts/fv3-exploratory-v1/ppm-single-1"
 NEW_MANIFEST = ROOT / "docs/ppm-orchestration-demo-20261016-registration.json"
 NEW_EXPORT = ROOT / "research_artifacts/ppm-orchestration-demo-20261016/ppm-combined-1"
+OPT_MANIFEST = ROOT / "docs/ppm-optimization-20261017a-registration.json"
+OPT_EXPORT = ROOT / "research_artifacts/ppm-optimization-20261017a"
 
 
 def test_recorded_ppm_metrics_are_hash_checked():
@@ -38,6 +40,17 @@ def test_fresh_combined_orchestration_metrics_are_reconciled():
     assert result["heldout"]["failed_cases"] == 0
     assert result["effort"]["calls"] == 4
     assert result["effort"]["reported_input_output_tokens"] == 151854
+
+
+def test_optimization_metrics_bind_both_candidates_and_development_gate():
+    result = tutorial_metrics.summarize(OPT_MANIFEST, OPT_EXPORT)
+    assert result["accepted"] is True
+    assert result["effort"]["calls"] == 5
+    assert result["optimization"]["role"] == "acceleration"
+    assert result["optimization"]["development_passed"] is True
+    assert result["optimization"]["baseline_sha256"] != result["candidate_sha256"]
+    assert result["optimization"]["candidate_sha256"] == result["candidate_sha256"]
+    assert result["heldout"]["cases"] == 1368
 
 
 def test_altered_candidate_is_rejected(tmp_path):

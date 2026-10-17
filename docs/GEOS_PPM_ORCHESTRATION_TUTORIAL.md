@@ -1,5 +1,9 @@
 # Translate GEOS `xppm` and `yppm` with APL orchestration
 
+For the subsequent fresh translation with an explicit acceleration objective,
+AccelerationAgent proposal and matched Fortran/JAX timing, see the
+[acceleration trial](GEOS_PPM_ACCELERATION_TRIAL.md).
+
 This tutorial follows an actual model-generated translation of the `xppm` and
 `yppm` routines in FV3's `model/tp_core.F90` into a JAX CPU module. The local
 Johns Hopkins University Applied Physics Laboratory state-machine orchestrator

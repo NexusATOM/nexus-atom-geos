@@ -23,6 +23,7 @@ from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
 from nexus_atom_geos.fillz.study import frozen_splits as fillz_splits
 from nexus_atom_geos.nooa_study import specification
 from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
+from nexus_atom_geos.optimization_study import specification as optimization_specification
 from nexus_atom_geos.ppm.reference import REVISION
 from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint
 from nexus_atom_geos.ppm.study import frozen_splits as ppm_splits
@@ -88,12 +89,19 @@ class InspectedModel:
 async def main(args):
     spec = load(args.manifest)
     # Fail closed if source, evaluator, splits or supported settings drifted.
-    expected = specification(
+    specification_factory = (
+        optimization_specification
+        if spec["schema"] == "atom-ppm-optimization-study-v1"
+        else specification
+    )
+    arguments = dict(
         study_id=spec["study_id"],
-        repeats=max(t["repeat"] for t in spec["trials"]),
         model=spec["inference"]["requested_model"],
         reasoning=spec["inference"]["reasoning"],
     )
+    if specification_factory is specification:
+        arguments["repeats"] = max(t["repeat"] for t in spec["trials"])
+    expected = specification_factory(**arguments)
     if spec != expected:
         raise ValueError("Registration differs from the installed study implementation")
     trial = next((t for t in spec["trials"] if t["id"] == args.trial), None)
@@ -227,9 +235,16 @@ async def main(args):
         backend = AgenticTranslationBackend(
             "registered-jax-study",
             BudgetedRuntime(runtime, ledger),
-            interface=INTERFACES[name],
+            interface=INTERFACES[name]
+            + (
+                " Also expose compute with identical arguments as the resident-input "
+                "JAX compute path, without host validation or device transfers."
+                if spec["schema"] == "atom-ppm-optimization-study-v1"
+                else ""
+            ),
             reviewers=tuple(trial["reviewers"]),
             max_candidates=limits["candidates"],
+            optimization_objective=spec.get("optimization", {}).get("objective"),
         )
         request = TranslationRequest(
             request_id=trial["id"],
@@ -261,6 +276,7 @@ async def main(args):
                 backends={backend.name: backend},
                 require_validated=False,
                 candidate_runtime=args.runtime,
+                orchestration_objective=spec.get("optimization", {}).get("objective"),
             )
         result = report["result"]
         summary.update(

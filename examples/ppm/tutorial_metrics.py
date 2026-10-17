@@ -83,6 +83,39 @@ def summarize(manifest_path, export_dir, replay_path=None):
     if not development:
         raise ValueError("No development evaluation is retained")
 
+    optimization = None
+    if "optimization.json" in artifacts:
+        record = _read_json(_verified_artifact(export, artifacts, "optimization.json"))
+        baseline_path = _verified_artifact(export, artifacts, "pre-optimization-candidate.py")
+        if _sha256(baseline_path) != record["baseline_sha256"]:
+            raise ValueError("Optimization baseline hash mismatch")
+        if record.get("candidate_sha256") != artifacts.get("optimization-development/candidate.py"):
+            raise ValueError("Optimization proposal hash mismatch")
+        report = _read_json(
+            _verified_artifact(export, artifacts, "optimization-development/validation.json")
+        )
+        if (
+            report.get("split") != "development"
+            or report.get("split_sha256") != kernel["development_sha256"]
+            or report.get("cases") != kernel["development_cases"]
+            or bool(report["passed"]) != bool(record.get("development_passed"))
+        ):
+            raise ValueError("Optimization development report differs from registration")
+        if (
+            record["status"] == "development_accepted"
+            and _sha256(candidate_path) != record["candidate_sha256"]
+        ):
+            raise ValueError("Accepted optimization differs from final candidate")
+        optimization = {
+            "role": trial.get("optimization_role"),
+            "status": record["status"],
+            "baseline_sha256": record["baseline_sha256"],
+            "candidate_sha256": record.get("candidate_sha256"),
+            "development_passed": report["passed"],
+            "development_cases": report["cases"],
+            "development_max_absolute_error": report["max_absolute_error"],
+        }
+
     inference = summary.get("inference", [])
     if isinstance(inference, dict):
         inference = [inference]
@@ -144,6 +177,8 @@ def summarize(manifest_path, export_dir, replay_path=None):
         "environment": environment,
         "limitations": summary["limitations"],
     }
+    if optimization is not None:
+        result["optimization"] = optimization
     if replay_path is not None:
         replay = _read_json(replay_path)
         evaluation = replay["evaluation"]

@@ -67,6 +67,9 @@ without performance stages. See [regression usage](docs/USAGE.md#regression-chec
 
 For a model-generated translation through the local APL orchestrator and NOOA,
 start with the [step-by-step PPM orchestration tutorial](docs/GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
+The [fresh translation and acceleration trial](docs/GEOS_PPM_ACCELERATION_TRIAL.md)
+adds an AccelerationAgent handoff, separate validation of the new candidate,
+and matched Fortran/JAX CPU timings with a balanced repeatability check.
 It includes reproducible metrics extraction and an interactive agent-handoff
 viewer built from hash-checked trial evidence.
 

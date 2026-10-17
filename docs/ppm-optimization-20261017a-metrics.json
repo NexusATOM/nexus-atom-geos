@@ -1,0 +1,103 @@
+{
+  "schema": "atom-ppm-tutorial-metrics-v1",
+  "kind": "recorded-model-generated-translation",
+  "trial_id": "ppm-optimization-20261017a-ppm-combined-1",
+  "condition": "combined",
+  "specialist_roles": [
+    "specialist",
+    "adversarial"
+  ],
+  "registration_sha256": "dd8b41f93c88622f6bce9f71afb6adc58b8bbf69777f12c08908691eee966c17",
+  "source_revision": "019ce53fa646442ba026a3ebc3512709a6f04612",
+  "source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+  "candidate_sha256": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6",
+  "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+  "coordinator_runtime": "scripted FunctionModel through pinned APL",
+  "candidate_runtime": "nooa",
+  "requested_models": [
+    "gpt-6-sol"
+  ],
+  "returned_models": [],
+  "accepted": true,
+  "candidate_status": "validated",
+  "development": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "cases": 1368,
+      "failed_cases": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "candidate_sha256": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725"
+    }
+  ],
+  "heldout": {
+    "passed": true,
+    "cases": 1368,
+    "failed_cases": 0,
+    "max_absolute_error": 2.384185791015625e-07,
+    "max_error_by_precision": {
+      "float32": 2.384185791015625e-07,
+      "float64": 4.440892098500626e-16
+    },
+    "split_sha256": "884a71ea75924124512a22b42e93e79134357626190729be868ada709a558f75",
+    "tolerances": {
+      "float32": [
+        3e-06,
+        3e-06
+      ],
+      "float64": [
+        2e-12,
+        2e-12
+      ]
+    }
+  },
+  "effort": {
+    "calls": 5,
+    "logical_agent_calls": 5,
+    "calls_with_unknown_usage": 0,
+    "reported_input_output_tokens": 195196,
+    "inference_wall_seconds": 232.80382837499997,
+    "workflow_wall_seconds_including_inspection": 324.37171999999987,
+    "dollar_cost": null
+  },
+  "human_or_supervisor_intervention": "hash-bound operator source inspection required",
+  "environment": {
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+    "dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "pydantic-ai": "2.42.0",
+      "nooa": "0.0.10",
+      "litellm": "1.107.0.dev3",
+      "pydantic": "2.13.5"
+    },
+    "geos_commit": "823b3c3c821ce3a9833a68f853bb4b93d9ef2584",
+    "platform_commit": "47442782421d5b5e72bf48cc52b7865e9c788843",
+    "numerical_dependencies": {
+      "jax": "0.8.0",
+      "numpy": "2.5.3",
+      "opt_einsum": "3.4.0",
+      "jaxlib": "0.8.0",
+      "ml_dtypes": "0.6.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "limitations": [
+    "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ],
+  "optimization": {
+    "role": "acceleration",
+    "status": "development_accepted",
+    "baseline_sha256": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725",
+    "candidate_sha256": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6",
+    "development_passed": true,
+    "development_cases": 1368,
+    "development_max_absolute_error": 1.1920928955078125e-07
+  }
+}

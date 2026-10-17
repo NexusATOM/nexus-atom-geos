@@ -1,0 +1,6 @@
+{
+  "sha256": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6",
+  "decision": "execute",
+  "reviewer": "Codex assistant static source inspection",
+  "notes": "Inspected 359-line AccelerationAgent JAX module and diff from accepted baseline: only functools, JAX and NumPy imports; no file/network/process/eval calls; compute and checked_compute preserved; boundary interface edits and retained LGPL provenance require independent numerical validation. This is source-execution screening, not human or scientific approval."
+}

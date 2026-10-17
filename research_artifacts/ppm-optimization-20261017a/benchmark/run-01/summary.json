@@ -1,0 +1,188 @@
+{
+  "schema": "atom-ppm-resident-benchmark-v1",
+  "source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+  "candidate_sha256": {
+    "baseline": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725",
+    "final": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6"
+  },
+  "compiler_commands": {
+    "float32": [
+      "gfortran",
+      "-O3",
+      "-cpp",
+      "-ffree-line-length-none",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "reference.F90",
+      "benchmark.f90",
+      "-o",
+      "benchmark"
+    ],
+    "float64": [
+      "gfortran",
+      "-O3",
+      "-cpp",
+      "-ffree-line-length-none",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fdefault-real-8",
+      "-fdefault-double-8",
+      "reference.F90",
+      "benchmark.f90",
+      "-o",
+      "benchmark"
+    ]
+  },
+  "compiler_version": "GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+  "timing_scope": "Fortran resident arrays and in-process routine; JAX resident device arrays, warm compute and block_until_ready; process launch and JIT first call excluded from medians",
+  "cases": [
+    {
+      "id": "32x8-float64-0-True-0-9-smooth",
+      "fortran_median_seconds": 1.3934999999999999e-06,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.03775224999981219,
+          "resident_median_seconds": 9.187499927065801e-06,
+          "speedup_vs_fortran": 0.15167347059180222,
+          "checksum_absolute_difference": 5.684341886080802e-14
+        },
+        "final": {
+          "first_seconds": 0.03775641599986557,
+          "resident_median_seconds": 7.728999889877741e-06,
+          "speedup_vs_fortran": 0.18029499545277422,
+          "checksum_absolute_difference": 5.684341886080802e-14
+        }
+      }
+    },
+    {
+      "id": "32x8-float64-1-True-0-9-smooth",
+      "fortran_median_seconds": 8.440000000000001e-07,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.031523582999852806,
+          "resident_median_seconds": 7.708499992986617e-06,
+          "speedup_vs_fortran": 0.10948952465043679,
+          "checksum_absolute_difference": 8.526512829121202e-14
+        },
+        "final": {
+          "first_seconds": 0.03195241699995677,
+          "resident_median_seconds": 6.6664999849308515e-06,
+          "speedup_vs_fortran": 0.12660316536530444,
+          "checksum_absolute_difference": 8.526512829121202e-14
+        }
+      }
+    },
+    {
+      "id": "32x8-float32-0-True-0-9-smooth",
+      "fortran_median_seconds": 9.2e-07,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.03099145800001679,
+          "resident_median_seconds": 7.542000048488262e-06,
+          "speedup_vs_fortran": 0.12198355795349101,
+          "checksum_absolute_difference": 1.52587890625e-05
+        },
+        "final": {
+          "first_seconds": 0.031044500000007247,
+          "resident_median_seconds": 7.083500008775445e-06,
+          "speedup_vs_fortran": 0.12987929679681673,
+          "checksum_absolute_difference": 1.52587890625e-05
+        }
+      }
+    },
+    {
+      "id": "32x8-float32-1-True-0-9-smooth",
+      "fortran_median_seconds": 6.815e-07,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.03047412500018254,
+          "resident_median_seconds": 3.916499963452225e-06,
+          "speedup_vs_fortran": 0.1740074061941998,
+          "checksum_absolute_difference": 1.52587890625e-05
+        },
+        "final": {
+          "first_seconds": 0.030731916000149795,
+          "resident_median_seconds": 3.2919999739533523e-06,
+          "speedup_vs_fortran": 0.20701701257354166,
+          "checksum_absolute_difference": 1.52587890625e-05
+        }
+      }
+    },
+    {
+      "id": "64x16-float64-0-True-0-9-smooth",
+      "fortran_median_seconds": 2.4065e-06,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.03322204200003398,
+          "resident_median_seconds": 1.3583500049207942e-05,
+          "speedup_vs_fortran": 0.1771634697450694,
+          "checksum_absolute_difference": 4.547473508864641e-13
+        },
+        "final": {
+          "first_seconds": 0.03285637499993754,
+          "resident_median_seconds": 1.1395999990782002e-05,
+          "speedup_vs_fortran": 0.21117058634139788,
+          "checksum_absolute_difference": 4.547473508864641e-13
+        }
+      }
+    },
+    {
+      "id": "64x16-float64-1-True-0-9-smooth",
+      "fortran_median_seconds": 2.1185e-06,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.032721999999921536,
+          "resident_median_seconds": 1.958349992037256e-05,
+          "speedup_vs_fortran": 0.10817780318196041,
+          "checksum_absolute_difference": 1.8189894035458565e-12
+        },
+        "final": {
+          "first_seconds": 0.032205875000045125,
+          "resident_median_seconds": 2.0521000010376156e-05,
+          "speedup_vs_fortran": 0.10323570970853323,
+          "checksum_absolute_difference": 1.8189894035458565e-12
+        }
+      }
+    },
+    {
+      "id": "64x16-float32-0-True-0-9-smooth",
+      "fortran_median_seconds": 1.9729999999999996e-06,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.0418629589999,
+          "resident_median_seconds": 2.2146000105749408e-05,
+          "speedup_vs_fortran": 0.08909058026635616,
+          "checksum_absolute_difference": 0.0
+        },
+        "final": {
+          "first_seconds": 0.041945583000142506,
+          "resident_median_seconds": 1.9666499952109007e-05,
+          "speedup_vs_fortran": 0.10032288433653991,
+          "checksum_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "id": "64x16-float32-1-True-0-9-smooth",
+      "fortran_median_seconds": 1.801e-06,
+      "jax": {
+        "baseline": {
+          "first_seconds": 0.03277374999993299,
+          "resident_median_seconds": 2.408349996585457e-05,
+          "speedup_vs_fortran": 0.07478148950748213,
+          "checksum_absolute_difference": 0.0001220703125
+        },
+        "final": {
+          "first_seconds": 0.03287354100007178,
+          "resident_median_seconds": 2.189600002111547e-05,
+          "speedup_vs_fortran": 0.08225246612455246,
+          "checksum_absolute_difference": 0.0001220703125
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "CPU-only local benchmark; not full fv_tp_2d or GEOS",
+    "Checksums are diagnostic, not a replacement for held-out numerical validation"
+  ]
+}

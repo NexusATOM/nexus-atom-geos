@@ -1,0 +1,450 @@
+{
+  "schema": "atom-ppm-balanced-benchmark-v1",
+  "kind": "post-trial timing sensitivity analysis; zero model calls",
+  "benchmark_script_sha256": "d22915662b19d8f7584817e7e3766903f1f5ef6f4571d298dc2e4891d8caa3a5",
+  "wrapper_sha256": "eef2001dfbc6f5270172d61a8840497b07226c0472af93ca286ee73496f4ffa9",
+  "baseline_sha256": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725",
+  "optimized_sha256": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6",
+  "run_order": [
+    "baseline-first",
+    "optimized-first",
+    "baseline-first",
+    "optimized-first",
+    "baseline-first",
+    "optimized-first"
+  ],
+  "case_geomean_optimization_ratio_median": 1.0287951362929222,
+  "case_geomean_optimization_ratio_range": [
+    0.9515888079856838,
+    1.1186961200607584
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "order": "baseline-first",
+      "case_geomean_optimization_ratio": 1.1186961200607584,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.3934999999999999e-06,
+          "baseline_seconds": 9.187499927065801e-06,
+          "optimized_seconds": 7.728999889877741e-06,
+          "optimization_ratio": 1.1887048852333637,
+          "optimized_vs_fortran": 0.18029499545277422
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.440000000000001e-07,
+          "baseline_seconds": 7.708499992986617e-06,
+          "optimized_seconds": 6.6664999849308515e-06,
+          "optimization_ratio": 1.156303909159399,
+          "optimized_vs_fortran": 0.12660316536530444
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 9.2e-07,
+          "baseline_seconds": 7.542000048488262e-06,
+          "optimized_seconds": 7.083500008775445e-06,
+          "optimization_ratio": 1.0647278942817535,
+          "optimized_vs_fortran": 0.12987929679681673
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.815e-07,
+          "baseline_seconds": 3.916499963452225e-06,
+          "optimized_seconds": 3.2919999739533523e-06,
+          "optimization_ratio": 1.189702306938026,
+          "optimized_vs_fortran": 0.20701701257354166
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.4065e-06,
+          "baseline_seconds": 1.3583500049207942e-05,
+          "optimized_seconds": 1.1395999990782002e-05,
+          "optimization_ratio": 1.1919533222354655,
+          "optimized_vs_fortran": 0.21117058634139788
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.1185e-06,
+          "baseline_seconds": 1.958349992037256e-05,
+          "optimized_seconds": 2.0521000010376156e-05,
+          "optimization_ratio": 0.9543150874942955,
+          "optimized_vs_fortran": 0.10323570970853323
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 1.9729999999999996e-06,
+          "baseline_seconds": 2.2146000105749408e-05,
+          "optimized_seconds": 1.9666499952109007e-05,
+          "optimization_ratio": 1.1260773477577795,
+          "optimized_vs_fortran": 0.10032288433653991
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.801e-06,
+          "baseline_seconds": 2.408349996585457e-05,
+          "optimized_seconds": 2.189600002111547e-05,
+          "optimization_ratio": 1.0999040894514789,
+          "optimized_vs_fortran": 0.08225246612455246
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "order": "optimized-first",
+      "case_geomean_optimization_ratio": 1.1059323777709613,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.175e-06,
+          "baseline_seconds": 7.937999953355757e-06,
+          "optimized_seconds": 6.52149992674822e-06,
+          "optimization_ratio": 1.2172046373561547,
+          "optimized_vs_fortran": 0.18017327504378028
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.175e-07,
+          "baseline_seconds": 6.2079999452180346e-06,
+          "optimized_seconds": 6.1459999187718495e-06,
+          "optimization_ratio": 1.0100878664603976,
+          "optimized_vs_fortran": 0.13301334376902504
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 8.79e-07,
+          "baseline_seconds": 9.979499964174465e-06,
+          "optimized_seconds": 6.104500016590464e-06,
+          "optimization_ratio": 1.634777612753337,
+          "optimized_vs_fortran": 0.14399213655681933
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.839999999999999e-07,
+          "baseline_seconds": 3.52100005329703e-06,
+          "optimized_seconds": 3.4579999237394077e-06,
+          "optimization_ratio": 1.0182186613496207,
+          "optimized_vs_fortran": 0.19780220216440517
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.3504999999999998e-06,
+          "baseline_seconds": 1.3728999988416035e-05,
+          "optimized_seconds": 1.4374499983205169e-05,
+          "optimization_ratio": 0.955094090539266,
+          "optimized_vs_fortran": 0.16351873127735012
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.1655e-06,
+          "baseline_seconds": 1.9395499975871644e-05,
+          "optimized_seconds": 2.1312499939085683e-05,
+          "optimization_ratio": 0.9100527873926986,
+          "optimized_vs_fortran": 0.10160703841357528
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 2.024e-06,
+          "baseline_seconds": 2.2312499936560926e-05,
+          "optimized_seconds": 1.5416499991260935e-05,
+          "optimization_ratio": 1.4473129406291367,
+          "optimized_vs_fortran": 0.13128790588962044
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.7745000000000001e-06,
+          "baseline_seconds": 1.7583499925422075e-05,
+          "optimized_seconds": 2.022900002884853e-05,
+          "optimization_ratio": 0.8692223985538724,
+          "optimized_vs_fortran": 0.08772059901475059
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "order": "baseline-first",
+      "case_geomean_optimization_ratio": 0.9576888824377161,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.239e-06,
+          "baseline_seconds": 7.562499945379386e-06,
+          "optimized_seconds": 1.2374999982966983e-05,
+          "optimization_ratio": 0.6111111075384608,
+          "optimized_vs_fortran": 0.10012121225901949
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.16e-07,
+          "baseline_seconds": 6.228999950508296e-06,
+          "optimized_seconds": 6.3544998738507275e-06,
+          "optimization_ratio": 0.9802502280535289,
+          "optimized_vs_fortran": 0.1284129382640961
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 9.3e-07,
+          "baseline_seconds": 7.2914999691420235e-06,
+          "optimized_seconds": 7.041499998194922e-06,
+          "optimization_ratio": 1.0355037947896313,
+          "optimized_vs_fortran": 0.13207413196597373
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.765e-07,
+          "baseline_seconds": 3.2919999739533523e-06,
+          "optimized_seconds": 3.4375000268482836e-06,
+          "optimization_ratio": 0.9576727122157044,
+          "optimized_vs_fortran": 0.19679999846291138
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.4705000000000003e-06,
+          "baseline_seconds": 1.829150005505653e-05,
+          "optimized_seconds": 1.3896000041313528e-05,
+          "optimization_ratio": 1.3163140472564014,
+          "optimized_vs_fortran": 0.17778497356470033
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.1325000000000003e-06,
+          "baseline_seconds": 1.8938000039270264e-05,
+          "optimized_seconds": 1.9791500108112814e-05,
+          "optimization_ratio": 0.9568754230765616,
+          "optimized_vs_fortran": 0.10774827518636945
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 2.019e-06,
+          "baseline_seconds": 2.0124999991821824e-05,
+          "optimized_seconds": 1.9750499973270053e-05,
+          "optimization_ratio": 1.0189615462423034,
+          "optimized_vs_fortran": 0.10222526025834668
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.7679999999999998e-06,
+          "baseline_seconds": 1.7750000097294105e-05,
+          "optimized_seconds": 1.9124999880659743e-05,
+          "optimization_ratio": 0.9281045860420573,
+          "optimized_vs_fortran": 0.09244444502129902
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "order": "optimized-first",
+      "case_geomean_optimization_ratio": 1.0708946984791232,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.2540000000000002e-06,
+          "baseline_seconds": 6.646000088039727e-06,
+          "optimized_seconds": 8.249999950749043e-06,
+          "optimization_ratio": 0.8055757730563764,
+          "optimized_vs_fortran": 0.15200000090741161
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.48e-07,
+          "baseline_seconds": 6.0835000113002025e-06,
+          "optimized_seconds": 6.166500043036649e-06,
+          "optimization_ratio": 0.9865401717088818,
+          "optimized_vs_fortran": 0.13751722923566354
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 9.93e-07,
+          "baseline_seconds": 6.37449988971639e-06,
+          "optimized_seconds": 6.479000148829073e-06,
+          "optimization_ratio": 0.9838709281197394,
+          "optimized_vs_fortran": 0.1532643891325518
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.895e-07,
+          "baseline_seconds": 3.270999968663091e-06,
+          "optimized_seconds": 3.270500087637629e-06,
+          "optimization_ratio": 1.0001528454401671,
+          "optimized_vs_fortran": 0.21082402737314848
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.4185e-06,
+          "baseline_seconds": 1.4479499895969639e-05,
+          "optimized_seconds": 1.1645999961729103e-05,
+          "optimization_ratio": 1.24330241658526,
+          "optimized_vs_fortran": 0.20766786947858795
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.091e-06,
+          "baseline_seconds": 2.637499994762038e-05,
+          "optimized_seconds": 1.95624999150823e-05,
+          "optimization_ratio": 1.3482428146765526,
+          "optimized_vs_fortran": 0.1068881793777226
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 2.0035e-06,
+          "baseline_seconds": 2.322900002127426e-05,
+          "optimized_seconds": 1.4271000054577598e-05,
+          "optimization_ratio": 1.6277065329996458,
+          "optimized_vs_fortran": 0.1403896007524261
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.814e-06,
+          "baseline_seconds": 1.8103999991581077e-05,
+          "optimized_seconds": 2.2332999947138887e-05,
+          "optimization_ratio": 0.8106389663024383,
+          "optimized_vs_fortran": 0.0812250931040903
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "order": "baseline-first",
+      "case_geomean_optimization_ratio": 0.9515888079856838,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.2825e-06,
+          "baseline_seconds": 7.687999982408655e-06,
+          "optimized_seconds": 8.33299998248549e-06,
+          "optimization_ratio": 0.9225969037042467,
+          "optimized_vs_fortran": 0.15390615656973372
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.265e-07,
+          "baseline_seconds": 6.41650001398375e-06,
+          "optimized_seconds": 6.604000191146042e-06,
+          "optimization_ratio": 0.9716080902884175,
+          "optimized_vs_fortran": 0.1251514197573897
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 9.075e-07,
+          "baseline_seconds": 7.041499998194922e-06,
+          "optimized_seconds": 6.2499999557985575e-06,
+          "optimization_ratio": 1.1266400076790457,
+          "optimized_vs_fortran": 0.14520000102688793
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.715e-07,
+          "baseline_seconds": 3.4999999343199306e-06,
+          "optimized_seconds": 3.4795000374288065e-06,
+          "optimization_ratio": 1.005891621402675,
+          "optimized_vs_fortran": 0.19298749612780813
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.4044999999999996e-06,
+          "baseline_seconds": 1.3395499991020188e-05,
+          "optimized_seconds": 1.4583500160370022e-05,
+          "optimization_ratio": 0.9185380631339677,
+          "optimized_vs_fortran": 0.16487811386556675
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.11e-06,
+          "baseline_seconds": 1.839600008679554e-05,
+          "optimized_seconds": 1.839600008679554e-05,
+          "optimization_ratio": 1.0,
+          "optimized_vs_fortran": 0.11469884703439073
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 2.0605e-06,
+          "baseline_seconds": 1.64584999993167e-05,
+          "optimized_seconds": 2.199999994445534e-05,
+          "optimization_ratio": 0.7481136382213827,
+          "optimized_vs_fortran": 0.09365909114555739
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.7865000000000002e-06,
+          "baseline_seconds": 1.741649998621142e-05,
+          "optimized_seconds": 1.8083000099977653e-05,
+          "optimization_ratio": 0.9631421716484392,
+          "optimized_vs_fortran": 0.09879444727770631
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "order": "optimized-first",
+      "case_geomean_optimization_ratio": 0.9866955741067212,
+      "cases": [
+        {
+          "id": "32x8-float64-0-True-0-9-smooth",
+          "fortran_seconds": 1.209e-06,
+          "baseline_seconds": 6.895499950587691e-06,
+          "optimized_seconds": 6.938000069567352e-06,
+          "optimization_ratio": 0.9938742982770955,
+          "optimized_vs_fortran": 0.17425770940867003
+        },
+        {
+          "id": "32x8-float64-1-True-0-9-smooth",
+          "fortran_seconds": 8.329999999999999e-07,
+          "baseline_seconds": 6.2499999557985575e-06,
+          "optimized_seconds": 6.187499934640073e-06,
+          "optimization_ratio": 1.0101010136272623,
+          "optimized_vs_fortran": 0.13462626404834954
+        },
+        {
+          "id": "32x8-float32-0-True-0-9-smooth",
+          "fortran_seconds": 9.31e-07,
+          "baseline_seconds": 7.291999963854323e-06,
+          "optimized_seconds": 7.041999992907222e-06,
+          "optimization_ratio": 1.0355012739561067,
+          "optimized_vs_fortran": 0.13220675957650002
+        },
+        {
+          "id": "32x8-float32-1-True-0-9-smooth",
+          "fortran_seconds": 6.855e-07,
+          "baseline_seconds": 4.666999984692666e-06,
+          "optimized_seconds": 3.583000079743215e-06,
+          "optimization_ratio": 1.3025397378799775,
+          "optimized_vs_fortran": 0.19132011854410236
+        },
+        {
+          "id": "64x16-float64-0-True-0-9-smooth",
+          "fortran_seconds": 2.4835e-06,
+          "baseline_seconds": 1.1166500030412863e-05,
+          "optimized_seconds": 1.4041499980521621e-05,
+          "optimization_ratio": 0.7952497985188932,
+          "optimized_vs_fortran": 0.1768685684182682
+        },
+        {
+          "id": "64x16-float64-1-True-0-9-smooth",
+          "fortran_seconds": 2.1109999999999998e-06,
+          "baseline_seconds": 2.102099995227036e-05,
+          "optimized_seconds": 1.9999999949504854e-05,
+          "optimization_ratio": 1.051050000267164,
+          "optimized_vs_fortran": 0.10555000026648813
+        },
+        {
+          "id": "64x16-float32-0-True-0-9-smooth",
+          "fortran_seconds": 2.0405e-06,
+          "baseline_seconds": 1.610399999663059e-05,
+          "optimized_seconds": 2.093750003950845e-05,
+          "optimization_ratio": 0.7691462670444329,
+          "optimized_vs_fortran": 0.09745671623401249
+        },
+        {
+          "id": "64x16-float32-1-True-0-9-smooth",
+          "fortran_seconds": 1.7654999999999999e-06,
+          "baseline_seconds": 1.8124999996871338e-05,
+          "optimized_seconds": 1.756250014750549e-05,
+          "optimization_ratio": 1.0320284609048527,
+          "optimized_vs_fortran": 0.10052668954714655
+        }
+      ]
+    }
+  ],
+  "interpretation": "Ratios above one favor optimized JAX; ratios below one favor baseline. Small CPU tiles and run-to-run variation limit inference. Fortran comparisons use matched resident-input kernel scopes."
+}
