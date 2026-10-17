@@ -133,7 +133,9 @@ class APLEvidenceCuratorAgent:
             raise ValueError("Curator requires a completed translation result")
         receipt = result.get("receipt")
         if not isinstance(receipt, dict) or receipt.get("execution_status") not in {
-            "completed", "failed", "cancelled"
+            "completed",
+            "failed",
+            "cancelled",
         }:
             raise ValueError("Curator requires a terminal translation receipt")
         root = result.get("artifact_root")
