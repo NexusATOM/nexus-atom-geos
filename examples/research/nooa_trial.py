@@ -31,6 +31,7 @@ from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint, input_
 from nexus_atom_geos.ppm.study import frozen_splits as ppm_splits
 from nexus_atom_geos.profile_study import specification as profile_specification
 from nexus_atom_geos.research_study import load
+from nexus_atom_geos.scale_study import specification as scale_specification
 
 INTERFACES = {
     "ppm": "checked_compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac). NumPy inputs, JAX CPU output shaped like c. Full normalized tile: along reconstruction axis q/spacing have n+6 entries, c has n+1, other dimension m. Axis 0 is xppm with q(-2:n+3,1:m), c(1:n+1,1:m); axis 1 is yppm with transposed layout. Preserve float32/64. Implement every original branch and boundary: n>=6, |c|<=1, spacing>0, orders 1..13 and -6..-1, nested true/false, grid_type 0/3, lim_fac=1.5. JAX 0.8.0; x64 enabled by harness. No host NumPy arithmetic for the kernel. Preserve LGPL provenance.",
@@ -92,11 +93,18 @@ class InspectedModel:
 class ProfiledPPMModel:
     """Research-only, isolated CPU timing on inputs disjoint from both numerical splits."""
 
-    def __init__(self, model):
+    def __init__(self, model, *, scale=False):
         import benchmark_ppm
 
         self.model = model
-        self.cases = list(benchmark_ppm.cases())
+        self.scale = scale
+        if scale:
+            from nexus_atom_geos.ppm.scaling import cases as scale_cases
+
+            self.cases = list(scale_cases())
+        else:
+            self.cases = list(benchmark_ppm.cases())
+        self.max_output_bytes = 64_000_000 if scale else 8_000_000
         known = {
             input_fingerprint(case)
             for case in json.loads(model._development) + json.loads(model._heldout)
@@ -116,6 +124,7 @@ class ProfiledPPMModel:
             self.cases,
             directory / "profiling-numerical-check",
             timeout=min(seconds, 300),
+            max_output_bytes=self.max_output_bytes,
             **self.model.runtime,
         )
         if report.get("passed") is not True:
@@ -153,6 +162,7 @@ class ProfiledPPMModel:
         directory.mkdir(parents=True, exist_ok=True)
         numerical = await self._numerical_check(directory, optimized, seconds)
         ratios = []
+        resolution_ratios = {}
         for index in range(4):
             run = directory / f"pair-{index + 1:02d}"
             order = (("baseline", baseline), ("optimized", optimized))
@@ -167,6 +177,16 @@ class ProfiledPPMModel:
             }
             ratio = math.exp(statistics.mean(math.log(value) for value in case_ratios.values()))
             ratios.append(ratio)
+            if self.scale:
+                for resolution in ("256x64", "512x128"):
+                    selected = [
+                        value
+                        for name, value in case_ratios.items()
+                        if name.startswith(f"{resolution}-")
+                    ]
+                    resolution_ratios.setdefault(resolution, []).append(
+                        math.exp(statistics.mean(math.log(value) for value in selected))
+                    )
             (run / "summary.json").write_text(
                 json.dumps(
                     {
@@ -178,10 +198,14 @@ class ProfiledPPMModel:
                     indent=2,
                 )
             )
+        conservative_by_resolution = {
+            resolution: min(values) for resolution, values in resolution_ratios.items()
+        }
         return {
             "comparable": True,
-            "speedup": min(ratios),
+            "speedup": min([*ratios, *conservative_by_resolution.values()]),
             "run_ratios": ratios,
+            "speedup_by_resolution": conservative_by_resolution,
             "policy": "all four order-balanced run geometric means must exceed the threshold",
             "cases_sha256": fingerprint(self.cases),
             "baseline_sha256": hashlib.sha256(baseline.encode()).hexdigest(),
@@ -194,7 +218,9 @@ async def main(args):
     spec = load(args.manifest)
     # Fail closed if source, evaluator, splits or supported settings drifted.
     specification_factory = (
-        profile_specification
+        scale_specification
+        if spec["schema"] == "atom-ppm-scale-study-v1"
+        else profile_specification
         if spec["schema"] == "atom-ppm-profile-study-v1"
         else optimization_specification
         if spec["schema"] == "atom-ppm-optimization-study-v1"
@@ -215,6 +241,8 @@ async def main(args):
     trial = next((t for t in spec["trials"] if t["id"] == args.trial), None)
     if trial is None:
         raise ValueError("Trial ID is not registered")
+    if spec["schema"] == "atom-ppm-scale-study-v1" and args.seed_candidate is None:
+        raise ValueError("The scale continuation requires --seed-candidate")
     output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
     output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.
     (output / "registration.json").write_bytes(args.manifest.read_bytes())
@@ -282,8 +310,8 @@ async def main(args):
             model = IsolatedPPMStudyModel(
                 *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
             )
-            if spec["schema"] == "atom-ppm-profile-study-v1":
-                model = ProfiledPPMModel(model)
+            if spec["schema"] in {"atom-ppm-profile-study-v1", "atom-ppm-scale-study-v1"}:
+                model = ProfiledPPMModel(model, scale=spec["schema"] == "atom-ppm-scale-study-v1")
             from nexus_atom_geos.ppm.reference import DATA
 
             source = DATA / "tp_core.F90"
@@ -357,7 +385,12 @@ async def main(args):
             + (
                 " Also expose compute with identical arguments as the resident-input "
                 "JAX compute path, without host validation or device transfers."
-                if spec["schema"] in {"atom-ppm-optimization-study-v1", "atom-ppm-profile-study-v1"}
+                if spec["schema"]
+                in {
+                    "atom-ppm-optimization-study-v1",
+                    "atom-ppm-profile-study-v1",
+                    "atom-ppm-scale-study-v1",
+                }
                 else ""
             ),
             reviewers=tuple(trial["reviewers"]),
@@ -369,6 +402,12 @@ async def main(args):
             max_optimization_attempts=spec.get("optimization", {}).get(
                 "max_optimization_attempts", 1
             ),
+            seed_candidate=args.seed_candidate.read_text()
+            if spec["schema"] == "atom-ppm-scale-study-v1"
+            else None,
+            seed_sha256=spec["seed_candidate"]["sha256"]
+            if spec["schema"] == "atom-ppm-scale-study-v1"
+            else None,
         )
         request = TranslationRequest(
             request_id=trial["id"],
@@ -437,6 +476,7 @@ if __name__ == "__main__":
     parser.add_argument("--apl-checkout", type=Path, required=True)
     parser.add_argument("--apl-demo", type=Path, required=True)
     parser.add_argument("--site-packages", type=Path, required=True)
+    parser.add_argument("--seed-candidate", type=Path)
     parser.add_argument(
         "--runtime", choices=["offline-reject", "offline-nooa", "nooa"], default="offline-reject"
     )
