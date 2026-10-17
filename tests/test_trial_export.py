@@ -137,6 +137,8 @@ def test_profiled_trial_exports_measurement_summaries_without_oracle_arrays(tmp_
     out = tmp_path / "public"
     summary = module.export_trial(root, out)
     assert summary["optimization"]["minimum_speedup"] == 3.0
+    assert summary["performance_target_met"] is False
+    assert summary["accepted_scope"].startswith("numerical translation")
     assert (out / "performance-comparison/pair-01/summary.json").exists()
     assert not (out / "performance-comparison/pair-01/private-oracle.json").exists()
     assert "resident-input JAX CPU timing" in summary["limitations"][-1]

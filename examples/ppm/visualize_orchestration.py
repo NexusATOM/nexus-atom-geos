@@ -262,8 +262,21 @@ def timeline(export_dir, apl_report=None):
             "to": "Operator",
             "worker": "APL orchestrator",
             "participants": ["APL orchestrator", "Operator"],
-            "label": "Accepted" if summary["accepted"] else "Not accepted",
-            "detail": f"Candidate status: {summary.get('candidate_status') or 'unavailable'}",
+            "label": (
+                "Numerical translation accepted"
+                if summary["accepted"]
+                else "Numerical translation not accepted"
+            ),
+            "detail": (
+                f"Candidate status: {summary.get('candidate_status') or 'unavailable'}; "
+                + (
+                    "3× performance target met"
+                    if summary.get("performance_target_met")
+                    else "3× performance target missed"
+                )
+                if "performance_target_met" in summary
+                else f"Candidate status: {summary.get('candidate_status') or 'unavailable'}"
+            ),
         }
     )
     actor_catalog = (

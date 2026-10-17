@@ -1,0 +1,68 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "e53c5a5d8f7e400c8a52627ee4c50a86a9ca899473ee171190e2e1bb6b070b48",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-True-0-1-smooth",
+        "8x3-float64-0-True-0-1-positive",
+        "8x3-float64-0-True-0-1-signed",
+        "8x3-float64-0-True-0-2-constant",
+        "8x3-float64-0-True-0-2-smooth",
+        "8x3-float64-0-True-0-2-step",
+        "8x3-float64-0-True-0-2-positive",
+        "8x3-float64-0-True-0-2-signed",
+        "8x3-float64-0-True-0-3-smooth",
+        "8x3-float64-0-True-0-3-step",
+        "8x3-float64-0-True-0-3-positive",
+        "8x3-float64-0-True-0-3-signed",
+        "8x3-float64-0-True-0-4-smooth",
+        "8x3-float64-0-True-0-4-step",
+        "8x3-float64-0-True-0-4-positive",
+        "8x3-float64-0-True-0-4-signed",
+        "8x3-float64-0-True-0-5-smooth",
+        "8x3-float64-0-True-0-5-step",
+        "8x3-float64-0-True-0-5-positive",
+        "8x3-float64-0-True-0-5-signed"
+      ]
+    },
+    "review_roles": [
+      "self_review",
+      "self_review_second"
+    ]
+  },
+  {
+    "attempt": 2,
+    "candidate_sha256": "1e3e504cc44c76235c4aa79f395632d57c59980737133d96793bfd45467535af",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-True-0-1-smooth",
+        "8x3-float64-0-True-0-1-positive",
+        "8x3-float64-0-True-0-1-signed",
+        "8x3-float64-0-True-0-2-constant",
+        "8x3-float64-0-True-0-2-smooth",
+        "8x3-float64-0-True-0-2-step",
+        "8x3-float64-0-True-0-2-positive",
+        "8x3-float64-0-True-0-2-signed",
+        "8x3-float64-0-True-0-3-smooth",
+        "8x3-float64-0-True-0-3-step",
+        "8x3-float64-0-True-0-3-positive",
+        "8x3-float64-0-True-0-3-signed",
+        "8x3-float64-0-True-0-4-smooth",
+        "8x3-float64-0-True-0-4-step",
+        "8x3-float64-0-True-0-4-positive",
+        "8x3-float64-0-True-0-4-signed",
+        "8x3-float64-0-True-0-5-smooth",
+        "8x3-float64-0-True-0-5-step",
+        "8x3-float64-0-True-0-5-positive",
+        "8x3-float64-0-True-0-5-signed"
+      ]
+    },
+    "review_roles": [
+      "self_review",
+      "self_review_second"
+    ]
+  }
+]

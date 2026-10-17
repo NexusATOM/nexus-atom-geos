@@ -1,0 +1,6 @@
+{
+  "sha256": "e53c5a5d8f7e400c8a52627ee4c50a86a9ca899473ee171190e2e1bb6b070b48",
+  "decision": "execute",
+  "reviewer": "Codex source inspection",
+  "notes": "Hash matched the pending record. AST has bounded JAX, NumPy and functools imports, checked_compute and resident compute; no file/network/process or dynamic execution calls observed. Numerical acceptance remains with the isolated evaluator."
+}

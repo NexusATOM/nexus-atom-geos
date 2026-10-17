@@ -38,6 +38,11 @@ ID. Live generated candidates still require source-hash-bound inspection before
 execution. The private trial output includes APL source and numerical oracle
 data and must remain outside the public repository.
 
+The completed outcome and both interactive handoff views are in the
+[registered 3× pilot report](PPM_PROFILE_3X_PILOT.md). The AccelerationAgent's
+candidate preserved the tested numbers but missed the target; the promotion
+gate retained the accepted baseline.
+
 ## EvidenceCuratorAgent
 
 An optional **eighth** NOOA role, `EvidenceCuratorAgent`, can inspect completed,

@@ -1,0 +1,6 @@
+{
+  "sha256": "8fe8c32dc74d1a3320db605008fc6e0449231c31bb7ab602c9c5c59bb20deb6f",
+  "decision": "execute",
+  "reviewer": "Codex source inspection",
+  "notes": "Hash matched pending candidate; AST imports only functools, jax, jax.numpy, numpy, with no risky calls; text search found no file, process, network, or dynamic execution. Numerical acceptance remains with external evaluator."
+}

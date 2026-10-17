@@ -16,6 +16,7 @@ SPEC.loader.exec_module(viewer)
 EXPORT = ROOT / "research_artifacts/fv3-nooa-pilot-v1/ppm-single-1"
 NEW_EXPORT = ROOT / "research_artifacts/ppm-orchestration-demo-20261016/ppm-combined-1"
 OPTIMIZATION_EXPORT = ROOT / "research_artifacts/ppm-optimization-20261017a"
+PROFILE_EXPORT = ROOT / "research_artifacts/ppm-profile-3x-20261017a/combined"
 
 
 def test_viewer_shows_recorded_two_attempt_translation_without_source():
@@ -118,6 +119,15 @@ def test_optimization_trial_shows_acceleration_after_baseline_gate():
         "AccelerationAgent": 1,
     }
     assert "AccelerationAgent" not in data["inactive_geos_specialists"]
+
+
+def test_profile_view_distinguishes_numerical_acceptance_from_missed_speedup():
+    data = viewer.timeline(PROFILE_EXPORT)
+    assert data["accepted"] is True
+    assert any(event["label"] == "Performance gate: performance_rejected" for event in data["events"])
+    final = data["events"][-1]
+    assert final["label"] == "Numerical translation accepted"
+    assert "3× performance target missed" in final["detail"]
 
 
 def test_optimization_apl_projection_rejects_changed_objective(tmp_path):

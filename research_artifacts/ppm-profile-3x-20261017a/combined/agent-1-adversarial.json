@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed in the supplied source and candidate: the source selects the right donor when c=0, uses the left donor when c>0, and has distinct cubed-sphere edge formulas when nested is false and grid_type<3. The candidate appears to follow those choices, but no checks or reference outputs were supplied. Constant fields and c=±1 are useful controls, yet they can pass even if reconstruction, limiters, or edge formulas are wrong because their corrections vanish or cancel.\n\nProposed counterexamples: compare both axes at c=0 and at small Courant numbers on either side of zero; use nonuniform positive spacing and asymmetric q near both cubed-sphere edges; repeat with nested=true and grid_type=3 to expose accidental edge handling. Exercise n=6, where the permitted stencil is shortest, and all registered orders, especially -5, 7, 9, 10, 12, and 13. Construct extrema and near-zero slopes around the strict inequalities in xppm/yppm, and test nonnegative and signed q separately. Fortran pert_ppm(iv=0) only zeroes perturbations when a0<=0; its ‘positive definite’ comment does not justify asserting nonnegative flux for negative input.\n\nIndependent invariants to check against a separate scalar reading of xppm/yppm: c=+1 returns the left cell and c=-1 the right cell; a nonnegative constant field returns that constant; transposing q, c, and spacing while switching axis gives corresponding x/y results; scaling all spacing by one positive factor leaves cubed-sphere edge ratios unchanged; and changing spacing away from the edges cannot affect the noncubed path. For positive orders 1..6, sign reversal of q should reverse flux, subject to floating-point tolerance. Deliberately reversing the donor sign, shifting an edge index, or bypassing a limiter should make targeted nonconstant cases fail; otherwise the checks are too superficial.\n\nPrecision hypothesis: source constants are declared Fortran real, while JAX may form constants and fused expressions differently in float32 and float64. Compare each dtype to the appropriate compiled reference, with cases near limiter thresholds and the 1e-25 order-10 cutoff; do not infer float64 agreement from float32 checks. Validation should also confirm the reference’s compile options and normalized index mapping. No test, timing run, numerical acceptance, or speedup is claimed here. Any optimized candidate needs renewed numerical checks before the four order-balanced paired resident-input CPU timing runs required by the objective."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 41.240056042000106,
+    "tokens": 37259,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

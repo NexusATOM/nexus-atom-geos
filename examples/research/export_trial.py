@@ -205,6 +205,8 @@ def export_trial(root, output):
                 "comparable",
             )
         }
+        summary["performance_target_met"] = optimization.get("status") == "promoted"
+        summary["accepted_scope"] = "numerical translation; performance target reported separately"
     summary["limitations"] = [
         "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",

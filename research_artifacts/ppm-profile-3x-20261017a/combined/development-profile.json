@@ -1,0 +1,20 @@
+{
+  "scope": "warm synchronized JAX CPU, resident inputs; no compile/transfer/Fortran timing",
+  "cases_sha256": "3c07e28c4a82df0b58874e1a3d8a8ed55efdfe90e18fb75d7293baef3e6514cd",
+  "candidate_sha256": "8fe8c32dc74d1a3320db605008fc6e0449231c31bb7ab602c9c5c59bb20deb6f",
+  "profiling_numerical_check": {
+    "passed": true,
+    "cases": 8,
+    "max_absolute_error": 2.384185791015625e-07
+  },
+  "median_seconds_by_case": {
+    "32x8-float64-0-True-0-9-smooth": 7.979000201885356e-06,
+    "32x8-float64-1-True-0-9-smooth": 6.250000296859071e-06,
+    "32x8-float32-0-True-0-9-smooth": 6.0835000113002025e-06,
+    "32x8-float32-1-True-0-9-smooth": 3.3750002330634743e-06,
+    "64x16-float64-0-True-0-9-smooth": 1.14375002340239e-05,
+    "64x16-float64-1-True-0-9-smooth": 2.1041999843873782e-05,
+    "64x16-float32-0-True-0-9-smooth": 2.3145999875850976e-05,
+    "64x16-float32-1-True-0-9-smooth": 2.3729499844193924e-05
+  }
+}

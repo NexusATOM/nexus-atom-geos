@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The supplied development feedback reports failures for float64, axis 0, nested=True, grid_type=0, including order 2 on a constant field. That case does not use the cubed-sphere boundary formulas, so inspect the shared low-order reconstruction before changing edge handling. Compare the candidate’s `al`, face increments, and final flux against the supplied Fortran formulas for one failing face; the feedback does not identify which intermediate value diverges.\n\nA concrete precision concern is `_constant`: it evaluates fractions such as `7.0 / 12.0` in Python and then casts them to the input dtype. The Fortran parameters are declared default `real`, whose effective kind depends on the reference build. If that build rounds the parameters to float32, the candidate’s float64 coefficients differ. Establish the reference REAL kind and reproduce its coefficient rounding and arithmetic order; a constant-field order-2 case is a useful diagnostic.\n\nThe candidate also exposes `compute` as a resident-input path, but `backend='cpu'` on `jax.jit` does not itself establish that the supplied arrays are already CPU resident. Document that precondition and benchmark blocked resident inputs after compilation. Any later optimization needs separate numerical checks and the specified paired CPU timings; this review cannot establish acceptance or speedup."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 36.661906708999595,
+    "tokens": 38056,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

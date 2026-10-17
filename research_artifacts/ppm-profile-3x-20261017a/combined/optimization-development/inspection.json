@@ -1,0 +1,6 @@
+{
+  "sha256": "31c37faf16e82e33fd241333dbd34b00c6898bd07def9acdbab53691c82ecd84",
+  "decision": "execute",
+  "reviewer": "Codex source inspection",
+  "notes": "Hash matched optimized candidate; AST imports only functools, jax, jax.numpy, numpy and found no risky calls. Diff adds an order-9 local-stencil JAX path without file, process, network or dynamic execution. Numerical and timing gates determine acceptance."
+}
