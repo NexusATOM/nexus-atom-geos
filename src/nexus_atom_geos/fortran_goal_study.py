@@ -1,0 +1,78 @@
+"""Prospective from-source PPM translation with a measured Fortran speed target."""
+
+import hashlib
+from pathlib import Path
+
+from .ppm.scaling import cases
+from .ppm.study import fingerprint
+from .profile_study import specification as profile_specification
+
+
+def specification(*, study_id: str, model: str, reasoning: str = "medium") -> dict:
+    spec = profile_specification(
+        study_id=study_id, model=model, reasoning=reasoning, conditions=("combined",)
+    )
+    spec["schema"] = "atom-ppm-fresh-fortran-goal-v1"
+    spec.pop("seed_candidate", None)
+    spec["per_trial_limits"].update(calls=15, candidates=2, wall_seconds=3600)
+    spec["maximum_study_calls"] = 15
+    spec["optimization"].update(
+        objective=(
+            "Start from the pinned GEOS FV3 tp_core.F90 xppm/yppm source and translate "
+            "it to JAX from scratch. Do not use or copy a prior JAX candidate. "
+            "Preserve the registered numerical interface, branches, precision, "
+            "boundaries, and source provenance. After development validation, "
+            "measure warmed resident-input JAX and independently compiled Fortran "
+            "on identical CPU tiles. If the generated baseline does not meet the "
+            "Fortran target, let PerformanceAgent review the measured profile and "
+            "AccelerationAgent propose up to five bounded revisions. Revalidate "
+            "each proposal before timing it. The target is JAX faster than Fortran "
+            "by at least 1.01x on every registered 512x128 float32/float64 x/y "
+            "case in each of four order-balanced timing blocks. Report the 256x64 "
+            "cases separately. Never assert an unmeasured speedup or relax the "
+            "numerical policy. Keep checked_compute as the validated API and "
+            "compute as the resident-input JAX path."
+        ),
+        benchmark="same-host CPU, compiled Fortran versus warm synchronized resident-input JAX; exclude compilation, process launch and transfers from kernel timing",
+        selection="development and profiling-case numerical equivalence, then minimum of all four 512x128 cases in all four paired blocks >=1.01; otherwise no performance success",
+        stage="fresh RepositoryAgent translation, Validation/Adversarial review, performance profile, up to five acceleration proposals, held-out validation, then EvidenceCurator lesson",
+        minimum_speedup=1.01,
+        max_optimization_attempts=5,
+        profiling_cases="four primary 512x128 and four diagnostic 256x64 order-9 nested CPU tiles",
+        paired_runs=4,
+        claim_scope="prospective from-source component demonstration; prior exploratory scale results informed case choice; no GEOS-wide or GPU performance claim",
+    )
+    spec["trials"][0]["objective"] = spec["optimization"]["objective"]
+    spec["analysis"].update(
+        primary="held-out numerical acceptance and conservative 512x128 JAX/Fortran performance gate; report every model call and every rejected candidate",
+        comparison="Fresh source-to-JAX run with no seed; prior 512x128 exploratory measurement informed the registered tile choice",
+        claim_scope="One component-level CPU demonstration, not a population comparison or a full-model acceleration claim",
+    )
+    spec["roles"]["evidence_curator"] = (
+        "EvidenceCuratorAgent.propose_lesson after terminal APL translation result"
+    )
+    spec["curation"] = {
+        "enabled": True,
+        "stage_only": True,
+        "maximum_calls": 1,
+        "evidence_ids": ["optimization", "numerical_validation", "baseline_profile"],
+    }
+    spec["scale_cases_sha256"] = fingerprint(list(cases()))
+    geos_root = Path(__file__).resolve().parents[2]
+    for name in (
+        "src/nexus_atom_geos/fortran_goal_study.py",
+        "src/nexus_atom_geos/evidence_learning.py",
+        "examples/research/nooa_trial.py",
+    ):
+        spec["role_and_driver_files"][name] = hashlib.sha256(
+            (geos_root / name).read_bytes()
+        ).hexdigest()
+    spec["evaluator_files"]["ppm/scaling.py"] = hashlib.sha256(
+        (geos_root / "src/nexus_atom_geos/ppm/scaling.py").read_bytes()
+    ).hexdigest()
+    apl_demo = (
+        geos_root.parent
+        / "nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py"
+    )
+    spec["apl_dispatch_sha256"] = hashlib.sha256(apl_demo.read_bytes()).hexdigest()
+    return spec

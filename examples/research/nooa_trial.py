@@ -23,6 +23,7 @@ from nexus_atom_translation.agentic import AgenticTranslationBackend
 
 from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
 from nexus_atom_geos.fillz.study import frozen_splits as fillz_splits
+from nexus_atom_geos.fortran_goal_study import specification as fortran_goal_specification
 from nexus_atom_geos.nooa_study import specification
 from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
 from nexus_atom_geos.optimization_study import specification as optimization_specification
@@ -214,11 +215,105 @@ class ProfiledPPMModel:
         }
 
 
+class FortranTargetPPMModel(ProfiledPPMModel):
+    """Prospective resident-input Fortran/JAX gate for a fresh translation."""
+
+    def __init__(self, model):
+        super().__init__(model, scale=True)
+        self.version += "-fortran-target-v1"
+
+    async def _fortran_jax_pairs(self, directory, candidate):
+        import benchmark_ppm
+
+        directory.mkdir(parents=True, exist_ok=False)
+        blocks = []
+        for index in range(4):
+            run = directory / f"pair-{index + 1:02d}"
+            run.mkdir()
+            order = ("fortran", "jax") if index % 2 == 0 else ("jax", "fortran")
+            observations = {}
+            for label in order:
+                if label == "fortran":
+                    rows, commands = await asyncio.to_thread(
+                        benchmark_ppm.fortran_samples, run / "fortran", self.cases
+                    )
+                    observations["fortran"] = {
+                        row["id"]: statistics.median(row["resident_seconds"]) for row in rows
+                    }
+                else:
+                    observations["jax"] = await self._samples(run, "jax", candidate)
+            case_ratios = {
+                case_id: observations["fortran"][case_id] / jax_seconds
+                for case_id, jax_seconds in observations["jax"].items()
+            }
+            if set(case_ratios) != {case["id"] for case in self.cases} or any(
+                not math.isfinite(ratio) or ratio <= 0 for ratio in case_ratios.values()
+            ):
+                raise ValueError("Fortran/JAX timing cases or ratios are invalid")
+            primary = {
+                case_id: ratio
+                for case_id, ratio in case_ratios.items()
+                if case_id.startswith("512x128-")
+            }
+            if len(primary) != 4:
+                raise ValueError("Expected four registered 512x128 primary cases")
+            block = {
+                "order": order,
+                "fortran_compiler_commands": commands,
+                "fortran_median_seconds_by_case": observations["fortran"],
+                "jax_median_seconds_by_case": observations["jax"],
+                "jax_speedup_vs_fortran_by_case": case_ratios,
+                "primary_minimum_speedup": min(primary.values()),
+            }
+            (run / "summary.json").write_text(json.dumps(block, indent=2, allow_nan=False))
+            blocks.append(block)
+        return {
+            "comparable": True,
+            "speedup": min(block["primary_minimum_speedup"] for block in blocks),
+            "policy": "minimum Fortran/JAX ratio over four order-balanced blocks and all four 512x128 cases",
+            "primary": "512x128 float32/float64 x/y cases",
+            "secondary": "256x64 float32/float64 x/y cases, reported but not promoted on",
+            "timing_scope": "same-host CPU; warm synchronized resident-input JAX and in-process compiled Fortran; compile and transfers excluded",
+            "cases_sha256": fingerprint(self.cases),
+            "blocks": blocks,
+        }
+
+    async def profile_development(self, directory, baseline, seconds, backend):
+        directory.mkdir(parents=True, exist_ok=True)
+        numerical = await self._numerical_check(directory, baseline, seconds)
+        comparison = await self._fortran_jax_pairs(directory / "baseline-comparison", baseline)
+        digest = hashlib.sha256(baseline.encode()).hexdigest()
+        return {
+            "candidate_sha256": digest,
+            "profiling_numerical_check": numerical,
+            "baseline_target": {
+                "candidate_sha256": digest,
+                "comparable": comparison["comparable"],
+                "speedup": comparison["speedup"],
+                "policy": comparison["policy"],
+            },
+            "fortran_jax_comparison": comparison,
+        }
+
+    async def benchmark_development(self, directory, baseline, optimized, seconds, backend):
+        directory.mkdir(parents=True, exist_ok=True)
+        numerical = await self._numerical_check(directory, optimized, seconds)
+        comparison = await self._fortran_jax_pairs(directory / "candidate-comparison", optimized)
+        return {
+            **comparison,
+            "baseline_sha256": hashlib.sha256(baseline.encode()).hexdigest(),
+            "optimized_sha256": hashlib.sha256(optimized.encode()).hexdigest(),
+            "optimized_profiling_numerical_check": numerical,
+        }
+
+
 async def main(args):
     spec = load(args.manifest)
     # Fail closed if source, evaluator, splits or supported settings drifted.
     specification_factory = (
-        scale_specification
+        fortran_goal_specification
+        if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1"
+        else scale_specification
         if spec["schema"] == "atom-ppm-scale-study-v1"
         else profile_specification
         if spec["schema"] == "atom-ppm-profile-study-v1"
@@ -238,11 +333,18 @@ async def main(args):
     expected = specification_factory(**arguments)
     if spec != expected:
         raise ValueError("Registration differs from the installed study implementation")
+    if (
+        spec.get("apl_dispatch_sha256")
+        and hashlib.sha256(args.apl_demo.read_bytes()).hexdigest() != spec["apl_dispatch_sha256"]
+    ):
+        raise ValueError("APL dispatch source differs from frozen registration")
     trial = next((t for t in spec["trials"] if t["id"] == args.trial), None)
     if trial is None:
         raise ValueError("Trial ID is not registered")
     if spec["schema"] == "atom-ppm-scale-study-v1" and args.seed_candidate is None:
         raise ValueError("The scale continuation requires --seed-candidate")
+    if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1" and args.seed_candidate is not None:
+        raise ValueError("Fresh translation study forbids --seed-candidate")
     output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
     output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.
     (output / "registration.json").write_bytes(args.manifest.read_bytes())
@@ -310,7 +412,9 @@ async def main(args):
             model = IsolatedPPMStudyModel(
                 *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
             )
-            if spec["schema"] in {"atom-ppm-profile-study-v1", "atom-ppm-scale-study-v1"}:
+            if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1":
+                model = FortranTargetPPMModel(model)
+            elif spec["schema"] in {"atom-ppm-profile-study-v1", "atom-ppm-scale-study-v1"}:
                 model = ProfiledPPMModel(model, scale=spec["schema"] == "atom-ppm-scale-study-v1")
             from nexus_atom_geos.ppm.reference import DATA
 
@@ -411,6 +515,7 @@ async def main(args):
                     "atom-ppm-optimization-study-v1",
                     "atom-ppm-profile-study-v1",
                     "atom-ppm-scale-study-v1",
+                    "atom-ppm-fresh-fortran-goal-v1",
                 }
                 else ""
             ),
