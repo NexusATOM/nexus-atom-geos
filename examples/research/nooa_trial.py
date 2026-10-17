@@ -314,8 +314,7 @@ async def main(args):
     specification_factory = (
         fortran_precision_specification
         if spec["schema"] == "atom-ppm-fresh-fortran-precision-v1"
-        else
-        fortran_goal_specification
+        else fortran_goal_specification
         if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1"
         else scale_specification
         if spec["schema"] == "atom-ppm-scale-study-v1"
@@ -347,7 +346,10 @@ async def main(args):
         raise ValueError("Trial ID is not registered")
     if spec["schema"] == "atom-ppm-scale-study-v1" and args.seed_candidate is None:
         raise ValueError("The scale continuation requires --seed-candidate")
-    if spec["schema"] in {"atom-ppm-fresh-fortran-goal-v1", "atom-ppm-fresh-fortran-precision-v1"} and args.seed_candidate is not None:
+    if (
+        spec["schema"] in {"atom-ppm-fresh-fortran-goal-v1", "atom-ppm-fresh-fortran-precision-v1"}
+        and args.seed_candidate is not None
+    ):
         raise ValueError("Fresh translation study forbids --seed-candidate")
     output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
     output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.

@@ -21,9 +21,7 @@ def summarize(root):
     optimized = verified(root, summary, "performance-comparison-1.json")
     optimization = verified(root, summary, "optimization.json")
     development = verified(root, summary, "development-1/validation.json")
-    optimized_development = verified(
-        root, summary, "optimization-development-1/validation.json"
-    )
+    optimized_development = verified(root, summary, "optimization-development-1/validation.json")
     heldout = verified(root, summary, "validation.json")
     before = baseline["fortran_jax_comparison"]["blocks"]
     after = optimized["blocks"]

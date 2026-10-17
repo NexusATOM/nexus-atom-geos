@@ -119,7 +119,15 @@ class APLEvidenceCuratorAgent:
         "Do not approve or activate the lesson or change translation acceptance."
     )
 
-    def __init__(self, state, agent, lesson_dir: Path, evidence_files: dict[str, str], *, failure_evidence_files: dict[str, str] | None = None):
+    def __init__(
+        self,
+        state,
+        agent,
+        lesson_dir: Path,
+        evidence_files: dict[str, str],
+        *,
+        failure_evidence_files: dict[str, str] | None = None,
+    ):
         self.state = state
         self.agent = agent
         self.lesson_dir = lesson_dir
