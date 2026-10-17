@@ -30,8 +30,9 @@ report actual calls, tokens, wall time, correctness, every timing ratio and
 failures. Runs cannot be selected for publication based on their outcome.
 These small CPU tiles cannot establish full GEOS, GPU or science performance.
 
-The registration is produced from `nexus_atom_geos.profile_study.specification`
-with `research_study.freeze` before either trial begins. The
+The [frozen pilot registration](ppm-profile-3x-20261017a-registration.json)
+was produced from `nexus_atom_geos.profile_study.specification` with
+`research_study.freeze` before either trial begins. The
 `examples/research/nooa_trial.py` driver accepts the frozen manifest and trial
 ID. Live generated candidates still require source-hash-bound inspection before
 execution. The private trial output includes APL source and numerical oracle
