@@ -5,6 +5,7 @@ import pytest
 
 from geos_agents.models import LearningProposal
 from nexus_atom_geos.evidence_learning import (
+    APLEvidenceCuratorAgent,
     approve_lesson,
     curate_and_stage,
     load_approved_guidance,
@@ -83,3 +84,37 @@ async def test_nooa_curator_returns_typed_proposal(tmp_path, monkeypatch):
         tmp_path / "lessons",
     )
     assert staged.exists() and client.call_count == 1
+
+
+@pytest.mark.asyncio
+async def test_apl_curator_requires_terminal_translation_and_only_stages(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"speedup":0.99}')
+
+    class State:
+        translation_results = {}
+        curation_results = {}
+
+    class ScriptedCurator:
+        async def propose_lesson(self, request):
+            assert set(request["evidence"]) == {"timing"}
+            return proposal()
+
+    state = State()
+    curator = APLEvidenceCuratorAgent(
+        state, ScriptedCurator(), tmp_path / "lessons", {"timing": "timing.json"}
+    )
+    with pytest.raises(ValueError, match="completed translation"):
+        await curator.run("ppm")
+    state.translation_results["ppm"] = {
+        "receipt": {"execution_status": "running"},
+        "artifact_root": str(artifacts),
+    }
+    with pytest.raises(ValueError, match="terminal"):
+        await curator.run("ppm")
+    state.translation_results["ppm"]["receipt"]["execution_status"] = "completed"
+    await curator.run("ppm")
+    assert state.curation_results["ppm"]["status"] == "staged_unapproved"
+    assert list((tmp_path / "lessons").glob("*.staged.json"))
+    assert not list((tmp_path / "lessons").glob("*.approved.json"))

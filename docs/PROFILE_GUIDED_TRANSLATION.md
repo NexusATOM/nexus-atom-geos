@@ -63,6 +63,16 @@ goal result remained false as required.
 
 An optional **eighth** NOOA role, `EvidenceCuratorAgent`, can inspect completed,
 hash-verified trial artifacts and propose one narrow lesson for a later role.
+The APL translation demonstration now accepts a second registered agent,
+`evidence_curator`, after `translation` returns a terminal result. Its scripted
+coordinator delegates to the curator, reads shared state again, and records the
+staged lesson separately from translation acceptance. The GEOS trial driver
+enables this path only when a **new frozen registration** contains
+`curation.enabled: true`. It supplies an explicit allowlist of the completed
+optimization, numerical-validation, and baseline-profile JSON artifacts.
+The existing registered trials did not invoke the curator, and this integration
+has only been exercised offline so far.
+
 It cannot change the current trial, numerical thresholds, role code, or the
 published record. `verified_packet` binds each cited evidence ID to artifact
 bytes, `curate_and_stage` stores the typed proposal, and `approve_lesson`

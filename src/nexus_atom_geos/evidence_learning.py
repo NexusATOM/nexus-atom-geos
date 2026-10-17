@@ -108,3 +108,43 @@ async def curate_and_stage(agent, artifact_root: Path, files: dict[str, str], di
         }
     )
     return stage_lesson(directory, proposal, packet)
+
+
+class APLEvidenceCuratorAgent:
+    """APL-delegated, post-translation curator; never changes the current result."""
+
+    capabilities = (
+        "After a translation request has a terminal recorded result, inspect only "
+        "operator-selected completed evidence and stage a cited lesson for a future run. "
+        "Do not approve or activate the lesson or change translation acceptance."
+    )
+
+    def __init__(self, state, agent, lesson_dir: Path, evidence_files: dict[str, str]):
+        self.state = state
+        self.agent = agent
+        self.lesson_dir = lesson_dir
+        self.evidence_files = dict(evidence_files)
+        if not self.evidence_files:
+            raise ValueError("Curator requires an explicit evidence allowlist")
+
+    async def run(self, task: str) -> str:
+        result = self.state.translation_results.get(task)
+        if not isinstance(result, dict):
+            raise ValueError("Curator requires a completed translation result")
+        receipt = result.get("receipt")
+        if not isinstance(receipt, dict) or receipt.get("execution_status") not in {
+            "completed", "failed", "cancelled"
+        }:
+            raise ValueError("Curator requires a terminal translation receipt")
+        root = result.get("artifact_root")
+        if not isinstance(root, str) or not root:
+            raise ValueError("Curator requires a completed artifact root")
+        staged = await curate_and_stage(
+            self.agent, Path(root), self.evidence_files, self.lesson_dir
+        )
+        self.state.curation_results[task] = {
+            "status": "staged_unapproved",
+            "lesson": str(staged),
+            "evidence_ids": sorted(self.evidence_files),
+        }
+        return f"{task}: evidence lesson staged for review; not approved or activated"

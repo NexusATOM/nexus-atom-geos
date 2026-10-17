@@ -378,6 +378,27 @@ async def main(args):
                 generalist_optimization=spec["schema"] == "atom-ppm-profile-study-v1"
                 and trial["condition"] == "single",
             )
+        curation_factory = None
+        if spec.get("curation", {}).get("enabled"):
+            if args.runtime != "nooa":
+                raise ValueError("Registered evidence curation requires the live NOOA runtime")
+            from geos_agents.agents import EvidenceCuratorAgent
+            from nexus_atom_geos.evidence_learning import APLEvidenceCuratorAgent
+
+            evidence_files = {
+                "optimization": "optimization.json",
+                "numerical_validation": "validation.json",
+                "baseline_profile": "development-profile.json",
+            }
+
+            def curation_factory(state):
+                return APLEvidenceCuratorAgent(
+                    state,
+                    EvidenceCuratorAgent(llm=client),
+                    output / "lessons",
+                    evidence_files,
+                )
+
         backend = AgenticTranslationBackend(
             "registered-jax-study",
             BudgetedRuntime(runtime, ledger),
@@ -442,6 +463,7 @@ async def main(args):
                 orchestration_objective=trial.get(
                     "objective", spec.get("optimization", {}).get("objective")
                 ),
+                curation_factory=curation_factory,
             )
         result = report["result"]
         summary.update(
@@ -451,6 +473,7 @@ async def main(args):
             execution_status=result["receipt"]["execution_status"],
             error=result["error"],
             apl_revision=report["apl_revision"],
+            curation=report["curation"],
         )
     except BaseException as exc:
         summary.update(status="driver_failed", error_type=type(exc).__name__, error=str(exc)[:2000])

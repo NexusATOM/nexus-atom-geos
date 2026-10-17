@@ -5,7 +5,11 @@ There are seven core NOOA roles. Six provide specialist reasoning and the coordi
 they are not seven background services or seven separate model providers. The default
 workflow invokes selected specialists sequentially with the same model client.
 An optional eighth `EvidenceCuratorAgent` proposes versioned guidance from
-completed evidence for *future* runs; it does not edit the live roles.
+completed evidence for *future* runs; it does not edit the live roles. In the
+APL translation path it can be registered as a separate post-translation
+delegate for a newly registered study. Earlier seeded optimization runs invoked
+only PerformanceAgent and AccelerationAgent; they did not invoke the curator,
+ArchitectureAgent, or the standalone GEOSAgent coordinator.
 
 Optional [repository and science-objective profiles](SPECIALISTS.md) add scoped
 reviewers through `ProfileSpecialistAgent`, with explicit selection and saved configuration.
