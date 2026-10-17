@@ -1,0 +1,6 @@
+{
+  "sha256": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725",
+  "decision": "execute",
+  "reviewer": "Codex assistant static source inspection",
+  "notes": "Inspected 354-line generated JAX module: only functools, JAX and NumPy imports; no file/network/process/eval calls; explicit compute and checked_compute entrypoints; retained LGPL provenance and shape/dtype/Courant checks. This is source-execution screening, not scientific or human approval."
+}

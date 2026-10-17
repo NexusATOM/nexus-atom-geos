@@ -30,7 +30,14 @@ def export_trial(root, output):
     selected = {}
     if (root / "protocol-note.json").is_file():
         selected["protocol-note.json"] = root / "protocol-note.json"
-    for name in ("candidate.py", "validation.json", "agentic-history.json", "split-manifest.json"):
+    for name in (
+        "candidate.py",
+        "validation.json",
+        "agentic-history.json",
+        "split-manifest.json",
+        "pre-optimization-candidate.py",
+        "optimization.json",
+    ):
         path = experiment / name
         if path.is_file():
             selected[name] = path
@@ -41,6 +48,11 @@ def export_trial(root, output):
             path = directory / name
             if path.is_file():
                 selected[f"{directory.name}/{name}"] = path
+    optimization_development = experiment / "optimization-development"
+    for name in ("candidate.py", "validation.json", "inspection.json"):
+        path = optimization_development / name
+        if path.is_file():
+            selected[f"optimization-development/{name}"] = path
     inference = []
     observed = {}
     directories = list((experiment / "agent-records").glob("codex-*"))
@@ -175,6 +187,12 @@ def export_trial(root, output):
     summary["artifact_sha256"] = {
         name: hashlib.sha256(content).hexdigest() for name, content in data.items()
     }
+    if "optimization.json" in data:
+        optimization = json.loads(data["optimization.json"])
+        summary["optimization"] = {
+            key: optimization.get(key)
+            for key in ("status", "baseline_sha256", "candidate_sha256", "development_passed")
+        }
     summary["limitations"] = [
         "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",

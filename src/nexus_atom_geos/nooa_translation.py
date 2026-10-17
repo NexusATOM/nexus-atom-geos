@@ -19,7 +19,12 @@ class GEOSTranslationRuntime(AgentRuntime):
         self._lock = asyncio.Lock()
 
     async def execute(self, task, context, capabilities):
-        from geos_agents.agents import AdversarialAgent, RepositoryAgent, ValidationAgent
+        from geos_agents.agents import (
+            AccelerationAgent,
+            AdversarialAgent,
+            RepositoryAgent,
+            ValidationAgent,
+        )
 
         roles = {
             "translation.generate": (RepositoryAgent, "translate"),
@@ -28,6 +33,7 @@ class GEOSTranslationRuntime(AgentRuntime):
             "translation.self_review_second": (RepositoryAgent, "review_translation"),
             "translation.specialist": (ValidationAgent, "review_translation"),
             "translation.adversarial": (AdversarialAgent, "review_translation"),
+            "translation.acceleration": (AccelerationAgent, "optimize_translation"),
         }
         if task.capability not in roles:
             raise ValueError("Unsupported GEOS translation capability")

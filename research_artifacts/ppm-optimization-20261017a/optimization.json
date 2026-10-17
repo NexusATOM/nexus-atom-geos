@@ -1,0 +1,7 @@
+{
+  "baseline_sha256": "19d8b67d9593b090e522b56aae1f35002e9ba46061f0d78687adbf2ac8944725",
+  "status": "development_accepted",
+  "objective": "Translate the pinned GEOS FV3 xppm/yppm routines to JAX while preserving all registered numerical behavior. Plan for CPU acceleration from the first proposal, then let AccelerationAgent propose one separate optimized candidate after development acceptance. Revalidate it before held-out evaluation. Expose compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac) as the resident-input JAX compute path and checked_compute as the validated API. Measure Fortran and JAX on identical resident inputs; never claim a speedup from process-launch or compilation timings.",
+  "candidate_sha256": "0bf6c0f94381e7d20c5207227314f5b9301661463aec5cccc46897fa356ef2f6",
+  "development_passed": true
+}

@@ -15,6 +15,7 @@ from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
         ("self_review", "review"),
         ("self_review_second", "review"),
         ("adversarial", "review"),
+        ("acceleration", "source"),
     ],
 )
 async def test_named_translation_roles_with_injected_nooa_client(tmp_path, monkeypatch, role, key):

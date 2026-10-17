@@ -14,6 +14,7 @@ viewer = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(viewer)
 EXPORT = ROOT / "research_artifacts/fv3-nooa-pilot-v1/ppm-single-1"
 NEW_EXPORT = ROOT / "research_artifacts/ppm-orchestration-demo-20261016/ppm-combined-1"
+OPTIMIZATION_EXPORT = ROOT / "research_artifacts/ppm-optimization-20261017a"
 
 
 def test_viewer_shows_recorded_two_attempt_translation_without_source():
@@ -93,3 +94,51 @@ def test_apl_projection_checks_receipt_and_artifact_hashes(tmp_path):
     path.write_text(json.dumps(report))
     with pytest.raises(ValueError, match="APL artifact hash disagrees"):
         viewer.timeline(NEW_EXPORT, path)
+
+
+def test_optimization_trial_shows_acceleration_after_baseline_gate():
+    data = viewer.timeline(OPTIMIZATION_EXPORT)
+    labels = [event["label"] for event in data["events"]]
+    assert (
+        labels.index("Attempt 1: development passed")
+        < labels.index("Propose accelerated JAX candidate")
+        < labels.index("Optimized candidate: development passed")
+    )
+    assert labels.index("Optimized candidate: development passed") < labels.index(
+        "Held-out acceptance"
+    )
+    agents = {
+        actor["name"]: actor["actions"] for actor in data["actors"] if actor["kind"] == "agent"
+    }
+    assert agents == {
+        "RepositoryAgent": 2,
+        "ValidationAgent": 1,
+        "AdversarialAgent": 1,
+        "AccelerationAgent": 1,
+    }
+    assert "AccelerationAgent" not in data["inactive_geos_specialists"]
+
+
+def test_optimization_apl_projection_rejects_changed_objective(tmp_path):
+    summary = json.loads((OPTIMIZATION_EXPORT / "summary.json").read_text())
+    report = {
+        "apl_revision": summary["apl_revision"],
+        "orchestration_objective": "unregistered performance objective",
+        "rejected_unexecuted_success_claims": 1,
+        "completed_resume_unchanged": True,
+        "result": {
+            "receipt": {
+                "request_id": summary["trial"]["id"],
+                "request_sha256": "a" * 64,
+                "execution_status": "completed",
+            },
+            "candidate_status": "validated",
+            "target_met": True,
+            "artifacts": [],
+            "evaluations": [{"evaluator": "translation.numerical", "passed": True, "metrics": {}}],
+        },
+    }
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="APL objective disagrees"):
+        viewer.timeline(OPTIMIZATION_EXPORT, path)
