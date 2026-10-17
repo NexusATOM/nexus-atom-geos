@@ -60,6 +60,24 @@ def export_trial(root, output):
         selected[str(path.relative_to(experiment))] = path
     for path in sorted(experiment.glob("performance-comparison-*.json")):
         selected[path.name] = path
+    curation = trial.get("curation")
+    public_curation = None
+    if isinstance(curation, dict) and curation.get("status") == "staged_unapproved":
+        lesson = Path(curation["lesson"]).resolve(strict=True)
+        if lesson.parent != (root / "lessons").resolve(strict=True):
+            raise ValueError("Staged lesson is outside the trial lessons directory")
+        record = json.loads(lesson.read_text())
+        digest = hashlib.sha256(
+            json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        ).hexdigest()
+        if lesson.name != f"{digest}.staged.json":
+            raise ValueError("Staged lesson hash mismatch")
+        selected["curation/staged-lesson.json"] = lesson
+        public_curation = {
+            "status": "staged_unapproved",
+            "evidence_ids": sorted(curation["evidence_ids"]),
+            "lesson_sha256": digest,
+        }
     inference = []
     observed = {}
     directories = list((experiment / "agent-records").glob("codex-*"))
@@ -174,6 +192,7 @@ def export_trial(root, output):
         if key != "protected_paths"
     }
     summary["inference"] = inference
+    summary["curation"] = public_curation
     physical = trial.get("physical_inference_ledger")
     summary["consumed_calls"] = (physical or trial["ledger"])["consumed_calls"]
     if physical is not None:

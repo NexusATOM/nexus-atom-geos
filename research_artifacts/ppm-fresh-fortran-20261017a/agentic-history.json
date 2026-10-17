@@ -1,0 +1,68 @@
+[
+  {
+    "attempt": 1,
+    "candidate_sha256": "67c77593ddd68ff89827a70f5089a3110b805b1e27f9e3766de46c8e9c899e0a",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-True-0-1-smooth",
+        "8x3-float64-0-True-0-1-positive",
+        "8x3-float64-0-True-0-1-signed",
+        "8x3-float64-0-True-0-2-constant",
+        "8x3-float64-0-True-0-2-smooth",
+        "8x3-float64-0-True-0-2-step",
+        "8x3-float64-0-True-0-2-positive",
+        "8x3-float64-0-True-0-2-signed",
+        "8x3-float64-0-True-0-3-smooth",
+        "8x3-float64-0-True-0-3-step",
+        "8x3-float64-0-True-0-3-positive",
+        "8x3-float64-0-True-0-3-signed",
+        "8x3-float64-0-True-0-4-smooth",
+        "8x3-float64-0-True-0-4-step",
+        "8x3-float64-0-True-0-4-positive",
+        "8x3-float64-0-True-0-4-signed",
+        "8x3-float64-0-True-0-5-smooth",
+        "8x3-float64-0-True-0-5-step",
+        "8x3-float64-0-True-0-5-positive",
+        "8x3-float64-0-True-0-5-signed"
+      ]
+    },
+    "review_roles": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  {
+    "attempt": 2,
+    "candidate_sha256": "c7e06fecadcf6ada3fe964feae591e222efadeb056060e6d954a25cbf1f20942",
+    "development": {
+      "passed": false,
+      "failed_cases": [
+        "8x3-float64-0-True-0-1-smooth",
+        "8x3-float64-0-True-0-1-positive",
+        "8x3-float64-0-True-0-1-signed",
+        "8x3-float64-0-True-0-2-constant",
+        "8x3-float64-0-True-0-2-smooth",
+        "8x3-float64-0-True-0-2-step",
+        "8x3-float64-0-True-0-2-positive",
+        "8x3-float64-0-True-0-2-signed",
+        "8x3-float64-0-True-0-3-smooth",
+        "8x3-float64-0-True-0-3-step",
+        "8x3-float64-0-True-0-3-positive",
+        "8x3-float64-0-True-0-3-signed",
+        "8x3-float64-0-True-0-4-smooth",
+        "8x3-float64-0-True-0-4-step",
+        "8x3-float64-0-True-0-4-positive",
+        "8x3-float64-0-True-0-4-signed",
+        "8x3-float64-0-True-0-5-smooth",
+        "8x3-float64-0-True-0-5-step",
+        "8x3-float64-0-True-0-5-positive",
+        "8x3-float64-0-True-0-5-signed"
+      ]
+    },
+    "review_roles": [
+      "specialist",
+      "adversarial"
+    ]
+  }
+]

@@ -1,0 +1,285 @@
+{
+  "candidate_sha256": "9951f37185a40672a14738670d510151e8737b51f02bee8251f1d6e3fccdd509",
+  "profiling_numerical_check": {
+    "passed": true,
+    "cases": 8,
+    "max_absolute_error": 1.9073486328125e-06
+  },
+  "baseline_target": {
+    "candidate_sha256": "9951f37185a40672a14738670d510151e8737b51f02bee8251f1d6e3fccdd509",
+    "comparable": true,
+    "speedup": 0.3344519197406973,
+    "policy": "minimum Fortran/JAX ratio over four order-balanced blocks and all four 512x128 cases"
+  },
+  "fortran_jax_comparison": {
+    "comparable": true,
+    "speedup": 0.3344519197406973,
+    "policy": "minimum Fortran/JAX ratio over four order-balanced blocks and all four 512x128 cases",
+    "primary": "512x128 float32/float64 x/y cases",
+    "secondary": "256x64 float32/float64 x/y cases, reported but not promoted on",
+    "timing_scope": "same-host CPU; warm synchronized resident-input JAX and in-process compiled Fortran; compile and transfers excluded",
+    "cases_sha256": "17ff6b2dfca0372bae8985a4d9d9a8b83811d7ccadc6fa6ae8685bb774f30abb",
+    "blocks": [
+      {
+        "order": [
+          "fortran",
+          "jax"
+        ],
+        "fortran_compiler_commands": {
+          "float32": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ],
+          "float64": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fdefault-real-8",
+            "-fdefault-double-8",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ]
+        },
+        "fortran_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 2.7732e-05,
+          "256x64-float32-1-True-0-9-smooth-scale": 2.6841999999999998e-05,
+          "256x64-float64-0-True-0-9-smooth-scale": 3.3983e-05,
+          "256x64-float64-1-True-0-9-smooth-scale": 3.3393e-05,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0001672165,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.0001502195,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.0001951655,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.0001862465
+        },
+        "jax_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.00010127099812962115,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.00017456249952374492,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.00014906249998603016,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.00022616649948759004,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0002597915008664131,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.000373937500626198,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00042702049722720403,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.0005305835002218373
+        },
+        "jax_speedup_vs_fortran_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.27383950501311943,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.153767275750705,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.2279781970863552,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.14764786153411857,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.6436565455079458,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.4017235493857704,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.45704012165055075,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.3510220350277199
+        },
+        "primary_minimum_speedup": 0.3510220350277199
+      },
+      {
+        "order": [
+          "jax",
+          "fortran"
+        ],
+        "fortran_compiler_commands": {
+          "float32": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ],
+          "float64": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fdefault-real-8",
+            "-fdefault-double-8",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ]
+        },
+        "fortran_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 2.76465e-05,
+          "256x64-float32-1-True-0-9-smooth-scale": 2.6996e-05,
+          "256x64-float64-0-True-0-9-smooth-scale": 3.3827e-05,
+          "256x64-float64-1-True-0-9-smooth-scale": 3.34895e-05,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.000167875,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.000150314,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00018843699999999998,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.000181502
+        },
+        "jax_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.00010270850179949775,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.00017833299898484256,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.0001430000011168886,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.000232687500101747,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0002598329992906656,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.00038214649975998327,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00042937550097121857,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.0005300209995766636
+        },
+        "jax_speedup_vs_fortran_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.26917440635995327,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.15137972306681463,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.23655244570487602,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.1439247917716082,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.6460880660204534,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.3933412973673931,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.4388629522964588,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.3424430355494756
+        },
+        "primary_minimum_speedup": 0.3424430355494756
+      },
+      {
+        "order": [
+          "fortran",
+          "jax"
+        ],
+        "fortran_compiler_commands": {
+          "float32": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ],
+          "float64": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fdefault-real-8",
+            "-fdefault-double-8",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ]
+        },
+        "fortran_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 2.8456e-05,
+          "256x64-float32-1-True-0-9-smooth-scale": 2.6961e-05,
+          "256x64-float64-0-True-0-9-smooth-scale": 3.5406999999999995e-05,
+          "256x64-float64-1-True-0-9-smooth-scale": 3.5538e-05,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.000169685,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.00014865750000000002,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.000193181,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.00017750349999999998
+        },
+        "jax_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.00010329149699828122,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.00018143750094168354,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.0001434579990018392,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.00022933300169825088,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0002562710014899494,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.0003832085003523389,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00042352100172138307,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.0005307294995873235
+        },
+        "jax_speedup_vs_fortran_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.2754921830639507,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.14859662341064558,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.24681091501594177,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.15496243339089844,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.6621310995526539,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.387928503316909,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.4561308629674185,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.3344519197406973
+        },
+        "primary_minimum_speedup": 0.3344519197406973
+      },
+      {
+        "order": [
+          "jax",
+          "fortran"
+        ],
+        "fortran_compiler_commands": {
+          "float32": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ],
+          "float64": [
+            "gfortran",
+            "-O3",
+            "-cpp",
+            "-ffree-line-length-none",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fdefault-real-8",
+            "-fdefault-double-8",
+            "reference.F90",
+            "benchmark.f90",
+            "-o",
+            "benchmark"
+          ]
+        },
+        "fortran_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 2.76335e-05,
+          "256x64-float32-1-True-0-9-smooth-scale": 2.69265e-05,
+          "256x64-float64-0-True-0-9-smooth-scale": 3.55075e-05,
+          "256x64-float64-1-True-0-9-smooth-scale": 3.38695e-05,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0001706735,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.00015740250000000002,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00019587,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.000187139
+        },
+        "jax_median_seconds_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.00010010400001192465,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.00017902099716593511,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.00014870849736325908,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.00022472949785878882,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.0002661045000422746,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.00037177100239205174,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.00042727100117190275,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.000532999500137521
+        },
+        "jax_speedup_vs_fortran_by_case": {
+          "256x64-float32-0-True-0-9-smooth-scale": 0.2760479101405361,
+          "256x64-float32-1-True-0-9-smooth-scale": 0.1504097308487325,
+          "256x64-float64-0-True-0-9-smooth-scale": 0.23877250210701623,
+          "256x64-float64-1-True-0-9-smooth-scale": 0.15071230222426013,
+          "512x128-float32-0-True-0-9-smooth-scale": 0.6413777293239535,
+          "512x128-float32-1-True-0-9-smooth-scale": 0.42338562982922195,
+          "512x128-float64-0-True-0-9-smooth-scale": 0.4584210008701156,
+          "512x128-float64-1-True-0-9-smooth-scale": 0.3511053949426138
+        },
+        "primary_minimum_speedup": 0.3511053949426138
+      }
+    ]
+  }
+}

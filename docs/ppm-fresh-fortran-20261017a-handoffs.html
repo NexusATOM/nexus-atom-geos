@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATOM PPM orchestration: ppm-fresh-fortran-20261017a-ppm-combined-1</title>
+  <style>
+    :root { color-scheme: light; --ink:#153546; --blue:#155d76; --teal:#0d817a; --amber:#ba7020; --pale:#eef4f5; }
+    * { box-sizing:border-box; }
+    body { font:16px/1.5 system-ui,sans-serif; margin:0; background:var(--pale); color:var(--ink); }
+    main { max-width:1180px; margin:auto; padding:28px 24px 48px; }
+    h1 { margin:0 0 4px; font-size:clamp(27px,4vw,39px); }
+    h2 { margin:0 0 10px; font-size:19px; }
+    p { margin:8px 0; }
+    .muted,.fine { color:#526c79; }
+    .fine { font-size:13px; }
+    .cards { display:flex; gap:12px; flex-wrap:wrap; margin:24px 0; }
+    .metric { background:white; border-radius:12px; padding:12px 16px; min-width:152px; box-shadow:0 1px 5px #cbd8dc; }
+    .metric strong { display:block; font-size:23px; }
+    .actors { display:grid; grid-template-columns:1fr 2fr 1fr; gap:14px; align-items:stretch; margin:22px 0; }
+    .lane { background:#fff; border:1px solid #c7d7dd; border-radius:14px; padding:15px; min-height:205px; }
+    .lane.agents { border-color:#a6cec8; background:#f8fdfc; }
+    .lane-heading { font-weight:750; font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:#496775; margin-bottom:10px; }
+    .actor-list { display:flex; flex-wrap:wrap; gap:9px; }
+    .actor { border:2px solid #c8d7dc; border-radius:10px; padding:10px; min-width:150px; flex:1; background:white; transition:background .2s,border-color .2s,transform .2s; }
+    .actor.agent { border-color:#a1cfc7; }
+    .actor.involved { border-color:var(--amber); background:#fff5e7; }
+    .actor.working { border-color:var(--teal); background:#d8f1e9; transform:translateY(-2px); box-shadow:0 4px 12px #bfd8d1; }
+    .actor-name { font-weight:780; overflow-wrap:anywhere; }
+    .actor-description { font-size:13px; color:#526c79; margin:4px 0; }
+    .actor-count { font-size:12px; font-weight:700; color:#356272; }
+    .status { display:inline-block; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-left:4px; color:#136d67; }
+    .inactive { margin:4px 0 22px; font-size:14px; color:#526c79; }
+    .viewer { background:white; border:1px solid #c7d7dd; border-radius:16px; padding:20px; }
+    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    button { border:0; border-radius:8px; background:var(--blue); color:white; padding:9px 15px; cursor:pointer; font:inherit; }
+    button:hover { background:#0f4860; }
+    button:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+    .progress { height:7px; background:#e3eff1; border-radius:8px; overflow:hidden; margin:15px 0 18px; }
+    .progress div { height:100%; width:0; background:var(--teal); transition:width .2s; }
+    #stage { border:2px solid #b7ccd4; border-radius:12px; padding:17px; min-height:170px; }
+    #stage h2 { margin:6px 0 8px; font-size:21px; }
+    #stage .worker { color:#0c6a63; font-weight:800; }
+    #stage .route { font-weight:700; color:#4b6673; }
+    #stage .detail { white-space:pre-wrap; max-height:270px; overflow:auto; }
+    #steps { margin-top:15px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+    #steps button { text-align:left; background:#f6fafb; color:var(--ink); border:1px solid #bdd0d6; margin:0; }
+    #steps button.active { background:#d7eee9; border-color:var(--teal); }
+    #steps small { display:block; color:#486674; font-size:12px; }
+    @media(max-width:850px) { .actors { grid-template-columns:1fr; } .lane { min-height:0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Who did what in this translation?</h1>
+    <p class="muted">ppm-fresh-fortran-20261017a-ppm-combined-1</p>
+    <p id="intro"></p>
+    <div class="cards" aria-label="Trial metrics">
+      <div class="metric">Outcome<strong id="outcome"></strong></div>
+      <div class="metric">Agent calls<strong id="calls"></strong></div>
+      <div class="metric">Reported tokens<strong id="tokens"></strong></div>
+      <div class="metric">Workflow seconds<strong id="wall"></strong></div>
+    </div>
+    <p class="fine" id="apl-receipt"></p>
+    <section class="actors" aria-label="Workflow participants">
+      <div class="lane"><div class="lane-heading">Coordination · not model agents</div><div id="coordination" class="actor-list"></div></div>
+      <div class="lane agents"><div class="lane-heading">AI agents invoked in this run</div><div id="agents" class="actor-list"></div></div>
+      <div class="lane"><div class="lane-heading">Independent numerical checks</div><div id="evaluation" class="actor-list"></div></div>
+    </section>
+    <p id="inactive" class="inactive"></p>
+    <section class="viewer" aria-label="Recorded handoff playback">
+      <div class="controls">
+        <button id="play" type="button">Play handoffs</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="prev" type="button">Previous</button>
+        <button id="next" type="button">Next</button>
+        <span id="position" aria-live="polite"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <div id="stage" aria-live="polite"></div>
+      <div id="steps"></div>
+    </section>
+    <p class="fine">The highlighted card shows who performed the selected action; amber cards participated in its handoff. Playback shows recorded logical order, not per-message timing. Workflow seconds include source inspection. This routine test is not a full GEOS model run.</p>
+  </main>
+  <script>
+    const data = {"schema": "atom-ppm-handoff-timeline-v1", "trial": {"condition": "combined", "id": "ppm-fresh-fortran-20261017a-ppm-combined-1", "kernel": "ppm", "objective": "Start from the pinned GEOS FV3 tp_core.F90 xppm/yppm source and translate it to JAX from scratch. Do not use or copy a prior JAX candidate. Preserve the registered numerical interface, branches, precision, boundaries, and source provenance. After development validation, measure warmed resident-input JAX and independently compiled Fortran on identical CPU tiles. If the generated baseline does not meet the Fortran target, let PerformanceAgent review the measured profile and AccelerationAgent propose up to five bounded revisions. Revalidate each proposal before timing it. The target is JAX faster than Fortran by at least 1.01x on every registered 512x128 float32/float64 x/y case in each of four order-balanced timing blocks. Report the 256x64 cases separately. Never assert an unmeasured speedup or relax the numerical policy. Keep checked_compute as the validated API and compute as the resident-input JAX path.", "optimization_role": "AccelerationAgent", "repeat": 1, "reviewers": ["specialist", "adversarial"]}, "accepted": false, "numerical_accepted": false, "logical_order_only": true, "agentic_attempts_recorded": 2, "physical_inference_calls": 8, "logical_agent_calls": 8, "reported_tokens": 307803, "workflow_wall_seconds_including_inspection": 405.22087866700167, "actors": [{"name": "Operator", "kind": "coordination", "description": "Supplies the registered request and receives the result.", "actions": 0}, {"name": "APL orchestrator", "kind": "coordination", "description": "Runs the pinned state machine with scripted coordinator decisions.", "actions": 2}, {"name": "RepositoryAgent", "kind": "agent", "description": "Generates the JAX candidate and revises it after review.", "actions": 4}, {"name": "ValidationAgent", "kind": "agent", "description": "Checks the proposal for numerical and boundary risks.", "actions": 2}, {"name": "AdversarialAgent", "kind": "agent", "description": "Challenges assumptions and seeks counterexamples.", "actions": 2}, {"name": "Fortran + JAX evaluator", "kind": "evaluation", "description": "Executes development and held-out comparisons independently of agent claims.", "actions": 2}], "inactive_geos_specialists": ["ArchitectureAgent", "AccelerationAgent", "PerformanceAgent"], "events": [{"from": "Operator", "to": "APL orchestrator", "worker": "APL orchestrator", "participants": ["Operator", "APL orchestrator"], "label": "Registered PPM translation request", "detail": "ppm-fresh-fortran-20261017a-ppm-combined-1"}, {"from": "APL orchestrator", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["APL orchestrator", "RepositoryAgent"], "label": "Attempt 1: Generate JAX candidate", "detail": "Candidate text: 12335 bytes; SHA-256 27015f9f3a5aff17…"}, {"from": "RepositoryAgent", "to": "ValidationAgent", "worker": "ValidationAgent", "participants": ["RepositoryAgent", "ValidationAgent"], "label": "Attempt 1: Review numerical behavior", "detail": "The candidate has a concrete upper-boundary indexing error. With q[k+2] representing Fortran cell k and npx=n+1, the cubed-sphere low-order formulas for al(npx-1:npx+1) must use q array positions (n,n+1,n+2), an edge average over (n+1,n+2,n+3,n+4), and (n+3,n+4,n+5), respectively. The candidate uses each group one position too far left. Its monotone branch also calls the upper edge average with (n,n+1,n+2,n+3) instead of (n+1,n+2,n+3,n+4). Correct those four expressions; they affect east or north boundary reconstruction when nested is false and grid_type is 0.\n\nFloat64 equivalence needs an explicit Fortran precision policy. `_real` rounds every parameter to float32 before casting to float64. That matches a default-REAL-32 parameter promoted later, but differs from a Fortran reference compiled with default REAL at 64 bits. Pin the reference compiler flags and form constants at the matching kind. Arithmetic reassociation or fused operations may also require a stated tolerance; the supplied evidence gives no numerical acceptance threshold.\n\nProposed checks, not run: compare both axes against independently compiled source for float32 and float64, using nonuniform spacing and asymmetric q near the upper boundary, both Courant signs, nested false/grid_type 0 and nested true/grid_type 3, and representative low-order, monotone, and positive-definite orders. Cover zero Courant, limiter equality cases, negative orders, and positivity transitions. Check shape, dtype, boundary faces, and invariant behavior under constant fields. Record the pinned source commit, Fortran flags, JAX configuration, and numerical policy before interpreting differences. No software equivalence, scientific validity, or performance target is established by this review."}, {"from": "RepositoryAgent", "to": "AdversarialAgent", "worker": "AdversarialAgent", "participants": ["RepositoryAgent", "AdversarialAgent"], "label": "Attempt 1: Challenge candidate assumptions", "detail": "Observed translation defect: the cubed-sphere upper boundary is shifted one cell left. With interior cells 1..n and npx=n+1, the source’s low-order al(npx-1), al(npx), and al(npx+1) use q indices (n-2,n-1,n), (n-1,n,n+1,n+2), and (n+1,n+2,n+3). In the candidate’s zero-based array these start at q[n], q[n+1], and q[n+3], but the corresponding expressions start at q[n-1], q[n], and q[n+2]. The monotone branch’s upper `_edge_average` has the same one-cell shift. This affects both axes when `nested=False, grid_type=0`; tests focused on interior faces or constant fields could miss it. Compare upper faces using asymmetric values in the last cells and ghosts, unequal positive spacing, both Courant signs, and each dtype. Include `n=6`.\n\nIndependent controls to request: compare every face with independently compiled source Fortran for each registered order, axis, dtype, nested setting, and grid type, with extra cases at Courant numbers -1, 0, and 1 and just to either side of zero. At |c|=1, the source flux formula collapses to the selected upwind cell value; this checks sign and indexing without relying on the full reference. Use constant fields to check constant preservation, then localized impulses and asymmetric ramps to expose indexing errors that constants conceal. Check x/y equivalence under transposition for matched inputs, while retaining separate Fortran comparisons because the source has distinct xppm and yppm implementations.\n\nHypotheses requiring checks: branch thresholds use strict comparisons, including `c>0`, `near_zero`, limiter inequalities, and the damping-style positivity conditions. Values on and immediately around those thresholds can reveal changed branch selection or float32 versus float64 rounding. The candidate builds both sides of `jnp.where`; inspect finite outputs for flat fields and zero curvature, where guarded `a4` division is intended to avoid invalid inactive expressions. Check orders -1 through -6 with negative interface reconstructions, especially -5, because positive clamping and its later limiter update can be bypassed by ordinary positive-field tests. For orders 9 and 13, test zero and negative cell means as well as positive means with a parabola whose reconstructed minimum crosses zero.\n\nPrecision and provenance remain validation questions. The source declares unkinded REAL constants, while the candidate explicitly rounds constants through float32 before converting to the input dtype; verify the independent Fortran build’s kind flags and intermediate precision before setting float64 tolerances. The source has conditional compilation and geometry-dependent boundary branches, so record the pinned file revision, preprocessing options, and compiler flags used for the reference. None of these checks has been run in this review; no numerical or performance result is inferred."}, {"from": "ValidationAgent + AdversarialAgent", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["ValidationAgent", "AdversarialAgent", "RepositoryAgent"], "label": "Attempt 1: Revise after critiques", "detail": "Candidate text: 12252 bytes; SHA-256 67c77593ddd68ff8…"}, {"from": "Fortran + JAX evaluator", "to": "APL orchestrator", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "APL orchestrator"], "label": "Attempt 1: development failed", "detail": "1368 cases; 416 failed"}, {"from": "APL orchestrator", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["APL orchestrator", "RepositoryAgent"], "label": "Attempt 2: Generate JAX candidate", "detail": "Candidate text: 12263 bytes; SHA-256 5005919630d30fb2…"}, {"from": "RepositoryAgent", "to": "ValidationAgent", "worker": "ValidationAgent", "participants": ["RepositoryAgent", "ValidationAgent"], "label": "Attempt 2: Review numerical behavior", "detail": "The supplied development feedback lists failures beginning with float64 nested tiles at orders 1–5. It gives no output values or error magnitudes, so it does not identify the cause.\n\nThe clearest precision discrepancy to investigate is the constants. The source declares coefficients such as `p1 = 7./12.`, `p2 = -1./12.`, `r3 = 1./3.`, and `near_zero = 1.E-25` as default `REAL`; the candidate computes Python double-precision values before converting them to the input dtype. If the float64 Fortran reference retains default-REAL coefficients, these values differ. Establish the exact float64 Fortran build and match its coefficient kinds. Compare a constant tile at order 2, then smooth and signed tiles in both dtypes, including values near limiter thresholds. Also determine whether acceptance requires bitwise agreement or a stated tolerance; JAX fusion may change rounding even after coefficient kinds match.\n\nThe candidate’s face and cell slices appear aligned with the normalized tile: `q[k+2]` represents Fortran cell `k`, and the positive-Courant face uses cell `i-1`. The cubed-sphere boundary formulas also appear to target the corresponding first and last three cells. These are review observations, not equivalence findings. Request elementwise comparisons against independently compiled xppm and yppm for every registered order, both Courant signs and zero, nested and cubed-sphere boundaries, nonuniform spacing, and the minimum `n=6` tile. Include order -5 positivity cases, order 7’s conditional correction, orders 9/13’s positive constraint, and order 10’s quiet and steep branches. Check that each boundary override uses the intended source state and that processing one line cannot affect another.\n\nPreserve `checked_compute` as the validated NumPy-input CPU API and `compute` as the resident-input path. After numerical discrepancies are resolved, assess scientific invariants separately, including constant-state behavior, boundedness or positivity where the selected source order requires it, and flux behavior at boundaries. Neither software equivalence nor Earth-system scientific validity is established by the supplied feedback. The requested Fortran speed target likewise requires the specified warmed, order-balanced measurements; no speedup can be inferred here."}, {"from": "RepositoryAgent", "to": "AdversarialAgent", "worker": "AdversarialAgent", "participants": ["RepositoryAgent", "AdversarialAgent"], "label": "Attempt 2: Challenge candidate assumptions", "detail": "Observed: the supplied development feedback reports failures for several 8×3 float64, axis 0, nested, grid_type 0 cases, including an order 2 constant field. It gives no error magnitudes or reference outputs, so the cause is unknown. No check was run by this review.\n\nFirst isolate precision. The source declares its coefficients and intermediates as default `real`; the candidate constructs coefficients with Python division and casts them to the input dtype. Confirm how the independent Fortran reference represents default `real` in each float32 and float64 case. Compare individual face values and intermediate `al`, `bl`, and `br` values for the reported constant and smooth failures. Fused arithmetic or a different constant rounding path could pass loose field checks while failing the required numerical policy.\n\nChallenge indexing and update order with small, nonuniform tiles. The source uses special reconstruction and spacing formulas at both cubed sphere ends, then overwrites three boundary cells with `pert_ppm` for orders 7–13. Check faces 1–3 and n−1–n+1 separately, with unequal positive spacing, nested true and false, grid_type 0 and 3, and n=6. Check x and transposed y independently; agreement after merely transposing one candidate path would not establish agreement with both source routines.\n\nUse directed sign and branch controls: Courant values −1, 0, +1 and values immediately on either side of zero; orders −1 through −6 with reconstructed interfaces crossing zero; positive orders 7, 9, 12, and 13 with positive, zero, and negative cell means; and order 10 data near its `near_zero` and steepness thresholds. At c=+1 or −1, the face must reduce to the corresponding upwind cell in the source formulas. A symmetric or random Courant set could miss a reversed upwind choice, strict comparison error, or a limiter applied before a boundary overwrite.\n\nIndependent controls include constant field preservation within the reference precision policy, reversal of a line together with its spacing and Courant sign for interior faces, and sign reversal for positive orders 1–6 where the source has no positivity clamp. Apply each to x and y. A candidate could satisfy constant and aggregate error checks while using the wrong limiter or swapping boundary faces, so retain facewise comparisons and targeted discontinuities. Treat any apparent source anomaly as a hypothesis until the pinned Fortran build and its precision flags are examined; do not infer withheld reference values or a validated speedup from this feedback."}, {"from": "ValidationAgent + AdversarialAgent", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["ValidationAgent", "AdversarialAgent", "RepositoryAgent"], "label": "Attempt 2: Revise after critiques", "detail": "Candidate text: 12976 bytes; SHA-256 c7e06fecadcf6ada…"}, {"from": "Fortran + JAX evaluator", "to": "APL orchestrator", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "APL orchestrator"], "label": "Attempt 2: development failed", "detail": "1368 cases; 402 failed"}, {"from": "APL orchestrator", "to": "Operator", "worker": "APL orchestrator", "participants": ["APL orchestrator", "Operator"], "label": "Numerical translation not accepted", "detail": "Candidate status: not_proposed"}], "apl_orchestration": {"apl_report_sha256": "944c6ba01e005d2e78a2304f0030d7540b97ac89b3bea56011a4ffc294f46d18", "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a", "request_id": "ppm-fresh-fortran-20261017a-ppm-combined-1", "request_sha256": "0f37fbc0bac831a837288eb8a5597d39fe46be1ffc711544a59e2a9736235a72", "execution_status": "failed", "candidate_status": "not_proposed", "target_met": false, "rejected_unexecuted_success_claims": 1, "completed_resume_unchanged": true, "numerical_passed": false, "numerical_max_absolute_error": null}};
+    const byId = id => document.getElementById(id);
+    const actorElements = new Map();
+    let index = 0;
+    let timer = null;
+    const agentNames = data.actors.filter(actor => actor.kind === 'agent').map(actor => actor.name);
+    byId('intro').textContent = 'AI agents that worked on this run: ' + agentNames.join(', ') + '. APL coordinated the handoffs; the separate Fortran/JAX evaluator decided numerical acceptance.';
+    byId('outcome').textContent = data.accepted ? 'Accepted' : 'Not accepted';
+    byId('calls').textContent = data.logical_agent_calls ?? '—';
+    byId('tokens').textContent = data.reported_tokens?.toLocaleString() ?? '—';
+    byId('wall').textContent = data.workflow_wall_seconds_including_inspection?.toFixed(1) ?? '—';
+    if (data.apl_orchestration) {
+      const receipt = data.apl_orchestration;
+      byId('apl-receipt').textContent = 'APL receipt: ' + receipt.execution_status + ' · candidate: ' + receipt.candidate_status + ' · report SHA-256: ' + receipt.apl_report_sha256.slice(0,16) + '…';
+    }
+    for (const actor of data.actors) {
+      const card = document.createElement('div');
+      card.className = 'actor ' + actor.kind;
+      card.dataset.actor = actor.name;
+      const name = document.createElement('div');
+      name.className = 'actor-name';
+      name.textContent = actor.name;
+      const status = document.createElement('span');
+      status.className = 'status';
+      name.append(status);
+      const description = document.createElement('p');
+      description.className = 'actor-description';
+      description.textContent = actor.description;
+      const count = document.createElement('div');
+      count.className = 'actor-count';
+      count.textContent = actor.actions + (actor.actions === 1 ? ' recorded action' : ' recorded actions');
+      card.append(name, description, count);
+      byId(actor.kind === 'agent' ? 'agents' : actor.kind === 'evaluation' ? 'evaluation' : 'coordination').append(card);
+      actorElements.set(actor.name, {card, status});
+    }
+    const usedAgents = agentNames.length;
+    byId('inactive').textContent = usedAgents + ' GEOS specialist roles were invoked. Defined but not invoked: ' + data.inactive_geos_specialists.join(', ') + '. The GEOSAgent coordinator was not invoked; APL supplied scripted coordination.';
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function render() {
+      const event = data.events[index];
+      for (const [name, elements] of actorElements) {
+        const working = name === event.worker;
+        elements.card.classList.toggle('working', working);
+        elements.card.classList.toggle('involved', !working && event.participants.includes(name));
+        elements.status.textContent = working ? 'working now' : event.participants.includes(name) ? 'in handoff' : '';
+      }
+      const stage = byId('stage');
+      stage.replaceChildren();
+      const worker = document.createElement('div');
+      worker.className = 'worker';
+      worker.textContent = 'Performed by: ' + event.worker;
+      const route = document.createElement('div');
+      route.className = 'route';
+      route.textContent = event.from + ' → ' + event.to;
+      const label = document.createElement('h2');
+      label.textContent = event.label;
+      const detail = document.createElement('p');
+      detail.className = 'detail';
+      detail.textContent = event.detail;
+      stage.append(worker, route, label, detail);
+      byId('position').textContent = (index + 1) + ' / ' + data.events.length;
+      byId('progress-fill').style.width = ((index + 1) / data.events.length * 100) + '%';
+      for (const [stepIndex, button] of [...byId('steps').children].entries()) {
+        button.classList.toggle('active', stepIndex === index);
+        if (stepIndex === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      }
+    }
+    byId('play').onclick = () => {
+      stop();
+      timer = setInterval(() => {
+        if (index === data.events.length - 1) { stop(); return; }
+        index++;
+        render();
+      }, 2200);
+    };
+    byId('pause').onclick = stop;
+    byId('prev').onclick = () => { stop(); index = Math.max(0, index - 1); render(); };
+    byId('next').onclick = () => { stop(); index = Math.min(data.events.length - 1, index + 1); render(); };
+    data.events.forEach((event, eventIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = (eventIndex + 1) + '. ' + event.label;
+      const worker = document.createElement('small');
+      worker.textContent = 'Performed by ' + event.worker;
+      button.append(worker);
+      button.onclick = () => { stop(); index = eventIndex; render(); };
+      byId('steps').append(button);
+    });
+    render();
+  </script>
+</body>
+</html>

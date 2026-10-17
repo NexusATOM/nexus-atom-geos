@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The candidate has a concrete east/north boundary indexing error. With q(i) stored at Python index i+2 and npx=n+1, the nonmonotonic Fortran boundary assignments al(npx-1), al(npx), and al(npx+1) belong at indices n+2, n+3, and n+4. The candidate writes its corresponding expressions at n+1, n+2, and n+3, then adds an extra assignment at n+4. The spacing-weighted face must use _edge_mean(q, spacing, n+3). The same face-index error occurs in the monotonic high-boundary branch, where _edge_mean is called with n+2. Correct these indices from the supplied Fortran formulas before assessing equivalence.\n\nProposed counterexamples, not run: use n=6 or a larger tile, grid_type=0, nested=False, unequal positive spacing near the high boundary, and asymmetric q values there. Compare the last three faces for orders 2, 5, 8, 10, and 13 along both axes. Also check both Courant signs and zero at those faces. Cover every registered order, nested and grid_type branch, the negative-order clipping path, the order-10 near_zero and limiter branches, and the positive-definite constraints against independently compiled Fortran float32 and float64 oracles.\n\nKeep float64 coefficients at active float64 precision; the candidate’s Python literals do not visibly pass through float32, but exact operation ordering and compiler fusion may still affect bitwise agreement. State the required numerical tolerance or bitwise policy explicitly and compare branch-sensitive cases under that policy. Confirm the pinned source commit and build configuration, including preprocessing options, because they are absent from the supplied evidence. checked_compute accepts any finite lim_fac although the registered interface specifies 1.5; enforce that value if it is an input constraint. No checks or timing are reported here. Software equivalence and the requested CPU speed target remain unestablished, and neither would certify Earth-system scientific validity."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 37.53201554199768,
+    "tokens": 37525,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

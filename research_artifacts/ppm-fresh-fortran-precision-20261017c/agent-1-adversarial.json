@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed in the supplied candidate: the right boundary of the order < 7 path is shifted one cell left. With physical cells 1..n, the Fortran source assigns al(npx-1), al(npx), and al(npx+1), where npx=n+1. Using the candidate’s stated Python offset of +2, those are al[n+2], al[n+3], and al[n+4]. The candidate instead assigns al[n+1], al[n+2], al[n+3], then adds a fourth value at al[n+4]. This changes reconstructed faces near the right edge. A constant field may hide the error because the coefficients sum to one. Compare an asymmetric pulse near cells n-2..n+1 against the independent Fortran oracle, with positive, negative, and zero Courant numbers and nonuniform spacing.\n\nObserved in the supplied candidate: the order >= 7 right boundary also calls _edge_mean(q, spacing, n+2), although the Fortran spacing-weighted face uses q(npx-1) and q(npx). With the same offset, that face requires k=n+3. The surrounding candidate assignments and clamp use the expected n+1..n+4 indices, making this displacement especially likely to affect only boundary cases. Check orders 7–13 independently at both axes and both Courant signs; include a right-edge spacing perturbation while holding q fixed.\n\nFurther risks to check, not established defects: Fortran selects the right donor when c=0 because its condition is c>0; a zero-Courant control should verify the reconstructed right-state result, not assume the flux equals the cell mean. For orders 7 and -5, limiter inequalities are strict and several branches use products or divisions; probe values on either side of each threshold, including q<=0 for pert_ppm(iv=0), and compare finite outputs with the oracle. Float64 constants must be formed at the active build precision; compare selected boundary and limiter cases against the default-REAL-8 oracle, including values close to branching thresholds. JAX fusion and operation order may affect those comparisons.\n\nIndependent invariants and negative controls: a uniform q field should reconstruct that value for all supported orders, axes, signs, and boundary modes; interior translation of a localized feature should translate interior faces; changing spacing should affect the cubed-sphere edge formulas but not the nested/grid_type=3 interior formulas; and an axis-transposed tile should agree with the corresponding Fortran yppm call. These checks complement, but cannot replace, facewise oracle comparisons. No tests or timings were run by this review. The requested speed target and validation status remain unmeasured."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 33.37770608400024,
+    "tokens": 37206,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

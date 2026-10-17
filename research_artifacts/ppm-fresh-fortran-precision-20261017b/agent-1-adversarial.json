@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed candidate defect: the eastern edge interpolation is shifted one cell in both reconstruction branches. With npx=n+1, the supplied Fortran formula for al(npx) and the monotone boundary value uses q(n-1), q(n), q(n+1), q(n+2) with matching spacing. The candidate calls _edge with q(n), q(n+1), q(n+2), q(n+3). This can change the last face flux for positive Courant number in order 2 and in monotone orders. Derive the eastern call directly from the Fortran indices and correct it in both branches.\n\nA bounded negative control is to vary only q(n+3) and spacing(n+3), then inspect the last face with 0<c(n+1)<1 under order 2, nested=false, grid_type=0. Those entries do not occur in the source's eastern edge formula for that face; a change would expose the shifted stencil. Use asymmetric q and nonuniform spacing so symmetric or constant fields cannot hide the error. Repeat with negative Courant numbers, both axes, and grid_type=3 or nested=true to check that the special edge formula is selected only in its stated boundary branch.\n\nFurther checks to request, without presuming their outcomes: compare each registered order, including negative orders, at c=0, c=±1, and values on both sides of zero. Zero takes the nonpositive branch in the source, while |c|=1 removes its correction. Probe limiter ties and near_zero for order 10, and cases where the order 7/12 positivity condition changes a slope. Check float32 and float64 against independently compiled Fortran, including boundary cells; the unkinded constants have the active build precision, and expression evaluation or fused arithmetic may affect close comparisons. Constant fields, axis transposition, and flux bounds are useful independent invariants, but constant fields alone can conceal the eastern indexing defect. No test, timing, or scientific validation was performed by this review."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 37.06745804200182,
+    "tokens": 36834,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

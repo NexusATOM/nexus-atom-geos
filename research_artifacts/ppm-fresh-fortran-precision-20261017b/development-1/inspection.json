@@ -1,0 +1,6 @@
+{
+  "sha256": "1de53a2a2307056311d416cd46179d925049a68502367abe7233195958111ee9",
+  "decision": "execute",
+  "reviewer": "Codex operator",
+  "notes": "Inspected the 11,408-byte JAX module and AST; imports only numpy, jax, jax.numpy and functools, has no filesystem/network/process/dynamic-execution calls, and exposes compute and checked_compute. Independent numerical validation determines acceptance."
+}

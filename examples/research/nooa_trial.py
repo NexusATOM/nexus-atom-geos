@@ -24,6 +24,7 @@ from nexus_atom_translation.agentic import AgenticTranslationBackend
 from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
 from nexus_atom_geos.fillz.study import frozen_splits as fillz_splits
 from nexus_atom_geos.fortran_goal_study import specification as fortran_goal_specification
+from nexus_atom_geos.fortran_precision_study import specification as fortran_precision_specification
 from nexus_atom_geos.nooa_study import specification
 from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
 from nexus_atom_geos.optimization_study import specification as optimization_specification
@@ -311,7 +312,9 @@ async def main(args):
     spec = load(args.manifest)
     # Fail closed if source, evaluator, splits or supported settings drifted.
     specification_factory = (
-        fortran_goal_specification
+        fortran_precision_specification
+        if spec["schema"] == "atom-ppm-fresh-fortran-precision-v1"
+        else fortran_goal_specification
         if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1"
         else scale_specification
         if spec["schema"] == "atom-ppm-scale-study-v1"
@@ -343,7 +346,10 @@ async def main(args):
         raise ValueError("Trial ID is not registered")
     if spec["schema"] == "atom-ppm-scale-study-v1" and args.seed_candidate is None:
         raise ValueError("The scale continuation requires --seed-candidate")
-    if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1" and args.seed_candidate is not None:
+    if (
+        spec["schema"] in {"atom-ppm-fresh-fortran-goal-v1", "atom-ppm-fresh-fortran-precision-v1"}
+        and args.seed_candidate is not None
+    ):
         raise ValueError("Fresh translation study forbids --seed-candidate")
     output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
     output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.
@@ -412,7 +418,10 @@ async def main(args):
             model = IsolatedPPMStudyModel(
                 *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
             )
-            if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1":
+            if spec["schema"] in {
+                "atom-ppm-fresh-fortran-goal-v1",
+                "atom-ppm-fresh-fortran-precision-v1",
+            }:
                 model = FortranTargetPPMModel(model)
             elif spec["schema"] in {"atom-ppm-profile-study-v1", "atom-ppm-scale-study-v1"}:
                 model = ProfiledPPMModel(model, scale=spec["schema"] == "atom-ppm-scale-study-v1")
@@ -494,6 +503,14 @@ async def main(args):
                 "numerical_validation": "validation.json",
                 "baseline_profile": "development-profile.json",
             }
+            failure_evidence_files = (
+                {
+                    "development_1": "development-1/validation.json",
+                    "development_2": "development-2/validation.json",
+                }
+                if spec.get("curation", {}).get("failure_evidence_ids")
+                else None
+            )
 
             def curation_factory(state):
                 return APLEvidenceCuratorAgent(
@@ -501,6 +518,7 @@ async def main(args):
                     EvidenceCuratorAgent(llm=client),
                     output / "lessons",
                     evidence_files,
+                    failure_evidence_files=failure_evidence_files,
                 )
 
         backend = AgenticTranslationBackend(
@@ -516,6 +534,7 @@ async def main(args):
                     "atom-ppm-profile-study-v1",
                     "atom-ppm-scale-study-v1",
                     "atom-ppm-fresh-fortran-goal-v1",
+                    "atom-ppm-fresh-fortran-precision-v1",
                 }
                 else ""
             ),

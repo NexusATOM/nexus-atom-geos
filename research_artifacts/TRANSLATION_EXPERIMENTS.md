@@ -148,3 +148,24 @@ interface corrections have 19 focused passing tests, without new live outcomes.
 These studies retain separate registrations and are not pooled with the 28
 fresh translations. Compound-v1 was superseded before inference and contributes
 no observed trials. No multi-agent superiority is demonstrated.
+
+## Separate Fortran-parity PPM sequence
+
+The [first no-seed trial](ppm-fresh-fortran-20261017a/) failed development
+validation in both attempts (416 and 402 failures among 1,368 cases). Its
+post-hoc diagnostic identified a Fortran float64 compiler-precision mismatch;
+that manual diagnostic is not an agent success. A registered intermediate
+follow-up, [`ppm-fresh-fortran-precision-20261017b`](ppm-fresh-fortran-precision-20261017b/README.md),
+was interrupted after five calls when its driver was found to omit the
+registered Fortran profiler. It has no performance result.
+
+The separately registered [corrected follow-up](ppm-fresh-fortran-precision-20261017c/README.md)
+began from Fortran without a JAX seed, but supplied the observed compiler
+precision rule. Its generated baseline and AccelerationAgent revision passed
+development checks; the revision also passed all 1,368 held-out cases. Across
+four order-balanced paired CPU blocks, the minimum 512×128 Fortran/JAX ratio
+was 1.526, above the registered 1.01 target. All 256×64 diagnostic cases
+remained below parity. Seven physical inference calls, exact candidate hashes,
+source inspections, per-case timings and a staged EvidenceCuratorAgent lesson
+are retained. This outcome-informed component demonstration is neither a
+GEOS-wide speed claim nor a controlled multi-agent superiority comparison.

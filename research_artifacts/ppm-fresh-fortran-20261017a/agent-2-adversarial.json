@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "Observed: the supplied development feedback reports failures for several 8×3 float64, axis 0, nested, grid_type 0 cases, including an order 2 constant field. It gives no error magnitudes or reference outputs, so the cause is unknown. No check was run by this review.\n\nFirst isolate precision. The source declares its coefficients and intermediates as default `real`; the candidate constructs coefficients with Python division and casts them to the input dtype. Confirm how the independent Fortran reference represents default `real` in each float32 and float64 case. Compare individual face values and intermediate `al`, `bl`, and `br` values for the reported constant and smooth failures. Fused arithmetic or a different constant rounding path could pass loose field checks while failing the required numerical policy.\n\nChallenge indexing and update order with small, nonuniform tiles. The source uses special reconstruction and spacing formulas at both cubed sphere ends, then overwrites three boundary cells with `pert_ppm` for orders 7–13. Check faces 1–3 and n−1–n+1 separately, with unequal positive spacing, nested true and false, grid_type 0 and 3, and n=6. Check x and transposed y independently; agreement after merely transposing one candidate path would not establish agreement with both source routines.\n\nUse directed sign and branch controls: Courant values −1, 0, +1 and values immediately on either side of zero; orders −1 through −6 with reconstructed interfaces crossing zero; positive orders 7, 9, 12, and 13 with positive, zero, and negative cell means; and order 10 data near its `near_zero` and steepness thresholds. At c=+1 or −1, the face must reduce to the corresponding upwind cell in the source formulas. A symmetric or random Courant set could miss a reversed upwind choice, strict comparison error, or a limiter applied before a boundary overwrite.\n\nIndependent controls include constant field preservation within the reference precision policy, reversal of a line together with its spacing and Courant sign for interior faces, and sign reversal for positive orders 1–6 where the source has no positivity clamp. Apply each to x and y. A candidate could satisfy constant and aggregate error checks while using the wrong limiter or swapping boundary faces, so retain facewise comparisons and targeted discontinuities. Treat any apparent source anomaly as a hypothesis until the pinned Fortran build and its precision flags are examined; do not infer withheld reference values or a validated speedup from this feedback."
+  },
+  "rationale": "NOOA AdversarialAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 33.74051295800018,
+    "tokens": 36503,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}
