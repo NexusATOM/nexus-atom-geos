@@ -118,3 +118,43 @@ async def test_apl_curator_requires_terminal_translation_and_only_stages(tmp_pat
     assert state.curation_results["ppm"]["status"] == "staged_unapproved"
     assert list((tmp_path / "lessons").glob("*.staged.json"))
     assert not list((tmp_path / "lessons").glob("*.approved.json"))
+
+
+@pytest.mark.asyncio
+async def test_apl_curator_can_learn_from_recorded_failure_without_success_artifacts(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    (artifacts / "development-1").mkdir(parents=True)
+    (artifacts / "development-1/validation.json").write_text('{"passed":false}')
+
+    class State:
+        translation_results = {
+            "ppm": {
+                "receipt": {"execution_status": "failed"},
+                "artifact_root": str(artifacts),
+            }
+        }
+        curation_results = {}
+
+    class ScriptedCurator:
+        async def propose_lesson(self, request):
+            assert set(request["evidence"]) == {"development_1"}
+            return LearningProposal(
+                target_role="generate",
+                guidance="Check source precision and compiler flags.",
+                evidence_ids=("development_1",),
+                rationale="The candidate failed numerical validation.",
+                limitations="A failed development case does not prove a general rule.",
+            )
+
+    curator = APLEvidenceCuratorAgent(
+        State(),
+        ScriptedCurator(),
+        tmp_path / "lessons",
+        {"optimization": "optimization.json"},
+        failure_evidence_files={
+            "development_1": "development-1/validation.json",
+            "development_2": "development-2/validation.json",
+        },
+    )
+    await curator.run("ppm")
+    assert State.curation_results["ppm"]["evidence_ids"] == ["development_1"]

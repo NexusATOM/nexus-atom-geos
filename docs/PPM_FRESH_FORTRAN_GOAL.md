@@ -55,8 +55,23 @@ JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu ../.venv/bin/python \
 
 Each generated candidate requires a source-hash-bound inspection record before
 execution. The trial output includes private APL source and numerical oracle
-data and must stay outside the public repository. This registration is
-**not yet a result**: no live model call or Fortran-goal run has been made under
-it. Publication claims require the complete event stream, model-call ledger,
-candidate hashes, rejected attempts, held-out numerical report, and all
-per-case timing blocks.
+data and must stay outside the public repository. The registered run completed
+on 17 October 2026. Both newly generated JAX candidates failed development
+validation (416/1,368 and 402/1,368 cases), so the performance and held-out
+stages were correctly skipped. Eight live model calls were recorded.
+EvidenceCuratorAgent was delegated after the terminal result, but its
+success-only evidence allowlist required an `optimization.json` file that
+does not exist for a development failure; no lesson was staged. The public
+evidence is in
+[`research_artifacts/ppm-fresh-fortran-20261017a`](../research_artifacts/ppm-fresh-fortran-20261017a),
+with an [interactive handoff view](ppm-fresh-fortran-20261017a-handoffs.html).
+The private full run, including APL source snapshot and oracle arrays, remains
+at `/private/tmp/ppm-fresh-fortran-20261017a-relaunch/live/ppm-fresh-fortran-20261017a-ppm-combined-1`.
+
+Post-run diagnosis found that both candidates rounded unkinded Fortran
+coefficients through float32 even for the float64 build. The oracle actually
+uses `gfortran -fdefault-real-8 -fdefault-double-8` in that branch. A manual,
+**post-hoc diagnostic copy** of candidate 2 changed only that conversion and
+passed all 1,368 development cases; it is not an autonomous translation or a
+registered trial outcome. A separate, outcome-informed follow-up is registered
+in [`ppm-fresh-fortran-precision-20261017b-registration.json`](ppm-fresh-fortran-precision-20261017b-registration.json).

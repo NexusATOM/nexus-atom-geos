@@ -119,11 +119,12 @@ class APLEvidenceCuratorAgent:
         "Do not approve or activate the lesson or change translation acceptance."
     )
 
-    def __init__(self, state, agent, lesson_dir: Path, evidence_files: dict[str, str]):
+    def __init__(self, state, agent, lesson_dir: Path, evidence_files: dict[str, str], *, failure_evidence_files: dict[str, str] | None = None):
         self.state = state
         self.agent = agent
         self.lesson_dir = lesson_dir
         self.evidence_files = dict(evidence_files)
+        self.failure_evidence_files = dict(failure_evidence_files or {})
         if not self.evidence_files:
             raise ValueError("Curator requires an explicit evidence allowlist")
 
@@ -141,12 +142,20 @@ class APLEvidenceCuratorAgent:
         root = result.get("artifact_root")
         if not isinstance(root, str) or not root:
             raise ValueError("Curator requires a completed artifact root")
-        staged = await curate_and_stage(
-            self.agent, Path(root), self.evidence_files, self.lesson_dir
-        )
+        files = self.evidence_files
+        if receipt["execution_status"] == "failed" and self.failure_evidence_files:
+            files = {
+                key: relative
+                for key, relative in self.failure_evidence_files.items()
+                if (Path(root) / relative).is_file()
+            }
+            if not files:
+                self.state.curation_results[task] = {"status": "skipped_no_completed_evidence"}
+                return f"{task}: no completed failure evidence available for curation"
+        staged = await curate_and_stage(self.agent, Path(root), files, self.lesson_dir)
         self.state.curation_results[task] = {
             "status": "staged_unapproved",
             "lesson": str(staged),
-            "evidence_ids": sorted(self.evidence_files),
+            "evidence_ids": sorted(files),
         }
         return f"{task}: evidence lesson staged for review; not approved or activated"
