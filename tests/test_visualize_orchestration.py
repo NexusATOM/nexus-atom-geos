@@ -1,5 +1,6 @@
 """The handoff viewer must reflect and verify retained agent evidence."""
 
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -142,3 +143,51 @@ def test_optimization_apl_projection_rejects_changed_objective(tmp_path):
     path.write_text(json.dumps(report))
     with pytest.raises(ValueError, match="APL objective disagrees"):
         viewer.timeline(OPTIMIZATION_EXPORT, path)
+
+
+@pytest.mark.parametrize(
+    "optimizer,reviewer",
+    [("AccelerationAgent", "PerformanceAgent"), ("RepositoryAgent", "RepositoryAgent")],
+)
+def test_profiled_view_names_actual_optimization_roles_and_timing_gate(
+    tmp_path, optimizer, reviewer
+):
+    records = {
+        "optimization.json": {
+            "baseline_sha256": "a" * 64,
+            "candidate_sha256": "b" * 64,
+            "status": "performance_rejected",
+            "minimum_speedup": 3.0,
+        },
+        "development-profile.json": {
+            "candidate_sha256": "a" * 64,
+            "median_seconds_by_case": {"case": 1.0},
+        },
+        "agent-optimization-performance.json": {"proposal": {"review": "Measured profile review"}},
+        "agent-optimization-acceleration.json": {"proposal": {"source": "def compute(): pass"}},
+        "performance-comparison.json": {"speedup": 0.88},
+    }
+    hashes = {}
+    for name, value in records.items():
+        path = tmp_path / name
+        path.write_text(json.dumps(value))
+        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (tmp_path / "summary.json").write_text(
+        json.dumps(
+            {
+                "trial": {"id": "profile-fixture", "kernel": "ppm", "optimization_role": optimizer},
+                "accepted": True,
+                "candidate_status": "validated",
+                "artifact_sha256": hashes,
+            }
+        )
+    )
+    data = viewer.timeline(tmp_path)
+    agents = {actor["name"] for actor in data["actors"] if actor["kind"] == "agent"}
+    assert optimizer in agents and reviewer in agents
+    assert {event["worker"] for event in data["events"]} <= {
+        actor["name"] for actor in data["actors"]
+    }
+    assert any(
+        event["label"] == "Performance gate: performance_rejected" for event in data["events"]
+    )
