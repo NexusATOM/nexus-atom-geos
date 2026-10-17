@@ -416,7 +416,10 @@ async def main(args):
             model = IsolatedPPMStudyModel(
                 *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
             )
-            if spec["schema"] == "atom-ppm-fresh-fortran-goal-v1":
+            if spec["schema"] in {
+                "atom-ppm-fresh-fortran-goal-v1",
+                "atom-ppm-fresh-fortran-precision-v1",
+            }:
                 model = FortranTargetPPMModel(model)
             elif spec["schema"] in {"atom-ppm-profile-study-v1", "atom-ppm-scale-study-v1"}:
                 model = ProfiledPPMModel(model, scale=spec["schema"] == "atom-ppm-scale-study-v1")

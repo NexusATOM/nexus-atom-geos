@@ -180,6 +180,18 @@ def timeline(export_dir, apl_report=None):
             "RepositoryAgent" if optimizer == "RepositoryAgent" else "PerformanceAgent"
         )
         if profile is not None:
+            if "median_seconds_by_case" in profile:
+                profile_detail = (
+                    f"{len(profile['median_seconds_by_case'])} separate profiling cases; "
+                    f"baseline SHA-256 {profile['candidate_sha256'][:16]}…"
+                )
+            else:
+                comparison = profile["fortran_jax_comparison"]
+                profile_detail = (
+                    f"{len(comparison['blocks'])} paired Fortran/JAX blocks; "
+                    f"baseline minimum {profile['baseline_target']['speedup']:.3f}×; "
+                    f"baseline SHA-256 {profile['candidate_sha256'][:16]}…"
+                )
             events.append(
                 {
                     "from": "Fortran + JAX evaluator",
@@ -187,7 +199,7 @@ def timeline(export_dir, apl_report=None):
                     "worker": "Fortran + JAX evaluator",
                     "participants": ["Fortran + JAX evaluator", performance_reviewer],
                     "label": "Measure accepted JAX baseline",
-                    "detail": f"{len(profile['median_seconds_by_case'])} separate profiling cases; baseline SHA-256 {profile['candidate_sha256'][:16]}…",
+                    "detail": profile_detail,
                 }
             )
         performance = read_verified(export, summary, "agent-optimization-performance.json")
@@ -277,7 +289,7 @@ def timeline(export_dir, apl_report=None):
                         "worker": "CPU performance evaluator",
                         "participants": ["CPU performance evaluator", "APL orchestrator"],
                         "label": "Performance gate: " + attempt["status"],
-                        "detail": f"Worst paired ratio {measurement['speedup']:.3f}×; target {optimization['minimum_speedup']:.1f}×",
+                        "detail": f"Worst paired ratio {measurement['speedup']:.3f}×; target {optimization['minimum_speedup']:.2f}×",
                     }
                 )
     heldout = read_verified(export, summary, "validation.json")
@@ -290,6 +302,24 @@ def timeline(export_dir, apl_report=None):
                 "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
                 "label": "Held-out acceptance",
                 "detail": f"{heldout['cases']} cases; {len(heldout['failed_cases'])} failed; max absolute error {heldout['max_absolute_error']}",
+            }
+        )
+    lesson = read_verified(export, summary, "curation/staged-lesson.json")
+    if lesson is not None:
+        if summary.get("curation", {}).get("status") != "staged_unapproved":
+            raise ValueError("Staged lesson disagrees with exported curation status")
+        proposal = lesson["proposal"]
+        events.append(
+            {
+                "from": "APL orchestrator",
+                "to": "EvidenceCuratorAgent",
+                "worker": "EvidenceCuratorAgent",
+                "participants": ["APL orchestrator", "EvidenceCuratorAgent"],
+                "label": "Stage evidence-backed lesson",
+                "detail": (
+                    f"Future {proposal['target_role']} guidance; cites "
+                    f"{', '.join(proposal['evidence_ids'])}; unapproved"
+                ),
             }
         )
     events.append(
@@ -306,9 +336,9 @@ def timeline(export_dir, apl_report=None):
             "detail": (
                 f"Candidate status: {summary.get('candidate_status') or 'unavailable'}; "
                 + (
-                    "3× performance target met"
+                    f"{optimization['minimum_speedup']:g}× performance target met"
                     if summary.get("performance_target_met")
-                    else "3× performance target missed"
+                    else f"{optimization['minimum_speedup']:g}× performance target missed"
                     + (
                         f"; best measured {summary['best_measured_speedup']:.3f}×"
                         if "best_measured_speedup" in summary
@@ -330,6 +360,7 @@ def timeline(export_dir, apl_report=None):
         ("RepositoryAgent", "agent", "Generates the JAX candidate and revises it after review."),
         ("ValidationAgent", "agent", "Checks the proposal for numerical and boundary risks."),
         ("AdversarialAgent", "agent", "Challenges assumptions and seeks counterexamples."),
+        ("EvidenceCuratorAgent", "agent", "Stages cited lessons for later human review."),
         (
             "AccelerationAgent",
             "agent",

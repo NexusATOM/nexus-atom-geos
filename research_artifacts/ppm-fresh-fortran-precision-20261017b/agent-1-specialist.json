@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The eastern boundary interpolation is shifted one cell to the right. With the normalized tile, npx=n+1. The source computes al(npx) from q(n−1), q(n), q(n+1), q(n+2) and their matching spacing values. The candidate’s `_edge` call for `al[n+1]` uses q(n), q(n+1), q(n+2), q(n+3). The high-order `edgen` call has the same discrepancy. Change both calls to `_edge(qv(n), qv(n−1), qv(n+1), qv(n+2), dv(n), dv(n−1), dv(n+1), dv(n+2), t)`. This affects the eastern face and nearby reconstructed cells, especially with nonuniform spacing.\n\n`checked_compute` accepts any finite `lim_fac`, while the specified registered interface fixes it at 1.5. If that value is an acceptance constraint, reject other values. The dead `if False` eastern assignment should also be removed so the boundary formula has one unambiguous implementation.\n\nNo development feedback or test results were supplied. Check the corrected candidate against independently compiled source for both precisions, both axes, all registered orders, nested and cubed-sphere boundaries, and Courant values below, at, and above zero. A useful counterexample is a nonuniform positive spacing array with unequal q values in the final four cells and an active eastern boundary; compare the last several faces for low and high orders. Include order 10 limiter transitions, negative-order clipping, order 7 and 12 positivity branches, and cases where `pert_ppm` changes one side in place. Confirm float64 coefficients use the float64 build precision. Compare fluxes under the registered numerical tolerance and separately check constant-field preservation and the face-flux conservation identity. These are proposed checks, not results or scientific validation. No timing evidence was supplied, so the speed target remains unassessed."
+  },
+  "rationale": "NOOA ValidationAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 34.34111174999998,
+    "tokens": 36574,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

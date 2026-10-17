@@ -1,0 +1,252 @@
+{
+  "schema": "atom-ppm-fortran-goal-summary-v1",
+  "trial_id": "ppm-fresh-fortran-precision-20261017c-ppm-combined-1",
+  "registration_sha256": "c18334d92e766e6682df546b1118206055046363a9bff28521d05ddabb324c6a",
+  "accepted": true,
+  "physical_inference_calls": 7,
+  "reported_tokens": 254748,
+  "wall_seconds_including_inspection": 449.60126541700083,
+  "development": {
+    "passed": true,
+    "cases": 1368,
+    "failed_cases": 0
+  },
+  "optimized_development": {
+    "passed": true,
+    "cases": 1368,
+    "failed_cases": 0
+  },
+  "heldout": {
+    "passed": true,
+    "cases": 1368,
+    "failed_cases": 0,
+    "max_absolute_error": 2.384185791015625e-07
+  },
+  "candidate_sha256": {
+    "baseline": "9951f37185a40672a14738670d510151e8737b51f02bee8251f1d6e3fccdd509",
+    "optimized": "83893771988c8a20aa9c8024213345b43d9139668fd10c21a46778430aa6a8ae"
+  },
+  "minimum_primary_speedup": 1.5261108261697172,
+  "minimum_primary_baseline_speedup": 0.3344519197406973,
+  "minimum_required_speedup": 1.01,
+  "case_rows": [
+    {
+      "id": "256x64-float32-0-True-0-9-smooth-scale",
+      "primary": false,
+      "baseline": {
+        "ratios_by_block": [
+          0.27383950501311943,
+          0.26917440635995327,
+          0.2754921830639507,
+          0.2760479101405361
+        ],
+        "median": 0.27466584403853506,
+        "minimum": 0.26917440635995327,
+        "maximum": 0.2760479101405361
+      },
+      "optimized": {
+        "ratios_by_block": [
+          0.37367375689542837,
+          0.3765365006629171,
+          0.4093085555439062,
+          0.38647712570262244
+        ],
+        "median": 0.3815068131827698,
+        "minimum": 0.37367375689542837,
+        "maximum": 0.4093085555439062
+      }
+    },
+    {
+      "id": "256x64-float32-1-True-0-9-smooth-scale",
+      "primary": false,
+      "baseline": {
+        "ratios_by_block": [
+          0.153767275750705,
+          0.15137972306681463,
+          0.14859662341064558,
+          0.1504097308487325
+        ],
+        "median": 0.15089472695777356,
+        "minimum": 0.14859662341064558,
+        "maximum": 0.153767275750705
+      },
+      "optimized": {
+        "ratios_by_block": [
+          0.3600619608077748,
+          0.3345561446907946,
+          0.33956024849096594,
+          0.3259203732296004
+        ],
+        "median": 0.33705819659088027,
+        "minimum": 0.3259203732296004,
+        "maximum": 0.3600619608077748
+      }
+    },
+    {
+      "id": "256x64-float64-0-True-0-9-smooth-scale",
+      "primary": false,
+      "baseline": {
+        "ratios_by_block": [
+          0.2279781970863552,
+          0.23655244570487602,
+          0.24681091501594177,
+          0.23877250210701623
+        ],
+        "median": 0.23766247390594614,
+        "minimum": 0.2279781970863552,
+        "maximum": 0.24681091501594177
+      },
+      "optimized": {
+        "ratios_by_block": [
+          0.6329263552868397,
+          0.6584376969708557,
+          0.6264615632689963,
+          0.6754529618084137
+        ],
+        "median": 0.6456820261288477,
+        "minimum": 0.6264615632689963,
+        "maximum": 0.6754529618084137
+      }
+    },
+    {
+      "id": "256x64-float64-1-True-0-9-smooth-scale",
+      "primary": false,
+      "baseline": {
+        "ratios_by_block": [
+          0.14764786153411857,
+          0.1439247917716082,
+          0.15496243339089844,
+          0.15071230222426013
+        ],
+        "median": 0.14918008187918935,
+        "minimum": 0.1439247917716082,
+        "maximum": 0.15496243339089844
+      },
+      "optimized": {
+        "ratios_by_block": [
+          0.41618728477621286,
+          0.41074269683234077,
+          0.43102248577463115,
+          0.40840779132809824
+        ],
+        "median": 0.4134649908042768,
+        "minimum": 0.40840779132809824,
+        "maximum": 0.43102248577463115
+      }
+    },
+    {
+      "id": "512x128-float32-0-True-0-9-smooth-scale",
+      "primary": true,
+      "baseline": {
+        "ratios_by_block": [
+          0.6436565455079458,
+          0.6460880660204534,
+          0.6621310995526539,
+          0.6413777293239535
+        ],
+        "median": 0.6448723057641996,
+        "minimum": 0.6413777293239535,
+        "maximum": 0.6621310995526539
+      },
+      "optimized": {
+        "ratios_by_block": [
+          1.9641143461266224,
+          2.1544756758358337,
+          1.9425678050755828,
+          1.9755043920037036
+        ],
+        "median": 1.969809369065163,
+        "minimum": 1.9425678050755828,
+        "maximum": 2.1544756758358337
+      }
+    },
+    {
+      "id": "512x128-float32-1-True-0-9-smooth-scale",
+      "primary": true,
+      "baseline": {
+        "ratios_by_block": [
+          0.4017235493857704,
+          0.3933412973673931,
+          0.387928503316909,
+          0.42338562982922195
+        ],
+        "median": 0.39753242337658173,
+        "minimum": 0.387928503316909,
+        "maximum": 0.42338562982922195
+      },
+      "optimized": {
+        "ratios_by_block": [
+          1.5261108261697172,
+          1.6795161517505846,
+          1.531737792011411,
+          1.612083800924926
+        ],
+        "median": 1.5719107964681687,
+        "minimum": 1.5261108261697172,
+        "maximum": 1.6795161517505846
+      }
+    },
+    {
+      "id": "512x128-float64-0-True-0-9-smooth-scale",
+      "primary": true,
+      "baseline": {
+        "ratios_by_block": [
+          0.45704012165055075,
+          0.4388629522964588,
+          0.4561308629674185,
+          0.4584210008701156
+        ],
+        "median": 0.4565854923089846,
+        "minimum": 0.4388629522964588,
+        "maximum": 0.4584210008701156
+      },
+      "optimized": {
+        "ratios_by_block": [
+          2.028920192789385,
+          2.068060812343332,
+          2.0749782372540047,
+          2.0607716603554325
+        ],
+        "median": 2.0644162363493823,
+        "minimum": 2.028920192789385,
+        "maximum": 2.0749782372540047
+      }
+    },
+    {
+      "id": "512x128-float64-1-True-0-9-smooth-scale",
+      "primary": true,
+      "baseline": {
+        "ratios_by_block": [
+          0.3510220350277199,
+          0.3424430355494756,
+          0.3344519197406973,
+          0.3511053949426138
+        ],
+        "median": 0.3467325352885977,
+        "minimum": 0.3344519197406973,
+        "maximum": 0.3511053949426138
+      },
+      "optimized": {
+        "ratios_by_block": [
+          1.612186670540893,
+          1.6308516313856438,
+          1.6104898844739461,
+          1.7956197911648792
+        ],
+        "median": 1.6215191509632683,
+        "minimum": 1.6104898844739461,
+        "maximum": 1.7956197911648792
+      }
+    }
+  ],
+  "timing_scope": "same-host CPU; warm synchronized resident-input JAX and in-process compiled Fortran; compile and transfers excluded",
+  "limitations": [
+    "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims",
+    "Scripted APL coordinator; candidate runtime separately identified",
+    "Inspection intervention retained; no unattended-execution claim",
+    "macOS hard RAM bound unverified; protected paths cover known copies only",
+    "Requested model alias is not an immutable returned model identifier",
+    "Subscription dollar cost unknown; generic ledger cost is not billing evidence",
+    "Trial time includes inspection and evaluation, not a kernel speedup measurement"
+  ]
+}

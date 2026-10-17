@@ -75,3 +75,12 @@ uses `gfortran -fdefault-real-8 -fdefault-double-8` in that branch. A manual,
 passed all 1,368 development cases; it is not an autonomous translation or a
 registered trial outcome. A separate, outcome-informed follow-up is registered
 in [`ppm-fresh-fortran-precision-20261017b-registration.json`](ppm-fresh-fortran-precision-20261017b-registration.json).
+That intermediate follow-up was interrupted after five calls because its
+driver omitted the registered Fortran profiler. The corrected, separately
+registered [`20261017c` run](ppm-fresh-fortran-precision-20261017c-registration.json)
+passed development and held-out checks, and its first AccelerationAgent
+revision met the primary 512×128 CPU target at a minimum Fortran/JAX ratio
+of 1.526 across four paired timing blocks. The smaller 256×64 cases remained
+below parity. See the [public evidence and limitations](../research_artifacts/ppm-fresh-fortran-precision-20261017c/README.md),
+[compact metrics](ppm-fresh-fortran-precision-20261017c-metrics.json) and
+[interactive handoffs](ppm-fresh-fortran-precision-20261017c-handoffs.html).

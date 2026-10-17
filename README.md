@@ -75,6 +75,14 @@ viewer built from hash-checked trial evidence.
 The [profile-guided follow-up](docs/PROFILE_GUIDED_TRANSLATION.md) specifies
 a measured promotion gate, a matched generalist/specialist pilot, and an
 opt-in EvidenceCuratorAgent for reviewed lessons in later runs.
+The [from-source Fortran-parity sequence](docs/PPM_FRESH_FORTRAN_GOAL.md)
+records both a failed no-seed translation and an outcome-informed corrected
+run. The latter passed 1,368 held-out cases and exceeded compiled Fortran
+on every registered 512×128 CPU case in four paired blocks, while 256×64
+cases remained slower. Its [public evidence](research_artifacts/ppm-fresh-fortran-precision-20261017c/README.md),
+[metrics](docs/ppm-fresh-fortran-precision-20261017c-metrics.json) and
+[interactive agent handoffs](docs/ppm-fresh-fortran-precision-20261017c-handoffs.html)
+preserve the exact measured scope and agent contributions.
 
 The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).
 

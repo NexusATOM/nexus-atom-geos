@@ -17,6 +17,7 @@ EXPORT = ROOT / "research_artifacts/fv3-nooa-pilot-v1/ppm-single-1"
 NEW_EXPORT = ROOT / "research_artifacts/ppm-orchestration-demo-20261016/ppm-combined-1"
 OPTIMIZATION_EXPORT = ROOT / "research_artifacts/ppm-optimization-20261017a"
 PROFILE_EXPORT = ROOT / "research_artifacts/ppm-profile-3x-20261017a/combined"
+FORTRAN_EXPORT = ROOT / "research_artifacts/ppm-fresh-fortran-precision-20261017c"
 
 
 def test_viewer_shows_recorded_two_attempt_translation_without_source():
@@ -130,6 +131,22 @@ def test_profile_view_distinguishes_numerical_acceptance_from_missed_speedup():
     final = data["events"][-1]
     assert final["label"] == "Numerical translation accepted"
     assert "3× performance target missed" in final["detail"]
+
+
+def test_fortran_target_view_records_actual_specialists_and_accepted_timing():
+    data = viewer.timeline(FORTRAN_EXPORT)
+    labels = [event["label"] for event in data["events"]]
+    assert data["accepted"] is True
+    assert "Interpret measured baseline profile" in labels
+    assert "Performance gate: performance_accepted" in labels
+    assert "Stage evidence-backed lesson" in labels
+    assert labels.index("Performance gate: performance_accepted") < labels.index(
+        "Held-out acceptance"
+    )
+    assert "1.01× performance target met" in data["events"][-1]["detail"]
+    assert {"PerformanceAgent", "AccelerationAgent"} <= {
+        actor["name"] for actor in data["actors"] if actor["kind"] == "agent"
+    }
 
 
 def test_optimization_apl_projection_rejects_changed_objective(tmp_path):
