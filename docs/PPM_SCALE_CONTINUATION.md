@@ -28,6 +28,11 @@ measurements are in the [offline probe](../research_artifacts/ppm-scale-20261017
 This probe made no NOOA model calls and did not execute the APL orchestration.
 It must not be cited as an autonomous agent success.
 
+![Conservative speedup at each tile resolution compared with the unmet 3× goal](ppm-scale-20261017b-speedup.svg)
+
+The vector figure is regenerated from the public summary with
+`examples/research/plot_scale_probe.py`.
+
 Register a fresh study ID before the live run:
 
 ```sh
