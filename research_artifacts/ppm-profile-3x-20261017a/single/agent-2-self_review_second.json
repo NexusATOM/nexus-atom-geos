@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The supplied development feedback reports failures in several axis-0, nested, float64 cases, including a constant-field case at order 2. The shown reconstruction indices appear consistent with the normalized tile, so I would investigate precision before changing the stencil.\n\nIn the Fortran source, `p1 = 7./12.` and `p2 = -1./12.` are default-REAL parameters. The candidate evaluates those fractions as Python floats, then casts them to `q.dtype`. For float64 input, that produces double-rounded constants; if the reference was built with default REAL at single precision and its values were then promoted, the constants differ. A constant field at order 2 is a useful counterexample: the interpolated value depends on `2*p1 + 2*p2`. Check the reference build's REAL-kind flags and compare its parameter values with the JAX values. Apply the same precision rule to the other Fortran parameters and literal expressions before revising numerical code.\n\nThe feedback does not establish that precision explains every reported failure. After resolving the reference kind, compare intermediate `al` values and face fluxes for the reported smooth, step, positive, and signed cases, including both Courant signs. Preserve the source's strict comparisons and its sequence of limiter updates. The requested performance selection also needs the specified resident-input profile and four paired timing runs; the candidate and feedback provide no basis to claim a speedup."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 35.943037332999666,
+    "tokens": 37687,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

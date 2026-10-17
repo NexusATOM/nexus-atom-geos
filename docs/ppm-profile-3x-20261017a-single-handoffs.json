@@ -1,0 +1,204 @@
+{
+  "schema": "atom-ppm-handoff-timeline-v1",
+  "trial": {
+    "condition": "single",
+    "id": "ppm-profile-3x-20261017a-ppm-single-1",
+    "kernel": "ppm",
+    "objective": "Translate the pinned GEOS FV3 xppm/yppm routines to JAX while preserving all registered numerical behavior. Plan for CPU acceleration from the first proposal, then let the RepositoryAgent propose one separate optimized candidate after development acceptance. Revalidate it before held-out evaluation. Expose compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac) as the resident-input JAX compute path and checked_compute as the validated API. Measure Fortran and JAX on identical resident inputs; never claim a speedup from process-launch or compilation timings. Supply measured baseline profile to the optimizer. Target at least 3x faster resident-input JAX execution than the numerically accepted JAX baseline on the registered CPU profiling cases, without changing scientific behavior. Measure rather than assert the result; select a revision only when all four order-balanced paired CPU timing runs show at least 3x speedup after numerical development acceptance.",
+    "optimization_role": "RepositoryAgent",
+    "repeat": 1,
+    "reviewers": [
+      "self_review",
+      "self_review_second"
+    ]
+  },
+  "accepted": false,
+  "logical_order_only": true,
+  "agentic_attempts_recorded": 2,
+  "physical_inference_calls": 8,
+  "logical_agent_calls": 8,
+  "reported_tokens": 314262,
+  "workflow_wall_seconds_including_inspection": 497.9149618749998,
+  "actors": [
+    {
+      "name": "Operator",
+      "kind": "coordination",
+      "description": "Supplies the registered request and receives the result.",
+      "actions": 0
+    },
+    {
+      "name": "APL orchestrator",
+      "kind": "coordination",
+      "description": "Runs the pinned state machine with scripted coordinator decisions.",
+      "actions": 2
+    },
+    {
+      "name": "RepositoryAgent",
+      "kind": "agent",
+      "description": "Generates the JAX candidate and revises it after review.",
+      "actions": 8
+    },
+    {
+      "name": "Fortran + JAX evaluator",
+      "kind": "evaluation",
+      "description": "Executes development and held-out comparisons independently of agent claims.",
+      "actions": 2
+    }
+  ],
+  "inactive_geos_specialists": [
+    "ArchitectureAgent",
+    "AccelerationAgent",
+    "PerformanceAgent",
+    "ValidationAgent",
+    "AdversarialAgent"
+  ],
+  "events": [
+    {
+      "from": "Operator",
+      "to": "APL orchestrator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "Operator",
+        "APL orchestrator"
+      ],
+      "label": "Registered PPM translation request",
+      "detail": "ppm-profile-3x-20261017a-ppm-single-1"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "APL orchestrator",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Generate JAX candidate",
+      "detail": "Candidate text: 13344 bytes; SHA-256 504e57b9995544eb\u2026"
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Generalist self-review",
+      "detail": "I found no clear indexing or branch mismatch in the supplied xppm/yppm translation. The normalized offsets, cubed-sphere boundary formulas, order-10 limiter, and pert_ppm repairs appear consistent with the supplied source, but numerical acceptance remains unverified.\n\nTwo interface details need attention. `checked_compute` accepts any finite `lim_fac`, although the specified cases use 1.5; enforce that value if it is part of the contract. If other values are supported, round `lim_fac` to Fortran default REAL before float64 arithmetic, as the source declares it `real`. The validator also accepts `m=0`, whereas the stated tile layout is `1:m`; require a nonempty other dimension if that layout is mandatory.\n\nRequest development comparisons against the pinned Fortran routines for both axes, every order, both boundary modes, zero and signed Courant values, and float32/float64. Include cases near limiter inequalities and the positivity repair threshold. JAX compilation and possible fused arithmetic may change last-bit results, so set tolerances from the numerical contract. No development feedback or resident-input profile was supplied; the 3\u00d7 CPU target and any optimization choice require the specified paired timing runs after numerical acceptance."
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Second generalist self-review",
+      "detail": "The `-5` limiter has a source fidelity issue. In both Fortran routines, `smt5` is set from the original `bl*br < 0` and is retained after the positivity repair. The candidate recalculates that predicate from the repaired values. Retain the original mask for face selection; a counterexample to check is an extreme float input where a repaired product underflows to zero.\n\nThe remaining branch and boundary mapping appears consistent on inspection, but this is not numerical acceptance. Compare both axes, every supported order, both grid types and nested settings, boundary faces, zero Courant values, and float32/float64 outputs against the pinned routines. Inspect signed zero and values near limiter thresholds, where `jnp.copysign`, eager `jnp.where` evaluation, or changed arithmetic grouping could affect results.\n\nNo development feedback or measured profile was supplied. Numerical acceptance and the 3\u00d7 resident-input CPU target therefore remain open; use the specified paired timing runs only after numerical development acceptance."
+    },
+    {
+      "from": "RepositoryAgent + RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Revise after critiques",
+      "detail": "Candidate text: 13247 bytes; SHA-256 e53c5a5d8f7e400c\u2026"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Attempt 1: development failed",
+      "detail": "1368 cases; 402 failed"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "APL orchestrator",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 2: Generate JAX candidate",
+      "detail": "Candidate text: 13132 bytes; SHA-256 8a5eeb819a0b540b\u2026"
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 2: Generalist self-review",
+      "detail": "The supplied development feedback reports failures for float64, axis 0, nested=True, grid_type=0, including order 2 on a constant field. That case does not use the cubed-sphere boundary formulas, so inspect the shared low-order reconstruction before changing edge handling. Compare the candidate\u2019s `al`, face increments, and final flux against the supplied Fortran formulas for one failing face; the feedback does not identify which intermediate value diverges.\n\nA concrete precision concern is `_constant`: it evaluates fractions such as `7.0 / 12.0` in Python and then casts them to the input dtype. The Fortran parameters are declared default `real`, whose effective kind depends on the reference build. If that build rounds the parameters to float32, the candidate\u2019s float64 coefficients differ. Establish the reference REAL kind and reproduce its coefficient rounding and arithmetic order; a constant-field order-2 case is a useful diagnostic.\n\nThe candidate also exposes `compute` as a resident-input path, but `backend='cpu'` on `jax.jit` does not itself establish that the supplied arrays are already CPU resident. Document that precondition and benchmark blocked resident inputs after compilation. Any later optimization needs separate numerical checks and the specified paired CPU timings; this review cannot establish acceptance or speedup."
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 2: Second generalist self-review",
+      "detail": "The supplied development feedback reports failures in several axis-0, nested, float64 cases, including a constant-field case at order 2. The shown reconstruction indices appear consistent with the normalized tile, so I would investigate precision before changing the stencil.\n\nIn the Fortran source, `p1 = 7./12.` and `p2 = -1./12.` are default-REAL parameters. The candidate evaluates those fractions as Python floats, then casts them to `q.dtype`. For float64 input, that produces double-rounded constants; if the reference was built with default REAL at single precision and its values were then promoted, the constants differ. A constant field at order 2 is a useful counterexample: the interpolated value depends on `2*p1 + 2*p2`. Check the reference build's REAL-kind flags and compare its parameter values with the JAX values. Apply the same precision rule to the other Fortran parameters and literal expressions before revising numerical code.\n\nThe feedback does not establish that precision explains every reported failure. After resolving the reference kind, compare intermediate `al` values and face fluxes for the reported smooth, step, positive, and signed cases, including both Courant signs. Preserve the source's strict comparisons and its sequence of limiter updates. The requested performance selection also needs the specified resident-input profile and four paired timing runs; the candidate and feedback provide no basis to claim a speedup."
+    },
+    {
+      "from": "RepositoryAgent + RepositoryAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "RepositoryAgent",
+        "RepositoryAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 2: Revise after critiques",
+      "detail": "Candidate text: 13216 bytes; SHA-256 1e3e504cc44c7623\u2026"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Attempt 2: development failed",
+      "detail": "1368 cases; 402 failed"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "Operator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "APL orchestrator",
+        "Operator"
+      ],
+      "label": "Numerical translation not accepted",
+      "detail": "Candidate status: not_proposed"
+    }
+  ],
+  "apl_orchestration": {
+    "apl_report_sha256": "e4d4fe1d2abc84038a5f3b64e754412267a0614a6f3c629e64fc005ec52c5cd8",
+    "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+    "request_id": "ppm-profile-3x-20261017a-ppm-single-1",
+    "request_sha256": "594706413fd92e6a5e6d4d819496003782c366ddb8f973e166604398b61a3eb4",
+    "execution_status": "failed",
+    "candidate_status": "not_proposed",
+    "target_met": false,
+    "rejected_unexecuted_success_claims": 1,
+    "completed_resume_unchanged": true,
+    "numerical_passed": false,
+    "numerical_max_absolute_error": null
+  }
+}

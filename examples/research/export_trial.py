@@ -37,6 +37,8 @@ def export_trial(root, output):
         "split-manifest.json",
         "pre-optimization-candidate.py",
         "optimization.json",
+        "development-profile.json",
+        "performance-comparison.json",
     ):
         path = experiment / name
         if path.is_file():
@@ -53,6 +55,8 @@ def export_trial(root, output):
         path = optimization_development / name
         if path.is_file():
             selected[f"optimization-development/{name}"] = path
+    for path in sorted((experiment / "performance-comparison").glob("pair-*/summary.json")):
+        selected[str(path.relative_to(experiment))] = path
     inference = []
     observed = {}
     directories = list((experiment / "agent-records").glob("codex-*"))
@@ -191,8 +195,18 @@ def export_trial(root, output):
         optimization = json.loads(data["optimization.json"])
         summary["optimization"] = {
             key: optimization.get(key)
-            for key in ("status", "baseline_sha256", "candidate_sha256", "development_passed")
+            for key in (
+                "status",
+                "baseline_sha256",
+                "candidate_sha256",
+                "development_passed",
+                "minimum_speedup",
+                "speedup",
+                "comparable",
+            )
         }
+        summary["performance_target_met"] = optimization.get("status") == "promoted"
+        summary["accepted_scope"] = "numerical translation; performance target reported separately"
     summary["limitations"] = [
         "Each export is one registered trial; study-level comparisons require all registered outcomes and an explicit analysis",
         "Scripted APL coordinator; candidate runtime separately identified",
@@ -205,6 +219,11 @@ def export_trial(root, output):
     if trial.get("candidate_runtime") == "nooa":
         summary["limitations"][0] = (
             "Registered FV3 study; interpret using its declared task scope and all outcomes, without GEOS-wide or cross-model superiority claims"
+        )
+    if "performance-comparison.json" in data:
+        summary["limitations"][-1] = (
+            "Performance evidence is warm, synchronized resident-input JAX CPU timing "
+            "on small independent tiles, not full GEOS or GPU acceleration"
         )
     output.mkdir(parents=True, exist_ok=False)
     for name, content in data.items():

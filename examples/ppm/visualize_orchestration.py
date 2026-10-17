@@ -101,6 +101,13 @@ def timeline(export_dir, apl_report=None):
     for attempt in attempts:
         for role, sender, receiver, label in (
             ("generate", "APL orchestrator", "RepositoryAgent", "Generate JAX candidate"),
+            ("self_review", "RepositoryAgent", "RepositoryAgent", "Generalist self-review"),
+            (
+                "self_review_second",
+                "RepositoryAgent",
+                "RepositoryAgent",
+                "Second generalist self-review",
+            ),
             ("specialist", "RepositoryAgent", "ValidationAgent", "Review numerical behavior"),
             (
                 "adversarial",
@@ -130,6 +137,8 @@ def timeline(export_dir, apl_report=None):
                 reviewers = [
                     actor
                     for review_role, actor in (
+                        ("self_review", "RepositoryAgent"),
+                        ("self_review_second", "RepositoryAgent"),
                         ("specialist", "ValidationAgent"),
                         ("adversarial", "AdversarialAgent"),
                     )
@@ -161,20 +170,65 @@ def timeline(export_dir, apl_report=None):
             )
     optimization = read_verified(export, summary, "optimization.json")
     if optimization is not None:
-        response = read_verified(export, summary, "agent-optimization-acceleration.json")
-        if response is not None:
+        profile = read_verified(export, summary, "development-profile.json")
+        optimizer = trial.get("optimization_role", "AccelerationAgent")
+        if optimizer == "acceleration":
+            optimizer = "AccelerationAgent"
+        performance_reviewer = (
+            "RepositoryAgent" if optimizer == "RepositoryAgent" else "PerformanceAgent"
+        )
+        if profile is not None:
             events.append(
                 {
-                    "from": "RepositoryAgent",
-                    "to": "AccelerationAgent",
-                    "worker": "AccelerationAgent",
-                    "participants": ["RepositoryAgent", "AccelerationAgent"],
+                    "from": "Fortran + JAX evaluator",
+                    "to": performance_reviewer,
+                    "worker": "Fortran + JAX evaluator",
+                    "participants": ["Fortran + JAX evaluator", performance_reviewer],
+                    "label": "Measure accepted JAX baseline",
+                    "detail": f"{len(profile['median_seconds_by_case'])} separate profiling cases; baseline SHA-256 {profile['candidate_sha256'][:16]}…",
+                }
+            )
+        performance = read_verified(export, summary, "agent-optimization-performance.json")
+        if performance is not None:
+            events.append(
+                {
+                    "from": "Fortran + JAX evaluator",
+                    "to": performance_reviewer,
+                    "worker": performance_reviewer,
+                    "participants": ["Fortran + JAX evaluator", performance_reviewer],
+                    "label": "Interpret measured baseline profile",
+                    "detail": performance.get("proposal", {}).get(
+                        "review", "Role response recorded"
+                    ),
+                }
+            )
+        response = read_verified(export, summary, "agent-optimization-acceleration.json")
+        if response is not None:
+            sender = performance_reviewer if performance is not None else "RepositoryAgent"
+            events.append(
+                {
+                    "from": sender,
+                    "to": optimizer,
+                    "worker": optimizer,
+                    "participants": [sender, optimizer],
                     "label": "Propose accelerated JAX candidate",
                     "detail": "Baseline SHA-256 "
                     + optimization["baseline_sha256"][:16]
                     + "…; optimized SHA-256 "
                     + optimization.get("candidate_sha256", "unavailable")[:16]
                     + "…",
+                }
+            )
+        measurement = read_verified(export, summary, "performance-comparison.json")
+        if measurement is not None:
+            events.append(
+                {
+                    "from": "CPU performance evaluator",
+                    "to": "APL orchestrator",
+                    "worker": "CPU performance evaluator",
+                    "participants": ["CPU performance evaluator", "APL orchestrator"],
+                    "label": "Performance gate: " + optimization["status"],
+                    "detail": f"Worst paired ratio {measurement['speedup']:.3f}×; target {optimization['minimum_speedup']:.1f}×",
                 }
             )
         evaluation = read_verified(export, summary, "optimization-development/validation.json")
@@ -208,8 +262,21 @@ def timeline(export_dir, apl_report=None):
             "to": "Operator",
             "worker": "APL orchestrator",
             "participants": ["APL orchestrator", "Operator"],
-            "label": "Accepted" if summary["accepted"] else "Not accepted",
-            "detail": f"Candidate status: {summary.get('candidate_status') or 'unavailable'}",
+            "label": (
+                "Numerical translation accepted"
+                if summary["accepted"]
+                else "Numerical translation not accepted"
+            ),
+            "detail": (
+                f"Candidate status: {summary.get('candidate_status') or 'unavailable'}; "
+                + (
+                    "3× performance target met"
+                    if summary.get("performance_target_met")
+                    else "3× performance target missed"
+                )
+                if "performance_target_met" in summary
+                else f"Candidate status: {summary.get('candidate_status') or 'unavailable'}"
+            ),
         }
     )
     actor_catalog = (
@@ -226,6 +293,12 @@ def timeline(export_dir, apl_report=None):
             "AccelerationAgent",
             "agent",
             "Proposes a distinct optimized JAX candidate after development acceptance.",
+        ),
+        ("PerformanceAgent", "agent", "Interprets measured baseline timing before optimization."),
+        (
+            "CPU performance evaluator",
+            "evaluation",
+            "Runs paired timing and applies the fixed promotion rule.",
         ),
         (
             "Fortran + JAX evaluator",

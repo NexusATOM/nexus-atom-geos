@@ -1,0 +1,241 @@
+{
+  "schema": "atom-ppm-handoff-timeline-v1",
+  "trial": {
+    "condition": "combined",
+    "id": "ppm-profile-3x-20261017a-ppm-combined-1",
+    "kernel": "ppm",
+    "objective": "Translate the pinned GEOS FV3 xppm/yppm routines to JAX while preserving all registered numerical behavior. Plan for CPU acceleration from the first proposal, then let the AccelerationAgent propose one separate optimized candidate after development acceptance. Revalidate it before held-out evaluation. Expose compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac) as the resident-input JAX compute path and checked_compute as the validated API. Measure Fortran and JAX on identical resident inputs; never claim a speedup from process-launch or compilation timings. Supply measured baseline profile to the optimizer. Target at least 3x faster resident-input JAX execution than the numerically accepted JAX baseline on the registered CPU profiling cases, without changing scientific behavior. Measure rather than assert the result; select a revision only when all four order-balanced paired CPU timing runs show at least 3x speedup after numerical development acceptance.",
+    "optimization_role": "AccelerationAgent",
+    "repeat": 1,
+    "reviewers": [
+      "specialist",
+      "adversarial"
+    ]
+  },
+  "accepted": true,
+  "logical_order_only": true,
+  "agentic_attempts_recorded": 1,
+  "physical_inference_calls": 6,
+  "logical_agent_calls": 6,
+  "reported_tokens": 231856,
+  "workflow_wall_seconds_including_inspection": 363.18663537500015,
+  "actors": [
+    {
+      "name": "Operator",
+      "kind": "coordination",
+      "description": "Supplies the registered request and receives the result.",
+      "actions": 0
+    },
+    {
+      "name": "APL orchestrator",
+      "kind": "coordination",
+      "description": "Runs the pinned state machine with scripted coordinator decisions.",
+      "actions": 2
+    },
+    {
+      "name": "RepositoryAgent",
+      "kind": "agent",
+      "description": "Generates the JAX candidate and revises it after review.",
+      "actions": 2
+    },
+    {
+      "name": "ValidationAgent",
+      "kind": "agent",
+      "description": "Checks the proposal for numerical and boundary risks.",
+      "actions": 1
+    },
+    {
+      "name": "AdversarialAgent",
+      "kind": "agent",
+      "description": "Challenges assumptions and seeks counterexamples.",
+      "actions": 1
+    },
+    {
+      "name": "AccelerationAgent",
+      "kind": "agent",
+      "description": "Proposes a distinct optimized JAX candidate after development acceptance.",
+      "actions": 1
+    },
+    {
+      "name": "PerformanceAgent",
+      "kind": "agent",
+      "description": "Interprets measured baseline timing before optimization.",
+      "actions": 1
+    },
+    {
+      "name": "CPU performance evaluator",
+      "kind": "evaluation",
+      "description": "Runs paired timing and applies the fixed promotion rule.",
+      "actions": 1
+    },
+    {
+      "name": "Fortran + JAX evaluator",
+      "kind": "evaluation",
+      "description": "Executes development and held-out comparisons independently of agent claims.",
+      "actions": 4
+    }
+  ],
+  "inactive_geos_specialists": [
+    "ArchitectureAgent"
+  ],
+  "events": [
+    {
+      "from": "Operator",
+      "to": "APL orchestrator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "Operator",
+        "APL orchestrator"
+      ],
+      "label": "Registered PPM translation request",
+      "detail": "ppm-profile-3x-20261017a-ppm-combined-1"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "APL orchestrator",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Generate JAX candidate",
+      "detail": "Candidate text: 13912 bytes; SHA-256 b25551e7f7ab809c\u2026"
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "ValidationAgent",
+      "worker": "ValidationAgent",
+      "participants": [
+        "RepositoryAgent",
+        "ValidationAgent"
+      ],
+      "label": "Attempt 1: Review numerical behavior",
+      "detail": "The candidate has a concrete upper boundary indexing error. In `_monotone_edges`, the source clamps the upper midpoint against q(n\u22121), q(n), q(n+1), and q(n+2), because `npx = n+1`. The candidate uses `q[n:n+4]`, which corresponds to q(n\u22122) through q(n+1). Change it to `q[n+1:n+5]`. This affects the cubed-sphere boundary for orders 7\u201313. A useful unrun counterexample has uniform spacing, q(n\u22122)=100, q(n\u22121)=q(n)=q(n+1)=0, and q(n+2)=\u2212100; compare upper-face fluxes for both Courant signs and both axes.\n\nThe remaining indexing appears consistent with the specified full-tile mapping, but that conclusion needs reference comparison across every order, both axes, nested and grid_type branches, boundary faces, and c=\u22121, 0, +1. Include cases that trigger each limiter decision and the order \u22125 and 7/12/9/13 positivity paths. Check float32 and float64 separately. The supplied Fortran declares default `real` constants, so the reference build\u2019s real kind and compiler arithmetic settings must be recorded before setting bitwise or tolerance requirements; JAX expression ordering can also change rounding. These are software-equivalence checks, not Earth-system scientific validation.\n\nNo numerical acceptance, baseline profile, or resident-input timing results are supplied. After correcting the boundary slice, compare against a pinned Fortran build using identical resident inputs and explicit tolerances, then profile the accepted JAX baseline. Evaluate the separate optimized candidate only after its numerical revalidation, using the required four order-balanced paired CPU runs; compilation and process-launch time cannot support a resident-input speedup claim."
+    },
+    {
+      "from": "RepositoryAgent",
+      "to": "AdversarialAgent",
+      "worker": "AdversarialAgent",
+      "participants": [
+        "RepositoryAgent",
+        "AdversarialAgent"
+      ],
+      "label": "Attempt 1: Challenge candidate assumptions",
+      "detail": "Observed in the supplied source and candidate: the source selects the right donor when c=0, uses the left donor when c>0, and has distinct cubed-sphere edge formulas when nested is false and grid_type<3. The candidate appears to follow those choices, but no checks or reference outputs were supplied. Constant fields and c=\u00b11 are useful controls, yet they can pass even if reconstruction, limiters, or edge formulas are wrong because their corrections vanish or cancel.\n\nProposed counterexamples: compare both axes at c=0 and at small Courant numbers on either side of zero; use nonuniform positive spacing and asymmetric q near both cubed-sphere edges; repeat with nested=true and grid_type=3 to expose accidental edge handling. Exercise n=6, where the permitted stencil is shortest, and all registered orders, especially -5, 7, 9, 10, 12, and 13. Construct extrema and near-zero slopes around the strict inequalities in xppm/yppm, and test nonnegative and signed q separately. Fortran pert_ppm(iv=0) only zeroes perturbations when a0<=0; its \u2018positive definite\u2019 comment does not justify asserting nonnegative flux for negative input.\n\nIndependent invariants to check against a separate scalar reading of xppm/yppm: c=+1 returns the left cell and c=-1 the right cell; a nonnegative constant field returns that constant; transposing q, c, and spacing while switching axis gives corresponding x/y results; scaling all spacing by one positive factor leaves cubed-sphere edge ratios unchanged; and changing spacing away from the edges cannot affect the noncubed path. For positive orders 1..6, sign reversal of q should reverse flux, subject to floating-point tolerance. Deliberately reversing the donor sign, shifting an edge index, or bypassing a limiter should make targeted nonconstant cases fail; otherwise the checks are too superficial.\n\nPrecision hypothesis: source constants are declared Fortran real, while JAX may form constants and fused expressions differently in float32 and float64. Compare each dtype to the appropriate compiled reference, with cases near limiter thresholds and the 1e-25 order-10 cutoff; do not infer float64 agreement from float32 checks. Validation should also confirm the reference\u2019s compile options and normalized index mapping. No test, timing run, numerical acceptance, or speedup is claimed here. Any optimized candidate needs renewed numerical checks before the four order-balanced paired resident-input CPU timing runs required by the objective."
+    },
+    {
+      "from": "ValidationAgent + AdversarialAgent",
+      "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "ValidationAgent",
+        "AdversarialAgent",
+        "RepositoryAgent"
+      ],
+      "label": "Attempt 1: Revise after critiques",
+      "detail": "Candidate text: 13474 bytes; SHA-256 8fe8c32dc74d1a33\u2026"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Attempt 1: development passed",
+      "detail": "1368 cases; 0 failed"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "PerformanceAgent",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "PerformanceAgent"
+      ],
+      "label": "Measure accepted JAX baseline",
+      "detail": "8 separate profiling cases; baseline SHA-256 8fe8c32dc74d1a33\u2026"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "PerformanceAgent",
+      "worker": "PerformanceAgent",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "PerformanceAgent"
+      ],
+      "label": "Interpret measured baseline profile",
+      "detail": "The supplied profile measures warm, synchronized, resident-input JAX CPU execution of the baseline candidate only. The eight order-9, nested=True cases range from 3.375 \u00b5s (`32x8-float32-1-True-0-9-smooth`) to 23.729 \u00b5s (`64x16-float32-1-True-0-9-smooth`). At 64x16, the reported medians are 11.438 \u00b5s (`float64`, axis 0), 21.042 \u00b5s (`float64`, axis 1), 23.146 \u00b5s (`float32`, axis 0), and 23.729 \u00b5s (`float32`, axis 1). These are whole-call timings; they do not identify a measured bottleneck. The axis and size differences could reflect layout, intermediate arrays, or measurement variability, but the profile cannot distinguish those explanations. It contains no Fortran timing, compilation or transfer timing, trial spread, or optimized-candidate result.\n\nOne concrete optimization direction is to specialize the JIT-compiled order-9 path so adjacent reconstruction, positive-constraint, and flux calculations use shared local stencil values, reducing intermediate array materialization if an XLA profile confirms memory traffic or repeated work. Keep the `compute` and `checked_compute` signatures, branch conditions, boundary formulas, dtype, and arithmetic order required by the accepted numerical behavior. Profile the compiled CPU operation first, then recheck numerical behavior and measure the resulting candidate with four order-balanced paired resident-input runs on identical settings. The supplied eight-case profiling check reports a maximum absolute error of 2.384185791015625e-07; it does not establish scientific validation or any achieved speedup. No held-out behavior can be inferred."
+    },
+    {
+      "from": "PerformanceAgent",
+      "to": "AccelerationAgent",
+      "worker": "AccelerationAgent",
+      "participants": [
+        "PerformanceAgent",
+        "AccelerationAgent"
+      ],
+      "label": "Propose accelerated JAX candidate",
+      "detail": "Baseline SHA-256 8fe8c32dc74d1a33\u2026; optimized SHA-256 31c37faf16e82e33\u2026"
+    },
+    {
+      "from": "CPU performance evaluator",
+      "to": "APL orchestrator",
+      "worker": "CPU performance evaluator",
+      "participants": [
+        "CPU performance evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Performance gate: performance_rejected",
+      "detail": "Worst paired ratio 0.639\u00d7; target 3.0\u00d7"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Optimized candidate: development passed",
+      "detail": "1368 cases; 0 failed"
+    },
+    {
+      "from": "Fortran + JAX evaluator",
+      "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
+      "label": "Held-out acceptance",
+      "detail": "1368 cases; 0 failed; max absolute error 2.384185791015625e-07"
+    },
+    {
+      "from": "APL orchestrator",
+      "to": "Operator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "APL orchestrator",
+        "Operator"
+      ],
+      "label": "Numerical translation accepted",
+      "detail": "Candidate status: validated; 3\u00d7 performance target missed"
+    }
+  ],
+  "apl_orchestration": {
+    "apl_report_sha256": "3678218f5c2da3b199f3d100328a410e70759fb5cef7136be72eef071906de9b",
+    "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a",
+    "request_id": "ppm-profile-3x-20261017a-ppm-combined-1",
+    "request_sha256": "9dc7f4ebfa0fa1fd1de44c6da8ffef5806c68f8055eae1021b1dd65273db7f7e",
+    "execution_status": "completed",
+    "candidate_status": "validated",
+    "target_met": true,
+    "rejected_unexecuted_success_claims": 1,
+    "completed_resume_unchanged": true,
+    "numerical_passed": true,
+    "numerical_max_absolute_error": 2.384185791015625e-07,
+    "orchestration_objective": "Translate the pinned GEOS FV3 xppm/yppm routines to JAX while preserving all registered numerical behavior. Plan for CPU acceleration from the first proposal, then let the AccelerationAgent propose one separate optimized candidate after development acceptance. Revalidate it before held-out evaluation. Expose compute(q,c,spacing,*,axis,order,nested,grid_type,lim_fac) as the resident-input JAX compute path and checked_compute as the validated API. Measure Fortran and JAX on identical resident inputs; never claim a speedup from process-launch or compilation timings. Supply measured baseline profile to the optimizer. Target at least 3x faster resident-input JAX execution than the numerically accepted JAX baseline on the registered CPU profiling cases, without changing scientific behavior. Measure rather than assert the result; select a revision only when all four order-balanced paired CPU timing runs show at least 3x speedup after numerical development acceptance."
+  }
+}

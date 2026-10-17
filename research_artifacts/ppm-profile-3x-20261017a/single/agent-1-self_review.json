@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "I found no clear indexing or branch mismatch in the supplied xppm/yppm translation. The normalized offsets, cubed-sphere boundary formulas, order-10 limiter, and pert_ppm repairs appear consistent with the supplied source, but numerical acceptance remains unverified.\n\nTwo interface details need attention. `checked_compute` accepts any finite `lim_fac`, although the specified cases use 1.5; enforce that value if it is part of the contract. If other values are supported, round `lim_fac` to Fortran default REAL before float64 arithmetic, as the source declares it `real`. The validator also accepts `m=0`, whereas the stated tile layout is `1:m`; require a nonempty other dimension if that layout is mandatory.\n\nRequest development comparisons against the pinned Fortran routines for both axes, every order, both boundary modes, zero and signed Courant values, and float32/float64. Include cases near limiter inequalities and the positivity repair threshold. JAX compilation and possible fused arithmetic may change last-bit results, so set tolerances from the numerical contract. No development feedback or resident-input profile was supplied; the 3× CPU target and any optimization choice require the specified paired timing runs after numerical acceptance."
+  },
+  "rationale": "NOOA RepositoryAgent.review_translation; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 46.92275741699996,
+    "tokens": 38238,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

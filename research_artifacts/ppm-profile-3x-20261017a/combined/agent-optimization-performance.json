@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The supplied profile measures warm, synchronized, resident-input JAX CPU execution of the baseline candidate only. The eight order-9, nested=True cases range from 3.375 µs (`32x8-float32-1-True-0-9-smooth`) to 23.729 µs (`64x16-float32-1-True-0-9-smooth`). At 64x16, the reported medians are 11.438 µs (`float64`, axis 0), 21.042 µs (`float64`, axis 1), 23.146 µs (`float32`, axis 0), and 23.729 µs (`float32`, axis 1). These are whole-call timings; they do not identify a measured bottleneck. The axis and size differences could reflect layout, intermediate arrays, or measurement variability, but the profile cannot distinguish those explanations. It contains no Fortran timing, compilation or transfer timing, trial spread, or optimized-candidate result.\n\nOne concrete optimization direction is to specialize the JIT-compiled order-9 path so adjacent reconstruction, positive-constraint, and flux calculations use shared local stencil values, reducing intermediate array materialization if an XLA profile confirms memory traffic or repeated work. Keep the `compute` and `checked_compute` signatures, branch conditions, boundary formulas, dtype, and arithmetic order required by the accepted numerical behavior. Profile the compiled CPU operation first, then recheck numerical behavior and measure the resulting candidate with four order-balanced paired resident-input runs on identical settings. The supplied eight-case profiling check reports a maximum absolute error of 2.384185791015625e-07; it does not establish scientific validation or any achieved speedup. No held-out behavior can be inferred."
+  },
+  "rationale": "NOOA PerformanceAgent.review_translation_performance; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 12.759604040999875,
+    "tokens": 35706,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}
