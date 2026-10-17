@@ -72,6 +72,9 @@ adds an AccelerationAgent handoff, separate validation of the new candidate,
 and matched Fortran/JAX CPU timings with a balanced repeatability check.
 It includes reproducible metrics extraction and an interactive agent-handoff
 viewer built from hash-checked trial evidence.
+The [profile-guided follow-up](docs/PROFILE_GUIDED_TRANSLATION.md) specifies
+a measured promotion gate, a matched generalist/specialist pilot, and an
+opt-in EvidenceCuratorAgent for reviewed lessons in later runs.
 
 The [PPM guide](docs/PPM_JAX.md) documents the pinned `xppm`/`yppm` reference, reviewed JAX CPU port, 2,736-case qualification matrix, optional APL workflow, and new `geos-agent routine-context` command. This is a standalone full-tile numerical case, not full GEOS certification or a general Fortran translator. The derived PPM port and upstream source retain LGPL-3.0-or-later; the rest of the existing project retains its existing licensing. See [validation evidence](docs/PPM_JAX_VALIDATION.md).
 

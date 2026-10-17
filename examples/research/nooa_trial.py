@@ -10,6 +10,8 @@ import hashlib
 import importlib.metadata
 import importlib.util
 import json
+import math
+import statistics
 import subprocess
 import sys
 import time
@@ -25,8 +27,9 @@ from nexus_atom_geos.nooa_study import specification
 from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
 from nexus_atom_geos.optimization_study import specification as optimization_specification
 from nexus_atom_geos.ppm.reference import REVISION
-from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint
+from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint, input_fingerprint
 from nexus_atom_geos.ppm.study import frozen_splits as ppm_splits
+from nexus_atom_geos.profile_study import specification as profile_specification
 from nexus_atom_geos.research_study import load
 
 INTERFACES = {
@@ -86,11 +89,114 @@ class InspectedModel:
         return await self.model.validate(directory, seconds, backend)
 
 
+class ProfiledPPMModel:
+    """Research-only, isolated CPU timing on inputs disjoint from both numerical splits."""
+
+    def __init__(self, model):
+        import benchmark_ppm
+
+        self.model = model
+        self.cases = list(benchmark_ppm.cases())
+        known = {
+            input_fingerprint(case)
+            for case in json.loads(model._development) + json.loads(model._heldout)
+        }
+        if any(input_fingerprint(case) in known for case in self.cases):
+            raise ValueError("Profiling input overlaps a numerical validation split")
+        self.version = model.version + "-profile-v1-" + fingerprint(self.cases)
+
+    def __getattr__(self, name):
+        return getattr(self.model, name)
+
+    async def _numerical_check(self, directory, source, seconds):
+        from nexus_atom_geos.ppm.isolated import evaluate
+
+        report = await evaluate(
+            source,
+            self.cases,
+            directory / "profiling-numerical-check",
+            timeout=min(seconds, 300),
+            **self.model.runtime,
+        )
+        if report.get("passed") is not True:
+            raise ValueError("Candidate failed independent profiling-case numerical checks")
+        return {
+            "passed": True,
+            "cases": len(self.cases),
+            "max_absolute_error": report.get("max_absolute_error"),
+        }
+
+    async def _samples(self, directory, label, source):
+        import benchmark_ppm
+
+        directory.mkdir(parents=True, exist_ok=True)
+        candidate = directory / "input-candidate.py"
+        candidate.write_text(source)
+        result = await benchmark_ppm.jax_samples(
+            directory, label, candidate, self.cases, self.model.runtime["site_packages"]
+        )
+        return {row["id"]: statistics.median(row["resident_seconds"]) for row in result["rows"]}
+
+    async def profile_development(self, directory, baseline, seconds, backend):
+        directory.mkdir(parents=True, exist_ok=True)
+        numerical = await self._numerical_check(directory, baseline, seconds)
+        samples = await self._samples(directory, "baseline", baseline)
+        return {
+            "scope": "warm synchronized JAX CPU, resident inputs; no compile/transfer/Fortran timing",
+            "cases_sha256": fingerprint(self.cases),
+            "candidate_sha256": hashlib.sha256(baseline.encode()).hexdigest(),
+            "profiling_numerical_check": numerical,
+            "median_seconds_by_case": samples,
+        }
+
+    async def benchmark_development(self, directory, baseline, optimized, seconds, backend):
+        directory.mkdir(parents=True, exist_ok=True)
+        numerical = await self._numerical_check(directory, optimized, seconds)
+        ratios = []
+        for index in range(4):
+            run = directory / f"pair-{index + 1:02d}"
+            order = (("baseline", baseline), ("optimized", optimized))
+            if index % 2:
+                order = tuple(reversed(order))
+            samples = {}
+            for label, source in order:
+                samples[label] = await self._samples(run, label, source)
+            case_ratios = {
+                name: samples["baseline"][name] / samples["optimized"][name]
+                for name in samples["baseline"]
+            }
+            ratio = math.exp(statistics.mean(math.log(value) for value in case_ratios.values()))
+            ratios.append(ratio)
+            (run / "summary.json").write_text(
+                json.dumps(
+                    {
+                        "order": [label for label, _ in order],
+                        "ratio": ratio,
+                        "case_ratios": case_ratios,
+                        "samples": samples,
+                    },
+                    indent=2,
+                )
+            )
+        return {
+            "comparable": True,
+            "speedup": min(ratios),
+            "run_ratios": ratios,
+            "policy": "all four order-balanced run geometric means must exceed the threshold",
+            "cases_sha256": fingerprint(self.cases),
+            "baseline_sha256": hashlib.sha256(baseline.encode()).hexdigest(),
+            "optimized_sha256": hashlib.sha256(optimized.encode()).hexdigest(),
+            "optimized_profiling_numerical_check": numerical,
+        }
+
+
 async def main(args):
     spec = load(args.manifest)
     # Fail closed if source, evaluator, splits or supported settings drifted.
     specification_factory = (
-        optimization_specification
+        profile_specification
+        if spec["schema"] == "atom-ppm-profile-study-v1"
+        else optimization_specification
         if spec["schema"] == "atom-ppm-optimization-study-v1"
         else specification
     )
@@ -174,6 +280,8 @@ async def main(args):
             model = IsolatedPPMStudyModel(
                 *ppm_splits(pilot=spec["ppm_scope"] == "pilot"), **options
             )
+            if spec["schema"] == "atom-ppm-profile-study-v1":
+                model = ProfiledPPMModel(model)
             from nexus_atom_geos.ppm.reference import DATA
 
             source = DATA / "tp_core.F90"
@@ -208,7 +316,11 @@ async def main(args):
                 responses.extend(json.dumps(review) for _ in trial["reviewers"])
                 if trial["reviewers"]:
                     responses.append(json.dumps(candidate))
-            runtime = GEOSTranslationRuntime(FakeLLMClient.with_code_responses(responses))
+            runtime = GEOSTranslationRuntime(
+                FakeLLMClient.with_code_responses(responses),
+                generalist_optimization=spec["schema"] == "atom-ppm-profile-study-v1"
+                and trial["condition"] == "single",
+            )
         else:
             runtime = DeliberateRejection()
         physical_ledger = None
@@ -231,7 +343,11 @@ async def main(args):
                 directory=output / "inference",
                 transport=BudgetedRuntime(runtime, physical_ledger),
             )
-            runtime = GEOSTranslationRuntime(client)
+            runtime = GEOSTranslationRuntime(
+                client,
+                generalist_optimization=spec["schema"] == "atom-ppm-profile-study-v1"
+                and trial["condition"] == "single",
+            )
         backend = AgenticTranslationBackend(
             "registered-jax-study",
             BudgetedRuntime(runtime, ledger),
@@ -239,12 +355,15 @@ async def main(args):
             + (
                 " Also expose compute with identical arguments as the resident-input "
                 "JAX compute path, without host validation or device transfers."
-                if spec["schema"] == "atom-ppm-optimization-study-v1"
+                if spec["schema"] in {"atom-ppm-optimization-study-v1", "atom-ppm-profile-study-v1"}
                 else ""
             ),
             reviewers=tuple(trial["reviewers"]),
             max_candidates=limits["candidates"],
-            optimization_objective=spec.get("optimization", {}).get("objective"),
+            optimization_objective=trial.get(
+                "objective", spec.get("optimization", {}).get("objective")
+            ),
+            minimum_speedup=spec.get("optimization", {}).get("minimum_speedup", 1.05),
         )
         request = TranslationRequest(
             request_id=trial["id"],
@@ -276,7 +395,9 @@ async def main(args):
                 backends={backend.name: backend},
                 require_validated=False,
                 candidate_runtime=args.runtime,
-                orchestration_objective=spec.get("optimization", {}).get("objective"),
+                orchestration_objective=trial.get(
+                    "objective", spec.get("optimization", {}).get("objective")
+                ),
             )
         result = report["result"]
         summary.update(

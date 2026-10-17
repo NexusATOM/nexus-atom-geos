@@ -16,6 +16,7 @@ from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
         ("self_review_second", "review"),
         ("adversarial", "review"),
         ("acceleration", "source"),
+        ("performance", "review"),
     ],
 )
 async def test_named_translation_roles_with_injected_nooa_client(tmp_path, monkeypatch, role, key):
@@ -38,6 +39,26 @@ async def test_named_translation_roles_with_injected_nooa_client(tmp_path, monke
     assert client.call_count == 1
     assert result.runtime == "nooa"
     assert "not executed validation" in result.rationale
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("role,key", [("acceleration", "source"), ("performance", "review")])
+async def test_generalist_control_routes_both_roles_to_repository_agent(
+    tmp_path, monkeypatch, role, key
+):
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    import json
+
+    from nooa.unifiedllm import FakeLLMClient
+
+    client = FakeLLMClient.with_code_responses([json.dumps({key: "bounded result"})])
+    result = await GEOSTranslationRuntime(client, generalist_optimization=True).execute(
+        Task(capability=f"translation.{role}"),
+        AgentContext(objective="Compare", directory=tmp_path),
+        [],
+    )
+    assert "RepositoryAgent" in result.rationale
+    assert result.proposal[key] == "bounded result"
 
 
 @pytest.mark.asyncio

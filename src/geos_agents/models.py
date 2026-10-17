@@ -197,3 +197,15 @@ class TranslationCritique(Contract):
     """Bounded advisory text; may request checks but cannot report their success."""
 
     review: str = Field(min_length=1, max_length=16384)
+
+
+class LearningProposal(Contract):
+    """Advisory change for a future role profile, grounded in finished evidence."""
+
+    target_role: Literal[
+        "generate", "revise", "specialist", "adversarial", "performance", "acceleration"
+    ]
+    guidance: str = Field(min_length=1, max_length=1500)
+    evidence_ids: tuple[str, ...] = Field(min_length=1, max_length=12)
+    rationale: str = Field(min_length=1, max_length=2000)
+    limitations: str = Field(min_length=1, max_length=1000)

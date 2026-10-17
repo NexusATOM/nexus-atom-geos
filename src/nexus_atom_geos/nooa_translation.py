@@ -13,8 +13,9 @@ from nexus_atom_core import Usage
 
 
 class GEOSTranslationRuntime(AgentRuntime):
-    def __init__(self, llm):
+    def __init__(self, llm, *, generalist_optimization: bool = False):
         self.llm = llm
+        self.generalist_optimization = generalist_optimization
         # Serialize access to client counters and isolate role conversation histories.
         self._lock = asyncio.Lock()
 
@@ -22,6 +23,7 @@ class GEOSTranslationRuntime(AgentRuntime):
         from geos_agents.agents import (
             AccelerationAgent,
             AdversarialAgent,
+            PerformanceAgent,
             RepositoryAgent,
             ValidationAgent,
         )
@@ -34,7 +36,11 @@ class GEOSTranslationRuntime(AgentRuntime):
             "translation.specialist": (ValidationAgent, "review_translation"),
             "translation.adversarial": (AdversarialAgent, "review_translation"),
             "translation.acceleration": (AccelerationAgent, "optimize_translation"),
+            "translation.performance": (PerformanceAgent, "review_translation_performance"),
         }
+        if self.generalist_optimization:
+            roles["translation.acceleration"] = (RepositoryAgent, "optimize_translation")
+            roles["translation.performance"] = (RepositoryAgent, "review_performance")
         if task.capability not in roles:
             raise ValueError("Unsupported GEOS translation capability")
         agent_class, method = roles[task.capability]
