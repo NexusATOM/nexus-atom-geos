@@ -4,6 +4,8 @@ There are seven core NOOA roles. Six provide specialist reasoning and the coordi
 `GEOSAgent`, invokes a bounded workflow. They are composable Python objects;
 they are not seven background services or seven separate model providers. The default
 workflow invokes selected specialists sequentially with the same model client.
+An optional eighth `EvidenceCuratorAgent` proposes versioned guidance from
+completed evidence for *future* runs; it does not edit the live roles.
 
 Optional [repository and science-objective profiles](SPECIALISTS.md) add scoped
 reviewers through `ProfileSpecialistAgent`, with explicit selection and saved configuration.
@@ -19,6 +21,7 @@ reviewers through `ProfileSpecialistAgent`, with explicit selection and saved co
 | `ValidationAgent` | `review` | Identify gaps in a proposed software/numerical/scientific validation plan |
 | `AdversarialAgent` | `review` | Challenge source, proposed changes and validation assumptions; propose counterexamples with checked citations |
 | `GEOSAgent` | `solve` | Delegate a task to `WorkflowRunner` using its NOOA client |
+| `EvidenceCuratorAgent` (optional) | `propose_lesson` | Suggest one evidence-cited future role-profile improvement; approval and activation are separate |
 
 `CUDAAgent` remains a compatibility alias for `AccelerationAgent`. Existing
 `gpu-port` CLI routing and the `cuda` assessment key remain compatible;
@@ -29,6 +32,10 @@ Specialists return typed `Assessment` objects; `propose` returns `PatchProposal`
 Pydantic validates those records. NOOA's `PredictStrategy` performs the reasoning
 calls. Source findings must cite supplied evidence IDs; the workflow checks those
 references. A `ValidationAgent` review does **not** execute tests or certify science.
+The [profile-guided translation protocol](PROFILE_GUIDED_TRANSLATION.md) shows
+how PerformanceAgent and AccelerationAgent receive measured development
+timings, how performance selection is gated, and how the curator can stage a
+reviewed lesson for later trials.
 
 ## Try the orchestration without API keys
 

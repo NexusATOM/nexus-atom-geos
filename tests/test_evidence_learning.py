@@ -1,0 +1,85 @@
+import hashlib
+import json
+
+import pytest
+
+from geos_agents.models import LearningProposal
+from nexus_atom_geos.evidence_learning import (
+    approve_lesson,
+    curate_and_stage,
+    load_approved_guidance,
+    stage_lesson,
+    verified_packet,
+)
+
+
+def proposal():
+    return LearningProposal(
+        target_role="acceleration",
+        guidance="Inspect paired resident-input timings before proposing a revision.",
+        evidence_ids=("timing",),
+        rationale="The observed run ratios crossed parity.",
+        limitations="Small CPU tiles do not establish GEOS-wide performance.",
+    )
+
+
+def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"ratios":[0.95,1.12]}')
+    packet = verified_packet(artifacts, {"timing": "timing.json"})
+    assert (
+        packet["timing"]["sha256"]
+        == hashlib.sha256((artifacts / "timing.json").read_bytes()).hexdigest()
+    )
+    with pytest.raises(ValueError, match="outside"):
+        stage_lesson(
+            tmp_path / "lessons", proposal().model_copy(update={"evidence_ids": ("other",)}), packet
+        )
+    staged = stage_lesson(tmp_path / "lessons", proposal(), packet)
+    assert list(staged.parent.glob("*.approved.json")) == []
+    approved = approve_lesson(staged, reviewer="test reviewer", notes="For a future pilot")
+    assert load_approved_guidance([approved]) == {"acceleration": proposal().guidance}
+    record = json.loads(approved.read_text())
+    record["record"]["proposal"]["guidance"] = "Unreviewed changed instruction"
+    approved.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="hash mismatch"):
+        load_approved_guidance([approved])
+
+
+@pytest.mark.asyncio
+async def test_curator_receives_verified_completed_artifact_and_stages_only(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"speedup":0.99}')
+
+    class ScriptedCurator:
+        async def propose_lesson(self, request):
+            assert request["evidence"]["timing"]["sha256"]
+            return proposal()
+
+    staged = await curate_and_stage(
+        ScriptedCurator(), artifacts, {"timing": "timing.json"}, tmp_path / "lessons"
+    )
+    assert staged.exists()
+    assert list(staged.parent.glob("*.approved.json")) == []
+
+
+@pytest.mark.asyncio
+async def test_nooa_curator_returns_typed_proposal(tmp_path, monkeypatch):
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    from nooa.unifiedllm import FakeLLMClient
+
+    from geos_agents.agents import EvidenceCuratorAgent
+
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"speedup":0.99}')
+    client = FakeLLMClient.with_code_responses([proposal().model_dump_json()])
+    staged = await curate_and_stage(
+        EvidenceCuratorAgent(llm=client),
+        artifacts,
+        {"timing": "timing.json"},
+        tmp_path / "lessons",
+    )
+    assert staged.exists() and client.call_count == 1
