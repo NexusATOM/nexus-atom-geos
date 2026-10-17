@@ -1,0 +1,6 @@
+{
+  "sha256": "ce90b46d363796914d87aa8cb1b5c28763654881b3b95abee89fba6218c2a56a",
+  "decision": "execute",
+  "reviewer": "Codex source inspection",
+  "notes": "Hash matched third optimized candidate; AST imports only functools, jax, jax.numpy and numpy, with no risky calls. The text-only http match is a source-license comment. Numerical and timing evaluators decide acceptance."
+}

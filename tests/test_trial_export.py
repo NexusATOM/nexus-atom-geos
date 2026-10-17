@@ -154,8 +154,18 @@ def test_goal_loop_export_keeps_every_measured_attempt(tmp_path):
                 "minimum_speedup": 3.0,
                 "max_optimization_attempts": 2,
                 "attempts": [
-                    {"attempt": 1, "status": "performance_rejected", "speedup": 0.8},
-                    {"attempt": 2, "status": "performance_accepted", "speedup": 3.2},
+                    {
+                        "attempt": 1,
+                        "status": "performance_rejected",
+                        "speedup": 0.8,
+                        "comparable": True,
+                    },
+                    {
+                        "attempt": 2,
+                        "status": "performance_accepted",
+                        "speedup": 3.2,
+                        "comparable": True,
+                    },
                 ],
             }
         )
@@ -173,6 +183,7 @@ def test_goal_loop_export_keeps_every_measured_attempt(tmp_path):
     out = tmp_path / "public"
     summary = module.export_trial(root, out)
     assert summary["performance_target_met"] is True
+    assert summary["best_measured_speedup"] == 3.2
     assert summary["accepted_scope"].startswith("combined numerical")
     assert len(summary["optimization"]["attempts"]) == 2
     for number in (1, 2):

@@ -309,6 +309,11 @@ def timeline(export_dir, apl_report=None):
                     "3× performance target met"
                     if summary.get("performance_target_met")
                     else "3× performance target missed"
+                    + (
+                        f"; best measured {summary['best_measured_speedup']:.3f}×"
+                        if "best_measured_speedup" in summary
+                        else ""
+                    )
                 )
                 if "performance_target_met" in summary
                 else f"Candidate status: {summary.get('candidate_status') or 'unavailable'}"

@@ -1,0 +1,15 @@
+{
+  "proposal": {
+    "review": "The supplied warm, synchronized resident-input JAX CPU profile reports medians of 6.708 µs (32x8-float64-0-True-0-9-smooth), 6.146 µs (32x8-float64-1-True-0-9-smooth), 7.480 µs (32x8-float32-0-True-0-9-smooth), and 3.313 µs (32x8-float32-1-True-0-9-smooth). The corresponding 64x16 cases report 14.833, 22.438, 19.083, and 19.875 µs, respectively. These are whole-compute medians across different cases, not trial spread or a kernel breakdown. The profile supplies no per-trial distribution, so it does not establish a bottleneck.\n\nOne concrete direction is to specialize the order-9, nested path so `_pert_ppm` results feed flux construction directly, removing the full-range `.at[lo:stop].set(...)` updates in that path while preserving the limiter formulas, dtype, output shape, and `compute`/`checked_compute` signatures. Reducing intermediate array work is a hypothesis; XLA may already eliminate those updates. Inspect the compiled CPU computation and stage timings, then compare the numerically accepted baseline and candidate using warm, synchronized, resident-input, order-balanced paired runs on identical hardware. Recheck registered numerical behavior before held-out evaluation. The supplied measurements establish neither an achieved speedup nor behavior outside the listed cases; select a revision only if all four required paired timing runs measure at least 3× speedup."
+  },
+  "rationale": "NOOA PerformanceAgent.review_translation_performance; advisory output, not executed validation",
+  "usage": {
+    "experiments": 0,
+    "tasks": 0,
+    "wall_seconds": 15.191789167000024,
+    "tokens": 35835,
+    "cost": 0.0,
+    "gpu_seconds": 0.0
+  },
+  "runtime": "nooa"
+}

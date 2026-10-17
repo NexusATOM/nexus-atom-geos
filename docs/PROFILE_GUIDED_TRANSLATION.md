@@ -55,6 +55,10 @@ does not make 3× inevitable: the workflow stops at a verified 3× result or a
 published attempt, call, or wall-time bound. The completed single-proposal
 pilot remains unchanged; any follow-up requires a new frozen registration.
 
+The first [goal-aware follow-up](PPM_GOAL_LOOP_RESULT.md) exercised all three
+optimization proposals. Its best measured ratio was 1.062×, and the APL-facing
+goal result remained false as required.
+
 ## EvidenceCuratorAgent
 
 An optional **eighth** NOOA role, `EvidenceCuratorAgent`, can inspect completed,

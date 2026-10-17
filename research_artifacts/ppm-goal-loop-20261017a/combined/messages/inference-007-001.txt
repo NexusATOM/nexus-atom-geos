@@ -1,0 +1,1 @@
+I’ll propose a bounded change for the resident-input order 9 and 13 path, using the accepted module’s other branches and validation unchanged. The supplied timing feedback rejected the previous candidate, so this revision needs a fresh numerical check and paired CPU measurements.

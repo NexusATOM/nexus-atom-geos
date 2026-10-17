@@ -211,6 +211,13 @@ def export_trial(root, output):
             )
         }
         summary["performance_target_met"] = optimization.get("status") == "performance_accepted"
+        measured_attempts = [
+            item["speedup"]
+            for item in optimization.get("attempts", [])
+            if type(item.get("speedup")) in (int, float) and item.get("comparable") is True
+        ]
+        if measured_attempts:
+            summary["best_measured_speedup"] = max(measured_attempts)
         summary["numerical_accepted"] = summary.get("candidate_status") == "validated"
         summary["accepted_scope"] = (
             "combined numerical and measured performance goal"
