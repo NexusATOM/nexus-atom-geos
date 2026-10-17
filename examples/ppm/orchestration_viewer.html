@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATOM PPM orchestration: $title</title>
+  <style>
+    :root { color-scheme: light; --ink:#153546; --blue:#155d76; --teal:#0d817a; --amber:#ba7020; --pale:#eef4f5; }
+    * { box-sizing:border-box; }
+    body { font:16px/1.5 system-ui,sans-serif; margin:0; background:var(--pale); color:var(--ink); }
+    main { max-width:1180px; margin:auto; padding:28px 24px 48px; }
+    h1 { margin:0 0 4px; font-size:clamp(27px,4vw,39px); }
+    h2 { margin:0 0 10px; font-size:19px; }
+    p { margin:8px 0; }
+    .muted,.fine { color:#526c79; }
+    .fine { font-size:13px; }
+    .cards { display:flex; gap:12px; flex-wrap:wrap; margin:24px 0; }
+    .metric { background:white; border-radius:12px; padding:12px 16px; min-width:152px; box-shadow:0 1px 5px #cbd8dc; }
+    .metric strong { display:block; font-size:23px; }
+    .actors { display:grid; grid-template-columns:1fr 2fr 1fr; gap:14px; align-items:stretch; margin:22px 0; }
+    .lane { background:#fff; border:1px solid #c7d7dd; border-radius:14px; padding:15px; min-height:205px; }
+    .lane.agents { border-color:#a6cec8; background:#f8fdfc; }
+    .lane-heading { font-weight:750; font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:#496775; margin-bottom:10px; }
+    .actor-list { display:flex; flex-wrap:wrap; gap:9px; }
+    .actor { border:2px solid #c8d7dc; border-radius:10px; padding:10px; min-width:150px; flex:1; background:white; transition:background .2s,border-color .2s,transform .2s; }
+    .actor.agent { border-color:#a1cfc7; }
+    .actor.involved { border-color:var(--amber); background:#fff5e7; }
+    .actor.working { border-color:var(--teal); background:#d8f1e9; transform:translateY(-2px); box-shadow:0 4px 12px #bfd8d1; }
+    .actor-name { font-weight:780; overflow-wrap:anywhere; }
+    .actor-description { font-size:13px; color:#526c79; margin:4px 0; }
+    .actor-count { font-size:12px; font-weight:700; color:#356272; }
+    .status { display:inline-block; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-left:4px; color:#136d67; }
+    .inactive { margin:4px 0 22px; font-size:14px; color:#526c79; }
+    .viewer { background:white; border:1px solid #c7d7dd; border-radius:16px; padding:20px; }
+    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    button { border:0; border-radius:8px; background:var(--blue); color:white; padding:9px 15px; cursor:pointer; font:inherit; }
+    button:hover { background:#0f4860; }
+    button:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+    .progress { height:7px; background:#e3eff1; border-radius:8px; overflow:hidden; margin:15px 0 18px; }
+    .progress div { height:100%; width:0; background:var(--teal); transition:width .2s; }
+    #stage { border:2px solid #b7ccd4; border-radius:12px; padding:17px; min-height:170px; }
+    #stage h2 { margin:6px 0 8px; font-size:21px; }
+    #stage .worker { color:#0c6a63; font-weight:800; }
+    #stage .route { font-weight:700; color:#4b6673; }
+    #stage .detail { white-space:pre-wrap; max-height:270px; overflow:auto; }
+    #steps { margin-top:15px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+    #steps button { text-align:left; background:#f6fafb; color:var(--ink); border:1px solid #bdd0d6; margin:0; }
+    #steps button.active { background:#d7eee9; border-color:var(--teal); }
+    #steps small { display:block; color:#486674; font-size:12px; }
+    @media(max-width:850px) { .actors { grid-template-columns:1fr; } .lane { min-height:0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Who did what in this translation?</h1>
+    <p class="muted">$title</p>
+    <p id="intro"></p>
+    <div class="cards" aria-label="Trial metrics">
+      <div class="metric">Outcome<strong id="outcome"></strong></div>
+      <div class="metric">Agent calls<strong id="calls"></strong></div>
+      <div class="metric">Reported tokens<strong id="tokens"></strong></div>
+      <div class="metric">Workflow seconds<strong id="wall"></strong></div>
+    </div>
+    <p class="fine" id="apl-receipt"></p>
+    <section class="actors" aria-label="Workflow participants">
+      <div class="lane"><div class="lane-heading">Coordination · not model agents</div><div id="coordination" class="actor-list"></div></div>
+      <div class="lane agents"><div class="lane-heading">AI agents invoked in this run</div><div id="agents" class="actor-list"></div></div>
+      <div class="lane"><div class="lane-heading">Independent numerical checks</div><div id="evaluation" class="actor-list"></div></div>
+    </section>
+    <p id="inactive" class="inactive"></p>
+    <section class="viewer" aria-label="Recorded handoff playback">
+      <div class="controls">
+        <button id="play" type="button">Play handoffs</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="prev" type="button">Previous</button>
+        <button id="next" type="button">Next</button>
+        <span id="position" aria-live="polite"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <div id="stage" aria-live="polite"></div>
+      <div id="steps"></div>
+    </section>
+    <p class="fine">The highlighted card shows who performed the selected action; amber cards participated in its handoff. Playback shows recorded logical order, not per-message timing. Workflow seconds include source inspection. This routine test is not a full GEOS model run.</p>
+  </main>
+  <script>
+    const data = $payload;
+    const byId = id => document.getElementById(id);
+    const actorElements = new Map();
+    let index = 0;
+    let timer = null;
+    const agentNames = data.actors.filter(actor => actor.kind === 'agent').map(actor => actor.name);
+    byId('intro').textContent = 'AI agents that worked on this run: ' + agentNames.join(', ') + '. APL coordinated the handoffs; the separate Fortran/JAX evaluator decided numerical acceptance.';
+    byId('outcome').textContent = data.accepted ? 'Accepted' : 'Not accepted';
+    byId('calls').textContent = data.logical_agent_calls ?? '—';
+    byId('tokens').textContent = data.reported_tokens?.toLocaleString() ?? '—';
+    byId('wall').textContent = data.workflow_wall_seconds_including_inspection?.toFixed(1) ?? '—';
+    if (data.apl_orchestration) {
+      const receipt = data.apl_orchestration;
+      byId('apl-receipt').textContent = 'APL receipt: ' + receipt.execution_status + ' · candidate: ' + receipt.candidate_status + ' · report SHA-256: ' + receipt.apl_report_sha256.slice(0,16) + '…';
+    }
+    for (const actor of data.actors) {
+      const card = document.createElement('div');
+      card.className = 'actor ' + actor.kind;
+      card.dataset.actor = actor.name;
+      const name = document.createElement('div');
+      name.className = 'actor-name';
+      name.textContent = actor.name;
+      const status = document.createElement('span');
+      status.className = 'status';
+      name.append(status);
+      const description = document.createElement('p');
+      description.className = 'actor-description';
+      description.textContent = actor.description;
+      const count = document.createElement('div');
+      count.className = 'actor-count';
+      count.textContent = actor.actions + (actor.actions === 1 ? ' recorded action' : ' recorded actions');
+      card.append(name, description, count);
+      byId(actor.kind === 'agent' ? 'agents' : actor.kind === 'evaluation' ? 'evaluation' : 'coordination').append(card);
+      actorElements.set(actor.name, {card, status});
+    }
+    const usedAgents = agentNames.length;
+    byId('inactive').textContent = usedAgents + ' GEOS specialist roles were invoked. Defined but not invoked: ' + data.inactive_geos_specialists.join(', ') + '. The GEOSAgent coordinator was not invoked; APL supplied scripted coordination.';
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function render() {
+      const event = data.events[index];
+      for (const [name, elements] of actorElements) {
+        const working = name === event.worker;
+        elements.card.classList.toggle('working', working);
+        elements.card.classList.toggle('involved', !working && event.participants.includes(name));
+        elements.status.textContent = working ? 'working now' : event.participants.includes(name) ? 'in handoff' : '';
+      }
+      const stage = byId('stage');
+      stage.replaceChildren();
+      const worker = document.createElement('div');
+      worker.className = 'worker';
+      worker.textContent = 'Performed by: ' + event.worker;
+      const route = document.createElement('div');
+      route.className = 'route';
+      route.textContent = event.from + ' → ' + event.to;
+      const label = document.createElement('h2');
+      label.textContent = event.label;
+      const detail = document.createElement('p');
+      detail.className = 'detail';
+      detail.textContent = event.detail;
+      stage.append(worker, route, label, detail);
+      byId('position').textContent = (index + 1) + ' / ' + data.events.length;
+      byId('progress-fill').style.width = ((index + 1) / data.events.length * 100) + '%';
+      for (const [stepIndex, button] of [...byId('steps').children].entries()) {
+        button.classList.toggle('active', stepIndex === index);
+        if (stepIndex === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      }
+    }
+    byId('play').onclick = () => {
+      stop();
+      timer = setInterval(() => {
+        if (index === data.events.length - 1) { stop(); return; }
+        index++;
+        render();
+      }, 2200);
+    };
+    byId('pause').onclick = stop;
+    byId('prev').onclick = () => { stop(); index = Math.max(0, index - 1); render(); };
+    byId('next').onclick = () => { stop(); index = Math.min(data.events.length - 1, index + 1); render(); };
+    data.events.forEach((event, eventIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = (eventIndex + 1) + '. ' + event.label;
+      const worker = document.createElement('small');
+      worker.textContent = 'Performed by ' + event.worker;
+      button.append(worker);
+      button.onclick = () => { stop(); index = eventIndex; render(); };
+      byId('steps').append(button);
+    });
+    render();
+  </script>
+</body>
+</html>

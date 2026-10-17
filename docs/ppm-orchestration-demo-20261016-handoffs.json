@@ -17,52 +17,136 @@
   "logical_agent_calls": 4,
   "reported_tokens": 151854,
   "workflow_wall_seconds_including_inspection": 304.18199037500017,
+  "actors": [
+    {
+      "name": "Operator",
+      "kind": "coordination",
+      "description": "Supplies the registered request and receives the result.",
+      "actions": 0
+    },
+    {
+      "name": "APL orchestrator",
+      "kind": "coordination",
+      "description": "Runs the pinned state machine with scripted coordinator decisions.",
+      "actions": 2
+    },
+    {
+      "name": "RepositoryAgent",
+      "kind": "agent",
+      "description": "Generates the JAX candidate and revises it after review.",
+      "actions": 2
+    },
+    {
+      "name": "ValidationAgent",
+      "kind": "agent",
+      "description": "Checks the proposal for numerical and boundary risks.",
+      "actions": 1
+    },
+    {
+      "name": "AdversarialAgent",
+      "kind": "agent",
+      "description": "Challenges assumptions and seeks counterexamples.",
+      "actions": 1
+    },
+    {
+      "name": "Fortran + JAX evaluator",
+      "kind": "evaluation",
+      "description": "Executes development and held-out comparisons independently of agent claims.",
+      "actions": 2
+    }
+  ],
+  "inactive_geos_specialists": [
+    "ArchitectureAgent",
+    "AccelerationAgent",
+    "PerformanceAgent"
+  ],
   "events": [
     {
       "from": "Operator",
       "to": "APL orchestrator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "Operator",
+        "APL orchestrator"
+      ],
       "label": "Registered PPM translation request",
       "detail": "ppm-orchestration-demo-20261016-ppm-combined-1"
     },
     {
       "from": "APL orchestrator",
       "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "APL orchestrator",
+        "RepositoryAgent"
+      ],
       "label": "Attempt 1: Generate JAX candidate",
       "detail": "Candidate text: 13288 bytes; SHA-256 d72b3a757087f09a\u2026"
     },
     {
       "from": "RepositoryAgent",
       "to": "ValidationAgent",
+      "worker": "ValidationAgent",
+      "participants": [
+        "RepositoryAgent",
+        "ValidationAgent"
+      ],
       "label": "Attempt 1: Review numerical behavior",
       "detail": "The candidate has two concrete indexing discrepancies in the monotonic branch.\n\n1. For order 10, the source defines `dq(i) = 2*(q(i+1)-q(i))`. In the candidate, `dq[k+2]` represents source `dq(k)`, but the `pmp2`, `lac2`, `pmp1`, and `lac1` expressions use indices one lower than required. For the first non-cubed cell, `dq[cells-1]` also wraps to the array\u2019s last entry under JAX indexing. Use `dq[cells+1]`, `dq[cells]`, `dq[cells+2]`, and `dq[cells+3]`, respectively. This affects both xppm and yppm through `_reconstruct`.\n\n2. At the upper cubed-sphere boundary, the source\u2019s final `br(npx)` expression uses `dm(npx+1)`. With `npx=n+1` and `dm[k+1]` representing source cell `k`, that is `dm[n+3]`. The candidate uses `dm[n+2]`, the slope from the adjacent cell. Change that index to `n+3`.\n\nThe axis transpose and the other shown face and boundary mappings appear consistent with the normalized interface, but this review cannot establish full equivalence. Request reference comparisons for every supported order, both axes, both grid types and nested settings, float32 and float64, and Courant values of \u22121, 0, and 1. Include nonuniform spacing and upper boundary gradients to expose the two discrepancies; use profiles that trigger order 10\u2019s steepness adjustment. Check constant fields, face orientation, limiter behavior, and positivity where the source specifies it. Define tolerances against the source build\u2019s precision and arithmetic settings before comparison. These are proposed checks only; no execution or scientific validation is claimed."
     },
     {
       "from": "RepositoryAgent",
       "to": "AdversarialAgent",
+      "worker": "AdversarialAgent",
+      "participants": [
+        "RepositoryAgent",
+        "AdversarialAgent"
+      ],
       "label": "Attempt 1: Challenge candidate assumptions",
       "detail": "Two candidate defects are visible from the supplied code:\n\n1. **Order 10 uses the wrong differences.** The source defines `dq(i)=2*(q(i+1)-q(i))` and uses `dq(i-1)`, `dq(i-2)`, `dq(i)`, and `dq(i+1)` in the limiter. The candidate\u2019s `dq[t]` represents source `dq(t-2)`, but it reads `dq[cells]`, `dq[cells-1]`, `dq[cells+1]`, and `dq[cells+2]`. Every limiter difference is shifted one cell. A comparison limited to smooth fields could miss this because the adjustment runs only when the slope is nonzero and the steepness condition holds. Check an interior nonmonotone stencil that triggers that condition against an independently indexed scalar calculation, for both axes and both Courant signs.\n\n2. **The upper cubed-sphere boundary reads the wrong slope.** The source sets `br(npx)` using `dm(npx+1)`. With `npx=n+1`, the candidate\u2019s `dm[t]` represents source `dm(t-1)`, so this requires `dm[n+3]`; the candidate uses `dm[n+2]`. This can also change the subsequent three-cell `pert_ppm` constraint and the reconstructed face at the upper edge. Check `nested=False`, `grid_type=0` with an asymmetric upper ghost stencil and nonpositive Courant number at the last face. Vary the outer ghost value to distinguish the two slope indices.\n\nUseful independent controls include exact donor values at Courant numbers +1 and \u22121, explicit treatment of zero as the nonpositive branch, and reconstruction of a positive constant field across every order and boundary mode. Compare selected face values with a small scalar oracle that keeps the source\u2019s Fortran indices; axis-transpose agreement alone would miss defects shared by this candidate\u2019s single `_reconstruct` kernel. Exercise float32 and float64 near the source\u2019s strict limiter inequalities and `near_zero` threshold with stated numerical tolerances. Do not assume negative constant fields are preserved by every negative order: the supplied source clamps their interpolated edges to zero, and order \u22122 uses those edges directly. Face reconstruction by itself also does not establish transport conservation. These are source and candidate observations and proposed checks; no check has been run and no reference output is inferred."
     },
     {
-      "from": "Reviewers",
+      "from": "ValidationAgent + AdversarialAgent",
       "to": "RepositoryAgent",
+      "worker": "RepositoryAgent",
+      "participants": [
+        "ValidationAgent",
+        "AdversarialAgent",
+        "RepositoryAgent"
+      ],
       "label": "Attempt 1: Revise after critiques",
       "detail": "Candidate text: 13034 bytes; SHA-256 641e4ac261b8420f\u2026"
     },
     {
       "from": "Fortran + JAX evaluator",
       "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
       "label": "Attempt 1: development passed",
       "detail": "1368 cases; 0 failed"
     },
     {
-      "from": "Held-out evaluator",
+      "from": "Fortran + JAX evaluator",
       "to": "APL orchestrator",
+      "worker": "Fortran + JAX evaluator",
+      "participants": [
+        "Fortran + JAX evaluator",
+        "APL orchestrator"
+      ],
       "label": "Held-out acceptance",
       "detail": "1368 cases; 0 failed; max absolute error 1.1920928955078125e-07"
     },
     {
       "from": "APL orchestrator",
       "to": "Operator",
+      "worker": "APL orchestrator",
+      "participants": [
+        "APL orchestrator",
+        "Operator"
+      ],
       "label": "Accepted",
       "detail": "Candidate status: validated"
     }

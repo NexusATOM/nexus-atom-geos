@@ -83,6 +83,12 @@ does not estimate how a single agent would have repaired the same candidate.
 Open the [interactive handoff viewer](ppm-orchestration-demo-20261016-handoffs.html),
 or inspect its [machine-readable timeline](ppm-orchestration-demo-20261016-handoffs.json)
 and [hash-checked metrics](ppm-orchestration-demo-20261016-metrics.json).
+The viewer keeps the three invoked specialist roles visible throughout playback:
+RepositoryAgent generated and revised the candidate, ValidationAgent and
+AdversarialAgent each produced one critique. The active worker is highlighted
+at every step; APL coordination and the independent evaluator occupy separate
+lanes. ArchitectureAgent, AccelerationAgent and PerformanceAgent were defined
+in the wider GEOS architecture but did not run in this trial.
 The timeline includes a verified, path-free projection of the private APL
 `report.json` (request receipt, candidate status, numerical decision and report
 hash) combined with the public agent and evaluation records. Playback follows

@@ -1,7 +1,7 @@
 """Render a hash-checked public trial export as a local, interactive handoff view.
 
-Only role names, outcomes, counts, and hashes are embedded. Candidate source,
-prompts, reviews, private APL code, and oracle arrays stay outside the page.
+Only public role outputs, outcomes, counts, and hashes are embedded. Candidate
+source, prompts, private APL code, and oracle arrays stay outside the page.
 The ordering is the backend's logical sequence, not a timestamp reconstruction.
 """
 
@@ -10,6 +10,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
+from string import Template
 
 
 def read_verified(export, summary, name):
@@ -76,6 +77,8 @@ def timeline(export_dir, apl_report=None):
         {
             "from": "Operator",
             "to": "APL orchestrator",
+            "worker": "APL orchestrator",
+            "participants": ["Operator", "APL orchestrator"],
             "label": "Registered PPM translation request",
             "detail": trial["id"],
         }
@@ -98,7 +101,12 @@ def timeline(export_dir, apl_report=None):
                 "AdversarialAgent",
                 "Challenge candidate assumptions",
             ),
-            ("revise", "Reviewers", "RepositoryAgent", "Revise after critiques"),
+            (
+                "revise",
+                "ValidationAgent + AdversarialAgent",
+                "RepositoryAgent",
+                "Revise after critiques",
+            ),
         ):
             name = f"agent-{attempt}-{role}.json"
             record = read_verified(export, summary, name)
@@ -110,10 +118,24 @@ def timeline(export_dir, apl_report=None):
                 detail = f"Candidate text: {len(proposal['source'].encode())} bytes; SHA-256 {hashlib.sha256(proposal['source'].encode()).hexdigest()[:16]}…"
             elif isinstance(proposal.get("review"), str):
                 detail = proposal["review"]
+            participants = [sender, receiver]
+            if role == "revise":
+                reviewers = [
+                    actor
+                    for review_role, actor in (
+                        ("specialist", "ValidationAgent"),
+                        ("adversarial", "AdversarialAgent"),
+                    )
+                    if f"agent-{attempt}-{review_role}.json" in summary["artifact_sha256"]
+                ]
+                sender = " + ".join(reviewers)
+                participants = [*reviewers, receiver]
             events.append(
                 {
                     "from": sender,
                     "to": receiver,
+                    "worker": receiver,
+                    "participants": participants,
                     "label": f"Attempt {attempt}: {label}",
                     "detail": detail,
                 }
@@ -124,6 +146,8 @@ def timeline(export_dir, apl_report=None):
                 {
                     "from": "Fortran + JAX evaluator",
                     "to": "APL orchestrator",
+                    "worker": "Fortran + JAX evaluator",
+                    "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
                     "label": f"Attempt {attempt}: development {'passed' if evaluation['passed'] else 'failed'}",
                     "detail": f"{evaluation['cases']} cases; {len(evaluation['failed_cases'])} failed",
                 }
@@ -132,8 +156,10 @@ def timeline(export_dir, apl_report=None):
     if heldout is not None:
         events.append(
             {
-                "from": "Held-out evaluator",
+                "from": "Fortran + JAX evaluator",
                 "to": "APL orchestrator",
+                "worker": "Fortran + JAX evaluator",
+                "participants": ["Fortran + JAX evaluator", "APL orchestrator"],
                 "label": "Held-out acceptance",
                 "detail": f"{heldout['cases']} cases; {len(heldout['failed_cases'])} failed; max absolute error {heldout['max_absolute_error']}",
             }
@@ -142,10 +168,38 @@ def timeline(export_dir, apl_report=None):
         {
             "from": "APL orchestrator",
             "to": "Operator",
+            "worker": "APL orchestrator",
+            "participants": ["APL orchestrator", "Operator"],
             "label": "Accepted" if summary["accepted"] else "Not accepted",
             "detail": f"Candidate status: {summary.get('candidate_status') or 'unavailable'}",
         }
     )
+    actor_catalog = (
+        ("Operator", "coordination", "Supplies the registered request and receives the result."),
+        (
+            "APL orchestrator",
+            "coordination",
+            "Runs the pinned state machine with scripted coordinator decisions.",
+        ),
+        ("RepositoryAgent", "agent", "Generates the JAX candidate and revises it after review."),
+        ("ValidationAgent", "agent", "Checks the proposal for numerical and boundary risks."),
+        ("AdversarialAgent", "agent", "Challenges assumptions and seeks counterexamples."),
+        (
+            "Fortran + JAX evaluator",
+            "evaluation",
+            "Executes development and held-out comparisons independently of agent claims.",
+        ),
+    )
+    actors = [
+        {
+            "name": name,
+            "kind": kind,
+            "description": description,
+            "actions": sum(event["worker"] == name for event in events),
+        }
+        for name, kind, description in actor_catalog
+        if any(name in event["participants"] for event in events)
+    ]
     data = {
         "schema": "atom-ppm-handoff-timeline-v1",
         "trial": trial,
@@ -158,6 +212,19 @@ def timeline(export_dir, apl_report=None):
         "workflow_wall_seconds_including_inspection": summary.get(
             "elapsed_seconds_including_inspection"
         ),
+        "actors": actors,
+        "inactive_geos_specialists": [
+            name
+            for name in (
+                "RepositoryAgent",
+                "ArchitectureAgent",
+                "AccelerationAgent",
+                "PerformanceAgent",
+                "ValidationAgent",
+                "AdversarialAgent",
+            )
+            if not any(actor["name"] == name for actor in actors)
+        ],
         "events": events,
     }
     if apl_report is not None:
@@ -168,14 +235,8 @@ def timeline(export_dir, apl_report=None):
 def page(data):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
     title = html.escape(data["trial"]["id"])
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ATOM PPM orchestration: {title}</title><style>
-body{{font:16px/1.5 system-ui,sans-serif;margin:0;background:#eef4f5;color:#153546}}main{{max-width:1050px;margin:auto;padding:32px}}h1{{margin-bottom:4px}}.muted{{color:#526c79}}.cards{{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}}.card{{background:white;border-radius:12px;padding:16px;min-width:150px;box-shadow:0 1px 5px #cbd8dc}}.card strong{{display:block;font-size:24px}}button{{border:0;border-radius:8px;background:#155d76;color:white;padding:10px 16px;margin-right:8px;cursor:pointer}}button:disabled{{opacity:.4}}#stage{{background:white;border-radius:16px;padding:24px;min-height:155px;border:2px solid #b7ccd4}}#stage h2{{margin:4px 0 12px}}#stage p{{white-space:pre-wrap;max-height:300px;overflow:auto}}.route{{font-size:21px;font-weight:700;color:#134b65}}.arrow{{color:#af6010;padding:0 12px}}#steps{{margin-top:20px;display:grid;gap:8px}}.step{{text-align:left;background:white;color:#153546;border:1px solid #bdd0d6;width:100%;margin:0}}.step.active{{background:#d7eee9;border-color:#167d77}}.fine{{font-size:13px;color:#526c79;margin-top:20px}}
-</style></head><body><main><h1>ATOM-Translate: PPM handoffs</h1><p class="muted">{title}</p><div class="cards"><div class="card">Outcome<strong id="outcome"></strong></div><div class="card">Agent calls<strong id="calls"></strong></div><div class="card">Reported tokens<strong id="tokens"></strong></div><div class="card">Workflow seconds<strong id="wall"></strong></div></div><p><button id="play">Play handoffs</button><button id="pause">Pause</button><button id="prev">Previous</button><button id="next">Next</button><span id="position"></span></p><section id="stage" aria-live="polite"></section><div id="steps"></div><p class="fine">Playback shows recorded logical order, not event timing. The total workflow time includes inspection. Model call receipts and numerical reports determine the metrics; the diagram is an evidence navigator, not proof of full GEOS model execution.</p></main><script>
-const data={payload};let index=0,timer=null;const $=id=>document.getElementById(id);$('outcome').textContent=data.accepted?'Accepted':'Not accepted';$('calls').textContent=data.logical_agent_calls??'—';$('tokens').textContent=data.reported_tokens?.toLocaleString()??'—';$('wall').textContent=data.workflow_wall_seconds_including_inspection?.toFixed(1)??'—';
-if(data.apl_orchestration){{const p=document.createElement('p');p.className='muted';p.textContent='APL receipt: '+data.apl_orchestration.execution_status+' · candidate: '+data.apl_orchestration.candidate_status+' · report SHA-256: '+data.apl_orchestration.apl_report_sha256.slice(0,16)+'…';document.querySelector('.cards').after(p)}}
-function render(){{const e=data.events[index],stage=$('stage');stage.replaceChildren();let n=document.createElement('div');n.className='route';n.textContent=e.from+' → '+e.to;stage.append(n);n=document.createElement('h2');n.textContent=e.label;stage.append(n);n=document.createElement('p');n.textContent=e.detail;stage.append(n);$('position').textContent=`${{index+1}} / ${{data.events.length}}`;[...$('steps').children].forEach((b,i)=>b.classList.toggle('active',i===index));}}
-function stop(){{if(timer)clearInterval(timer);timer=null}}$('play').onclick=()=>{{stop();timer=setInterval(()=>{{if(index===data.events.length-1){{stop();return}}index++;render()}},1100)}};$('pause').onclick=stop;$('prev').onclick=()=>{{stop();index=Math.max(0,index-1);render()}};$('next').onclick=()=>{{stop();index=Math.min(data.events.length-1,index+1);render()}};data.events.forEach((e,i)=>{{const b=document.createElement('button');b.className='step';b.textContent=`${{i+1}}. ${{e.label}}`;b.onclick=()=>{{stop();index=i;render()}};$('steps').append(b)}});render();
-</script></body></html>"""
+    template = Path(__file__).with_name("orchestration_viewer.html").read_text()
+    return Template(template).substitute(title=title, payload=payload)
 
 
 if __name__ == "__main__":

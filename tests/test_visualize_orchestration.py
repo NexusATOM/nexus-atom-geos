@@ -20,6 +20,9 @@ def test_viewer_shows_recorded_two_attempt_translation_without_source():
     timeline = viewer.timeline(EXPORT)
     assert timeline["accepted"] is True
     assert timeline["agentic_attempts_recorded"] == 2
+    assert [actor["name"] for actor in timeline["actors"] if actor["kind"] == "agent"] == [
+        "RepositoryAgent"
+    ]
     assert [e["label"] for e in timeline["events"] if "development" in e["label"]] == [
         "Attempt 1: development failed",
         "Attempt 2: development passed",
@@ -42,6 +45,14 @@ def test_fresh_combined_view_contains_both_review_handoffs():
     data = viewer.timeline(NEW_EXPORT)
     assert data["accepted"] is True
     assert data["logical_agent_calls"] == 4
+    assert {
+        actor["name"]: actor["actions"] for actor in data["actors"] if actor["kind"] == "agent"
+    } == {"RepositoryAgent": 2, "ValidationAgent": 1, "AdversarialAgent": 1}
+    assert all(
+        event["worker"] in {actor["name"] for actor in data["actors"]} for event in data["events"]
+    )
+    assert "ArchitectureAgent" in data["inactive_geos_specialists"]
+    assert "ValidationAgent" not in data["inactive_geos_specialists"]
     assert any(event["to"] == "ValidationAgent" for event in data["events"])
     assert any(event["to"] == "AdversarialAgent" for event in data["events"])
     assert any(
@@ -50,6 +61,9 @@ def test_fresh_combined_view_contains_both_review_handoffs():
         if event["to"] in {"ValidationAgent", "AdversarialAgent"}
     )
     assert any(event["label"] == "Attempt 1: development passed" for event in data["events"])
+    html = viewer.page(data)
+    assert "AI agents invoked in this run" in html
+    assert "working now" in html
 
 
 def test_apl_projection_checks_receipt_and_artifact_hashes(tmp_path):
