@@ -1,7 +1,7 @@
 # GEOS Agent setup and readiness
 
 `NexusATOM/nexus-atom-geos` is the canonical home for both the GEOS Agent and
-ATOM GEOS plugin. The agent includes six NOOA classes, deterministic repository
+ATOM GEOS plugin. The agent includes its coordinator and specialist NOOA classes, deterministic repository
 and execution tools, isolated engineering workflows, and SQLite sessions.
 The old GitHub repository is not required. See [agent usage](AGENTS.md).
 
@@ -10,27 +10,29 @@ The old GitHub repository is not required. See [agent usage](AGENTS.md).
 Use Python 3.12 or 3.13, Git, and Linux or macOS. From a new parent directory:
 
 ```bash
-git clone https://github.com/NexusATOM/nexus-atom-controller.git
-python3 nexus-atom-controller/scripts/bootstrap.py --directory . --ref main --dev
-source .venv/bin/activate
-cd nexus-atom-geos
-geos-agent --version
-python examples/legacy/run_agents_demo.py
-python examples/legacy/run_engineering_demo.py
+git clone https://github.com/NexusATOM/nexus-atom-translate.git
+git clone https://github.com/NexusATOM/nexus-atom-geos.git
+cd nexus-atom-translate
+python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos
+cd ../nexus-atom-geos
+../nexus-atom-translate/.venv/bin/geos-agent --version
+../nexus-atom-translate/.venv/bin/python examples/legacy/run_agents_demo.py
+../nexus-atom-translate/.venv/bin/python examples/legacy/run_engineering_demo.py
 ```
 
-`--ref main` includes the latest migration and guides; existing checkouts are
-preserved by the bootstrap script and must be updated deliberately. `--dev`
-installs the GEOS NOOA extra and test dependencies. The package is not on PyPI;
-install the sibling distributions from this workspace. Bootstrap creates all six
-repositories, while the `geos-agent` CLI itself does not require Controller.
-For an existing workspace and agent-only environment:
+`--dev` installs the GEOS NOOA extra and test dependencies. The packages are
+not on PyPI. The five shared distributions live under `nexus-atom-translate/packages`;
+the GEOS distribution lives here. The `geos-agent` CLI itself does not require
+the Controller at runtime. For an existing two-repository workspace and an
+agent-only environment, from the GEOS repository root:
 
 ```bash
 python3 -m venv .venv-agent
 source .venv-agent/bin/activate
-python -m pip install -e ../nexus-atom-core -e ../nexus-atom-agents \
-  -e ../nexus-atom-hpc -e ../nexus-atom-science -e '.[nooa]'
+python -m pip install -e ../nexus-atom-translate/packages/nexus-atom-core \
+  -e ../nexus-atom-translate/packages/nexus-atom-agents \
+  -e ../nexus-atom-translate/packages/nexus-atom-hpc \
+  -e ../nexus-atom-translate/packages/nexus-atom-science -e '.[nooa]'
 geos-agent catalog
 ```
 

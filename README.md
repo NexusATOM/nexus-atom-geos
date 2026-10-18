@@ -1,4 +1,4 @@
-> Shared dependencies now live in [NexusATOM/nexus-atom-translate](https://github.com/NexusATOM/nexus-atom-translate). Clone that repository and run `python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos` from it. The five old shared repositories are retired; historical installation commands below are superseded. GEOS remains in this canonical repository.
+> Shared dependencies now live in [NexusATOM/nexus-atom-translate](https://github.com/NexusATOM/nexus-atom-translate). The two-repository setup below is the supported path. GEOS remains in this canonical repository.
 
 # Nexus ATOM GEOS Agent and Model Plugin
 
@@ -29,18 +29,17 @@ ECCO, LIS, ISSM and ModelE entry points are included as small **synthetic plugin
 
 ## Install
 
-Python 3.12–3.13, Linux or macOS. The six packages are released together; they are not yet published to PyPI. Clone `nexus-atom-controller` and run its `scripts/bootstrap.py --directory ../NexusATOM` to clone the matching release and create a virtual environment. Use `--ref main --dev` for development. Existing checkouts are preserved.
-
-From a workspace containing all six repositories:
+Python 3.12–3.13, Git, and Linux or macOS. The six Python distributions live in two repositories and are not published to PyPI. Both repositories are private and require NexusATOM access. From a new parent directory:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e ./nexus-atom-core -e ./nexus-atom-controller \
-  -e ./nexus-atom-agents -e ./nexus-atom-hpc -e ./nexus-atom-science -e ./nexus-atom-geos
+git clone https://github.com/NexusATOM/nexus-atom-translate.git
+git clone https://github.com/NexusATOM/nexus-atom-geos.git
+cd nexus-atom-translate
+python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos
 .venv/bin/atom plugins
 ```
 
-Run package tests with `python -m pytest tests` after installing the `dev` extra and sibling dependencies. The GEOS legacy tests also require the `nooa` extra; GEOS integration tests require the controller. CI tests Python 3.12 and 3.13 and builds wheel/sdist artifacts. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-controller/docs/ARCHITECTURE.md).
+Run the platform checks with `.venv/bin/python scripts/test.py` from `nexus-atom-translate` and GEOS checks with `../nexus-atom-translate/.venv/bin/python -m pytest tests -q` from `nexus-atom-geos`. GEOS CI needs a read-only secret for the private platform checkout. See the [architecture and implementation map](https://github.com/NexusATOM/nexus-atom-translate/blob/main/packages/nexus-atom-controller/docs/ARCHITECTURE.md).
 
 Apache-2.0. This is an independent implementation for model orchestration, not an official NASA model distribution or endorsement.
 
@@ -64,6 +63,8 @@ Use `workflow: regression` for baseline/candidate software and scientific compar
 without performance stages. See [regression usage](docs/USAGE.md#regression-checks-without-an-optimization-objective).
 
 ## Offline FV3 PPM → JAX case
+
+For APL collaborators, begin with the [two-repository handoff](docs/APL_HANDOFF.md): it separates the replayable demonstration from a fresh model-backed run and identifies the remaining access and CI prerequisites.
 
 For a model-generated translation through the local APL orchestrator and NOOA,
 start with the [step-by-step PPM orchestration tutorial](docs/GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
