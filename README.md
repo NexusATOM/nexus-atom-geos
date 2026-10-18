@@ -87,6 +87,10 @@ The [Nexus mission-control exhibit](docs/ppm-fresh-fortran-precision-20261017c-m
 shows the same recorded handoffs in a presentation-friendly view; its
 [PowerPoint assets and usage guide](docs/presentation/README.md) include a
 16:9 MP4 and still image.
+The separate [cinematic agent story](docs/ppm-fresh-fortran-precision-20261017c-mission-story.html)
+uses titled human characters, a five-chapter mission, and illustrated evidence
+exchanges; its [slide video and guide](docs/presentation/MISSION_STORY.md)
+retain the same verified event order and scientific limits.
 To run this sequence manually from a new registration, follow the
 [Fortran-to-JAX operator tutorial](docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md).
 

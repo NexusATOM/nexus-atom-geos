@@ -1,5 +1,9 @@
 # GEOS translation mission-control exhibit
 
+For the human-character, five-chapter version, see
+[The Translation Mission](MISSION_STORY.md). The original map-based exhibit
+below remains available as a separate presentation option.
+
 The [interactive view](../ppm-fresh-fortran-precision-20261017c-mission-control.html)
 replays the 14 recorded handoffs in the source-to-JAX GEOS PPM experiment. Each
 role appears as a mission-crew character. For each recorded handoff, the
