@@ -147,6 +147,39 @@ def test_fortran_target_view_records_actual_specialists_and_accepted_timing():
     assert {"PerformanceAgent", "AccelerationAgent"} <= {
         actor["name"] for actor in data["actors"] if actor["kind"] == "agent"
     }
+    geos_calls = {
+        event["executor"]["method"]: event["executor"]["evidence"]
+        for event in data["events"]
+        if event["executor"]["kind"] == "agent"
+    }
+    assert geos_calls["RepositoryAgent.translate"] == "agent-1-revise.json"
+    assert geos_calls["ValidationAgent.review_translation"] == "agent-1-specialist.json"
+    assert geos_calls["AdversarialAgent.review_translation"] == "agent-1-adversarial.json"
+    assert geos_calls["PerformanceAgent.review_translation_performance"] == (
+        "agent-optimization-performance.json"
+    )
+    assert geos_calls["AccelerationAgent.optimize_translation"] == (
+        "agent-optimization-1-acceleration.json"
+    )
+    assert geos_calls["EvidenceCuratorAgent.propose_lesson"] == ("curation/staged-lesson.json")
+    assert all(
+        event["executor"]["kind"] != "agent"
+        for event in data["events"]
+        if event["worker"]
+        in {"APL orchestrator", "Fortran + JAX evaluator", "CPU performance evaluator"}
+    )
+    page = viewer.page(data)
+    assert "GEOS agent:" in page
+    assert "nexus-atom-geos /" in page
+
+
+def test_agent_executor_rejects_recorded_role_mismatch():
+    with pytest.raises(ValueError, match="Recorded GEOS agent differs"):
+        viewer.agent_executor(
+            {"rationale": "NOOA ValidationAgent.review_translation; advisory output"},
+            "RepositoryAgent",
+            "agent-1-generate.json",
+        )
 
 
 def test_optimization_apl_projection_rejects_changed_objective(tmp_path):
