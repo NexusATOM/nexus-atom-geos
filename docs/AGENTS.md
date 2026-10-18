@@ -1,5 +1,8 @@
 # How to use and orchestrate the GEOS agents
 
+For a clone-to-first-task walkthrough, see [Getting started with a GEOS
+agent](GEOS_AGENT_GETTING_STARTED.md).
+
 There are seven core NOOA roles. Six provide specialist reasoning and the coordinator,
 `GEOSAgent`, invokes a bounded workflow. They are composable Python objects;
 they are not seven background services or seven separate model providers. The default

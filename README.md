@@ -46,6 +46,7 @@ Apache-2.0. This is an independent implementation for model orchestration, not a
 ## Documentation
 
 - [How to use and orchestrate the agents](docs/AGENTS.md)
+- [Getting started with a GEOS agent on your own checkout](docs/GEOS_AGENT_GETTING_STARTED.md)
 - [EvidenceCurator lesson qualification and replay](docs/LEARNING_GATE.md)
 - [Optional repository/science specialists and improvement inputs](docs/SPECIALISTS.md)
 - [Setup and readiness](docs/READINESS.md)
