@@ -70,8 +70,13 @@ staged lesson separately from translation acceptance. The GEOS trial driver
 enables this path only when a **new frozen registration** contains
 `curation.enabled: true`. It supplies an explicit allowlist of the completed
 optimization, numerical-validation, and baseline-profile JSON artifacts.
-The existing registered trials did not invoke the curator, and this integration
-has only been exercised offline so far.
+The earlier registered optimization and goal-loop trials did not invoke the
+curator. The later, separately registered
+[`ppm-fresh-fortran-precision-20261017c` run](../research_artifacts/ppm-fresh-fortran-precision-20261017c/README.md)
+did invoke it through APL after terminal translation, using one live NOOA call.
+It staged [a precision-handling lesson](../research_artifacts/ppm-fresh-fortran-precision-20261017c/curation/staged-lesson.json)
+that cites the completed optimization and numerical-validation records. The
+lesson remains unapproved and was not used by a subsequent translation.
 
 It cannot change the current trial, numerical thresholds, role code, or the
 published record. `verified_packet` binds each cited evidence ID to artifact
