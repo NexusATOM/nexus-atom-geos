@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATOM-Translate | Mission Control</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --space:#071624; --navy:#0b263d; --panel:#102d43; --panel2:#14374d;
+      --line:#3b6275; --ink:#f1f6f8; --muted:#acc4ce; --cyan:#68d5df;
+      --blue:#83aeee; --red:#eb6c66; --amber:#efbc73; --violet:#c6a5ee;
+      font-family: Inter, "Avenir Next", Avenir, system-ui, sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--space); line-height:1.45; }
+    button { font:inherit; }
+    .page { max-width:1460px; margin:auto; padding:0 28px 40px; }
+    .topline { height:6px; background:linear-gradient(90deg,#e85f58 0 18%,#f4f6f7 18% 39%,#4c9dd1 39% 100%); }
+    .masthead { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; border-bottom:1px solid #315064; }
+    .brand { display:flex; align-items:center; gap:14px; min-width:0; }
+    .mark { width:44px; height:44px; border:1px solid var(--cyan); border-radius:50%; display:grid; place-items:center; color:var(--cyan); font-size:24px; transform:rotate(-20deg); box-shadow:0 0 20px #57ccda33; }
+    .brand strong { display:block; font-size:15px; letter-spacing:.19em; }
+    .brand small { display:block; color:var(--muted); letter-spacing:.13em; font-size:11px; margin-top:3px; }
+    .mast-status { color:#dbecf2; font-size:12px; letter-spacing:.12em; text-transform:uppercase; border:1px solid #486c7a; border-radius:30px; padding:9px 14px; white-space:nowrap; }
+    .mast-status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; background:var(--cyan); box-shadow:0 0 9px var(--cyan); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr); gap:28px; min-height:330px; padding:42px 0 28px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0; opacity:.48; pointer-events:none; background-image:radial-gradient(1px 1px at 9% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 28% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 44% 14%,#fff 98%,transparent),radial-gradient(1px 1px at 63% 55%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 95% 68%,#fff 98%,transparent); }
+    .earth { position:absolute; width:570px; height:570px; border-radius:50%; left:23%; top:164px; z-index:0; opacity:.62; background:radial-gradient(circle at 35% 28%,#3f9fbb 0 9%,#187b96 17%,#164f73 39%,#0d344d 61%,#081a30 71%); box-shadow:0 0 0 1px #78c6d655,0 -20px 62px #58cbd155,0 -48px 110px #2079a855; }
+    .earth::after { content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid #76dbeb77; filter:blur(5px); }
+    .hero-copy,.hero-card { position:relative; z-index:1; }
+    .eyebrow { color:var(--cyan); font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { max-width:700px; margin:13px 0 15px; font-size:clamp(34px,4vw,59px); line-height:1.08; letter-spacing:-.035em; }
+    .hero-copy p { max-width:630px; margin:0; color:#d5e5ec; font-size:18px; }
+    .hero-card { align-self:start; border:1px solid #55778a; border-top:3px solid var(--red); border-radius:12px; background:#0e2b40e8; backdrop-filter:blur(5px); padding:21px 22px; box-shadow:0 20px 45px #00111a77; }
+    .hero-card .label { color:var(--muted); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+    .hero-card .result { margin:8px 0 14px; font-size:28px; line-height:1.14; font-weight:760; }
+    .hero-card .small { margin:0; color:#c9dce3; font-size:14px; }
+    .telemetry { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#3a5a6c; border:1px solid #3a5a6c; border-radius:12px; overflow:hidden; margin:0 0 27px; }
+    .telemetry article { min-height:105px; padding:16px 19px; background:#102a3d; }
+    .telemetry span { display:block; font-size:11px; letter-spacing:.15em; color:var(--muted); text-transform:uppercase; }
+    .telemetry strong { display:block; margin-top:6px; font-size:25px; line-height:1.2; font-variant-numeric:tabular-nums; }
+    .telemetry small { display:block; color:#b5ced7; font-size:12px; margin-top:3px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:15px; margin:32px 0 15px; }
+    .section-head h2 { margin:0; font-size:24px; letter-spacing:-.02em; }
+    .section-head p { margin:0; color:var(--muted); font-size:13px; }
+    .map-shell { border:1px solid #416177; border-radius:16px; overflow:hidden; background:radial-gradient(ellipse at 52% 52%,#163b55 0,#0c283d 48%,#091e31 100%); box-shadow:inset 0 0 70px #031221; }
+    .map-top { padding:14px 20px 0; color:#9dbecb; font-size:11px; letter-spacing:.15em; text-transform:uppercase; display:flex; justify-content:space-between; }
+    #map { display:block; width:100%; height:420px; }
+    .orbit { fill:none; stroke:#2f5871; stroke-width:1; stroke-dasharray:3 8; }
+    .beam { stroke:var(--red); stroke-width:3.2; stroke-linecap:round; filter:drop-shadow(0 0 6px #e9605c); }
+    .node { cursor:pointer; outline:none; }
+    .node circle { fill:#10354c; stroke:#7295a7; stroke-width:2; transition:fill .3s,stroke .3s,filter .3s,transform .3s; }
+    .node text { fill:#b9d1db; text-anchor:middle; font-family:inherit; pointer-events:none; }
+    .node .short { font-size:15px; font-weight:850; letter-spacing:.04em; fill:#e4f2f6; }
+    .node .name { font-size:15px; font-weight:650; }
+    .node.agent circle { stroke:#60c3cb; }
+    .node.evaluation circle { stroke:#e9b572; }
+    .node.coordination circle { stroke:#82ade9; }
+    .node.curator circle { stroke:#b997e9; }
+    .node.active circle { fill:#1d6572; stroke:#a3faff; filter:drop-shadow(0 0 13px #66dce1); }
+    .node.involved circle { fill:#533d35; stroke:#f7c28a; }
+    .node:focus-visible circle { stroke:#fff; stroke-width:4; }
+    #packet { fill:#fff8dd; filter:drop-shadow(0 0 7px #fff); }
+    .map-key { border-top:1px solid #315066; padding:10px 18px 13px; display:flex; gap:18px; flex-wrap:wrap; color:#b6ced8; font-size:12px; }
+    .map-key span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--cyan); }
+    .map-key span:nth-child(2)::before { background:var(--amber); }
+    .map-key span:nth-child(3)::before { background:var(--blue); }
+    .map-key span:nth-child(4)::before { background:var(--violet); }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr); gap:20px; margin-top:20px; }
+    .briefing,.log { border:1px solid #416177; border-radius:15px; background:var(--panel); }
+    .briefing { padding:24px; min-height:390px; }
+    .briefing-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .step-count { color:var(--cyan); font-weight:800; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+    .type { color:#10283a; background:var(--cyan); padding:5px 9px; border-radius:5px; font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    .type.tool { background:var(--amber); }
+    .type.coordination { background:var(--blue); }
+    .briefing h3 { margin:21px 0 10px; font-size:clamp(23px,2.4vw,34px); line-height:1.2; }
+    .route { color:#e9c796; font-size:15px; font-weight:700; }
+    .summary { color:#d5e6ea; font-size:17px; min-height:50px; max-width:70ch; }
+    .responsible { border-left:3px solid var(--cyan); background:#17394f; margin:23px 0; padding:12px 15px; }
+    .responsible span { display:block; color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    .responsible strong { display:block; margin-top:4px; font-size:17px; }
+    .responsible small { color:#bcd4dd; overflow-wrap:anywhere; }
+    details { border-top:1px solid #3a5d70; padding-top:13px; }
+    summary { cursor:pointer; color:var(--cyan); font-weight:750; }
+    .full-detail { white-space:pre-wrap; color:#d6e5e9; max-height:260px; overflow:auto; overflow-wrap:anywhere; font-size:13px; }
+    .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:23px; }
+    .controls button { background:#244b64; border:1px solid #5d8498; color:#fff; border-radius:7px; padding:9px 13px; cursor:pointer; }
+    .controls button:hover,.controls button:focus-visible { background:#337190; outline:2px solid #83d9e3; outline-offset:2px; }
+    .controls #play { background:#cc514e; border-color:#ea7970; font-weight:760; }
+    .track { width:100%; height:6px; border-radius:8px; background:#31556a; overflow:hidden; margin-top:17px; }
+    #fill { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--cyan),#f1c079); transition:width .35s; }
+    .log { max-height:500px; overflow:auto; padding:15px; }
+    .log h3 { margin:3px 5px 12px; color:#d6e8ee; font-size:15px; letter-spacing:.12em; text-transform:uppercase; }
+    .log button { display:grid; grid-template-columns:32px 1fr; gap:9px; width:100%; text-align:left; background:#14364b; border:1px solid #34576b; border-radius:8px; color:#e2edf1; padding:10px; cursor:pointer; margin-bottom:7px; }
+    .log button:hover,.log button:focus-visible { border-color:var(--cyan); outline:none; }
+    .log button.selected { background:#225166; border-color:var(--cyan); }
+    .log .number { color:var(--cyan); font-weight:850; font-variant-numeric:tabular-nums; }
+    .log strong { display:block; font-size:13px; line-height:1.25; }
+    .log small { display:block; color:#b6cdd6; font-size:11px; margin-top:3px; }
+    .foot { color:#b4cbd4; font-size:13px; border-top:1px solid #315064; margin-top:29px; padding-top:16px; }
+    .foot details { border:0; padding:0; }
+    body.slide-mode { overflow:hidden; }
+    .slide-mode .page { max-width:none; width:100vw; height:100vh; padding:0 42px 20px; display:flex; flex-direction:column; }
+    .slide-mode .masthead { padding:12px 0; flex:0 0 auto; }
+    .slide-mode .hero { min-height:0; padding:19px 0 13px; grid-template-columns:1fr 330px; flex:0 0 auto; }
+    .slide-mode .earth { top:24px; left:55%; width:360px; height:360px; opacity:.28; }
+    .slide-mode h1 { font-size:38px; margin:5px 0 6px; }
+    .slide-mode .hero-copy p { font-size:14px; max-width:1050px; }
+    .slide-mode .hero-card { padding:11px 17px; }
+    .slide-mode .hero-card .result { font-size:20px; margin:4px 0; }
+    .slide-mode .hero-card .small { font-size:11px; }
+    .slide-mode .telemetry { margin:0 0 8px; flex:0 0 auto; }
+    .slide-mode .telemetry article { min-height:64px; padding:7px 13px; }
+    .slide-mode .telemetry strong { font-size:19px; margin-top:1px; }
+    .slide-mode .telemetry small { display:none; }
+    .slide-mode .section-head { margin:7px 0 7px; flex:0 0 auto; }
+    .slide-mode .section-head h2 { font-size:17px; }
+    .slide-mode .map-shell { flex:1 1 auto; min-height:0; }
+    .slide-mode .map-top { padding:7px 15px 0; }
+    .slide-mode #map { height:100%; min-height:0; max-height:390px; }
+    .slide-mode .map-key { display:none; }
+    .slide-mode .workspace { display:block; margin-top:9px; flex:0 0 230px; }
+    .slide-mode .briefing { min-height:0; height:230px; padding:13px 20px; }
+    .slide-mode .briefing h3 { font-size:23px; margin:6px 0 3px; }
+    .slide-mode .summary { font-size:15px; min-height:0; margin:5px 0; }
+    .slide-mode .responsible { margin:7px 0 0; padding:5px 12px; }
+    .slide-mode .responsible strong { font-size:14px; margin-top:0; }
+    .slide-mode .responsible small { font-size:11px; }
+    .slide-mode .briefing details,.slide-mode .controls,.slide-mode .track,.slide-mode .log,.slide-mode .foot { display:none; }
+    @media(max-width:920px) { .hero,.workspace { grid-template-columns:1fr; } .earth { left:35%; } .telemetry { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:650px) { .page { padding:0 15px 28px; } .masthead { align-items:start; } .mast-status { display:none; } .hero { padding-top:30px; } .earth { left:25%; top:140px; width:420px; height:420px; } .telemetry article { min-height:90px; } .telemetry strong { font-size:21px; } .map-shell { overflow-x:auto; } #map { width:980px; max-width:none; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><div class="mark" aria-hidden="true">◌</div><div><strong>ATOM-TRANSLATE</strong><small>NASA EARTH MODELING NEXUS · MISSION CONTROL</small></div></div>
+      <div class="mast-status">Recorded scientific workflow</div>
+    </header>
+    <section class="hero" aria-label="Mission overview">
+      <div class="earth" aria-hidden="true"></div>
+      <div class="hero-copy"><div class="eyebrow">GEOS / FV3 · FORTRAN → JAX</div><h1>GEOS code translation, step by step</h1><p>Watch the agents hand off code, critiques, measured performance and a lesson for future work. Every step comes from the retained experiment record.</p></div>
+      <div class="hero-card"><div class="label">Mission outcome</div><div class="result" id="hero-result">Loading record…</div><p class="small" id="hero-sub"></p></div>
+    </section>
+    <section class="telemetry" aria-label="Experiment telemetry">
+      <article><span>Numerical status</span><strong id="numerical">—</strong><small>Independent comparison</small></article>
+      <article><span>Agent calls</span><strong id="calls">—</strong><small>Recorded model inference</small></article>
+      <article><span>Primary CPU ratio</span><strong id="ratio">—</strong><small>Worst paired Fortran / JAX</small></article>
+      <article><span>Evidence lesson</span><strong id="lesson">—</strong><small>Requires human approval</small></article>
+    </section>
+    <div class="section-head"><h2>Mission trajectory</h2><p>Select an actor or a handoff to inspect the work.</p></div>
+    <section class="map-shell" aria-label="Agent interaction map">
+      <div class="map-top"><span>Recorded agent and tool roles</span><span>Logical handoff order · not elapsed time</span></div>
+      <svg id="map" viewBox="0 0 1760 370" role="img" aria-label="Network of coordination, GEOS agents, and independent evaluators">
+        <ellipse class="orbit" cx="880" cy="185" rx="790" ry="145"></ellipse><ellipse class="orbit" cx="880" cy="185" rx="540" ry="96"></ellipse>
+        <g id="signals"></g><circle id="packet" cx="100" cy="185" r="6"></circle>
+        <g class="node coordination" data-actor="Operator" transform="translate(100 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">START</text><text class="name" y="60">Objective</text></g>
+        <g class="node coordination" data-actor="APL orchestrator" transform="translate(300 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">STATE</text><text class="name" y="60">Orchestrator</text></g>
+        <g class="node agent" data-actor="RepositoryAgent" transform="translate(520 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">REPO</text><text class="name" y="60">Repository</text></g>
+        <g class="node agent" data-actor="ValidationAgent" transform="translate(760 80)" tabindex="0"><circle r="35"></circle><text class="short" y="6">VAL</text><text class="name" y="60">Validation</text></g>
+        <g class="node agent" data-actor="AdversarialAgent" transform="translate(760 280)" tabindex="0"><circle r="35"></circle><text class="short" y="6">ADV</text><text class="name" y="60">Adversarial</text></g>
+        <g class="node agent" data-actor="PerformanceAgent" transform="translate(1050 80)" tabindex="0"><circle r="35"></circle><text class="short" y="6">PERF</text><text class="name" y="60">Performance</text></g>
+        <g class="node agent" data-actor="AccelerationAgent" transform="translate(1050 280)" tabindex="0"><circle r="35"></circle><text class="short" y="6">ACC</text><text class="name" y="60">Acceleration</text></g>
+        <g class="node evaluation" data-actor="Fortran + JAX evaluator" transform="translate(1320 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">NUM</text><text class="name" y="60">Numerical tests</text></g>
+        <g class="node evaluation" data-actor="CPU performance evaluator" transform="translate(1540 80)" tabindex="0"><circle r="35"></circle><text class="short" y="6">CPU</text><text class="name" y="60">Timing gate</text></g>
+        <g class="node curator" data-actor="EvidenceCuratorAgent" transform="translate(1540 280)" tabindex="0"><circle r="35"></circle><text class="short" y="6">LEARN</text><text class="name" y="60">Evidence curator</text></g>
+      </svg>
+      <div class="map-key"><span>GEOS agents</span><span>Independent evaluation</span><span>Coordination</span><span>Post-run curation</span></div>
+    </section>
+    <div class="workspace">
+      <section class="briefing" aria-label="Current handoff briefing">
+        <div class="briefing-head"><span class="step-count" id="position"></span><span class="type" id="kind"></span></div>
+        <h3 id="event-title"></h3><div class="route" id="route"></div><p class="summary" id="summary"></p>
+        <div class="responsible"><span>Action performed by</span><strong id="worker"></strong><small id="method"></small></div>
+        <details><summary>Open the recorded evidence detail</summary><p class="full-detail" id="detail"></p></details>
+        <div class="controls"><button id="play" type="button">▶ Play mission</button><button id="pause" type="button">Pause</button><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button><a href="?slide=1" style="color:var(--cyan);font-size:13px;margin-left:8px">Open presentation view</a></div>
+        <div class="track" aria-hidden="true"><span id="fill"></span></div>
+      </section>
+      <section class="log" aria-label="Mission handoff log"><h3>Handoff log</h3><div id="steps"></div></section>
+    </div>
+    <footer class="foot"><p>This exhibit replays recorded logical order. Agent critiques are proposals; independent tools determine numerical and performance outcomes. A staged EvidenceCuratorAgent lesson is not an approved update or demonstrated future benefit. Visual direction is inspired by the <a href="https://science.nasa.gov/earth-science/earth-modeling-nexus/" style="color:var(--cyan)">NASA Earth Modeling Nexus</a> page.</p><details><summary>Record and interpretation notes</summary><p id="provenance"></p></details></footer>
+  </div>
+  <script>
+    const data = $payload;
+    if (new URLSearchParams(location.search).has('slide')) document.body.classList.add('slide-mode');
+    const el = id => document.getElementById(id);
+    const nodes = new Map([...document.querySelectorAll('.node')].map(node => [node.dataset.actor, node]));
+    const points = { 'Operator':[100,185], 'APL orchestrator':[300,185], 'RepositoryAgent':[520,185], 'ValidationAgent':[760,80], 'AdversarialAgent':[760,280], 'PerformanceAgent':[1050,80], 'AccelerationAgent':[1050,280], 'Fortran + JAX evaluator':[1320,185], 'CPU performance evaluator':[1540,80], 'EvidenceCuratorAgent':[1540,280] };
+    const actorNames = new Set(data.actors.map(actor => actor.name));
+    for (const [name,node] of nodes) { if (!actorNames.has(name)) node.style.display = 'none'; node.setAttribute('aria-label', name + ': select first recorded action'); }
+    let index = 0, timer = null;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gate = data.events.find(event => event.label.startsWith('Performance gate: performance_accepted'));
+    const ratioMatch = gate && gate.detail.match(/Worst paired ratio ([0-9.]+)×/);
+    const hasLesson = data.events.some(event => event.worker === 'EvidenceCuratorAgent');
+    el('numerical').textContent = data.numerical_accepted ? 'ACCEPTED' : 'NOT ACCEPTED';
+    el('calls').textContent = data.physical_inference_calls ?? data.logical_agent_calls ?? '—';
+    el('ratio').textContent = ratioMatch ? ratioMatch[1] + '×' : 'UNMEASURED';
+    el('lesson').textContent = hasLesson ? 'STAGED' : 'NONE';
+    el('hero-result').textContent = data.numerical_accepted ? 'Translation accepted' : 'Translation not accepted';
+    el('hero-sub').textContent = ratioMatch ? 'The larger CPU cases met the measured Fortran comparison. Smaller tiles and full-model performance are separate questions.' : 'Inspect the handoffs to see what the independent tests established.';
+    el('provenance').textContent = 'Trial: ' + data.trial.id + '. The source export verifies artifact hashes before producing this handoff record. Playback uses logical order, not inferred timestamps. Private orchestration source, candidate code, and oracle arrays are not embedded. ' + (data.apl_orchestration ? 'The included orchestration receipt is a verified, path-free projection.' : 'No separate orchestration receipt is embedded.');
+    function concise(event) {
+      if (event.worker === 'EvidenceCuratorAgent') return 'The curator proposed a cited precision lesson for a future translation. It remains staged until a human reviews it.';
+      if (event.label.startsWith('Performance gate:')) return event.detail + '. This measurement, rather than an agent claim, determines the speed target.';
+      if (event.label === 'Held-out acceptance') return 'The revised code was checked on cases withheld from agent feedback. ' + event.detail + '.';
+      if (event.label.includes('development passed')) return 'Independent development comparisons passed. The candidate can proceed to the next registered check.';
+      if (event.label.includes('development failed')) return 'Development comparisons found a mismatch; the result was returned as feedback for a bounded revision.';
+      if (event.worker === 'ValidationAgent') return 'ValidationAgent inspected the candidate for boundary, precision and numerical risks; its critique is advisory until tested.';
+      if (event.worker === 'AdversarialAgent') return 'AdversarialAgent looked for counterexamples that could expose a plausible but incorrect translation.';
+      if (event.worker === 'PerformanceAgent') return 'PerformanceAgent interpreted the measured baseline profile before an acceleration revision was proposed.';
+      if (event.worker === 'AccelerationAgent') return 'AccelerationAgent proposed a distinct JAX implementation; independent tests and timings decide whether it helped.';
+      if (event.worker === 'RepositoryAgent') return event.label.includes('Revise') ? 'RepositoryAgent revised the JAX candidate in response to the recorded critiques.' : 'RepositoryAgent produced a JAX candidate from the pinned GEOS Fortran source.';
+      if (event.label === 'Measure accepted JAX baseline') return 'The evaluator measured the numerically accepted baseline against compiled Fortran before any optimization claim.';
+      if (event.label === 'Numerical translation accepted') return 'The orchestrator returned the recorded outcome to the operator. Acceptance comes from independent checks.';
+      return event.label === 'Registered PPM translation request' ? 'The operator supplied the source, target, scientific checks and performance objective to the stateful orchestrator.' : event.detail;
+    }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function renderSignal(event) {
+      const group = el('signals'); group.replaceChildren();
+      const sources = event.participants.filter(name => name !== event.worker && points[name]);
+      if (!sources.length && points[event.from]) sources.push(event.from);
+      const target = points[event.worker];
+      if (!target) return;
+      for (const source of sources) {
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('class','beam'); line.setAttribute('x1',points[source][0]); line.setAttribute('y1',points[source][1]);
+        line.setAttribute('x2',target[0]); line.setAttribute('y2',target[1]); group.append(line);
+      }
+      const origin = sources.length ? points[sources[0]] : target;
+      const packet = el('packet'); packet.setAttribute('cx',origin[0]); packet.setAttribute('cy',origin[1]);
+      if (!reduced && sources.length) requestAnimationFrame(() => {
+        packet.style.transition = 'cx .55s ease-in-out, cy .55s ease-in-out';
+        packet.setAttribute('cx',target[0]); packet.setAttribute('cy',target[1]);
+      }); else { packet.setAttribute('cx',target[0]); packet.setAttribute('cy',target[1]); }
+    }
+    function render() {
+      const event = data.events[index];
+      for (const [name,node] of nodes) { node.classList.toggle('active', name === event.worker); node.classList.toggle('involved', name !== event.worker && event.participants.includes(name)); }
+      renderSignal(event);
+      el('position').textContent = 'Handoff ' + String(index + 1).padStart(2,'0') + ' / ' + String(data.events.length).padStart(2,'0');
+      const kind = event.executor.kind; el('kind').textContent = kind === 'agent' ? 'GEOS agent' : kind === 'evaluation' ? 'Independent tool' : 'Coordination'; el('kind').className = 'type ' + (kind === 'evaluation' ? 'tool' : kind);
+      el('event-title').textContent = event.label.replace(/^Attempt [0-9]+: /,'');
+      el('route').textContent = event.from + '  →  ' + event.to;
+      el('summary').textContent = concise(event);
+      el('worker').textContent = event.worker;
+      el('method').textContent = kind === 'agent' ? (event.executor.method || 'GEOS role response') + ' · ' + (event.executor.evidence || 'saved evidence') : kind === 'evaluation' ? 'Deterministic check; no agent inference' : 'Stateful orchestration; no GEOS agent inference';
+      el('detail').textContent = event.detail;
+      el('fill').style.width = ((index + 1) / data.events.length * 100) + '%';
+      for (const [n,button] of [...el('steps').children].entries()) { button.classList.toggle('selected',n === index); if (n === index) { button.setAttribute('aria-current','step'); if (index > 0) button.parentElement.parentElement.scrollTop = button.offsetTop - button.parentElement.offsetTop - 60; } else button.removeAttribute('aria-current'); }
+    }
+    for (const [n,event] of data.events.entries()) {
+      const button = document.createElement('button'); button.type = 'button';
+      const number = document.createElement('span'); number.className = 'number'; number.textContent = String(n + 1).padStart(2,'0');
+      const copy = document.createElement('span'); const title = document.createElement('strong'); title.textContent = event.label.replace(/^Attempt [0-9]+: /,'');
+      const worker = document.createElement('small'); worker.textContent = event.worker;
+      copy.append(title,worker); button.append(number,copy); button.onclick = () => { stop(); index = n; render(); }; el('steps').append(button);
+    }
+    for (const [name,node] of nodes) { node.onclick = () => { const first = data.events.findIndex(event => event.worker === name); if (first >= 0) { stop(); index = first; render(); } }; node.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); node.click(); } }; }
+    el('play').onclick = () => { stop(); timer = setInterval(() => { if (index >= data.events.length - 1) { stop(); return; } index++; render(); }, 3300); };
+    el('pause').onclick = stop;
+    el('prev').onclick = () => { stop(); index = Math.max(0,index - 1); render(); };
+    el('next').onclick = () => { stop(); index = Math.min(data.events.length - 1,index + 1); render(); };
+    document.addEventListener('keydown', event => { if (event.target.tagName === 'BUTTON' || event.target.tagName === 'SUMMARY') return; if (event.key === 'ArrowRight') el('next').click(); if (event.key === 'ArrowLeft') el('prev').click(); });
+    render();
+  </script>
+</body>
+</html>

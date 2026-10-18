@@ -83,6 +83,10 @@ cases remained slower. Its [public evidence](research_artifacts/ppm-fresh-fortra
 [metrics](docs/ppm-fresh-fortran-precision-20261017c-metrics.json) and
 [interactive agent handoffs](docs/ppm-fresh-fortran-precision-20261017c-handoffs.html)
 preserve the exact measured scope and agent contributions.
+The [Nexus mission-control exhibit](docs/ppm-fresh-fortran-precision-20261017c-mission-control.html)
+shows the same recorded handoffs in a presentation-friendly view; its
+[PowerPoint assets and usage guide](docs/presentation/README.md) include a
+16:9 MP4 and still image.
 To run this sequence manually from a new registration, follow the
 [Fortran-to-JAX operator tutorial](docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md).
 
