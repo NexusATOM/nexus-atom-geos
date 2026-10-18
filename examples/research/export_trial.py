@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from nexus_atom_geos.handoffs import HandoffLog
+
 
 def public_diagnostic(error):
     """Redact local paths in diagnostic metadata, never candidate/response bytes."""
@@ -28,6 +30,8 @@ def export_trial(root, output):
         raise ValueError("Expected exactly one trial experiment")
     experiment = experiments[0]
     selected = {}
+    if (root / "source-semantics.json").is_file():
+        selected["source-semantics.json"] = root / "source-semantics.json"
     if (root / "protocol-note.json").is_file():
         selected["protocol-note.json"] = root / "protocol-note.json"
     for name in (
@@ -45,6 +49,10 @@ def export_trial(root, output):
             selected[name] = path
     for path in experiment.glob("agent-*.json"):
         selected[path.name] = path
+    handoffs = experiment / "agent-records/handoffs.jsonl"
+    if handoffs.is_file():
+        HandoffLog(handoffs).verify()
+        selected["agent-records/handoffs.jsonl"] = handoffs
     for directory in experiment.glob("development-*"):
         for name in ("candidate.py", "validation.json", "inspection.json"):
             path = directory / name

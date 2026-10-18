@@ -45,13 +45,25 @@ def verified_packet(root: Path, files: dict[str, str]) -> dict:
     return packet
 
 
-def stage_lesson(directory: Path, proposal: LearningProposal, packet: dict) -> Path:
+def stage_lesson(
+    directory: Path,
+    proposal: LearningProposal,
+    packet: dict,
+    *,
+    origin_source_sha256: str | None = None,
+) -> Path:
     proposal = LearningProposal.model_validate(proposal)
     if not set(proposal.evidence_ids) <= set(packet):
         raise ValueError("The lesson cites evidence outside the verified packet")
+    if origin_source_sha256 is not None and (
+        len(origin_source_sha256) != 64
+        or any(char not in "0123456789abcdef" for char in origin_source_sha256)
+    ):
+        raise ValueError("Origin source SHA-256 is invalid")
     record = {
         "schema": "atom-geos-learning-v1",
         "proposal": proposal.model_dump(mode="json"),
+        "origin_source_sha256": origin_source_sha256,
         "evidence": {
             evidence_id: {
                 "path": packet[evidence_id]["path"],
@@ -80,14 +92,146 @@ def approve_lesson(staged: Path, *, reviewer: str, notes: str) -> Path:
     return destination
 
 
+def qualify_lesson(
+    approved_path: Path,
+    replay_pairs: list[tuple[Path, Path]],
+    *,
+    reviewer: str,
+    notes: str,
+    max_extra_calls: int = 2,
+) -> Path:
+    """Require paired, comparable replay receipts before future activation.
+
+    The receipts are externally executed evaluation summaries. This gate checks
+    their identity, policy, outcomes and hashes; it does not run model calls or
+    turn an operator-chosen evaluation set into independent scientific evidence.
+    """
+    if not reviewer.strip() or not notes.strip():
+        raise ValueError("A named replay reviewer and reason are required")
+    if type(max_extra_calls) is not int or max_extra_calls < 0:
+        raise ValueError("max_extra_calls must be a nonnegative integer")
+    if len(replay_pairs) < 2:
+        raise ValueError("At least two paired replay tasks are required")
+    approved = json.loads(approved_path.read_text())
+    record = approved["record"]
+    if approved_path.name != f"{_sha(record)}.approved.json":
+        raise ValueError("Approved lesson hash mismatch")
+    if not approved.get("reviewer") or not approved.get("notes"):
+        raise ValueError("Missing original lesson approval")
+    proposal = LearningProposal.model_validate(record["proposal"])
+    origin_source_sha256 = record.get("origin_source_sha256")
+    if not origin_source_sha256:
+        raise ValueError("Replay qualification needs the lesson's origin source hash")
+    lesson_id = _sha(record)
+    rows = []
+    task_ids = set()
+    source_hashes = set()
+    improvements = 0
+    for baseline_path, guided_path in replay_pairs:
+        pair = []
+        for path, condition in ((baseline_path, "baseline"), (guided_path, "guided")):
+            raw = path.read_bytes()
+            receipt = json.loads(raw)
+            required = {
+                "schema",
+                "task_id",
+                "source_sha256",
+                "split_sha256",
+                "policy_sha256",
+                "model_id",
+                "condition",
+                "accepted",
+                "model_calls",
+                "lesson_id",
+            }
+            if set(receipt) != required or receipt["schema"] != "atom-geos-lesson-replay-v1":
+                raise ValueError("Replay receipt schema is invalid")
+            if receipt["condition"] != condition or type(receipt["accepted"]) is not bool:
+                raise ValueError("Replay condition or acceptance is invalid")
+            if type(receipt["model_calls"]) is not int or receipt["model_calls"] < 0:
+                raise ValueError("Replay call count is invalid")
+            if not isinstance(receipt["task_id"], str) or not receipt["task_id"]:
+                raise ValueError("Replay task ID is invalid")
+            for key in ("source_sha256", "split_sha256", "policy_sha256"):
+                value = receipt[key]
+                if (
+                    not isinstance(value, str)
+                    or len(value) != 64
+                    or any(char not in "0123456789abcdef" for char in value)
+                ):
+                    raise ValueError("Replay digest is invalid")
+            if not isinstance(receipt["model_id"], str) or not receipt["model_id"]:
+                raise ValueError("Replay model ID is invalid")
+            if receipt["lesson_id"] != (lesson_id if condition == "guided" else None):
+                raise ValueError("Replay lesson identity is invalid")
+            pair.append((receipt, hashlib.sha256(raw).hexdigest()))
+        baseline, guided = pair[0][0], pair[1][0]
+        for key in ("task_id", "source_sha256", "split_sha256", "policy_sha256", "model_id"):
+            if baseline[key] != guided[key]:
+                raise ValueError("Replay pair is not comparable")
+        if baseline["task_id"] in task_ids or baseline["source_sha256"] in source_hashes:
+            raise ValueError("Replay tasks and source hashes must be distinct")
+        if baseline["source_sha256"] == origin_source_sha256:
+            raise ValueError("Replay source must differ from the lesson origin")
+        task_ids.add(baseline["task_id"])
+        source_hashes.add(baseline["source_sha256"])
+        if baseline["accepted"] and not guided["accepted"]:
+            raise ValueError("Guidance regressed a previously accepted task")
+        improvements += int(guided["accepted"] and not baseline["accepted"])
+        rows.append(
+            {
+                "task_id": baseline["task_id"],
+                "source_sha256": baseline["source_sha256"],
+                "baseline_receipt_sha256": pair[0][1],
+                "guided_receipt_sha256": pair[1][1],
+                "baseline_accepted": baseline["accepted"],
+                "guided_accepted": guided["accepted"],
+                "baseline_calls": baseline["model_calls"],
+                "guided_calls": guided["model_calls"],
+            }
+        )
+    if improvements == 0:
+        raise ValueError("No replay task improved acceptance")
+    if sum(row["guided_calls"] - row["baseline_calls"] for row in rows) > max_extra_calls:
+        raise ValueError("Replay call increase exceeds the approved budget")
+    qualified = {
+        "schema": "atom-geos-qualified-lesson-v1",
+        "approved": approved,
+        "target_role": proposal.target_role,
+        "replay": rows,
+        "max_extra_calls": max_extra_calls,
+        "replay_reviewer": reviewer.strip(),
+        "replay_notes": notes.strip(),
+    }
+    destination = approved_path.with_name(f"{_sha(qualified)}.qualified.json")
+    destination.write_text(json.dumps(qualified, indent=2, allow_nan=False))
+    return destination
+
+
 def load_approved_guidance(paths: list[Path]) -> dict[str, str]:
-    """Load only approved, hash-bound advisory text for a new backend version."""
+    """Load only approved *and replay-qualified* guidance for a new version."""
     guidance = {}
     for path in paths:
-        approved = json.loads(path.read_text())
+        qualified = json.loads(path.read_text())
+        if (
+            path.name != f"{_sha(qualified)}.qualified.json"
+            or qualified.get("schema") != "atom-geos-qualified-lesson-v1"
+        ):
+            raise ValueError("Qualified lesson hash mismatch")
+        if len(qualified.get("replay", [])) < 2 or not qualified.get("replay_reviewer"):
+            raise ValueError("Missing replay qualification")
+        replay = qualified["replay"]
+        if any(row["baseline_accepted"] and not row["guided_accepted"] for row in replay):
+            raise ValueError("Qualified lesson contains a replay regression")
+        if not any(row["guided_accepted"] and not row["baseline_accepted"] for row in replay):
+            raise ValueError("Qualified lesson contains no replay improvement")
+        if (
+            sum(row["guided_calls"] - row["baseline_calls"] for row in replay)
+            > qualified["max_extra_calls"]
+        ):
+            raise ValueError("Qualified lesson exceeds replay call budget")
+        approved = qualified["approved"]
         record = approved["record"]
-        if path.name != f"{_sha(record)}.approved.json":
-            raise ValueError("Approved lesson hash mismatch")
         if not approved["reviewer"] or not approved["notes"]:
             raise ValueError("Missing approval provenance")
         proposal = LearningProposal.model_validate(record["proposal"])
@@ -97,7 +241,14 @@ def load_approved_guidance(paths: list[Path]) -> dict[str, str]:
     return guidance
 
 
-async def curate_and_stage(agent, artifact_root: Path, files: dict[str, str], directory: Path):
+async def curate_and_stage(
+    agent,
+    artifact_root: Path,
+    files: dict[str, str],
+    directory: Path,
+    *,
+    origin_source_sha256: str | None = None,
+):
     """Run the NOOA curator on verified finished artifacts, then stage its proposal."""
     packet = verified_packet(artifact_root, files)
     proposal = await agent.propose_lesson(
@@ -107,7 +258,7 @@ async def curate_and_stage(agent, artifact_root: Path, files: dict[str, str], di
             "allowed_roles": list(LearningProposal.model_fields["target_role"].annotation.__args__),
         }
     )
-    return stage_lesson(directory, proposal, packet)
+    return stage_lesson(directory, proposal, packet, origin_source_sha256=origin_source_sha256)
 
 
 class APLEvidenceCuratorAgent:
@@ -127,12 +278,14 @@ class APLEvidenceCuratorAgent:
         evidence_files: dict[str, str],
         *,
         failure_evidence_files: dict[str, str] | None = None,
+        origin_source_sha256: str | None = None,
     ):
         self.state = state
         self.agent = agent
         self.lesson_dir = lesson_dir
         self.evidence_files = dict(evidence_files)
         self.failure_evidence_files = dict(failure_evidence_files or {})
+        self.origin_source_sha256 = origin_source_sha256
         if not self.evidence_files:
             raise ValueError("Curator requires an explicit evidence allowlist")
 
@@ -160,7 +313,13 @@ class APLEvidenceCuratorAgent:
             if not files:
                 self.state.curation_results[task] = {"status": "skipped_no_completed_evidence"}
                 return f"{task}: no completed failure evidence available for curation"
-        staged = await curate_and_stage(self.agent, Path(root), files, self.lesson_dir)
+        staged = await curate_and_stage(
+            self.agent,
+            Path(root),
+            files,
+            self.lesson_dir,
+            origin_source_sha256=self.origin_source_sha256,
+        )
         self.state.curation_results[task] = {
             "status": "staged_unapproved",
             "lesson": str(staged),

@@ -25,10 +25,13 @@ from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
 from nexus_atom_geos.fillz.study import frozen_splits as fillz_splits
 from nexus_atom_geos.fortran_goal_study import specification as fortran_goal_specification
 from nexus_atom_geos.fortran_precision_study import specification as fortran_precision_specification
+from nexus_atom_geos.handoffs import digest
 from nexus_atom_geos.nooa_study import specification
 from nexus_atom_geos.nooa_translation import GEOSTranslationRuntime
 from nexus_atom_geos.optimization_study import specification as optimization_specification
 from nexus_atom_geos.ppm.reference import REVISION
+from nexus_atom_geos.ppm.semantics import contract as ppm_semantics_contract
+from nexus_atom_geos.ppm.semantics import for_agent as ppm_semantics_for_agent
 from nexus_atom_geos.ppm.study import IsolatedPPMStudyModel, fingerprint, input_fingerprint
 from nexus_atom_geos.ppm.study import frozen_splits as ppm_splits
 from nexus_atom_geos.profile_study import specification as profile_specification
@@ -433,6 +436,18 @@ async def main(args):
             from nexus_atom_geos.fillz.reference import DATA
 
             source = DATA / "fv_fill.F90"
+        semantics_text = ""
+        if spec.get("semantic_contract_sha256"):
+            if name != "ppm":
+                raise ValueError("Pinned PPM semantics cannot be used for another kernel")
+            semantics = ppm_semantics_contract(source.read_text())
+            if digest(semantics) != spec["semantic_contract_sha256"]:
+                raise ValueError("Pinned PPM semantics differ from registration")
+            (output / "source-semantics.json").write_text(
+                json.dumps(semantics, indent=2, allow_nan=False)
+            )
+            summary["semantic_contract_sha256"] = spec["semantic_contract_sha256"]
+            semantics_text = "\n" + ppm_semantics_for_agent(semantics)
         if args.runtime == "nooa":
             if not args.protected_path or args.inspection_dir is None:
                 raise ValueError("Live trials require protected paths and an inspection directory")
@@ -519,12 +534,14 @@ async def main(args):
                     output / "lessons",
                     evidence_files,
                     failure_evidence_files=failure_evidence_files,
+                    origin_source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                 )
 
         backend = AgenticTranslationBackend(
             "registered-jax-study",
             BudgetedRuntime(runtime, ledger),
             interface=INTERFACES[name]
+            + semantics_text
             + (
                 " Also expose compute with identical arguments as the resident-input "
                 "JAX compute path, without host validation or device transfers."
@@ -547,6 +564,7 @@ async def main(args):
             max_optimization_attempts=spec.get("optimization", {}).get(
                 "max_optimization_attempts", 1
             ),
+            require_measured_profile=bool(spec.get("semantic_contract_sha256")),
             seed_candidate=args.seed_candidate.read_text()
             if spec["schema"] == "atom-ppm-scale-study-v1"
             else None,
@@ -588,6 +606,9 @@ async def main(args):
                     "objective", spec.get("optimization", {}).get("objective")
                 ),
                 curation_factory=curation_factory,
+                geos_handoff_runtime=runtime
+                if isinstance(runtime, GEOSTranslationRuntime)
+                else None,
             )
         result = report["result"]
         summary.update(

@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from string import Template
 
+from nexus_atom_geos.handoffs import HandoffLog
+
 
 def read_verified(export, summary, name):
     artifacts = summary["artifact_sha256"]
@@ -454,6 +456,9 @@ def timeline(export_dir, apl_report=None):
         ],
         "events": events,
     }
+    if "agent-records/handoffs.jsonl" in summary["artifact_sha256"]:
+        data["native_agent_handoffs"] = HandoffLog(export / "agent-records/handoffs.jsonl").verify()
+        data["native_agent_event_timestamps"] = True
     if apl_report is not None:
         data["apl_orchestration"] = apl_projection(apl_report, summary, export)
     return data

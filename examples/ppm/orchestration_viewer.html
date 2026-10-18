@@ -48,6 +48,10 @@
     #steps button { text-align:left; background:#f6fafb; color:var(--ink); border:1px solid #bdd0d6; margin:0; }
     #steps button.active { background:#d7eee9; border-color:var(--teal); }
     #steps small { display:block; color:#486674; font-size:12px; }
+    .native-events { margin-top:18px; padding:16px 20px; background:white; border:1px solid #c7d7dd; border-radius:14px; }
+    .native-events[hidden] { display:none; }
+    .native-events ol { margin:6px 0 0; padding-left:24px; }
+    .native-events li { padding:4px 0; }
     @media(max-width:850px) { .actors { grid-template-columns:1fr; } .lane { min-height:0; } }
   </style>
 </head>
@@ -81,6 +85,11 @@
       <div id="stage" aria-live="polite"></div>
       <div id="steps"></div>
     </section>
+    <section id="native-events" class="native-events" aria-label="Native GEOS role events" hidden>
+      <h2>Native GEOS role events</h2>
+      <p class="fine">UTC timestamps and durations come from the hash-chained role log. These are actual role executions; the playback above also includes reconstructed coordination and tool steps.</p>
+      <ol id="native-event-list"></ol>
+    </section>
     <p class="fine">Green identifies the recorded executor; amber identifies handoff participants. GEOS agent methods come from hash-checked NOOA role responses or the registered post-run curator delegate in nexus-atom-geos. APL coordination and deterministic evaluations remain separate. Playback shows logical order, not per-message timing. Workflow seconds include source inspection. This routine test is not a full GEOS model run.</p>
   </main>
   <script>
@@ -98,6 +107,14 @@
     if (data.apl_orchestration) {
       const receipt = data.apl_orchestration;
       byId('apl-receipt').textContent = 'APL receipt: ' + receipt.execution_status + ' · candidate: ' + receipt.candidate_status + ' · report SHA-256: ' + receipt.apl_report_sha256.slice(0,16) + '…';
+    }
+    if (data.native_agent_handoffs?.length) {
+      byId('native-events').hidden = false;
+      for (const record of data.native_agent_handoffs) {
+        const item = document.createElement('li');
+        item.textContent = record.started_at_utc + ' · ' + record.agent + '.' + record.method + ' · ' + record.status + ' · ' + record.elapsed_seconds.toFixed(2) + ' s · task ' + record.task_id;
+        byId('native-event-list').append(item);
+      }
     }
     for (const actor of data.actors) {
       const card = document.createElement('div');

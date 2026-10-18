@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from nexus_atom_geos.handoffs import HandoffLog
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "examples/ppm/visualize_orchestration.py"
 SPEC = importlib.util.spec_from_file_location("visualize_orchestration", SCRIPT)
@@ -43,6 +45,38 @@ def test_viewer_rejects_tampered_agent_record(tmp_path):
     record.write_bytes(record.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="Artifact hash mismatch"):
         viewer.timeline(copy)
+
+
+def test_viewer_exposes_new_native_agent_events_when_export_has_them(tmp_path):
+    copy = tmp_path / "trial"
+    shutil.copytree(EXPORT, copy)
+    handoffs = copy / "agent-records/handoffs.jsonl"
+    HandoffLog(handoffs).append(
+        {
+            "task_id": "trial.1.generate",
+            "capability": "translation.generate",
+            "agent": "RepositoryAgent",
+            "method": "translate",
+            "input_sha256": "a" * 64,
+            "output_sha256": "b" * 64,
+            "status": "completed",
+            "started_at_utc": "2026-10-17T12:00:00+00:00",
+            "completed_at_utc": "2026-10-17T12:00:01+00:00",
+            "elapsed_seconds": 1.0,
+        }
+    )
+    summary_path = copy / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["artifact_sha256"]["agent-records/handoffs.jsonl"] = hashlib.sha256(
+        handoffs.read_bytes()
+    ).hexdigest()
+    summary_path.write_text(json.dumps(summary))
+    data = viewer.timeline(copy)
+    assert data["native_agent_event_timestamps"] is True
+    assert data["native_agent_handoffs"][0]["agent"] == "RepositoryAgent"
+    assert data["logical_order_only"] is True  # APL/tool lanes still reconstructed.
+    assert "Native GEOS role events" in viewer.page(data)
+    assert "2026-10-17T12:00:00+00:00" in viewer.page(data)
 
 
 def test_fresh_combined_view_contains_both_review_handoffs():

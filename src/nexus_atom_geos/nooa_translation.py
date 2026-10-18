@@ -7,15 +7,19 @@ physical-call budgeting belong below this adapter; evaluator authority is above 
 from __future__ import annotations
 
 import asyncio
+import time
 
 from nexus_atom_agents import AgentResult, AgentRuntime
 from nexus_atom_core import Usage
 
+from .handoffs import HandoffLog, digest, utc_now
+
 
 class GEOSTranslationRuntime(AgentRuntime):
-    def __init__(self, llm, *, generalist_optimization: bool = False):
+    def __init__(self, llm, *, generalist_optimization: bool = False, handoff_sink=None):
         self.llm = llm
         self.generalist_optimization = generalist_optimization
+        self.handoff_sink = handoff_sink
         # Serialize access to client counters and isolate role conversation histories.
         self._lock = asyncio.Lock()
 
@@ -48,17 +52,48 @@ class GEOSTranslationRuntime(AgentRuntime):
             before_tokens = getattr(self.llm, "tokens", None)
             before_wall = getattr(self.llm, "wall_seconds", None)
             agent = agent_class(llm=self.llm)
-            result = await asyncio.wait_for(
-                getattr(agent, method)({"objective": context.objective, **context.evidence}),
-                task.timeout_seconds,
-            )
-            usage = Usage(
-                tokens=self.llm.tokens - before_tokens if before_tokens is not None else 0,
-                wall_seconds=self.llm.wall_seconds - before_wall if before_wall is not None else 0,
-            )
-            return AgentResult(
-                proposal=result.model_dump(mode="json"),
-                rationale=f"NOOA {agent_class.__name__}.{method}; advisory output, not executed validation",
-                runtime="nooa",
-                usage=usage,
-            )
+            request = {"objective": context.objective, **context.evidence}
+            started_at = utc_now()
+            started = time.monotonic()
+            outcome = None
+            error_type = None
+            try:
+                result = await asyncio.wait_for(
+                    getattr(agent, method)(request), task.timeout_seconds
+                )
+                outcome = result.model_dump(mode="json")
+                return_value = AgentResult(
+                    proposal=outcome,
+                    rationale=f"NOOA {agent_class.__name__}.{method}; advisory output, not executed validation",
+                    runtime="nooa",
+                    usage=Usage(
+                        tokens=self.llm.tokens - before_tokens if before_tokens is not None else 0,
+                        wall_seconds=self.llm.wall_seconds - before_wall
+                        if before_wall is not None
+                        else 0,
+                    ),
+                )
+            except BaseException as exc:
+                error_type = type(exc).__name__
+                raise
+            finally:
+                event = {
+                    "task_id": task.id,
+                    "capability": task.capability,
+                    "agent": agent_class.__name__,
+                    "method": method,
+                    "started_at_utc": started_at,
+                    "completed_at_utc": utc_now(),
+                    "elapsed_seconds": time.monotonic() - started,
+                    "status": "completed" if error_type is None else "failed",
+                    "input_sha256": digest(request),
+                    "output_sha256": digest(outcome) if outcome is not None else None,
+                    "error_type": error_type,
+                    "reported_tokens": self.llm.tokens - before_tokens
+                    if before_tokens is not None
+                    else None,
+                }
+                record = HandoffLog(context.directory / "handoffs.jsonl").append(event)
+                if self.handoff_sink is not None:
+                    self.handoff_sink(record)
+            return return_value

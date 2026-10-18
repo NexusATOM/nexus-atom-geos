@@ -11,6 +11,13 @@ delegate for a newly registered study. Earlier seeded optimization runs invoked
 only PerformanceAgent and AccelerationAgent; they did not invoke the curator,
 ArchitectureAgent, or the standalone GEOSAgent coordinator.
 
+Fresh PPM registrations now bind a [source-semantics contract](../src/nexus_atom_geos/ppm/semantics.py)
+to the pinned `tp_core.F90` and compiled-reference harness. It supplies cited
+array bounds, axis mapping, boundary branches and precision flags to the
+existing translation roles. This is checked source context, not a new agent or
+an acceptance verdict. Other Nexus models need their own source/harness
+contracts and expert-approved validation rules.
+
 Optional [repository and science-objective profiles](SPECIALISTS.md) add scoped
 reviewers through `ProfileSpecialistAgent`, with explicit selection and saved configuration.
 
@@ -40,6 +47,23 @@ The [profile-guided translation protocol](PROFILE_GUIDED_TRANSLATION.md) shows
 how PerformanceAgent and AccelerationAgent receive measured development
 timings, how performance selection is gated, and how the curator can stage a
 reviewed lesson for later trials.
+
+The translation runtime writes `agent-records/handoffs.jsonl` with each actual
+GEOS class/method, task ID, UTC start/end, outcome, usage and input/output
+hashes. Records are hash-chained and contain no source or prompt text. A
+caller can supply a handoff sink to forward the same records into APL's native
+event store. Existing archived visualizations still reconstruct APL/tool
+handoffs in logical order; they do not retroactively gain agent timestamps.
+New trial exports include the native log after chain verification.
+
+Evidence curation has three separate states: staged, human approved, and
+paired-replay qualified. `load_approved_guidance` accepts only qualified
+lessons. The replay gate requires two distinct source tasks other than the
+lesson's origin, matched model/split/policy per pair, no acceptance regression,
+at least one improvement, and a capped total call increase. These checks do
+not certify cross-model benefit; select unseen tasks and independent reference
+checks before authorizing a new role-guidance version. See the
+[qualification procedure and receipt schema](LEARNING_GATE.md).
 
 ## Try the orchestration without API keys
 

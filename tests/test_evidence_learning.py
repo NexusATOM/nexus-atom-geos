@@ -9,6 +9,7 @@ from nexus_atom_geos.evidence_learning import (
     approve_lesson,
     curate_and_stage,
     load_approved_guidance,
+    qualify_lesson,
     stage_lesson,
     verified_packet,
 )
@@ -37,15 +38,83 @@ def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_pa
         stage_lesson(
             tmp_path / "lessons", proposal().model_copy(update={"evidence_ids": ("other",)}), packet
         )
-    staged = stage_lesson(tmp_path / "lessons", proposal(), packet)
+    staged = stage_lesson(tmp_path / "lessons", proposal(), packet, origin_source_sha256="a" * 64)
     assert list(staged.parent.glob("*.approved.json")) == []
     approved = approve_lesson(staged, reviewer="test reviewer", notes="For a future pilot")
-    assert load_approved_guidance([approved]) == {"acceleration": proposal().guidance}
-    record = json.loads(approved.read_text())
-    record["record"]["proposal"]["guidance"] = "Unreviewed changed instruction"
-    approved.write_text(json.dumps(record))
-    with pytest.raises(ValueError, match="hash mismatch"):
+    with pytest.raises(ValueError, match="Qualified lesson"):
         load_approved_guidance([approved])
+    pairs = []
+    for index, source_hash in enumerate(("b" * 64, "c" * 64), 1):
+        pair = []
+        for condition in ("baseline", "guided"):
+            receipt = {
+                "schema": "atom-geos-lesson-replay-v1",
+                "task_id": f"unseen-{index}",
+                "source_sha256": source_hash,
+                "split_sha256": "d" * 64,
+                "policy_sha256": "e" * 64,
+                "model_id": "fixed-model",
+                "condition": condition,
+                "accepted": condition == "guided" or index == 2,
+                "model_calls": 2,
+                "lesson_id": staged.name.split(".")[0] if condition == "guided" else None,
+            }
+            path = tmp_path / f"{index}-{condition}.json"
+            path.write_text(json.dumps(receipt))
+            pair.append(path)
+        pairs.append(tuple(pair))
+    qualified = qualify_lesson(
+        approved, pairs, reviewer="independent reviewer", notes="Paired held-out replay"
+    )
+    assert load_approved_guidance([qualified]) == {"acceleration": proposal().guidance}
+    record = json.loads(qualified.read_text())
+    record["approved"]["record"]["proposal"]["guidance"] = "Unreviewed instruction"
+    qualified.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="hash mismatch"):
+        load_approved_guidance([qualified])
+
+
+def test_lesson_replay_rejects_regression_and_origin_reuse(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"speedup":1.1}')
+    staged = stage_lesson(
+        tmp_path / "lessons",
+        proposal(),
+        verified_packet(artifacts, {"timing": "timing.json"}),
+        origin_source_sha256="a" * 64,
+    )
+    approved = approve_lesson(staged, reviewer="reviewer", notes="Provisional")
+    pairs = []
+    for index, digest in enumerate(("b" * 64, "c" * 64), 1):
+        pair = []
+        for condition in ("baseline", "guided"):
+            receipt = {
+                "schema": "atom-geos-lesson-replay-v1",
+                "task_id": f"task-{index}",
+                "source_sha256": digest,
+                "split_sha256": "d" * 64,
+                "policy_sha256": "e" * 64,
+                "model_id": "same-model",
+                "condition": condition,
+                "accepted": condition == "baseline",
+                "model_calls": 1,
+                "lesson_id": staged.name.split(".")[0] if condition == "guided" else None,
+            }
+            path = tmp_path / f"{index}-{condition}.json"
+            path.write_text(json.dumps(receipt))
+            pair.append(path)
+        pairs.append(tuple(pair))
+    with pytest.raises(ValueError, match="regressed"):
+        qualify_lesson(approved, pairs, reviewer="reviewer", notes="Test")
+    first = json.loads(pairs[0][0].read_text())
+    first["source_sha256"] = "a" * 64
+    pairs[0][0].write_text(json.dumps(first))
+    guided = json.loads(pairs[0][1].read_text())
+    guided["source_sha256"] = "a" * 64
+    pairs[0][1].write_text(json.dumps(guided))
+    with pytest.raises(ValueError, match="differ from the lesson origin"):
+        qualify_lesson(approved, pairs, reviewer="reviewer", notes="Test")
 
 
 @pytest.mark.asyncio

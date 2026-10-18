@@ -3,7 +3,9 @@
 import hashlib
 from pathlib import Path
 
+from .handoffs import digest
 from .ppm.scaling import cases
+from .ppm.semantics import contract as ppm_semantics_contract
 from .ppm.study import fingerprint
 from .profile_study import specification as profile_specification
 
@@ -58,10 +60,14 @@ def specification(*, study_id: str, model: str, reasoning: str = "medium") -> di
         "evidence_ids": ["optimization", "numerical_validation", "baseline_profile"],
     }
     spec["scale_cases_sha256"] = fingerprint(list(cases()))
+    spec["semantic_contract_sha256"] = digest(ppm_semantics_contract())
     geos_root = Path(__file__).resolve().parents[2]
     for name in (
         "src/nexus_atom_geos/fortran_goal_study.py",
         "src/nexus_atom_geos/evidence_learning.py",
+        "src/nexus_atom_geos/ppm/semantics.py",
+        "src/nexus_atom_geos/handoffs.py",
+        "src/nexus_atom_geos/nooa_translation.py",
         "examples/research/nooa_trial.py",
     ):
         spec["role_and_driver_files"][name] = hashlib.sha256(

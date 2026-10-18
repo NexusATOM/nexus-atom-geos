@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from nexus_atom_geos.handoffs import HandoffLog
+
 spec = importlib.util.spec_from_file_location(
     "export_trial", Path(__file__).parents[1] / "examples/research/export_trial.py"
 )
@@ -39,6 +41,34 @@ def test_export_preserves_candidate_bytes_without_oracles_or_apl(tmp_path):
     assert summary["dollar_cost"] is None
     with pytest.raises(FileExistsError):
         module.export_trial(root, out)
+
+
+def test_export_includes_verified_native_handoffs_and_semantics(tmp_path):
+    root = fixture(tmp_path)
+    log = HandoffLog(root / "component/experiments/one/agent-records/handoffs.jsonl")
+    log.append(
+        {
+            "task_id": "one.1.generate",
+            "capability": "translation.generate",
+            "agent": "RepositoryAgent",
+            "method": "translate",
+            "input_sha256": "a" * 64,
+            "output_sha256": "b" * 64,
+            "status": "completed",
+        }
+    )
+    (root / "source-semantics.json").write_text('{"schema":"atom-geos-ppm-semantics-v1"}')
+    out = tmp_path / "public"
+    summary = module.export_trial(root, out)
+    assert "agent-records/handoffs.jsonl" in summary["artifact_sha256"]
+    assert HandoffLog(out / "agent-records/handoffs.jsonl").verify()[0]["agent"] == (
+        "RepositoryAgent"
+    )
+    assert "source-semantics.json" in summary["artifact_sha256"]
+    corrupt = root / "component/experiments/one/agent-records/handoffs.jsonl"
+    corrupt.write_text(corrupt.read_text().replace("RepositoryAgent", "ValidationAgent"))
+    with pytest.raises(ValueError, match="hash chain"):
+        module.export_trial(root, tmp_path / "bad-export")
 
 
 @pytest.mark.parametrize(

@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 
 from nexus_atom_geos.fortran_goal_study import specification
+from nexus_atom_geos.handoffs import digest
+from nexus_atom_geos.ppm.semantics import contract, for_agent
 
 
 def test_fresh_fortran_goal_registers_translation_and_curator_without_seed():
@@ -16,6 +18,18 @@ def test_fresh_fortran_goal_registers_translation_and_curator_without_seed():
     assert spec["curation"]["enabled"] is True
     assert spec["trials"][0]["reviewers"] == ["specialist", "adversarial"]
     assert "from scratch" in spec["trials"][0]["objective"]
+    assert spec["semantic_contract_sha256"] == digest(contract())
+
+
+def test_ppm_semantics_are_cited_and_reject_unpinned_source():
+    value = contract()
+    text = for_agent(value)
+    assert len(value["facts"]) == 9
+    assert "xppm.input_layout" in text and "yppm.boundary_branch" in text
+    assert "-fdefault-real-8" in text
+    assert all(fact["line"] > 0 for fact in value["facts"])
+    with pytest.raises(ValueError, match="pinned"):
+        contract("not tp_core")
 
 
 @pytest.mark.asyncio

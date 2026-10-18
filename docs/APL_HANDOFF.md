@@ -27,6 +27,8 @@ issues, reports, or demo artifacts.
    or insert its [silent MP4](presentation/mission-quest.mp4) in a slide. Every
    GEOS agent and the separate APL/tool stations remain visible; the animation
    is a replay of **logical** recorded handoffs, not a live message bus.
+   New runs additionally save native, hash-chained GEOS role events with UTC
+   timestamps; the archived animation predates that event format.
 2. Show the [machine-readable handoffs](ppm-fresh-fortran-precision-20261017c-handoffs.json)
    and the [hash-checked evidence export](../research_artifacts/ppm-fresh-fortran-precision-20261017c/README.md).
    The source began at pinned Fortran `xppm`/`yppm` with no supplied JAX

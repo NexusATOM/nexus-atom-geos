@@ -24,6 +24,15 @@ agents**. The evaluator, rather than a review response, decides acceptance.
 `ArchitectureAgent` and the standalone `GEOSAgent` coordinator were not called
 in the published run.
 
+New registrations also hash a compact [PPM semantics contract](../src/nexus_atom_geos/ppm/semantics.py).
+The runner writes `source-semantics.json` and includes its cited facts in the
+agent interface. It refuses a changed source or contract hash. For each NOOA
+role call it writes a hash-chained `agent-records/handoffs.jsonl` with actual
+class/method and timestamps, without embedding source or prompts. The exporter
+verifies and includes both artifacts. The APL coordinator and deterministic
+evaluators retain separate provenance; the native GEOS log does not imply a
+direct conversation between agents.
+
 ## 1. Inspect the published run (zero model calls)
 
 From the NexusATOM workspace, with the existing Python environment:
@@ -167,6 +176,11 @@ and timing comparison. If a run fails earlier, keep its exported `summary.json`
 and visualize the handoffs, but do not claim a speedup or fabricate missing
 metrics. Record all calls and failures. A staged EvidenceCuratorAgent lesson
 remains unapproved and does not alter the trial or future agent prompts.
+For a later experiment, a human must approve the lesson, run paired baseline
+and lesson-guided evaluations on at least two distinct unseen source tasks,
+then call `qualify_lesson` on their matched receipts. Only a qualified lesson
+can be loaded as advisory `role_guidance` in a newly registered backend
+version. The current archived lesson has not passed that gate.
 
 The saved 1.526× ratio is a warm, synchronized, resident-input CPU result for
 the registered 512×128 order-9 tiles. Whole-GEOS physics, GPU performance and
