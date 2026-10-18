@@ -17,13 +17,17 @@ HANDOFFS = ROOT / "docs/ppm-fresh-fortran-precision-20261017c-handoffs.json"
 def test_mission_control_preserves_agent_methods_and_staged_lesson():
     data = viewer.load_handoffs(HANDOFFS)
     assert len(data["events"]) == 14
-    assert [event["executor"]["method"] for event in data["events"] if event["worker"] == "EvidenceCuratorAgent"] == [
-        "EvidenceCuratorAgent.propose_lesson"
-    ]
+    assert [
+        event["executor"]["method"]
+        for event in data["events"]
+        if event["worker"] == "EvidenceCuratorAgent"
+    ] == ["EvidenceCuratorAgent.propose_lesson"]
     page = viewer.page(data)
     assert "NASA EARTH MODELING NEXUS" in page
     assert "EvidenceCuratorAgent.propose_lesson" in page
     assert "A staged EvidenceCuratorAgent lesson is not an approved update" in page
+    assert 'id="walker-layer"' in page
+    assert "Passing recorded evidence" in page
     assert "import jax" not in page
 
 
