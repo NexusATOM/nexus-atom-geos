@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATOM-Translate | Translation Quest</title>
+  <style>
+    :root { color-scheme:dark; font-family:Inter,"Avenir Next",Avenir,system-ui,sans-serif; --ink:#f3f8fa; --muted:#c0d5d8; --cyan:#7ee5dd; --gold:#ffd17a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#081724; color:var(--ink); }
+    button { font:inherit; }
+    .shell { width:min(100vw,1920px); min-height:100vh; margin:auto; padding:0 26px 14px; display:grid; grid-template-rows:76px 100px minmax(500px,1fr) 195px 70px; gap:7px; overflow:hidden; }
+    .stripe { position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,#de675c 0 17%,#f4f7f8 17% 34%,#56acd6 34%); }
+    .header { display:flex; justify-content:space-between; align-items:center; gap:18px; border-bottom:1px solid #4f7181; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .mark { width:45px; height:45px; display:grid; place-items:center; border:2px solid var(--cyan); border-radius:8px; color:var(--cyan); font:900 24px ui-monospace,monospace; box-shadow:0 0 15px #55d9d244; }
+    .brand strong { display:block; letter-spacing:.16em; font-size:17px; }
+    .brand small { display:block; letter-spacing:.13em; color:#b4d3d8; font-size:10px; margin-top:3px; }
+    .mode { color:#d4e8ec; font-size:12px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    .mode::before { content:""; display:inline-block; background:#8fe5c8; width:8px; height:8px; border-radius:2px; box-shadow:0 0 9px #8fe5c8; margin-right:9px; }
+    .hud { display:grid; grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(180px,.45fr)); gap:9px; align-items:stretch; padding:6px 0; }
+    .quest-card,.stat { background:#123448; border:1px solid #658c9b; border-radius:8px; padding:12px 17px; box-shadow:inset 0 0 18px #0a1c2b; }
+    .quest-card span,.stat span { display:block; color:#8ee5e1; font-size:10px; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
+    .quest-card strong { display:block; font-size:25px; line-height:1.12; margin-top:3px; letter-spacing:-.02em; }
+    .quest-card small { display:block; color:#d1e5e9; font-size:12px; margin-top:3px; }
+    .stat strong { display:block; font-size:22px; margin-top:5px; line-height:1.1; }
+    .stat small { display:block; color:#bdd4dc; font-size:11px; margin-top:2px; }
+    .stat.unlocked { border-color:#d7bb78; box-shadow:inset 0 0 18px #463d2b,0 0 8px #d7bb7844; }
+    .board-frame { position:relative; min-height:500px; border:3px solid #8ab2b9; border-radius:11px; overflow:hidden; background:#112e3c; box-shadow:inset 0 0 60px #03111d,0 14px 35px #0007; }
+    .board-top { position:absolute; z-index:3; top:10px; left:15px; right:15px; display:flex; justify-content:space-between; pointer-events:none; }
+    .board-top span { background:#092635e8; border:1px solid #719aa5; border-radius:6px; color:#d8eef0; padding:5px 10px; font:800 12px ui-monospace,monospace; letter-spacing:.05em; }
+    #board { display:block; width:100%; height:100%; min-height:500px; }
+    .route { stroke:#86d9d8; stroke-width:4; stroke-dasharray:8 11; opacity:.62; filter:drop-shadow(0 0 5px #79e5dc); }
+    .station { fill:#173d4b; stroke:#517785; stroke-width:3; }
+    .station-name { fill:#a6cbd1; font:800 11px ui-monospace,monospace; text-anchor:middle; letter-spacing:.06em; }
+    .actor { cursor:pointer; }
+    .actor .plate { fill:#092637e8; stroke:#85acb4; stroke-width:2; }
+    .actor.involved .plate { stroke:#f8c477; fill:#304450; }
+    .actor.worker .plate { stroke:#ffe39c; fill:#344d4a; filter:drop-shadow(0 0 6px #ffda8a); }
+    .actor .name { fill:#f3f9fa; font:800 17px Inter,system-ui,sans-serif; text-anchor:middle; }
+    .actor .role { fill:#b9d8dd; font:700 10px Inter,system-ui,sans-serif; text-anchor:middle; letter-spacing:.12em; }
+    .actor:focus-visible .plate { stroke:#fff; stroke-width:5; }
+    .sprite { shape-rendering:crispEdges; filter:drop-shadow(4px 6px 0 #041521aa); }
+    .actor.walking .sprite { animation:hop .28s steps(2,end) infinite alternate; }
+    .actor.idle .sprite { animation:breathe 1.7s steps(2,end) infinite alternate; }
+    @keyframes hop { to { transform:translateY(-7px); } }
+    @keyframes breathe { to { transform:translateY(-2px); } }
+    .packet { fill:#ffdf92; stroke:#fff4cd; stroke-width:2; filter:drop-shadow(0 0 8px #ffd078); }
+    .packet-label { fill:#4a3226; font:900 9px ui-monospace,monospace; text-anchor:middle; }
+    .meeting-title { fill:#f0e4b7; font:900 16px ui-monospace,monospace; text-anchor:middle; letter-spacing:.09em; }
+    .narration { border:1px solid #608394; border-radius:9px; display:grid; grid-template-columns:1fr 350px; overflow:hidden; background:#123347; }
+    .narration-main { padding:16px 22px; }
+    .eyebrow { color:#8de3de; font:900 11px ui-monospace,monospace; letter-spacing:.1em; }
+    .narration h2 { margin:5px 0; font-size:27px; letter-spacing:-.02em; line-height:1.1; }
+    .narration p { margin:0; color:#d5e8eb; font-size:16px; max-width:108ch; }
+    .credit { border-left:1px solid #608394; background:#1c4555; padding:16px 18px; }
+    .credit span { display:inline-block; color:#10283a; background:#88e0de; border-radius:4px; padding:4px 7px; font-size:10px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
+    .credit span.tool { background:#ffd28a; } .credit span.coordination { background:#afc5f0; }
+    .credit strong { display:block; font-size:18px; margin-top:8px; }
+    .credit small { display:block; color:#c7dde2; font-size:12px; margin-top:3px; overflow-wrap:anywhere; }
+    .footer { display:flex; align-items:center; gap:9px; }
+    .footer button { background:#245067; border:1px solid #82a9b7; color:white; border-radius:6px; padding:8px 12px; cursor:pointer; }
+    .footer button:hover,.footer button:focus-visible { outline:2px solid #d1fbef; }
+    .footer #play { background:#b84a4b; border-color:#ed8581; font-weight:800; }
+    .timeline { display:flex; align-items:center; gap:5px; flex:1; min-width:0; }
+    .timeline button { width:100%; min-width:12px; height:16px; padding:0; border-radius:2px; border:1px solid #8ba9b4; background:#315a68; }
+    .timeline button.complete { background:#64bdb4; } .timeline button.current { background:#ffd37d; box-shadow:0 0 8px #ffd37d; }
+    .footnote { color:#bdd1d6; font-size:11px; white-space:nowrap; }
+    body.slide-mode { overflow:hidden; }
+    .slide-mode .shell { width:100vw; height:100vh; min-height:0; }
+    .slide-mode .footer button,.slide-mode .footnote { display:none; }
+    @media(max-width:1100px) { .shell { grid-template-rows:72px auto minmax(480px,1fr) auto auto; padding:0 12px 12px; } .hud { grid-template-columns:repeat(3,1fr); } .quest-card { grid-column:1/-1; } .narration { grid-template-columns:1fr; } .credit { border-left:0; border-top:1px solid #608394; } .footnote { display:none; } }
+    @media(max-width:700px) { .mode { display:none; } .board-frame { overflow-x:auto; } #board { min-width:1050px; } .hud { grid-template-columns:1fr 1fr; } .stat:nth-child(4) { display:none; } .quest-card strong { font-size:20px; } .narration h2 { font-size:21px; } .narration p { font-size:14px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="stripe"></div>
+  <main class="shell">
+    <header class="header"><div class="brand"><div class="mark" aria-hidden="true">✦</div><div><strong>ATOM-TRANSLATE</strong><small>NEXUS · GEOS TRANSLATION QUEST</small></div></div><div class="mode">Original pixel crew · recorded scientific workflow</div></header>
+    <section class="hud" aria-label="Quest and scientific checkpoints"><div class="quest-card"><span id="chapter">CHAPTER 01 / 05</span><strong id="quest-name">Translate the GEOS routine</strong><small id="quest-sub">The whole crew stays on the map while work moves between them.</small></div><div class="stat" id="numeric-card"><span>Numerical gate</span><strong id="numeric">Pending</strong><small>Independent comparison</small></div><div class="stat" id="speed-card"><span>CPU timing gate</span><strong id="speed">Pending</strong><small>Registered case scope</small></div><div class="stat" id="lesson-card"><span>Evidence lesson</span><strong id="lesson">Pending</strong><small>Human review required</small></div></section>
+    <section class="board-frame" aria-label="Persistent cast on a top-down mission map"><div class="board-top"><span id="round">ROUND 01 / 14</span><span id="phase">Crew at stations</span></div><svg id="board" viewBox="0 0 1760 650" role="img" aria-label="Ten persistent GEOS workflow characters and tools on an original pixel-art operations map">
+      <defs><pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#143b49"/><path d="M0 0H80M0 0V80" stroke="#276075" stroke-width="2"/><path d="M40 0V80M0 40H80" stroke="#1b4a5b" stroke-width="1"/></pattern></defs>
+      <rect width="1760" height="650" fill="url(#tiles)"/><rect x="14" y="14" width="1732" height="622" rx="12" fill="none" stroke="#88adae" stroke-width="10"/>
+      <path d="M90 325 H1670 M880 80 V570" stroke="#80a891" stroke-width="52" opacity=".19"/>
+      <rect x="625" y="260" width="510" height="120" rx="12" fill="#0b2a3a" stroke="#b6c087" stroke-width="5"/>
+      <path d="M655 289H1105M655 350H1105" stroke="#527582" stroke-width="4"/>
+      <text x="880" y="324" class="meeting-title">EVIDENCE EXCHANGE</text>
+      <g id="stations"></g><g id="routes"></g><g id="actors"></g><g id="packets"></g>
+      <rect x="35" y="299" width="178" height="56" rx="6" fill="#092e3f" stroke="#6cafb6" stroke-width="3"/><text x="124" y="322" fill="#e8f5e6" font-family="ui-monospace,monospace" font-size="14" font-weight="900" text-anchor="middle">GEOS SOURCE</text><text x="124" y="341" fill="#9fd8d0" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">FORTRAN → JAX</text>
+      <rect x="1540" y="299" width="178" height="56" rx="6" fill="#092e3f" stroke="#d9c47c" stroke-width="3"/><text x="1629" y="322" fill="#fff0c7" font-family="ui-monospace,monospace" font-size="14" font-weight="900" text-anchor="middle">ACCEPTANCE</text><text x="1629" y="341" fill="#f1d490" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">NUMERICAL + CPU</text>
+    </svg></section>
+    <section class="narration" aria-label="Recorded event details"><div class="narration-main"><div class="eyebrow" id="step-label">HANDOFF 01 / 14 · SOURCE → STATE</div><h2 id="event-title"></h2><p id="summary"></p></div><div class="credit"><span id="kind">GEOS Agent</span><strong id="worker"></strong><small id="method"></small></div></section>
+    <nav class="footer" aria-label="Quest playback"><button id="play" type="button">▶ Play quest</button><button id="pause" type="button">Pause</button><button id="previous" type="button">←</button><button id="next" type="button">→</button><div class="timeline" id="timeline"></div><span class="footnote">Illustrated logical handoffs · tools decide pass or fail</span></nav>
+  </main>
+  <script>
+    const data={"schema": "atom-ppm-handoff-timeline-v1", "trial": {"condition": "combined", "id": "ppm-fresh-fortran-precision-20261017c-ppm-combined-1", "kernel": "ppm", "objective": "Start from the pinned GEOS FV3 tp_core.F90 xppm/yppm source and translate it to JAX from scratch. Do not use or copy a prior JAX candidate. Preserve the registered numerical interface, branches, precision, boundaries, and source provenance. After development validation, measure warmed resident-input JAX and independently compiled Fortran on identical CPU tiles. If the generated baseline does not meet the Fortran target, let PerformanceAgent review the measured profile and AccelerationAgent propose up to five bounded revisions. Revalidate each proposal before timing it. The target is JAX faster than Fortran by at least 1.01x on every registered 512x128 float32/float64 x/y case in each of four order-balanced timing blocks. Report the 256x64 cases separately. Never assert an unmeasured speedup or relax the numerical policy. Keep checked_compute as the validated API and compute as the resident-input JAX path. The independent Fortran oracle builds float32 with default REAL and float64 with gfortran -fdefault-real-8 -fdefault-double-8. Therefore unkinded REAL parameters and literal coefficients have the active build precision: do not round constants through float32 for a float64 JAX tile. Derive all indexing and boundary formulas from the supplied Fortran source. This instruction comes from the recorded precision failure of the first study; no prior JAX candidate is supplied.", "optimization_role": "AccelerationAgent", "repeat": 1, "reviewers": ["specialist", "adversarial"]}, "accepted": true, "numerical_accepted": true, "logical_order_only": true, "agentic_attempts_recorded": 1, "physical_inference_calls": 7, "logical_agent_calls": 6, "reported_tokens": 254748, "workflow_wall_seconds_including_inspection": 449.60126541700083, "actors": [{"name": "Operator", "kind": "coordination", "description": "Supplies the registered request and receives the result.", "actions": 0}, {"name": "APL orchestrator", "kind": "coordination", "description": "Runs the pinned state machine with scripted coordinator decisions.", "actions": 2}, {"name": "RepositoryAgent", "kind": "agent", "description": "Generates the JAX candidate and revises it after review.", "actions": 2}, {"name": "ValidationAgent", "kind": "agent", "description": "Checks the proposal for numerical and boundary risks.", "actions": 1}, {"name": "AdversarialAgent", "kind": "agent", "description": "Challenges assumptions and seeks counterexamples.", "actions": 1}, {"name": "EvidenceCuratorAgent", "kind": "agent", "description": "Stages cited lessons for later human review.", "actions": 1}, {"name": "AccelerationAgent", "kind": "agent", "description": "Proposes a distinct optimized JAX candidate after development acceptance.", "actions": 1}, {"name": "PerformanceAgent", "kind": "agent", "description": "Interprets measured baseline timing before optimization.", "actions": 1}, {"name": "CPU performance evaluator", "kind": "evaluation", "description": "Runs paired timing and applies the fixed promotion rule.", "actions": 1}, {"name": "Fortran + JAX evaluator", "kind": "evaluation", "description": "Executes development and held-out comparisons independently of agent claims.", "actions": 4}], "inactive_geos_specialists": ["ArchitectureAgent"], "events": [{"from": "Operator", "to": "APL orchestrator", "worker": "APL orchestrator", "participants": ["Operator", "APL orchestrator"], "label": "Registered PPM translation request", "detail": "ppm-fresh-fortran-precision-20261017c-ppm-combined-1", "executor": {"kind": "coordination", "name": "APL orchestrator"}}, {"from": "APL orchestrator", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["APL orchestrator", "RepositoryAgent"], "label": "Attempt 1: Generate JAX candidate", "detail": "Candidate text: 13862 bytes; SHA-256 fd70200a661fbe8e…", "executor": {"kind": "agent", "name": "RepositoryAgent", "method": "RepositoryAgent.translate", "module": "geos_agents.agents", "evidence": "agent-1-generate.json"}}, {"from": "RepositoryAgent", "to": "ValidationAgent", "worker": "ValidationAgent", "participants": ["RepositoryAgent", "ValidationAgent"], "label": "Attempt 1: Review numerical behavior", "detail": "The candidate has a concrete east/north boundary indexing error. With q(i) stored at Python index i+2 and npx=n+1, the nonmonotonic Fortran boundary assignments al(npx-1), al(npx), and al(npx+1) belong at indices n+2, n+3, and n+4. The candidate writes its corresponding expressions at n+1, n+2, and n+3, then adds an extra assignment at n+4. The spacing-weighted face must use _edge_mean(q, spacing, n+3). The same face-index error occurs in the monotonic high-boundary branch, where _edge_mean is called with n+2. Correct these indices from the supplied Fortran formulas before assessing equivalence.\n\nProposed counterexamples, not run: use n=6 or a larger tile, grid_type=0, nested=False, unequal positive spacing near the high boundary, and asymmetric q values there. Compare the last three faces for orders 2, 5, 8, 10, and 13 along both axes. Also check both Courant signs and zero at those faces. Cover every registered order, nested and grid_type branch, the negative-order clipping path, the order-10 near_zero and limiter branches, and the positive-definite constraints against independently compiled Fortran float32 and float64 oracles.\n\nKeep float64 coefficients at active float64 precision; the candidate’s Python literals do not visibly pass through float32, but exact operation ordering and compiler fusion may still affect bitwise agreement. State the required numerical tolerance or bitwise policy explicitly and compare branch-sensitive cases under that policy. Confirm the pinned source commit and build configuration, including preprocessing options, because they are absent from the supplied evidence. checked_compute accepts any finite lim_fac although the registered interface specifies 1.5; enforce that value if it is an input constraint. No checks or timing are reported here. Software equivalence and the requested CPU speed target remain unestablished, and neither would certify Earth-system scientific validity.", "executor": {"kind": "agent", "name": "ValidationAgent", "method": "ValidationAgent.review_translation", "module": "geos_agents.agents", "evidence": "agent-1-specialist.json"}}, {"from": "RepositoryAgent", "to": "AdversarialAgent", "worker": "AdversarialAgent", "participants": ["RepositoryAgent", "AdversarialAgent"], "label": "Attempt 1: Challenge candidate assumptions", "detail": "Observed in the supplied candidate: the right boundary of the order \u003c 7 path is shifted one cell left. With physical cells 1..n, the Fortran source assigns al(npx-1), al(npx), and al(npx+1), where npx=n+1. Using the candidate’s stated Python offset of +2, those are al[n+2], al[n+3], and al[n+4]. The candidate instead assigns al[n+1], al[n+2], al[n+3], then adds a fourth value at al[n+4]. This changes reconstructed faces near the right edge. A constant field may hide the error because the coefficients sum to one. Compare an asymmetric pulse near cells n-2..n+1 against the independent Fortran oracle, with positive, negative, and zero Courant numbers and nonuniform spacing.\n\nObserved in the supplied candidate: the order \u003e= 7 right boundary also calls _edge_mean(q, spacing, n+2), although the Fortran spacing-weighted face uses q(npx-1) and q(npx). With the same offset, that face requires k=n+3. The surrounding candidate assignments and clamp use the expected n+1..n+4 indices, making this displacement especially likely to affect only boundary cases. Check orders 7–13 independently at both axes and both Courant signs; include a right-edge spacing perturbation while holding q fixed.\n\nFurther risks to check, not established defects: Fortran selects the right donor when c=0 because its condition is c\u003e0; a zero-Courant control should verify the reconstructed right-state result, not assume the flux equals the cell mean. For orders 7 and -5, limiter inequalities are strict and several branches use products or divisions; probe values on either side of each threshold, including q\u003c=0 for pert_ppm(iv=0), and compare finite outputs with the oracle. Float64 constants must be formed at the active build precision; compare selected boundary and limiter cases against the default-REAL-8 oracle, including values close to branching thresholds. JAX fusion and operation order may affect those comparisons.\n\nIndependent invariants and negative controls: a uniform q field should reconstruct that value for all supported orders, axes, signs, and boundary modes; interior translation of a localized feature should translate interior faces; changing spacing should affect the cubed-sphere edge formulas but not the nested/grid_type=3 interior formulas; and an axis-transposed tile should agree with the corresponding Fortran yppm call. These checks complement, but cannot replace, facewise oracle comparisons. No tests or timings were run by this review. The requested speed target and validation status remain unmeasured.", "executor": {"kind": "agent", "name": "AdversarialAgent", "method": "AdversarialAgent.review_translation", "module": "geos_agents.agents", "evidence": "agent-1-adversarial.json"}}, {"from": "ValidationAgent + AdversarialAgent", "to": "RepositoryAgent", "worker": "RepositoryAgent", "participants": ["ValidationAgent", "AdversarialAgent", "RepositoryAgent"], "label": "Attempt 1: Revise after critiques", "detail": "Candidate text: 13295 bytes; SHA-256 9951f37185a40672…", "executor": {"kind": "agent", "name": "RepositoryAgent", "method": "RepositoryAgent.translate", "module": "geos_agents.agents", "evidence": "agent-1-revise.json"}}, {"from": "Fortran + JAX evaluator", "to": "APL orchestrator", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "APL orchestrator"], "label": "Attempt 1: development passed", "detail": "1368 cases; 0 failed", "executor": {"kind": "evaluation", "name": "Fortran + JAX evaluator"}}, {"from": "Fortran + JAX evaluator", "to": "PerformanceAgent", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "PerformanceAgent"], "label": "Measure accepted JAX baseline", "detail": "4 paired Fortran/JAX blocks; baseline minimum 0.334×; baseline SHA-256 9951f37185a40672…", "executor": {"kind": "evaluation", "name": "Fortran + JAX evaluator"}}, {"from": "Fortran + JAX evaluator", "to": "PerformanceAgent", "worker": "PerformanceAgent", "participants": ["Fortran + JAX evaluator", "PerformanceAgent"], "label": "Interpret measured baseline profile", "detail": "The supplied synchronized resident-input profile measures whole-call time, not individual kernels. Across four order-balanced blocks, every registered 512x128 case is slower than Fortran: Fortran/JAX ratios range from 0.641–0.662 for float32 x (`512x128-float32-0-True-0-9-smooth-scale`) to 0.334–0.351 for float64 y (`512x128-float64-1-True-0-9-smooth-scale`). The policy minimum is 0.33445, below the required 1.01 in every block. The 256x64 cases are separate; their ratios range from about 0.144 to 0.276. These timings do not identify a measured bottleneck or establish behavior for other orders and boundaries.\n\nOne bounded optimization direction is to replace the order-9 path’s full-tile zero arrays and repeated `.at` updates with compact reconstruction arrays and direct slices, while retaining the source’s branch decisions, boundary formulas, operation order, dtype-specific constants, `checked_compute` interface, and resident-input `compute` path. Reduced intermediate work is a hypothesis, not a measured gain. Inspect compiled HLO and a CPU profile to test it, then recheck numerical behavior against the independent Fortran oracle before repeating the same paired timing protocol. The supplied eight-case numerical check is development evidence only; it does not establish full scientific validation.", "executor": {"kind": "agent", "name": "PerformanceAgent", "method": "PerformanceAgent.review_translation_performance", "module": "geos_agents.agents", "evidence": "agent-optimization-performance.json"}}, {"from": "PerformanceAgent", "to": "AccelerationAgent", "worker": "AccelerationAgent", "participants": ["PerformanceAgent", "AccelerationAgent"], "label": "Attempt 1: propose accelerated JAX candidate", "detail": "Baseline SHA-256 9951f37185a40672…; optimized SHA-256 83893771988c8a20…", "executor": {"kind": "agent", "name": "AccelerationAgent", "method": "AccelerationAgent.optimize_translation", "module": "geos_agents.agents", "evidence": "agent-optimization-1-acceleration.json"}}, {"from": "Fortran + JAX evaluator", "to": "APL orchestrator", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "APL orchestrator"], "label": "Attempt 1: optimized development passed", "detail": "1368 cases; 0 failed", "executor": {"kind": "evaluation", "name": "Fortran + JAX evaluator"}}, {"from": "CPU performance evaluator", "to": "APL orchestrator", "worker": "CPU performance evaluator", "participants": ["CPU performance evaluator", "APL orchestrator"], "label": "Performance gate: performance_accepted", "detail": "Worst paired ratio 1.526×; target 1.01×", "executor": {"kind": "evaluation", "name": "CPU performance evaluator"}}, {"from": "Fortran + JAX evaluator", "to": "APL orchestrator", "worker": "Fortran + JAX evaluator", "participants": ["Fortran + JAX evaluator", "APL orchestrator"], "label": "Held-out acceptance", "detail": "1368 cases; 0 failed; max absolute error 2.384185791015625e-07", "executor": {"kind": "evaluation", "name": "Fortran + JAX evaluator"}}, {"from": "APL orchestrator", "to": "EvidenceCuratorAgent", "worker": "EvidenceCuratorAgent", "participants": ["APL orchestrator", "EvidenceCuratorAgent"], "label": "Stage evidence-backed lesson", "detail": "Future generate guidance; cites optimization, numerical_validation; unapproved", "executor": {"kind": "agent", "name": "EvidenceCuratorAgent", "method": "EvidenceCuratorAgent.propose_lesson", "module": "geos_agents.agents", "evidence": "curation/staged-lesson.json"}}, {"from": "APL orchestrator", "to": "Operator", "worker": "APL orchestrator", "participants": ["APL orchestrator", "Operator"], "label": "Numerical translation accepted", "detail": "Candidate status: validated; 1.01× performance target met", "executor": {"kind": "coordination", "name": "APL orchestrator"}}], "apl_orchestration": {"apl_report_sha256": "6a246ebb5aa963e4e934ad9ee6a90220b628a552836d08d54f15fd8b1019ebc7", "apl_revision": "69623c4e7acaddea2e0f2db56873bf3bd81d621a", "request_id": "ppm-fresh-fortran-precision-20261017c-ppm-combined-1", "request_sha256": "f891545efe6475162b9ada77e582d58ae265ea652e6295608c93e9e09d6ed9ed", "execution_status": "completed", "candidate_status": "validated", "target_met": true, "rejected_unexecuted_success_claims": 1, "completed_resume_unchanged": true, "numerical_passed": true, "numerical_max_absolute_error": 2.384185791015625e-07, "orchestration_objective": "Start from the pinned GEOS FV3 tp_core.F90 xppm/yppm source and translate it to JAX from scratch. Do not use or copy a prior JAX candidate. Preserve the registered numerical interface, branches, precision, boundaries, and source provenance. After development validation, measure warmed resident-input JAX and independently compiled Fortran on identical CPU tiles. If the generated baseline does not meet the Fortran target, let PerformanceAgent review the measured profile and AccelerationAgent propose up to five bounded revisions. Revalidate each proposal before timing it. The target is JAX faster than Fortran by at least 1.01x on every registered 512x128 float32/float64 x/y case in each of four order-balanced timing blocks. Report the 256x64 cases separately. Never assert an unmeasured speedup or relax the numerical policy. Keep checked_compute as the validated API and compute as the resident-input JAX path. The independent Fortran oracle builds float32 with default REAL and float64 with gfortran -fdefault-real-8 -fdefault-double-8. Therefore unkinded REAL parameters and literal coefficients have the active build precision: do not round constants through float32 for a float64 JAX tile. Derive all indexing and boundary formulas from the supplied Fortran source. This instruction comes from the recorded precision failure of the first study; no prior JAX candidate is supplied."}};
+    if(new URLSearchParams(location.search).has('slide')) document.body.classList.add('slide-mode');
+    const NS='http://www.w3.org/2000/svg', el=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const cast=[
+      {id:'Operator',title:'Mission Operator',type:'human',x:170,y:110,suit:'#df9f76',skin:'#e1b08a',hair:'#583629',badge:'OP'},
+      {id:'APL orchestrator',title:'Stateful Orchestrator',type:'machine',x:515,y:110,badge:'STATE'},
+      {id:'RepositoryAgent',title:'Repository Agent',type:'human',x:860,y:110,suit:'#53c9b9',skin:'#b78967',hair:'#242b35',badge:'RE'},
+      {id:'ValidationAgent',title:'Validation Agent',type:'human',x:1205,y:110,suit:'#79d4e5',skin:'#dfa987',hair:'#593d32',badge:'VA'},
+      {id:'AdversarialAgent',title:'Adversarial Agent',type:'human',x:1550,y:110,suit:'#e5918e',skin:'#a5775d',hair:'#30303b',badge:'AD'},
+      {id:'PerformanceAgent',title:'Performance Agent',type:'human',x:170,y:505,suit:'#78cbaa',skin:'#c5916b',hair:'#49382c',badge:'PE'},
+      {id:'AccelerationAgent',title:'Acceleration Agent',type:'human',x:515,y:505,suit:'#efba6d',skin:'#d4a483',hair:'#28303a',badge:'AC'},
+      {id:'Fortran + JAX evaluator',title:'Numerical Test Bench',type:'machine',x:860,y:505,badge:'NUM'},
+      {id:'CPU performance evaluator',title:'CPU Timing Gate',type:'machine',x:1205,y:505,badge:'CPU'},
+      {id:'EvidenceCuratorAgent',title:'Evidence Curator Agent',type:'human',x:1550,y:505,suit:'#c3a2e8',skin:'#a97f6e',hair:'#493245',badge:'EC'}
+    ];
+    const byId=new Map(cast.map(actor=>[actor.id,actor]));
+    const chapterNames=['The assignment','The challenge','The baseline','The acceleration','The debrief'];
+    const chapterRanges=[[0,1],[2,4],[5,7],[8,11],[12,13]];
+    const questNames=['Translate the GEOS routine','Challenge the candidate','Measure the baseline','Accelerate and prove it','Preserve the evidence'];
+    const captions=[
+      'The operator provides the registered GEOS Fortran source, JAX target, scientific checks, and a performance objective.',
+      'Repository Agent creates a JAX candidate from the pinned GEOS source.',
+      'Validation Agent reviews boundary behavior and precision risks. Independent tests will judge the candidate.',
+      'Adversarial Agent looks for counterexamples that might expose a plausible but incorrect translation.',
+      'Repository Agent receives both critiques and revises the candidate.',
+      'The independent numerical test bench reports that development comparisons pass.',
+      'The numerical test bench measures the accepted JAX baseline against compiled Fortran.',
+      'Performance Agent interprets the measured baseline profile before acceleration begins.',
+      'Acceleration Agent proposes a distinct JAX candidate, which must return to independent tests.',
+      'The optimized candidate passes registered development comparisons.',
+      'The CPU timing gate records a 1.526× minimum Fortran/JAX ratio on registered larger cases. This is not a full-model speedup.',
+      'Held-out cases, withheld from agent feedback, confirm the numerical result.',
+      'Evidence Curator Agent stages a cited precision lesson for human review; later benefit has not yet been demonstrated.',
+      'The stateful orchestrator returns the accepted standalone translation outcome to the operator.'
+    ];
+    function svg(tag,attrs={}) { const node=document.createElementNS(NS,tag); for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value)); return node; }
+    function humanSprite(actor) {
+      const g=svg('g',{class:'sprite'}), pixels=[
+        [-24,-51,48,8,actor.hair],[-32,-43,64,8,actor.hair],[-24,-35,48,8,actor.skin],[-24,-27,48,16,actor.skin],
+        [-16,-27,8,8,'#172638'],[8,-27,8,8,'#172638'],[-8,-11,16,8,'#985b4c'],
+        [-32,-3,64,16,actor.suit],[-40,13,80,24,actor.suit],[-48,5,8,32,actor.skin],[40,5,8,32,actor.skin],
+        [-24,37,48,8,'#13344b'],[-24,45,16,23,'#334a60'],[8,45,16,23,'#334a60'],[-24,68,16,8,'#101f2c'],[8,68,16,8,'#101f2c']
+      ];
+      for(const [x,y,w,h,fill] of pixels) g.append(svg('rect',{x,y,width:w,height:h,fill}));
+      g.append(svg('rect',{x:-20,y:14,width:40,height:20,rx:2,fill:'#0e2d42',stroke:'#f1f8e4','stroke-width':2}));
+      const badge=svg('text',{x:0,y:29,fill:'#f9faf5','text-anchor':'middle','font-family':'ui-monospace,monospace','font-size':12,'font-weight':900});badge.textContent=actor.badge;g.append(badge);
+      return g;
+    }
+    function machineSprite(actor) {
+      const g=svg('g',{class:'sprite'}), accent=actor.id==='APL orchestrator'?'#9bbcf1':'#f2cc83';
+      for(const [x,y,w,h,fill] of [[-36,-55,72,100,'#223f52'],[-28,-47,56,58,'#071f32'],[-24,45,48,12,'#173448'],[-32,57,64,8,'#789ba5'],[-24,-39,48,42,'#10354d']]) g.append(svg('rect',{x,y,width:w,height:h,fill,stroke:'#9bbac0','stroke-width':2}));
+      g.append(svg('rect',{x:-18,y:18,width:12,height:9,fill:accent}));g.append(svg('rect',{x:2,y:18,width:12,height:9,fill:'#6bdfc7'}));
+      const text=svg('text',{x:0,y:-13,fill:accent,'text-anchor':'middle','font-family':'ui-monospace,monospace','font-size':11,'font-weight':900});text.textContent=actor.badge;g.append(text);
+      return g;
+    }
+    for(const actor of cast) {
+      const station=svg('g');station.append(svg('rect',{class:'station',x:actor.x-100,y:actor.y-72,width:200,height:174,rx:10}));
+      const sign=svg('text',{class:'station-name',x:actor.x,y:actor.y-58});sign.textContent=actor.type==='human'?'AGENT STATION':'SYSTEM STATION';station.append(sign);el('stations').append(station);
+      const group=svg('g',{class:'actor idle',tabindex:0,'data-actor':actor.id,'aria-label':actor.title+': select first recorded action'});
+      group.append(actor.type==='human'?humanSprite(actor):machineSprite(actor));
+      group.append(svg('rect',{class:'plate',x:-112,y:79,width:224,height:53,rx:5}));
+      const name=svg('text',{class:'name',x:0,y:101});name.textContent=actor.title;group.append(name);
+      const type=svg('text',{class:'role',x:0,y:120});type.textContent=actor.type==='human'?(actor.id==='Operator'?'OBJECTIVE OWNER':'GEOS AGENT'):(actor.id==='APL orchestrator'?'WORKFLOW CONTROLLER':'INDEPENDENT TOOL');group.append(type);
+      actor.group=group;el('actors').append(group);group.setAttribute('transform','translate('+actor.x+' '+actor.y+')');
+      group.onclick=()=>{const first=data.events.findIndex(event=>event.worker===actor.id);if(first>=0){stop();index=first;render();}};
+      group.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();group.click();}};
+    }
+    let index=0,timer=null,frame=null;
+    function stop(){if(timer)clearInterval(timer);timer=null;}
+    function ease(t){return t*t*(3-2*t);}
+    function lerp(a,b,t){return a+(b-a)*t;}
+    function position(actor,p){return [lerp(actor.x,p[0],p[2]),lerp(actor.y,p[1],p[2])];}
+    function render(){
+      if(frame)cancelAnimationFrame(frame);frame=null;el('routes').replaceChildren();el('packets').replaceChildren();
+      const event=data.events[index],participants=[...new Set(event.participants.filter(name=>byId.has(name)))];
+      if(!participants.includes(event.worker))participants.push(event.worker);
+      const humans=participants.map(name=>byId.get(name)).filter(actor=>actor.type==='human');
+      const destinations=new Map();
+      if(humans.length>1) humans.forEach((actor,n)=>destinations.set(actor.id,[880+(n-(humans.length-1)/2)*210,295]));
+      else if(humans.length===1){const machine=participants.map(name=>byId.get(name)).find(actor=>actor.type==='machine');if(machine)destinations.set(humans[0].id,[machine.x+(machine.x<880?145:-145),machine.y]);}
+      for(const actor of cast){actor.group.classList.toggle('worker',actor.id===event.worker);actor.group.classList.toggle('involved',actor.id!==event.worker&&participants.includes(actor.id));actor.group.classList.add('idle');actor.group.classList.remove('walking');actor.group.setAttribute('transform','translate('+actor.x+' '+actor.y+')');}
+      const worker=byId.get(event.worker),sources=participants.filter(name=>name!==event.worker).map(name=>byId.get(name));
+      for(const source of sources){const line=svg('line',{class:'route',x1:source.x,y1:source.y,x2:worker.x,y2:worker.y});el('routes').append(line);}
+      const packets=sources.map((source,n)=>{const g=svg('g');g.append(svg('rect',{class:'packet',x:-25,y:-15,width:50,height:30,rx:3}));const label=svg('text',{class:'packet-label',x:0,y:4});label.textContent=sources.length>1?'CRITIQUE':'EVIDENCE';g.append(label);el('packets').append(g);g.style.display='none';return {source,group:g,n};});
+      const chapter=chapterRanges.findIndex(([a,b])=>index>=a&&index<=b);
+      el('chapter').textContent='CHAPTER '+String(chapter+1).padStart(2,'0')+' / 05 · '+chapterNames[chapter].toUpperCase();
+      el('quest-name').textContent=questNames[chapter];
+      el('quest-sub').textContent='The full cast stays visible. Active roles carry recorded evidence.';
+      el('round').textContent='ROUND '+String(index+1).padStart(2,'0')+' / '+data.events.length;
+      el('step-label').textContent='HANDOFF '+String(index+1).padStart(2,'0')+' / '+data.events.length+' · '+event.from+' → '+event.to;
+      el('event-title').textContent=event.label.replace(/^Attempt [0-9]+: /,'');el('summary').textContent=captions[index];
+      const kind=event.executor.kind;el('kind').textContent=kind==='agent'?'GEOS AGENT':kind==='evaluation'?'INDEPENDENT TOOL':'COORDINATION';el('kind').setAttribute('class',kind==='evaluation'?'tool':kind);
+      el('worker').textContent=worker.title;el('method').textContent=kind==='agent'?(event.executor.method||'GEOS role')+' · '+(event.executor.evidence||'saved evidence'):kind==='evaluation'?'Deterministic check · no agent inference':'Stateful orchestration · no GEOS agent inference';
+      el('numeric').textContent=index>=13?'ACCEPTED':index>=11?'HELD-OUT PASS':index>=5?'DEV PASS':'PENDING';el('numeric-card').classList.toggle('unlocked',index>=5);
+      el('speed').textContent=index>=10?'1.526× MIN':'PENDING';el('speed-card').classList.toggle('unlocked',index>=10);
+      el('lesson').textContent=index>=12?'STAGED':'PENDING';el('lesson-card').classList.toggle('unlocked',index>=12);
+      [...el('timeline').children].forEach((button,n)=>{button.classList.toggle('complete',n<index);button.classList.toggle('current',n===index);button.setAttribute('aria-label','Go to handoff '+(n+1)+': '+data.events[n].label);});
+      if(reduced){el('phase').textContent='Recorded evidence exchange';return;}
+      el('phase').textContent=humans.length?'Agents move to handoff':'Independent tools exchange evidence';
+      const start=performance.now(),duration=3900;
+      const tick=now=>{
+        const t=Math.min(1,(now-start)/duration),travel=t<.34?ease(t/.34):t<.69?1:1-ease((t-.69)/.31);
+        for(const actor of cast){const dest=destinations.get(actor.id);if(dest){actor.group.setAttribute('transform','translate('+lerp(actor.x,dest[0],travel)+' '+lerp(actor.y,dest[1],travel)+')');actor.group.classList.toggle('walking',t<.34||t>.69);actor.group.classList.toggle('idle',t>=.34&&t<=.69);} }
+        for(const {source,group,n} of packets){const visible=t>=.35&&t<=.69;group.style.display=visible?'':'none';if(visible){const p=ease(Math.min(1,Math.max(0,(t-.38)/.26))),from=destinations.get(source.id)||[source.x,source.y],to=destinations.get(worker.id)||[worker.x,worker.y];group.setAttribute('transform','translate('+lerp(from[0],to[0],p)+' '+(lerp(from[1],to[1],p)+5-Math.sin(p*Math.PI)*25-n*20)+')');}}
+        el('phase').textContent=t<.34?'Crew approaches':t<.69?'Evidence changes hands':t<1?'Crew returns to stations':'Handoff recorded';
+        if(t<1)frame=requestAnimationFrame(tick);else {for(const actor of cast){actor.group.classList.remove('walking');actor.group.classList.add('idle');}for(const packet of packets)packet.group.style.display='none';frame=null;}
+      };
+      frame=requestAnimationFrame(tick);
+    }
+    data.events.forEach((event,n)=>{const button=document.createElement('button');button.type='button';button.onclick=()=>{stop();index=n;render();};el('timeline').append(button);});
+    el('play').onclick=()=>{stop();timer=setInterval(()=>{if(index>=data.events.length-1){stop();return;}index++;render();},4400);};
+    el('pause').onclick=stop;
+    el('previous').onclick=()=>{stop();index=Math.max(0,index-1);render();};
+    el('next').onclick=()=>{stop();index=Math.min(data.events.length-1,index+1);render();};
+    document.addEventListener('keydown',event=>{if(event.key==='ArrowRight')el('next').click();if(event.key==='ArrowLeft')el('previous').click();});
+    render();
+  </script>
+</body>
+</html>

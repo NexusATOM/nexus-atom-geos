@@ -3,6 +3,8 @@
 For the human-character, five-chapter version, see
 [The Translation Mission](MISSION_STORY.md). The original map-based exhibit
 below remains available as a separate presentation option.
+For the original pixel-art version that keeps the full cast visible, see
+[the persistent pixel-crew quest](PIXEL_QUEST.md).
 
 The [interactive view](../ppm-fresh-fortran-precision-20261017c-mission-control.html)
 replays the 14 recorded handoffs in the source-to-JAX GEOS PPM experiment. Each

@@ -1,0 +1,48 @@
+# GEOS translation quest: persistent pixel crew
+
+The [interactive quest](../ppm-fresh-fortran-precision-20261017c-mission-quest.html)
+is an original, top-down pixel-art replay of the recorded GEOS PPM-to-JAX
+workflow. All ten roles stay visible throughout: six GEOS specialist agents,
+the mission operator, the stateful orchestrator, the numerical test bench, and
+the CPU timing gate. Each agent has **Agent** in its nameplate. The orchestrator
+and test benches are consoles with explicit non-agent labels. Active agents
+walk to an evidence exchange; inactive agents remain at their stations. For
+handoffs involving tools, the evidence packet moves to or from the console.
+
+The quest uses game-like chapters and checkpoints to make the sequence easy to
+follow. The numerical and performance badges unlock only when the recorded
+checks have occurred. The 1.526× minimum ratio applies to the registered
+larger CPU cases of this standalone PPM exercise; it is not a full-GEOS or GPU
+claim. Evidence Curator Agent's lesson remains staged for human review.
+Walking, stations, and packets illustrate logical handoffs, not physical
+meetings or wall-clock timing. The characters are original and use no game or
+NASA insignia assets.
+
+For PowerPoint, insert [the 16:9 H.264 MP4](mission-quest.mp4) with **Insert →
+Video → This Device**. Use [the poster](mission-quest-poster.png) as a cover or
+still slide. The HTML supports manual step selection in a browser. The video
+is silent and captioned for a live explanation.
+
+Regenerate the viewer from the verified handoff export:
+
+```sh
+python examples/ppm/mission_quest.py \
+  --handoffs docs/ppm-fresh-fortran-precision-20261017c-handoffs.json \
+  --html docs/ppm-fresh-fortran-precision-20261017c-mission-quest.html
+```
+
+Capture the slide media with Playwright Chromium and an H.264-enabled FFmpeg:
+
+```sh
+node examples/ppm/capture_mission_quest.cjs \
+  docs/ppm-fresh-fortran-precision-20261017c-mission-quest.html \
+  docs/presentation
+ffmpeg -y -i docs/presentation/mission-quest.webm \
+  -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
+  docs/presentation/mission-quest.mp4
+```
+
+Set `CHROME_PATH` if Playwright's bundled Chromium is unavailable. The capture
+checks that all ten roles remain visible and that every step reaches a visible
+evidence exchange. The WebM is an intermediate; commit the MP4 and PNG for
+the presentation.
