@@ -91,6 +91,10 @@ The separate [cinematic agent story](docs/ppm-fresh-fortran-precision-20261017c-
 uses titled human characters, a five-chapter mission, and illustrated evidence
 exchanges; its [slide video and guide](docs/presentation/MISSION_STORY.md)
 retain the same verified event order and scientific limits.
+The [persistent pixel-crew quest](docs/ppm-fresh-fortran-precision-20261017c-mission-quest.html)
+keeps every agent and system station visible while active roles move between
+handoffs; its [PowerPoint replay and guide](docs/presentation/PIXEL_QUEST.md)
+offer an original game-style alternative.
 To run this sequence manually from a new registration, follow the
 [Fortran-to-JAX operator tutorial](docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md).
 
