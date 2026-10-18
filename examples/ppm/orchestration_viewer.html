@@ -41,6 +41,7 @@
     #stage { border:2px solid #b7ccd4; border-radius:12px; padding:17px; min-height:170px; }
     #stage h2 { margin:6px 0 8px; font-size:21px; }
     #stage .worker { color:#0c6a63; font-weight:800; }
+    #stage .implementation { font-size:14px; color:#385d6d; overflow-wrap:anywhere; }
     #stage .route { font-weight:700; color:#4b6673; }
     #stage .detail { white-space:pre-wrap; max-height:270px; overflow:auto; }
     #steps { margin-top:15px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
@@ -80,7 +81,7 @@
       <div id="stage" aria-live="polite"></div>
       <div id="steps"></div>
     </section>
-    <p class="fine">The highlighted card shows who performed the selected action; amber cards participated in its handoff. Playback shows recorded logical order, not per-message timing. Workflow seconds include source inspection. This routine test is not a full GEOS model run.</p>
+    <p class="fine">Green identifies the recorded executor; amber identifies handoff participants. GEOS agent methods come from hash-checked NOOA role responses or the registered post-run curator delegate in nexus-atom-geos. APL coordination and deterministic evaluations remain separate. Playback shows logical order, not per-message timing. Workflow seconds include source inspection. This routine test is not a full GEOS model run.</p>
   </main>
   <script>
     const data = $payload;
@@ -89,7 +90,7 @@
     let index = 0;
     let timer = null;
     const agentNames = data.actors.filter(actor => actor.kind === 'agent').map(actor => actor.name);
-    byId('intro').textContent = 'AI agents that worked on this run: ' + agentNames.join(', ') + '. APL coordinated the handoffs; the separate Fortran/JAX evaluator decided numerical acceptance.';
+    byId('intro').textContent = 'GEOS agents invoked: ' + agentNames.join(', ') + '. Select a step to see the exact GEOS repo method and its saved evidence. APL coordinated handoffs; deterministic tools decided acceptance.';
     byId('outcome').textContent = data.accepted ? 'Accepted' : 'Not accepted';
     byId('calls').textContent = data.logical_agent_calls ?? '—';
     byId('tokens').textContent = data.reported_tokens?.toLocaleString() ?? '—';
@@ -133,7 +134,18 @@
       stage.replaceChildren();
       const worker = document.createElement('div');
       worker.className = 'worker';
-      worker.textContent = 'Performed by: ' + event.worker;
+      worker.textContent = (event.executor.kind === 'agent' ? 'GEOS agent: ' : 'Executed by: ') + event.worker;
+      const implementation = document.createElement('div');
+      implementation.className = 'implementation';
+      if (event.executor.kind === 'agent') {
+        implementation.textContent = event.executor.method
+          ? 'nexus-atom-geos / ' + event.executor.module + '.' + event.executor.method + ' · evidence: ' + event.executor.evidence
+          : 'GEOS role response · evidence: ' + event.executor.evidence + ' (method not recorded)';
+      } else {
+        implementation.textContent = event.executor.kind === 'evaluation'
+          ? 'Deterministic numerical or performance tool; no model-agent call'
+          : event.worker === 'APL orchestrator' ? 'Stateful Orchestration coordinator; no GEOS model-agent call' : 'Human/operator step';
+      }
       const route = document.createElement('div');
       route.className = 'route';
       route.textContent = event.from + ' → ' + event.to;
@@ -142,7 +154,7 @@
       const detail = document.createElement('p');
       detail.className = 'detail';
       detail.textContent = event.detail;
-      stage.append(worker, route, label, detail);
+      stage.append(worker, implementation, route, label, detail);
       byId('position').textContent = (index + 1) + ' / ' + data.events.length;
       byId('progress-fill').style.width = ((index + 1) / data.events.length * 100) + '%';
       for (const [stepIndex, button] of [...byId('steps').children].entries()) {
@@ -167,7 +179,9 @@
       button.type = 'button';
       button.textContent = (eventIndex + 1) + '. ' + event.label;
       const worker = document.createElement('small');
-      worker.textContent = 'Performed by ' + event.worker;
+      worker.textContent = event.executor.kind === 'agent' && event.executor.method
+        ? 'GEOS · ' + event.executor.method
+        : event.executor.kind === 'agent' ? 'GEOS · ' + event.worker : event.worker + ' · ' + event.executor.kind;
       button.append(worker);
       button.onclick = () => { stop(); index = eventIndex; render(); };
       byId('steps').append(button);

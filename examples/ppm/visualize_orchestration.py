@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 from string import Template
 
@@ -23,6 +24,22 @@ def read_verified(export, summary, name):
     if hashlib.sha256(path.read_bytes()).hexdigest() != artifacts[name]:
         raise ValueError(f"Artifact hash mismatch: {name}")
     return json.loads(path.read_text())
+
+
+def agent_executor(record, expected, evidence):
+    """Attribute a saved NOOA response to its recorded GEOS class and method."""
+    match = re.match(r"^NOOA ([A-Za-z]+Agent)\.([a-z_]+);", record.get("rationale") or "")
+    if match is None:
+        return {"kind": "agent", "name": expected, "method": None, "evidence": evidence}
+    if match.group(1) != expected:
+        raise ValueError(f"Recorded GEOS agent differs from handoff role: {evidence}")
+    return {
+        "kind": "agent",
+        "name": expected,
+        "method": f"{match.group(1)}.{match.group(2)}",
+        "module": "geos_agents.agents",
+        "evidence": evidence,
+    }
 
 
 def apl_projection(report_path, summary, export=None):
@@ -156,6 +173,7 @@ def timeline(export_dir, apl_report=None):
                     "participants": participants,
                     "label": f"Attempt {attempt}: {label}",
                     "detail": detail,
+                    "executor": agent_executor(record, receiver, name),
                 }
             )
         evaluation = read_verified(export, summary, f"development-{attempt}/validation.json")
@@ -214,6 +232,9 @@ def timeline(export_dir, apl_report=None):
                     "detail": performance.get("proposal", {}).get(
                         "review", "Role response recorded"
                     ),
+                    "executor": agent_executor(
+                        performance, performance_reviewer, "agent-optimization-performance.json"
+                    ),
                 }
             )
         attempts = optimization.get("attempts") or [optimization]
@@ -255,6 +276,9 @@ def timeline(export_dir, apl_report=None):
                         + "…; optimized SHA-256 "
                         + attempt.get("candidate_sha256", "unavailable")[:16]
                         + "…",
+                        "executor": agent_executor(
+                            response, optimizer, f"agent-{label}-acceleration.json"
+                        ),
                     }
                 )
             evaluation = read_verified(
@@ -320,6 +344,13 @@ def timeline(export_dir, apl_report=None):
                     f"Future {proposal['target_role']} guidance; cites "
                     f"{', '.join(proposal['evidence_ids'])}; unapproved"
                 ),
+                "executor": {
+                    "kind": "agent",
+                    "name": "EvidenceCuratorAgent",
+                    "method": "EvidenceCuratorAgent.propose_lesson",
+                    "module": "geos_agents.agents",
+                    "evidence": "curation/staged-lesson.json",
+                },
             }
         )
     events.append(
@@ -388,6 +419,13 @@ def timeline(export_dir, apl_report=None):
         for name, kind, description in actor_catalog
         if any(name in event["participants"] for event in events)
     ]
+    actor_kinds = {actor["name"]: actor["kind"] for actor in actors}
+    for event in events:
+        if "executor" not in event:
+            event["executor"] = {
+                "kind": actor_kinds[event["worker"]],
+                "name": event["worker"],
+            }
     data = {
         "schema": "atom-ppm-handoff-timeline-v1",
         "trial": trial,

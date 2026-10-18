@@ -84,3 +84,5 @@ of 1.526 across four paired timing blocks. The smaller 256×64 cases remained
 below parity. See the [public evidence and limitations](../research_artifacts/ppm-fresh-fortran-precision-20261017c/README.md),
 [compact metrics](ppm-fresh-fortran-precision-20261017c-metrics.json) and
 [interactive handoffs](ppm-fresh-fortran-precision-20261017c-handoffs.html).
+For a new operator-led run and exact GEOS agent method map, follow the
+[manual Fortran-to-JAX tutorial](PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md).
