@@ -31,6 +31,7 @@ Raw component artifacts remain local under the demo output directory. They inclu
 - Captured GEOS inputs; arbitrary subdomain layouts and MPI/corner/halo integration.
 - Full transport-update and scientific diagnostics; gradients and GPU execution.
 - A controlled live-model translation experiment using held-out validation cases.
-- Hosted CI access to private Nexus sibling repositories; configuring a workflow is not evidence that it ran.
+- Hosted GEOS CI access to the private consolidated platform repository;
+  configuring a workflow is not evidence that it ran.
 
 The port is reviewed code tied to the pinned source, not a general source-to-source compiler. Optional specialist profiles were validated as configuration; no live specialist reasoning was invoked.

@@ -1,9 +1,16 @@
 # Documentation
 
-- [Fresh APL/NOOA PPM translation and acceleration trial](GEOS_PPM_ACCELERATION_TRIAL.md)
-
-- [GEOS `xppm`/`yppm` orchestration and JAX translation tutorial](GEOS_PPM_ORCHESTRATION_TUTORIAL.md)
+- [APL collaborator handoff](APL_HANDOFF.md): two-repository setup, replay,
+  actual APL boundary, ownership, and remaining prerequisites.
+- [Manual from-Fortran translation tutorial](PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md):
+  register and run a new supervised GEOS `xppm`/`yppm` trial.
+- [Recorded source-to-JAX result](PPM_FRESH_FORTRAN_GOAL.md) and
+  [persistent agent-crew visualization](ppm-fresh-fortran-precision-20261017c-mission-quest.html).
+- [Earlier APL/NOOA acceleration trial](GEOS_PPM_ACCELERATION_TRIAL.md) and
+  [orchestration tutorial](GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
 - [Reviewed PPM JAX port and qualification matrix](PPM_JAX.md)
+- [Agent roles and tool use](AGENTS.md)
+- [Setup and readiness](READINESS.md)
 - [Discover configuration](DISCOVER.md)
 - [Usage and configuration](USAGE.md)
 - [Python API reference](API.md)

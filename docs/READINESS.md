@@ -36,8 +36,8 @@ python -m pip install -e ../nexus-atom-translate/packages/nexus-atom-core \
 geos-agent catalog
 ```
 
-Run that second block from the GEOS repository root, with the four named sibling
-checkouts present. Do not co-install the old `nexus-geos-agent` distribution:
+Run that second block from the GEOS repository root, with the consolidated
+platform checkout beside it. Do not co-install the old `nexus-geos-agent` distribution:
 it owns the same import/CLI names. `geos-agent --version` reports the retained
 agent interface version (0.2.0); the enclosing ATOM distribution is currently
 0.1.0 with later main-branch improvements.
@@ -63,16 +63,15 @@ orchestration, tool integration, and durable sessions.
 
 ## Reliability checks and limits
 
-The migrated 55 agent tests exercise actual NOOA fake-client dispatch, citation
-rejection, guarded patches, isolated worktrees, failing gates, stale outputs,
-command deadlines, numerical errors, sessions, recovery, and artifact integrity.
-The same suite is retained under `tests/legacy`. After migration, all 70 GEOS
-agent/plugin tests passed locally, with 91.89% agent coverage (including the
-module entry point in the denominator). Both examples and the clean-wheel
-session/NOOA checks also passed. CI enforces at least 80% `geos_agents` coverage and runs the
-broader plugin tests on Linux/Python 3.12 and 3.13. It builds the required wheels
-and checks agent sessions and scripted NOOA calls from a fresh installation
-without Controller or source-tree imports.
+The agent tests exercise NOOA fake-client dispatch, citation rejection,
+guarded patches, isolated worktrees, failing gates, stale outputs, command
+deadlines, numerical errors, sessions, recovery, and artifact integrity.
+The original migration tests remain under `tests/legacy`. The full local GEOS
+suite passed on Python 3.13 on 17 October 2026 (224 passed, two skipped), with
+92.26% `geos_agents` coverage. CI enforces at least 80% coverage on Linux/Python
+3.12 and 3.13, builds wheels, and checks a fresh installation. Its cross-repo
+checkout needs `ATOM_PLATFORM_READ_TOKEN` with read access to the private
+platform repository; local results do not establish a successful hosted run.
 
 Sessions retain completed work across process exit. Interrupted tasks keep their
 evidence and require explicit recovery/retry at task boundaries; they do not
