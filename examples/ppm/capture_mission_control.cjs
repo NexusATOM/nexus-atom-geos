@@ -28,8 +28,19 @@ async function main() {
   await page.goto(pathToFileURL(html).href + '?slide=1', { waitUntil: 'load' });
   await page.waitForSelector('#steps button:nth-child(14)', { state: 'attached' });
   for (let step = 0; step < 14; step++) {
-    if (step === 8) await page.screenshot({ path: path.join(output, 'mission-control-poster.png') });
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(1300);
+    if (step === 8) {
+      const exchange = await page.evaluate(() => ({
+        walkers: document.querySelectorAll('#walker-layer .walker').length,
+        packetVisible: document.getElementById('packet').style.display !== 'none',
+        status: document.getElementById('motion-status').textContent,
+      }));
+      if (exchange.walkers < 2 || !exchange.packetVisible || !exchange.status.includes('Passing')) {
+        throw new Error('The agent-to-agent exchange did not animate: ' + JSON.stringify(exchange));
+      }
+      await page.screenshot({ path: path.join(output, 'mission-control-poster.png') });
+    }
+    await page.waitForTimeout(1400);
     if (step < 13) await page.evaluate(() => document.getElementById('next').click());
   }
   const video = page.video();

@@ -48,11 +48,12 @@
     .map-top { padding:14px 20px 0; color:#9dbecb; font-size:11px; letter-spacing:.15em; text-transform:uppercase; display:flex; justify-content:space-between; }
     #map { display:block; width:100%; height:420px; }
     .orbit { fill:none; stroke:#2f5871; stroke-width:1; stroke-dasharray:3 8; }
-    .beam { stroke:var(--red); stroke-width:3.2; stroke-linecap:round; filter:drop-shadow(0 0 6px #e9605c); }
+    .beam { stroke:#83aeee99; stroke-width:2; stroke-linecap:round; stroke-dasharray:5 9; }
+    .meeting { fill:#133d55; stroke:#f0bf7e; stroke-width:2; filter:drop-shadow(0 0 9px #efbc7388); }
+    .meeting-label { fill:#f5d4a6; font:700 11px Inter,system-ui,sans-serif; text-anchor:middle; letter-spacing:.11em; }
     .node { cursor:pointer; outline:none; }
     .node circle { fill:#10354c; stroke:#7295a7; stroke-width:2; transition:fill .3s,stroke .3s,filter .3s,transform .3s; }
     .node text { fill:#b9d1db; text-anchor:middle; font-family:inherit; pointer-events:none; }
-    .node .short { font-size:15px; font-weight:850; letter-spacing:.04em; fill:#e4f2f6; }
     .node .name { font-size:15px; font-weight:650; }
     .node.agent circle { stroke:#60c3cb; }
     .node.evaluation circle { stroke:#e9b572; }
@@ -61,7 +62,24 @@
     .node.active circle { fill:#1d6572; stroke:#a3faff; filter:drop-shadow(0 0 13px #66dce1); }
     .node.involved circle { fill:#533d35; stroke:#f7c28a; }
     .node:focus-visible circle { stroke:#fff; stroke-width:4; }
-    #packet { fill:#fff8dd; filter:drop-shadow(0 0 7px #fff); }
+    .avatar .suit { fill:var(--suit); stroke:#eaf8fb; stroke-width:1.2; }
+    .avatar .helmet { fill:#d8eef2; stroke:#f7fdff; stroke-width:1.5; }
+    .avatar .visor { fill:#174660; stroke:#8de5eb; stroke-width:1.1; }
+    .avatar .face { fill:#e8b492; }
+    .avatar .badge { fill:#f8fbfe; font:800 6px Inter,system-ui,sans-serif; text-anchor:middle; }
+    .avatar .arm,.avatar .leg { stroke:var(--suit); stroke-width:5; stroke-linecap:round; }
+    .walker { filter:drop-shadow(0 3px 5px #020d18); }
+    .walker .avatar { transform:scale(1.28); }
+    .walker.walking .leg.left { animation:stride-left .24s ease-in-out infinite alternate; }
+    .walker.walking .leg.right { animation:stride-right .24s ease-in-out infinite alternate; }
+    .walker.walking .arm.left { animation:stride-right .24s ease-in-out infinite alternate; }
+    .walker.walking .arm.right { animation:stride-left .24s ease-in-out infinite alternate; }
+    @keyframes stride-left { to { transform:rotate(19deg); } }
+    @keyframes stride-right { to { transform:rotate(-19deg); } }
+    #packet { filter:drop-shadow(0 0 8px #ffd49a); }
+    #packet .envelope { fill:#fff7df; stroke:#f1bc72; stroke-width:1.5; }
+    #packet .fold { fill:none; stroke:#d98c55; stroke-width:1.4; }
+    .exchange-caption { fill:#ffe8b7; font:750 12px Inter,system-ui,sans-serif; text-anchor:middle; }
     .map-key { border-top:1px solid #315066; padding:10px 18px 13px; display:flex; gap:18px; flex-wrap:wrap; color:#b6ced8; font-size:12px; }
     .map-key span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--cyan); }
     .map-key span:nth-child(2)::before { background:var(--amber); }
@@ -154,10 +172,10 @@
     </section>
     <div class="section-head"><h2>Mission trajectory</h2><p>Select an actor or a handoff to inspect the work.</p></div>
     <section class="map-shell" aria-label="Agent interaction map">
-      <div class="map-top"><span>Recorded agent and tool roles</span><span>Logical handoff order · not elapsed time</span></div>
+      <div class="map-top"><span>Recorded agent and tool roles</span><span id="motion-status" aria-live="polite">Preparing handoff</span></div>
       <svg id="map" viewBox="0 0 1760 370" role="img" aria-label="Network of coordination, GEOS agents, and independent evaluators">
         <ellipse class="orbit" cx="880" cy="185" rx="790" ry="145"></ellipse><ellipse class="orbit" cx="880" cy="185" rx="540" ry="96"></ellipse>
-        <g id="signals"></g><circle id="packet" cx="100" cy="185" r="6"></circle>
+        <g id="signals"></g>
         <g class="node coordination" data-actor="Operator" transform="translate(100 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">START</text><text class="name" y="60">Objective</text></g>
         <g class="node coordination" data-actor="APL orchestrator" transform="translate(300 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">STATE</text><text class="name" y="60">Orchestrator</text></g>
         <g class="node agent" data-actor="RepositoryAgent" transform="translate(520 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">REPO</text><text class="name" y="60">Repository</text></g>
@@ -168,6 +186,9 @@
         <g class="node evaluation" data-actor="Fortran + JAX evaluator" transform="translate(1320 185)" tabindex="0"><circle r="35"></circle><text class="short" y="6">NUM</text><text class="name" y="60">Numerical tests</text></g>
         <g class="node evaluation" data-actor="CPU performance evaluator" transform="translate(1540 80)" tabindex="0"><circle r="35"></circle><text class="short" y="6">CPU</text><text class="name" y="60">Timing gate</text></g>
         <g class="node curator" data-actor="EvidenceCuratorAgent" transform="translate(1540 280)" tabindex="0"><circle r="35"></circle><text class="short" y="6">LEARN</text><text class="name" y="60">Evidence curator</text></g>
+        <g id="walker-layer" aria-hidden="true"></g>
+        <g id="packet" aria-hidden="true"><rect class="envelope" x="-12" y="-8" width="24" height="16" rx="2"></rect><path class="fold" d="M-11 -7 L0 2 L11 -7"></path></g>
+        <text id="exchange-caption" class="exchange-caption" aria-hidden="true"></text>
       </svg>
       <div class="map-key"><span>GEOS agents</span><span>Independent evaluation</span><span>Coordination</span><span>Post-run curation</span></div>
     </section>
@@ -192,8 +213,16 @@
     const points = { 'Operator':[100,185], 'APL orchestrator':[300,185], 'RepositoryAgent':[520,185], 'ValidationAgent':[760,80], 'AdversarialAgent':[760,280], 'PerformanceAgent':[1050,80], 'AccelerationAgent':[1050,280], 'Fortran + JAX evaluator':[1320,185], 'CPU performance evaluator':[1540,80], 'EvidenceCuratorAgent':[1540,280] };
     const actorNames = new Set(data.actors.map(actor => actor.name));
     for (const [name,node] of nodes) { if (!actorNames.has(name)) node.style.display = 'none'; node.setAttribute('aria-label', name + ': select first recorded action'); }
-    let index = 0, timer = null;
+    let index = 0, timer = null, motionFrame = null;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    const suits = { 'Operator':['#e7ba78','OP'], 'APL orchestrator':['#86b4ee','OR'], 'RepositoryAgent':['#5ac8bd','RP'], 'ValidationAgent':['#67d5d0','VA'], 'AdversarialAgent':['#dc9f8e','AD'], 'PerformanceAgent':['#77c7af','PF'], 'AccelerationAgent':['#f1b66f','AC'], 'Fortran + JAX evaluator':['#e8b875','NU'], 'CPU performance evaluator':['#e9bf81','TM'], 'EvidenceCuratorAgent':['#c49bea','EC'] };
+    for (const [name,node] of nodes) {
+      const [color,initials] = suits[name];
+      const avatar = document.createElementNS(NS,'g'); avatar.setAttribute('class','avatar'); avatar.style.setProperty('--suit',color);
+      avatar.innerHTML = '<path class="leg left" d="M-6 16 L-8 27"/><path class="leg right" d="M6 16 L8 27"/><path class="arm left" d="M-11 2 L-17 12"/><path class="arm right" d="M11 2 L17 12"/><path class="suit" d="M-11 -1 Q0 -8 11 -1 L10 18 L-10 18 Z"/><circle class="helmet" cx="0" cy="-12" r="12"/><path class="face" d="M-8 -13 Q0 -19 8 -13 L7 -8 Q0 -3 -7 -8 Z"/><path class="visor" d="M-9 -16 Q0 -21 9 -16 L8 -11 Q0 -14 -8 -11 Z"/><text class="badge" y="10">' + initials + '</text>';
+      node.querySelector('.short').replaceWith(avatar);
+    }
     const gate = data.events.find(event => event.label.startsWith('Performance gate: performance_accepted'));
     const ratioMatch = gate && gate.detail.match(/Worst paired ratio ([0-9.]+)×/);
     const hasLesson = data.events.some(event => event.worker === 'EvidenceCuratorAgent');
@@ -220,23 +249,59 @@
       return event.label === 'Registered PPM translation request' ? 'The operator supplied the source, target, scientific checks and performance objective to the stateful orchestrator.' : event.detail;
     }
     function stop() { if (timer) clearInterval(timer); timer = null; }
+    function cancelMotion() {
+      if (motionFrame) cancelAnimationFrame(motionFrame);
+      motionFrame = null;
+      el('walker-layer').replaceChildren();
+      for (const node of nodes.values()) node.querySelector('.avatar').style.visibility = '';
+    }
+    function lerp(a,b,t) { return a + (b-a)*t; }
+    function ease(t) { return t*t*(3-2*t); }
     function renderSignal(event) {
+      cancelMotion();
+      const participants = [...new Set(event.participants.filter(name => points[name]))];
+      if (!participants.includes(event.worker) && points[event.worker]) participants.push(event.worker);
+      const sources = participants.filter(name => name !== event.worker);
       const group = el('signals'); group.replaceChildren();
-      const sources = event.participants.filter(name => name !== event.worker && points[name]);
-      if (!sources.length && points[event.from]) sources.push(event.from);
-      const target = points[event.worker];
-      if (!target) return;
-      for (const source of sources) {
-        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-        line.setAttribute('class','beam'); line.setAttribute('x1',points[source][0]); line.setAttribute('y1',points[source][1]);
-        line.setAttribute('x2',target[0]); line.setAttribute('y2',target[1]); group.append(line);
+      const layer = el('walker-layer');
+      const meeting = [participants.reduce((sum,name) => sum+points[name][0],0)/participants.length, participants.reduce((sum,name) => sum+points[name][1],0)/participants.length];
+      for (const name of participants) {
+        const line = document.createElementNS(NS,'line'); line.setAttribute('class','beam');
+        line.setAttribute('x1',points[name][0]); line.setAttribute('y1',points[name][1]);
+        line.setAttribute('x2',meeting[0]); line.setAttribute('y2',meeting[1]); group.append(line);
       }
-      const origin = sources.length ? points[sources[0]] : target;
-      const packet = el('packet'); packet.setAttribute('cx',origin[0]); packet.setAttribute('cy',origin[1]);
-      if (!reduced && sources.length) requestAnimationFrame(() => {
-        packet.style.transition = 'cx .55s ease-in-out, cy .55s ease-in-out';
-        packet.setAttribute('cx',target[0]); packet.setAttribute('cy',target[1]);
-      }); else { packet.setAttribute('cx',target[0]); packet.setAttribute('cy',target[1]); }
+      const spot = document.createElementNS(NS,'circle'); spot.setAttribute('class','meeting'); spot.setAttribute('cx',meeting[0]); spot.setAttribute('cy',meeting[1]); spot.setAttribute('r','15'); group.append(spot);
+      const label = document.createElementNS(NS,'text'); label.setAttribute('class','meeting-label'); label.setAttribute('x',meeting[0]); label.setAttribute('y',meeting[1]-27); label.textContent = 'HANDOFF'; group.append(label);
+      const walkers = participants.map(name => {
+        const node = nodes.get(name), walker = document.createElementNS(NS,'g');
+        walker.setAttribute('class','walker'); walker.append(node.querySelector('.avatar').cloneNode(true)); layer.append(walker);
+        node.querySelector('.avatar').style.visibility = 'hidden';
+        return {name,walker};
+      });
+      const packet = el('packet'), caption = el('exchange-caption');
+      caption.setAttribute('x',meeting[0]); caption.setAttribute('y',meeting[1]+51);
+      const offset = name => { const n=participants.indexOf(name), count=participants.length; return [(n-(count-1)/2)*39, n%2 ? 9 : -9]; };
+      const place = (name,walker,t) => {
+        const start=points[name], dest=[meeting[0]+offset(name)[0],meeting[1]+offset(name)[1]];
+        const travel=t<.42 ? ease(t/.42) : t<.68 ? 1 : 1-ease((t-.68)/.32);
+        walker.setAttribute('transform','translate('+lerp(start[0],dest[0],travel)+' '+(lerp(start[1],dest[1],travel)-Math.abs(Math.sin(travel*Math.PI*5))*3)+')');
+        walker.classList.toggle('walking',t<.42 || t>.68);
+      };
+      const frame = started => now => {
+        const t=Math.min(1,(now-started)/2500);
+        for (const {name,walker} of walkers) place(name,walker,t);
+        const visible=sources.length && t>=.43 && t<=.73;
+        packet.style.display=visible?'':'none'; caption.textContent=visible ? (sources.length>1?'Critiques shared':'Evidence shared') : '';
+        if (visible) {
+          const send=offset(sources[0]), receive=offset(event.worker), progress=ease(Math.min(1,Math.max(0,(t-.48)/.19)));
+          packet.setAttribute('transform','translate('+(meeting[0]+lerp(send[0],receive[0],progress))+' '+(meeting[1]-25-Math.sin(progress*Math.PI)*10)+')');
+        }
+        el('motion-status').textContent=t<.43?'Agents walking to exchange':t<.73?'Passing recorded evidence':'Returning to stations';
+        if (t<1) motionFrame=requestAnimationFrame(frame(started));
+        else { cancelMotion(); packet.style.display='none'; caption.textContent=''; el('motion-status').textContent='Handoff complete · logical order'; }
+      };
+      if (reduced) { for (const {name,walker} of walkers) place(name,walker,.55); packet.setAttribute('transform','translate('+meeting[0]+' '+(meeting[1]-25)+')'); caption.textContent='Recorded evidence exchange'; el('motion-status').textContent='Recorded handoff · animation reduced'; return; }
+      packet.style.display='none'; motionFrame=requestAnimationFrame(now => motionFrame=requestAnimationFrame(frame(now)));
     }
     function render() {
       const event = data.events[index];

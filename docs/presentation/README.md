@@ -1,9 +1,15 @@
 # GEOS translation mission-control exhibit
 
 The [interactive view](../ppm-fresh-fortran-precision-20261017c-mission-control.html)
-replays the 14 recorded handoffs in the source-to-JAX GEOS PPM experiment. Select an
-agent on the map or a handoff in the log to see the recorded executor, GEOS agent
-method, and evidence pointer. The **Presentation view** link opens a 16:9 layout.
+replays the 14 recorded handoffs in the source-to-JAX GEOS PPM experiment. Each
+role appears as a mission-crew character. For each recorded handoff, the
+participants walk to a shared meeting point, exchange a visible evidence
+packet, and return to their stations. The one event with two reviewers brings
+all three participants together. This is an illustration of the recorded
+logical communication, not a claim that the software used physical or
+synchronous meetings. Select an agent on the map or a handoff in the log to see
+the recorded executor, GEOS agent method, and evidence pointer. The
+**Presentation view** link opens a 16:9 layout.
 The view uses local HTML, CSS, SVG, and JavaScript and makes no network or model
 requests. Its Earth imagery and dark scientific palette take visual direction
 from the [NASA Earth Modeling Nexus page](https://science.nasa.gov/earth-science/earth-modeling-nexus/).
