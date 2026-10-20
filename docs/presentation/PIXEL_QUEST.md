@@ -55,6 +55,25 @@ Regenerate the figure from source with:
 PYTHONPATH=src python examples/ppm/plot_fortran_jax_difference.py
 ```
 
+The static comparison contains one numerical case; it has no time axis. For a
+genuine time sequence of maps, use the [animated Fortran/JAX tracer
+comparison](ppm-fortran-jax-transport-time.gif). This separate demonstration
+starts both implementations from the same synthetic 96×64 tracer, then applies
+24 periodic split transport steps. The Fortran path calls the compiled
+`xppm`/`yppm` routines; the JAX path calls the translated routines. Each path
+advances its own state, and the third map displays their absolute difference
+at each step. The largest state difference over the sequence is
+`3.5762786865234375e-7`. The [animation metadata](ppm-fortran-jax-transport-time.json)
+records the per-step differences and mass drift. This is a periodic passive
+tracer exercise with synthetic data, not a full GEOS integration or an Earth
+map. The animation uses step numbers because no physical time interval is
+specified. It can be inserted into one PowerPoint slide as a GIF. Regenerate
+it with:
+
+```sh
+PYTHONPATH=src python examples/ppm/animate_fortran_jax_transport.py
+```
+
 Regenerate the viewer from the verified handoff export:
 
 ```sh
