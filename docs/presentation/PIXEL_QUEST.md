@@ -46,3 +46,23 @@ Set `CHROME_PATH` if Playwright's bundled Chromium is unavailable. The capture
 checks that all ten roles remain visible and that every step reaches a visible
 evidence exchange. The WebM is an intermediate; commit the MP4 and PNG for
 the presentation.
+
+For a YouTube upload, render directly from the HTML at 2560×1440 instead of
+re-encoding the small slide MP4. The separate exporter captures lossless PNG
+frames at 24 fps and encodes one H.264 MP4; this avoids the lossy WebM step and
+preserves small text more clearly. It needs Playwright, Chrome/Chromium, and a
+full FFmpeg build with `libx264`:
+
+```sh
+FFMPEG_PATH="$(command -v ffmpeg)" \
+CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+node examples/ppm/capture_mission_quest_youtube.cjs \
+  docs/ppm-fresh-fortran-precision-20261017c-mission-quest.html \
+  docs/presentation/mission-quest-youtube-1440p.mp4
+```
+
+The original slide MP4 is 1920×1080 and about 0.53 Mb/s; the YouTube export
+is rendered from the source graphics, not enlarged from that file. Video
+bitrate alone is a poor quality measure for this largely static animation, so
+the exporter uses constant-quality encoding (`CRF 16`). After upload, select
+1440p in YouTube's player once high-resolution processing finishes.
