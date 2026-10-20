@@ -23,14 +23,21 @@ Video → This Device**. Use [the poster](mission-quest-poster.png) as a cover o
 still slide. The HTML supports manual step selection in a browser. The video
 is silent and captioned for a live explanation.
 
-Follow the animation with [the editable result slide](atom-translate-result-slide.pptx)
-([PNG preview](atom-translate-result-slide.png)). It shows the actual JAX
+Follow the animation with [the editable result slide](atom-translate-result-slide-with-metrics.pptx)
+([PNG preview](atom-translate-result-slide-with-metrics.png)). It shows the actual JAX
 component, its 1,368/1,368 held-out pass, and the measured before/after CPU
 ratios for four 512×128 cases. The bars are medians of four paired timing
 blocks; the 1.526× callout is the minimum of all registered large-tile
 case/block ratios. Smaller tiles were slower than Fortran, and the slide does
 not claim a full-model or GPU speedup. Values come from
 [`ppm-fresh-fortran-precision-20261017c-metrics.json`](../ppm-fresh-fortran-precision-20261017c-metrics.json).
+The recorded workflow took 449.6 seconds (7 minutes 30 seconds) including
+inspection and evaluation. The `xppm` and `yppm` subroutines span 822 physical
+Fortran source lines (324–709 and 712–1147, respectively); the final JAX
+candidate contains 340 physical lines including comments and blanks. These are
+source and artifact sizes, not a line-for-line translation rate. The run was
+an outcome-informed follow-up with a precision instruction learned from a
+prior failed trial, not an independent first attempt.
 
 Regenerate the viewer from the verified handoff export:
 
