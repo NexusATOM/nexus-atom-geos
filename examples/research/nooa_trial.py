@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from nexus_atom_agents import AgentResult, BudgetedRuntime, CallLedger, CodexRuntime
+from nexus_atom_hpc.sandbox import check_candidate_sandbox, native_python
 from nexus_atom_translation import Source, TranslationRequest
 from nexus_atom_translation.agentic import AgenticTranslationBackend
 
@@ -330,7 +331,7 @@ async def main(args):
     arguments = dict(
         study_id=spec["study_id"],
         model=spec["inference"]["requested_model"],
-        reasoning=spec["inference"]["reasoning"],
+        reasoning="medium" if spec["inference"].get("api") else spec["inference"]["reasoning"],
     )
     if specification_factory is specification:
         arguments["repeats"] = max(t["repeat"] for t in spec["trials"])
@@ -338,6 +339,7 @@ async def main(args):
         arguments["conditions"] = tuple(spec.get("profile_conditions", ("single", "combined")))
     elif specification_factory in {fortran_goal_specification, fortran_precision_specification}:
         arguments["apl_demo"] = args.apl_demo
+        arguments["api"] = spec["inference"].get("api")
     expected = specification_factory(**arguments)
     if spec != expected:
         raise ValueError("Registration differs from the installed study implementation")
@@ -356,6 +358,8 @@ async def main(args):
         and args.seed_candidate is not None
     ):
         raise ValueError("Fresh translation study forbids --seed-candidate")
+    if args.runtime == "nooa":
+        await check_candidate_sandbox()
     output = args.output.resolve() / ("live" if args.runtime == "nooa" else "offline") / trial["id"]
     output.mkdir(parents=True, exist_ok=False)  # Never replay a started trial.
     (output / "registration.json").write_bytes(args.manifest.read_bytes())
@@ -415,7 +419,7 @@ async def main(args):
         name = trial["kernel"]
         base = Path(sys.base_prefix)
         options = dict(
-            python=base / "Resources/Python.app/Contents/MacOS/Python",
+            python=native_python(),
             python_base=base,
             site_packages=args.site_packages,
         )
@@ -455,14 +459,23 @@ async def main(args):
                 raise ValueError("Live trials require protected paths and an inspection directory")
             args.inspection_dir.mkdir(parents=True, exist_ok=True)
             model = InspectedModel(model, args.inspection_dir.resolve())
-            runtime = CodexRuntime(
-                spec["inference"]["requested_model"],
-                reasoning=spec["inference"]["reasoning"],
-                max_calls=limits["calls"],
-                timeout=300,
-                protected_paths=tuple(args.protected_path)
-                + (args.output.resolve(), args.inspection_dir.resolve(), args.manifest.resolve()),
-            )
+            if spec["inference"].get("api"):
+                from nexus_atom_agents.api import APIRuntime
+
+                runtime = APIRuntime(**spec["inference"]["api"])
+            else:
+                runtime = CodexRuntime(
+                    spec["inference"]["requested_model"],
+                    reasoning=spec["inference"]["reasoning"],
+                    max_calls=limits["calls"],
+                    timeout=300,
+                    protected_paths=tuple(args.protected_path)
+                    + (
+                        args.output.resolve(),
+                        args.inspection_dir.resolve(),
+                        args.manifest.resolve(),
+                    ),
+                )
         elif args.runtime == "offline-nooa":
             from nooa.unifiedllm import FakeLLMClient
 
@@ -485,7 +498,7 @@ async def main(args):
             runtime = DeliberateRejection()
         physical_ledger = None
         if args.runtime == "nooa":
-            from nexus_atom_agents.nooa_codex import CodexNOOAClient
+            from nexus_atom_agents.nooa_codex import TransportNOOAClient
 
             if importlib.metadata.version("nooa") != spec["inference"]["nooa_version"]:
                 raise ValueError("NOOA version differs from registration")
@@ -498,7 +511,7 @@ async def main(args):
                     "layer": "physical-inference",
                 },
             )
-            client = CodexNOOAClient(
+            client = TransportNOOAClient(
                 spec["inference"]["requested_model"],
                 directory=output / "inference",
                 transport=BudgetedRuntime(runtime, physical_ledger),

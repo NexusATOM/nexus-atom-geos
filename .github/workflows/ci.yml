@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     strategy:
       matrix:
@@ -14,6 +14,8 @@ jobs:
     env:
       LITELLM_LOCAL_MODEL_COST_MAP: 'True'
       MPLCONFIGDIR: /tmp/atom-matplotlib
+      ATOM_TEST_LINUX_SANDBOX: '1'
+      ATOM_JAX_SITE_PACKAGES: /tmp/atom-geos-numerical
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +39,7 @@ jobs:
           token: ${{ secrets.ATOM_PLATFORM_READ_TOKEN }}
           persist-credentials: false
       - name: Install independent Fortran oracle
-        run: sudo apt-get update && sudo apt-get install -y gfortran
+        run: sudo apt-get update && sudo apt-get install -y gfortran bubblewrap
       - name: Install workspace and test dependencies
         run: >-
           python -m pip install
@@ -49,6 +51,12 @@ jobs:
           -e './nexus-atom/packages/nexus-atom-science[dev,netcdf,plots]'
           -e './nexus-atom-geos[dev,nooa]'
           'jax[cpu]==0.8.0'
+      - name: Install minimal isolated numerical runtime
+        run: >-
+          python -m pip install --target /tmp/atom-geos-numerical
+          --only-binary=:all: --no-deps
+          jax==0.8.0 jaxlib==0.8.0 numpy==2.5.3
+          ml_dtypes==0.6.0 opt_einsum==3.4.0 scipy==1.18.1
       - run: ruff check src tests examples scripts
         working-directory: nexus-atom-geos
       - run: ruff format --check src tests examples scripts

@@ -74,8 +74,10 @@ These agent examples use synthetic source and scripted responses. To inspect
 real source, follow [the getting-started tutorial](docs/GEOS_AGENT_GETTING_STARTED.md).
 To exercise actual APL delegation with a compiled Fortran/JAX fixture and zero
 model calls, follow [the handoff guide](docs/APL_HANDOFF.md#install-and-exercise-the-actual-apl-boundary).
-The live from-source research runner currently targets a provisioned macOS
-host; it has additional pinned dependencies and is not a portable unattended service.
+The [live from-source tutorial](docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md) supports
+Linux with bubblewrap and macOS with sandbox-exec. Supply your own API key and
+provider/model or custom OpenAI-compatible endpoint; Codex is optional. Live
+runs require the minimal numerical environment and manual candidate inspection.
 
 ## Verify a change
 

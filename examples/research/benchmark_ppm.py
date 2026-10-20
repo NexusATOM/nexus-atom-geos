@@ -1,7 +1,7 @@
 """Compare resident-input PPM Fortran and JAX after numerical qualification.
 
 Run only on operator-inspected candidates. Each JAX candidate runs in the same
-macOS sandbox used by the evaluator. This experiment excludes compilation and
+host sandbox used by the evaluator. This experiment excludes compilation and
 process launch from timed kernel samples; those costs are reported separately.
 """
 
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from nexus_atom_hpc.sandbox import MacOSCandidateSandbox
+from nexus_atom_hpc.sandbox import candidate_sandbox, native_python
 
 from nexus_atom_geos.ppm.reference import extract, verified_source
 from nexus_atom_geos.ppm.validation import _cases
@@ -151,10 +151,21 @@ async def jax_samples(
         JAX_DRIVER.replace("SITE_PACKAGES", repr(str(site.resolve())))
     )
     base = Path(sys.base_prefix).resolve()
-    interpreter = base / "Resources/Python.app/Contents/MacOS/Python"
-    packages = ("jax", "jaxlib", "numpy", "scipy", "ml_dtypes", "opt_einsum", "pygments")
+    interpreter = native_python()
+    packages = (
+        "jax",
+        "jaxlib",
+        "numpy",
+        "scipy",
+        "ml_dtypes",
+        "opt_einsum",
+        "pygments",
+        "numpy.libs",
+        "scipy.libs",
+        "ml_dtypes.libs",
+    )
     roots = (base, *(site / name for name in packages if (site / name).is_dir()))
-    sandbox = MacOSCandidateSandbox(
+    sandbox = candidate_sandbox(
         interpreter,
         roots,
         destination,

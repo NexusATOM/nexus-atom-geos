@@ -7,10 +7,15 @@ from .fortran_goal_study import specification as initial_specification
 
 
 def specification(
-    *, study_id: str, model: str, reasoning: str = "medium", apl_demo: Path | None = None
+    *,
+    study_id: str,
+    model: str,
+    reasoning: str = "medium",
+    apl_demo: Path | None = None,
+    api: dict | None = None,
 ) -> dict:
     spec = initial_specification(
-        study_id=study_id, model=model, reasoning=reasoning, apl_demo=apl_demo
+        study_id=study_id, model=model, reasoning=reasoning, apl_demo=apl_demo, api=api
     )
     spec["schema"] = "atom-ppm-fresh-fortran-precision-v1"
     precision_context = (

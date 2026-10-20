@@ -88,10 +88,48 @@ outputs remain outside version control, in temporary directories or ignored
 3. **Use the paired handoff revisions:** platform PR #31 supplies the
    development constraints and is the prerequisite for GEOS PR #36. The
    delivered tutorial uses both repositories' `main` branches; record their
-   exact commit IDs with each new run.
-4. **Fresh live translation:** provision the registered transport, macOS
-   framework Python/sandbox, exact numerical dependencies and human inspector.
-   This audit does not run paid inference or claim independent reproduction
-   of the recorded speedup. Linux live execution remains unqualified.
+   exact commit IDs with each new run. The Linux/API follow-up requires platform
+   PR #32 and GEOS PR #37, described below.
+4. **Fresh live translation:** provision your selected API provider/model/key
+   (or the optional Codex transport), Linux/bubblewrap or macOS sandbox,
+   exact numerical dependencies and a human inspector. No paid inference or
+   independent reproduction of the recorded speedup is claimed.
 
 The [email draft](APL_TUTORIAL_EMAIL.md) is ready to adapt after access is resolved. No email or message has been sent.
+
+
+## Linux and API follow-up qualification
+
+The paired delivery changes are platform PR #32 and GEOS PR #37. The live
+operator tutorial now uses an API key by default, supports provider/model
+selection and custom OpenAI-compatible endpoints, and keeps Codex optional.
+Only explicit NOOA messages and the response schema are sent to the API;
+credentials are read from a named environment variable. Candidate execution
+receives no inherited credentials. Model responses remain proposals, subject
+to the existing manual inspection and independent numerical gates.
+
+[Linux qualification run](https://github.com/NexusATOM/nexus-atom-translate/actions/runs/39362684996)
+passed on Ubuntu 22.04 with Python 3.12 and 3.13: real candidate sandbox and
+protected-path tests, API adapter tests (including an actual loopback HTTP
+endpoint), GEOS PPM/fillz positive and negative numerical controls, and the resident-input
+Fortran/JAX timing smoke check. Platform CI also passed on both Python versions.
+The GEOS source snapshot was commit `1cf3d6e`; its archive SHA256 was
+`a9d04a9ad0e4af8c6a97f816bd5ae8231e1126cea0b92afffc9f8a020859e8b1`.
+Linux numerical wheel library directories are included explicitly in the
+runtime allowlist. Site-specific namespace permissions and resource limits
+still require local preflight. API model quality/access is not established by
+these zero-spend tests.
+
+GEOS's normal workflow now enables Linux numerical sandbox tests once its
+cross-repository credential is configured. It remains blocked by issue #20.
+A dedicated read-only deploy-key attempt was rejected by GitHub's repository
+policy; the unusable secret was removed. Personal CLI credentials were not
+copied into CI. The successful numerical qualification above used a private
+source fixture in platform CI instead of bypassing that policy.
+
+The final local GEOS regression run passed 231 tests with two opt-in sandbox
+skips; both skipped numerical cases passed in the Linux matrix above. The
+additional API-to-GEOS role test passed separately (13 role-adapter tests
+passed together), including physical-call accounting and omission of the key
+from the ledger. The GEOS wheel and source distribution built successfully.
+No paid provider requests or new scientific performance claims were made.

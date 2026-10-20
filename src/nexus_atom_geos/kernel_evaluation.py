@@ -1,4 +1,4 @@
-"""Parent-owned Fortran comparison with candidate execution in the macOS sandbox.
+"""Parent-owned Fortran comparison with candidate execution in the host sandbox.
 
 The caller freezes cases and decides whether they are development or held-out.
 No model is called here and no correctness claim is accepted from a candidate.
@@ -11,9 +11,20 @@ import json
 import sys
 from pathlib import Path
 
-from nexus_atom_hpc.sandbox import MacOSCandidateSandbox, SandboxExecutionError
+from nexus_atom_hpc.sandbox import SandboxExecutionError, candidate_sandbox
 
-PACKAGES = ("jax", "jaxlib", "numpy", "scipy", "ml_dtypes", "opt_einsum", "pygments")
+PACKAGES = (
+    "jax",
+    "jaxlib",
+    "numpy",
+    "scipy",
+    "ml_dtypes",
+    "opt_einsum",
+    "pygments",
+    "numpy.libs",
+    "scipy.libs",
+    "ml_dtypes.libs",
+)
 
 
 def _save(path, value):
@@ -42,7 +53,7 @@ async def _evaluate(
 
     The output directory includes private oracle evidence. Never give it to a
     model, place it inside an allowed runtime root, or publish it as agent input.
-    Current macOS runner has no validated hard RAM cap: see platform isolation docs.
+    Current research runner has no validated hard RAM cap: see platform isolation docs.
     """
     if not specs or len({c["id"] for c in specs}) != len(specs):
         raise ValueError("Nonempty uniquely identified cases required")
@@ -86,7 +97,7 @@ for case in json.loads(Path('inputs.json').read_text()):
 print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
 """)
     roots = (python_base.resolve(strict=True), *(site / n for n in PACKAGES if (site / n).is_dir()))
-    sandbox = MacOSCandidateSandbox(
+    sandbox = candidate_sandbox(
         python, roots, candidate_dir, import_directories=(site,), protected_paths=(oracle_dir,)
     )
     policy = sandbox.profile()
@@ -99,6 +110,7 @@ print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
         "cases_sha256": hashlib.sha256((directory / "cases.json").read_bytes()).hexdigest(),
         "driver_sha256": hashlib.sha256(driver.read_bytes()).hexdigest(),
         "oracle_sha256": hashlib.sha256(oracle_bytes).hexdigest(),
+        "sandbox_backend": type(sandbox).__name__,
         "policy_sha256": hashlib.sha256(policy.encode()).hexdigest(),
         "python": str(python.resolve()),
         "parent_python": sys.version,
@@ -118,7 +130,7 @@ print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
         result["limitations"] = [s for s in result["limitations"] if "Reviewed port" not in s]
         result["limitations"] += [
             "Candidate origin must be reported separately; this function invokes no model",
-            "macOS local research isolation; hard RAM limit not verified",
+            "Host-specific local research isolation; hard RAM limit not verified",
         ]
         result["candidate_jax"] = observations.get("jax")
         _save(directory / "evaluation.json", result)
