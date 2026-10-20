@@ -13,7 +13,18 @@ from pathlib import Path
 
 from nexus_atom_hpc.sandbox import SandboxExecutionError, candidate_sandbox
 
-PACKAGES = ("jax", "jaxlib", "numpy", "scipy", "ml_dtypes", "opt_einsum", "pygments")
+PACKAGES = (
+    "jax",
+    "jaxlib",
+    "numpy",
+    "scipy",
+    "ml_dtypes",
+    "opt_einsum",
+    "pygments",
+    "numpy.libs",
+    "scipy.libs",
+    "ml_dtypes.libs",
+)
 
 
 def _save(path, value):

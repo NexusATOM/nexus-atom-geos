@@ -1,6 +1,6 @@
 """Replay an exported final candidate against frozen Fortran checks, without inference.
 
-Requires the documented macOS/JAX/Fortran environment. Read the exported source
+Requires the documented Linux/macOS JAX/Fortran environment. Read the exported source
 and inspection record before execution. Fresh output contains private oracle data.
 """
 
@@ -11,6 +11,8 @@ import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+
+from nexus_atom_hpc.sandbox import native_python
 
 from nexus_atom_geos.fillz.reference import verified_source as fillz_source
 from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel
@@ -23,13 +25,6 @@ from nexus_atom_geos.research_study import load, specification
 
 async def main(args):
     spec = load(args.manifest)
-    expected = specification(
-        study_id=spec["study_id"],
-        repeats=max(t["repeat"] for t in spec["trials"]),
-        ppm_pilot=spec["ppm_scope"] == "pilot",
-    )
-    if spec != expected:
-        raise ValueError("Installed evaluator differs from the registration")
     summary = json.loads((args.export / "summary.json").read_text())
     if (
         summary["registration_sha256"] != fingerprint(spec)
@@ -39,9 +34,16 @@ async def main(args):
     candidate = (args.export / "candidate.py").read_bytes()
     if hashlib.sha256(candidate).hexdigest() != summary["artifact_sha256"]["candidate.py"]:
         raise ValueError("Exported candidate hash mismatch")
+    expected = specification(
+        study_id=spec["study_id"],
+        repeats=max(t["repeat"] for t in spec["trials"]),
+        ppm_pilot=spec["ppm_scope"] == "pilot",
+    )
+    if spec != expected:
+        raise ValueError("Installed evaluator differs from the registration")
     base = Path(sys.base_prefix)
     runtime = dict(
-        python=base / "Resources/Python.app/Contents/MacOS/Python",
+        python=native_python(),
         python_base=base,
         site_packages=args.site_packages,
     )

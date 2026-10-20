@@ -152,7 +152,18 @@ async def jax_samples(
     )
     base = Path(sys.base_prefix).resolve()
     interpreter = native_python()
-    packages = ("jax", "jaxlib", "numpy", "scipy", "ml_dtypes", "opt_einsum", "pygments")
+    packages = (
+        "jax",
+        "jaxlib",
+        "numpy",
+        "scipy",
+        "ml_dtypes",
+        "opt_einsum",
+        "pygments",
+        "numpy.libs",
+        "scipy.libs",
+        "ml_dtypes.libs",
+    )
     roots = (base, *(site / name for name in packages if (site / name).is_dir()))
     sandbox = candidate_sandbox(
         interpreter,

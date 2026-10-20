@@ -466,9 +466,7 @@ async def main(args):
             else:
                 runtime = CodexRuntime(
                     spec["inference"]["requested_model"],
-                    reasoning="medium"
-                    if spec["inference"].get("api")
-                    else spec["inference"]["reasoning"],
+                    reasoning=spec["inference"]["reasoning"],
                     max_calls=limits["calls"],
                     timeout=300,
                     protected_paths=tuple(args.protected_path)
