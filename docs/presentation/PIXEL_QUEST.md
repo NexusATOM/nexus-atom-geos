@@ -74,6 +74,21 @@ it with:
 PYTHONPATH=src python examples/ppm/animate_fortran_jax_transport.py
 ```
 
+For a single presentation slide, use the [combined PowerPoint slide](atom-translate-combined-result.pptx)
+or its [animated GIF](atom-translate-combined-result.gif), with a
+[still preview](atom-translate-combined-result.png). It keeps the animation,
+held-out comparison count, recorded workflow duration, and minimum revised
+JAX/Fortran CPU ratio on the same 16:9 canvas. The slide explicitly separates
+the 96×64 synthetic transport animation from the independent validation suite
+and 512×128 CPU timing cases. The PowerPoint file contains the original
+25-frame GIF as embedded media, not a flattened poster; some preview viewers
+may display only its first frame. Rebuild the combined media after regenerating
+the tracer GIF with:
+
+```sh
+python examples/ppm/combine_result_slide.py
+```
+
 Regenerate the viewer from the verified handoff export:
 
 ```sh
