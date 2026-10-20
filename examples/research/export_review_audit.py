@@ -27,7 +27,10 @@ def export(source, output):
         root = source / name
         audit = json.loads((root / "audit.json").read_text())
         assert audit["manifest"]["trial"]["id"] == name
-        for version, hash_key in (("before_review", "before_sha256"), ("after_review", "after_sha256")):
+        for version, hash_key in (
+            ("before_review", "before_sha256"),
+            ("after_review", "after_sha256"),
+        ):
             candidate = root / version / "candidate.py"
             assert hashlib.sha256(candidate.read_bytes()).hexdigest() == audit["manifest"][hash_key]
             passed = all(r["passed"] for r in audit["versions"][version]["reports"].values())
@@ -35,7 +38,9 @@ def export(source, output):
             files[f"{name}/{version}/candidate.py"] = candidate
         for filename in ("manifest.json", "audit.json"):
             files[f"{name}/{filename}"] = root / filename
-        lines.append(f"| {name} | {'Pass' if row['before'] else 'Fail'} | {'Pass' if row['after'] else 'Fail'} |")
+        lines.append(
+            f"| {name} | {'Pass' if row['before'] else 'Fail'} | {'Pass' if row['after'] else 'Fail'} |"
+        )
     lines += [
         "",
         "Pass means both frozen splits passed. Evaluation exceptions remain failures in the",

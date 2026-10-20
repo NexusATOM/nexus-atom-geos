@@ -66,9 +66,9 @@ orchestration, tool integration, and durable sessions.
 The agent tests exercise NOOA fake-client dispatch, citation rejection,
 guarded patches, isolated worktrees, failing gates, stale outputs, command
 deadlines, numerical errors, sessions, recovery, and artifact integrity.
-The original migration tests remain under `tests/legacy`. The full local GEOS
-suite passed on Python 3.13 on 17 October 2026 (224 passed, two skipped), with
-92.26% `geos_agents` coverage. CI enforces at least 80% coverage on Linux/Python
+The original migration tests remain under `tests/legacy`. The pre-handoff local GEOS
+suite passed on Python 3.13 on 19 October 2026 (229 passed, two skipped).
+See [the handoff audit](HANDOFF_AUDIT.md) for verification after the handoff fixes. CI enforces at least 80% coverage on Linux/Python
 3.12 and 3.13, builds wheels, and checks a fresh installation. Its cross-repo
 checkout needs `ATOM_PLATFORM_READ_TOKEN` with read access to the private
 platform repository; local results do not establish a successful hosted run.
@@ -83,5 +83,6 @@ Production readiness still requires the actual GEOS federation, compiler and
 baselibs, Discover allocation/job configuration, representative inputs, and
 approved numerical/scientific/performance criteria. Use [Discover](DISCOVER.md)
 for the ATOM scheduler or [agent site integration](legacy/SITE-INTEGRATION.md)
-for named job wrappers. Local tests do not establish live-provider quality,
-production scheduler recovery, scientific validity, or a real GEOS speedup.
+for named job wrappers. Local tests do not establish production scheduler recovery or full-model
+scientific validity. Separate recorded component trials establish only their
+reported numerical and CPU performance scope; see [the recorded result](PPM_FRESH_FORTRAN_GOAL.md).

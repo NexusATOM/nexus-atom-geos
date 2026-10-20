@@ -1,5 +1,8 @@
 # Documentation
 
+- [Manual demo README](../examples/README.md): complete development installation and numbered offline/APL checks.
+- [Handoff audit](HANDOFF_AUDIT.md): executed verification and outstanding prerequisites.
+
 - [APL collaborator handoff](APL_HANDOFF.md): two-repository setup, replay,
   actual APL boundary, ownership, and remaining prerequisites.
 - [Manual from-Fortran translation tutorial](PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md):

@@ -136,10 +136,14 @@ async def main(args):
                 revision=REVISION,
             ),
         )
-        path = (
-            args.workspace
-            / "nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py"
-        )
+        path = args.apl_demo
+        if path is None:
+            installed = importlib.util.find_spec("nexus_atom_translation")
+            if installed is None or installed.origin is None:
+                raise ValueError("Install the platform source checkout or supply --apl-demo")
+            path = Path(installed.origin).parents[2] / "examples/translation/apl_demo.py"
+        if not path.is_file():
+            raise ValueError("Supply --apl-demo from the platform source checkout")
         module_spec = importlib.util.spec_from_file_location("mechanism_apl", path)
         demo = importlib.util.module_from_spec(module_spec)
         module_spec.loader.exec_module(demo)
@@ -179,6 +183,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("workspace", "manifest", "output", "inspection-dir", "site-packages"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--apl-demo", type=Path, help="APL demo in the platform source checkout")
     parser.add_argument("--trial", required=True)
     parser.add_argument("--runtime", choices=("nooa", "offline-nooa"), default="offline-nooa")
     parser.add_argument("--protected-path", type=Path, action="append", required=True)
