@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from nexus_atom_hpc.sandbox import native_python
 
 from nexus_atom_geos.fillz.isolated import evaluate
 from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel, frozen_splits
@@ -29,7 +30,10 @@ def test_frozen_split_rejects_renamed_duplicates_and_detaches_inputs():
 
 
 @pytest.mark.skipif(
-    platform.system() != "Darwin" or os.environ.get("ATOM_TEST_MACOS_SANDBOX") != "1",
+    not (
+        (platform.system() == "Darwin" and os.environ.get("ATOM_TEST_MACOS_SANDBOX") == "1")
+        or (platform.system() == "Linux" and os.environ.get("ATOM_TEST_LINUX_SANDBOX") == "1")
+    ),
     reason="Explicit macOS/JAX/Fortran integration opt-in required",
 )
 @pytest.mark.asyncio
@@ -37,7 +41,7 @@ async def test_fillz_isolated_identity_and_clipping_negative_control(tmp_path):
     specs, _ = frozen_splits()
     base = Path(sys.base_prefix)
     options = dict(
-        python=base / "Resources/Python.app/Contents/MacOS/Python",
+        python=native_python(),
         python_base=base,
         site_packages=Path(os.environ["ATOM_JAX_SITE_PACKAGES"]),
     )

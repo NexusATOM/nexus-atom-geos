@@ -30,8 +30,9 @@ APL retains ownership of high-level orchestration.
 For a new model-backed Fortran-to-JAX run, the
 [operator tutorial](https://github.com/NexusATOM/nexus-atom-geos/blob/main/docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md)
 covers the additional pinned environment, study registration, and manual
-candidate-review gates. That live research path currently requires macOS;
-the offline demos support macOS and Linux. The recorded results are component
+candidate-review gates. Both workflows support Linux and macOS. The live tutorial documents Linux
+dependencies, sandbox preflight, and using your own API key with a selected
+provider/model or an OpenAI-compatible endpoint; Codex is optional. The recorded results are component
 validation, not full-GEOS qualification, and continual-learning benefits remain
 to be evaluated in subsequent runs.
 

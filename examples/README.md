@@ -8,9 +8,8 @@ supervised workflow in step 9.
 
 ## 1. Prepare the host and repository access
 
-Use Python **3.13**, Git, GNU Fortran (`gfortran`), and a shell. Python 3.12 is
-also supported for the portable offline demos; the pinned live research setup
-uses 3.13 on macOS. Installation needs package-index network access.
+Use Python **3.12 or 3.13**, Git, GNU Fortran (`gfortran`), and a shell.
+Both offline and supervised live workflows support Linux and macOS. Installation needs package-index network access.
 
 On macOS with Homebrew already installed:
 
@@ -21,16 +20,20 @@ gfortran --version
 git --version
 ```
 
-On a Linux host with Python 3.13 already installed, install Git, GNU Fortran,
-and that interpreter's venv support using your site's package manager. For
-example, on a Debian/Ubuntu release that provides Python 3.13:
+On Ubuntu 24.04 (Python 3.12):
 
 ```sh
 sudo apt-get update
-sudo apt-get install git gfortran python3.13 python3.13-venv
-python3.13 --version
+sudo apt-get install -y git gfortran python3.12 python3.12-venv bubblewrap
+python3.12 --version
 gfortran --version
+bwrap --version
 ```
+
+Use `python3.12` instead of `python3.13` in the bootstrap command below on
+this host. Other Linux distributions need the equivalent packages and enabled
+user namespaces. The live tutorial checks sandbox availability before making
+model calls. API inference does not require Node/npm or Codex.
 
 You need authorized read access to `NexusATOM/nexus-atom-translate` and
 `NexusATOM/nexus-atom-geos`. Step 7 additionally requires access to
@@ -213,12 +216,12 @@ compile Fortran and may take several minutes. GEOS GitHub Actions additionally
 requires the repository secret `ATOM_PLATFORM_READ_TOKEN`; your local Git
 login does not automatically configure that CI secret.
 
-On a provisioned macOS host, after creating the separate numerical environment
+On a provisioned Linux or macOS host, after creating the separate numerical environment
 in the operator tutorial, the optional isolation checks can be run explicitly
 from `nexus-atom-geos` (they make no model calls):
 
 ```sh
-ATOM_TEST_MACOS_SANDBOX=1 ATOM_JAX_SITE_PACKAGES="$ATOM_NUMERICAL_SITE" \
+ATOM_TEST_MACOS_SANDBOX=1 ATOM_TEST_LINUX_SANDBOX=1 ATOM_JAX_SITE_PACKAGES="$ATOM_NUMERICAL_SITE" \
   ../nexus-atom-translate/.venv/bin/python -m pytest \
   tests/test_ppm_isolated.py tests/test_fillz_isolated.py \
   ../nexus-atom-translate/packages/nexus-atom-hpc/tests/test_sandbox.py \
@@ -228,10 +231,10 @@ ATOM_TEST_MACOS_SANDBOX=1 ATOM_JAX_SITE_PACKAGES="$ATOM_NUMERICAL_SITE" \
 ## 9. Start a new supervised translation only after the offline path works
 
 Follow [the complete Fortran-to-JAX operator tutorial](../docs/PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md).
-It adds a separate minimal numerical environment, the pinned Codex transport,
+It adds a separate minimal numerical environment, your API provider/model/key (or the optional pinned Codex transport),
 a new immutable study registration, private output paths, and a second terminal
 for hash-bound human review of each generated candidate. It currently requires
-macOS and its candidate sandbox. Never run the historical registration against
+Linux with bubblewrap or macOS with sandbox-exec. Never run the historical registration against
 modified code, reuse a started run directory, or automatically approve candidates.
 A new run may fail; a new speedup is not guaranteed.
 

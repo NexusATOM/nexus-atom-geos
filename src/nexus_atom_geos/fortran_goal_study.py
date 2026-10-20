@@ -1,6 +1,7 @@
 """Prospective from-source PPM translation with a measured Fortran speed target."""
 
 import hashlib
+import importlib.metadata
 import importlib.util
 from pathlib import Path
 
@@ -12,7 +13,12 @@ from .profile_study import specification as profile_specification
 
 
 def specification(
-    *, study_id: str, model: str, reasoning: str = "medium", apl_demo: Path | None = None
+    *,
+    study_id: str,
+    model: str,
+    reasoning: str = "medium",
+    apl_demo: Path | None = None,
+    api: dict | None = None,
 ) -> dict:
     # Resolve the installed source checkout, not a developer-specific sibling name.
     if apl_demo is None:
@@ -89,4 +95,22 @@ def specification(
         (geos_root / "src/nexus_atom_geos/ppm/scaling.py").read_bytes()
     ).hexdigest()
     spec["apl_dispatch_sha256"] = hashlib.sha256(apl_demo.read_bytes()).hexdigest()
+    for module in ("nexus_atom_hpc.sandbox",):
+        spec["platform_files"][module] = hashlib.sha256(
+            Path(importlib.util.find_spec(module).origin).read_bytes()
+        ).hexdigest()
+    if api is not None:
+        from nexus_atom_agents.api import api_configuration
+
+        config = api_configuration(**api)
+        if config["model"] != model:
+            raise ValueError("API model must match the registered model")
+        spec["inference"].update(runtime="nooa-with-api", api=config)
+        spec["inference"].pop("cli_version", None)
+        spec["inference"]["reasoning"] = "provider-default"
+        spec["inference"]["litellm_version"] = importlib.metadata.version("litellm")
+        for module in ("nexus_atom_agents.api",):
+            spec["platform_files"][module] = hashlib.sha256(
+                Path(importlib.util.find_spec(module).origin).read_bytes()
+            ).hexdigest()
     return spec

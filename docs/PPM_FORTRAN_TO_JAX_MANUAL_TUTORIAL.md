@@ -63,33 +63,65 @@ on 17 October 2026.
 
 ## 2. Prepare a new live run
 
-Use Python 3.13, GNU Fortran, the sibling `nexus-atom-translate` and locally authorized
-`Stateful-Orchestration` checkouts, and a configured Codex model transport. The
-development environment from the demo README includes the platform, GEOS,
-NOOA 0.0.10, JAX, and APL dependencies. For the registered subscription transport, install Node/npm if needed (`brew
-install node` on the supported Mac), then install the pinned CLI in a separate
-local directory. From `nexus-atom-geos`:
+Use Python **3.12 or 3.13**, GNU Fortran, the sibling platform and authorized
+`Stateful-Orchestration` checkouts. Follow the [development installation](../examples/README.md)
+first. Linux needs `bubblewrap` (`sudo apt-get install bubblewrap` on Ubuntu)
+and permission to create user namespaces. macOS uses `sandbox-exec`.
+A restricted cluster may prohibit namespaces: the preflight below fails before
+any inference. Ask the site administrator for a supported execution host; do
+not disable the sandbox. No CUDA/GPU setup is needed for this CPU tutorial.
+
+### Choose your model and supply your own API key
+
+The default tutorial route uses an API, without Codex or a ChatGPT subscription.
+Any text/chat model supported by the installed LiteLLM provider adapters, or an
+OpenAI-compatible chat-completions endpoint, can be selected. The model must
+return JSON matching the supplied schema and have enough context/output capacity
+for the source. There is no model-name allowlist and no guarantee that every
+model can produce a correct translation. Invalid output is rejected and consumes
+a call. Native Responses-only endpoints need a separate adapter.
+
+From `nexus-atom-geos`, choose a model identifier that your account can access:
 
 ```sh
-node --version
-npm --version
-npm install --prefix ../.atom-codex-cli @openai/codex@0.155.1
-export PATH="$(cd ../.atom-codex-cli/node_modules/.bin && pwd):$PATH"
-codex --version
-codex login
-codex login status
+export ATOM_MODEL='openai/YOUR_MODEL_ID'
+export ATOM_MODEL_API_KEY_ENV=ATOM_MODEL_API_KEY
+# Prompt without putting the key in shell history; works in bash and zsh.
+printf 'Model API key: '
+stty -echo
+IFS= read -r ATOM_MODEL_API_KEY
+stty echo
+printf '\n'
+export ATOM_MODEL_API_KEY
 ```
 
-Expected version: `codex-cli 0.155.1`. Complete the browser sign-in with your
-approved ChatGPT account; the status check must show the intended subscription
-authentication. The study does not enable paid API fallback. Repeat the PATH
-export in a new terminal. If this exact version is already on PATH, skip its
-installation. Login alone does not establish access to the registered model;
-confirm that with your workspace administrator before budgeting a live run.
-The npm version pin follows the official
-[versioned CLI installation example](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex);
-see [OpenAI authentication guidance](https://learn.chatgpt.com/docs/auth) for
-sign-in details. The pin here comes from this repository's study protocol.
+Use `anthropic/YOUR_MODEL_ID`, `gemini/YOUR_MODEL_ID`, or another
+[LiteLLM provider/model](https://docs.litellm.ai/docs/providers) identifier for
+those providers, with the corresponding provider's key. For your institution's
+OpenAI-compatible gateway or a local vLLM server:
+
+```sh
+export ATOM_MODEL='openai/YOUR_SERVED_MODEL_ID'
+export ATOM_API_BASE='https://your-gateway.example/v1'
+# Local example: http://localhost:8000/v1
+```
+
+The endpoint must implement chat completions; HTTPS is required except for
+loopback hosts. A local server that ignores authentication can use a nonsecret
+placeholder key. Alternatively set `ATOM_MODEL_API_KEY_ENV` to the name of an
+existing credential variable. Keys are read only from the environment; the
+registration stores the variable name, model and endpoint, never the key. Do
+not embed a key in a URL or commit it. Prompts contain the supplied GEOS source
+and development feedback, which are sent to the chosen provider. This route
+sends no filesystem tools to the model. It has no automatic provider fallback
+or SDK retries; the durable budget counts each attempted request.
+
+Codex remains optional: set `ATOM_TRANSPORT=codex`, set `ATOM_MODEL` to an
+accessible Codex model, install `@openai/codex@0.155.1` with npm and complete
+`codex login`. This route requires the registered ChatGPT subscription login
+and additionally masks protected filesystem paths from its CLI subprocess.
+The API route needs neither Node/npm nor Codex. Leave `ATOM_TRANSPORT` unset
+(or set it to `api`) for the API instructions below.
 
 The numerical subprocess needs a **separate minimal directory** containing
 exactly the registered dependencies.
@@ -118,20 +150,20 @@ actual = {
     for d in importlib.metadata.distributions(path=[os.environ["ATOM_NUMERICAL_SITE"]])
 }
 assert actual == expected, (actual, expected)
-assert sys.platform == "darwin", "The live runner requires the macOS sandbox"
-executable = Path(sys.base_prefix) / "Resources/Python.app/Contents/MacOS/Python"
-assert executable.is_file(), f"Unsupported Python layout: {executable}"
-assert Path("/usr/bin/sandbox-exec").is_file(), "macOS sandbox-exec is required"
+import asyncio
+from nexus_atom_hpc.sandbox import check_candidate_sandbox
+asyncio.run(check_candidate_sandbox())
 print("Numerical inventory and live-runner executable are ready")
 PYTHON
 ```
 
 The preflight does not call a model. If these exact wheels are unavailable for
 your host, stop and agree a separately registered environment rather than
-silently changing dependency versions. The current live runner resolves a
-macOS framework Python executable and uses the macOS sandbox. Linux and
-Discover require a separately qualified execution backend; only the offline
-demo steps are portable.
+silently changing dependency versions. Linux execution uses bubblewrap with a read-only runtime/input allowlist,
+private process and network namespaces, and no inherited API credentials.
+Subprocesses inherit that boundary. Wall time and output are bounded; CPU limits
+are per process and an aggregate memory limit is not provided. Use a dedicated
+research host for these supervised runs. macOS retains its existing sandbox.
 
 Check the local dependencies and use a new study ID. The example ID and private
 paths below are placeholders; change the ID for every new run. Registration
@@ -140,7 +172,6 @@ uses exclusive creation, and the runner refuses to reuse an output directory.
 Still in `nexus-atom-geos`:
 
 ```sh
-codex --version
 gfortran --version
 ../nexus-atom-translate/.venv/bin/python - <<'PY'
 import importlib.metadata
@@ -159,8 +190,17 @@ from pathlib import Path
 from nexus_atom_geos.fortran_precision_study import specification
 from nexus_atom_geos.research_study import freeze
 study = os.environ["ATOM_STUDY_ID"]
+transport = os.environ.get("ATOM_TRANSPORT", "api")
+if transport not in {"api", "codex"}:
+    raise ValueError("ATOM_TRANSPORT must be api or codex")
+model = os.environ["ATOM_MODEL"]
+api = None if transport == "codex" else dict(
+    model=model,
+    api_key_env=os.environ.get("ATOM_MODEL_API_KEY_ENV", "ATOM_MODEL_API_KEY"),
+    api_base=os.environ.get("ATOM_API_BASE") or None,
+)
 spec = specification(
-    study_id=study, model="gpt-6-sol", reasoning="medium",
+    study_id=study, model=model, reasoning="medium", api=api,
     apl_demo=Path(os.environ["ATOM_APL_DEMO"]),
 )
 print(freeze(os.environ["ATOM_REGISTRATION"], spec))
@@ -168,21 +208,21 @@ print(spec["trials"][0]["id"])
 PY
 ```
 
-Verify `codex --version` reports the registered CLI version **0.155.1**, and
-that your approved model transport is configured before launching. The
-registration fixes the current source, code, numerical splits, performance
-policy, model setting and a ceiling of 15 physical inference calls and one hour.
-It does not authorize paid API fallback. Preserve the registration even if the
-run fails. If the installed Codex CLI or pinned dependencies differ from the
-registration, stop and create a new protocol version rather than editing a
-started registration.
+The registration fixes the source, evaluator, splits, numerical dependencies,
+provider/model/endpoint, and a ceiling of 15 physical inference calls and one
+hour. API inference uses the provider's default reasoning setting; the Codex
+route retains its explicit reasoning setting and CLI version pin. Preserve the
+registration even if a run fails. Changing models, endpoints or code requires a
+new registration and output directory. The call ceiling is not a dollar limit;
+configure spending limits with your provider. No paid inference is performed by
+the setup or sandbox preflight.
 
 ## 3. Launch and manually inspect each generated candidate
 
 Run the command below in terminal A from `nexus-atom-geos`. Add a repeated
 `--protected-path` for every other local copy of previous JAX solutions or
 research artifacts. The runner automatically protects its output, inspection
-directory and manifest from the inference subprocess. `--seed-candidate` is
+directory and manifest from the optional Codex inference subprocess. API models receive only the supplied messages and no local filesystem tools. `--seed-candidate` is
 intentionally absent and forbidden for this study.
 
 ```sh

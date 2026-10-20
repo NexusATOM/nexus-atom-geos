@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from nexus_atom_hpc.sandbox import native_python
 
 from nexus_atom_geos.ppm.isolated import evaluate
 from nexus_atom_geos.ppm.validation import cases
@@ -21,7 +22,10 @@ async def test_reject_empty_or_duplicate_cases_before_execution(tmp_path):
 
 
 @pytest.mark.skipif(
-    platform.system() != "Darwin" or os.environ.get("ATOM_TEST_MACOS_SANDBOX") != "1",
+    not (
+        (platform.system() == "Darwin" and os.environ.get("ATOM_TEST_MACOS_SANDBOX") == "1")
+        or (platform.system() == "Linux" and os.environ.get("ATOM_TEST_LINUX_SANDBOX") == "1")
+    ),
     reason="Explicit macOS/JAX/Fortran integration opt-in required",
 )
 @pytest.mark.asyncio
@@ -34,7 +38,7 @@ async def test_reviewed_port_and_negative_controls(tmp_path):
         if c["order"] == 9 and c["nested"] and c["field"] in ("positive", "signed")
     ]
     options = dict(
-        python=Path(sys.base_prefix) / "Resources/Python.app/Contents/MacOS/Python",
+        python=native_python(),
         python_base=Path(sys.base_prefix),
         site_packages=Path(os.environ["ATOM_JAX_SITE_PACKAGES"]),
     )
@@ -52,5 +56,5 @@ async def test_reviewed_port_and_negative_controls(tmp_path):
         'from pathlib import Path\nPath("../oracle/reference.json").read_text()\n'
         + reviewed.replace("from __future__ import annotations", "")
     )
-    with pytest.raises(RuntimeError, match="PermissionError"):
+    with pytest.raises(RuntimeError, match="PermissionError|FileNotFoundError"):
         await evaluate(read_oracle, specs[:1], tmp_path / "oracle-read", **options)
