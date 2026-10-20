@@ -336,6 +336,8 @@ async def main(args):
         arguments["repeats"] = max(t["repeat"] for t in spec["trials"])
     elif specification_factory is profile_specification:
         arguments["conditions"] = tuple(spec.get("profile_conditions", ("single", "combined")))
+    elif specification_factory in {fortran_goal_specification, fortran_precision_specification}:
+        arguments["apl_demo"] = args.apl_demo
     expected = specification_factory(**arguments)
     if spec != expected:
         raise ValueError("Registration differs from the installed study implementation")

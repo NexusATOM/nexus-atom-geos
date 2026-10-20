@@ -1,6 +1,7 @@
 """Prospective from-source PPM translation with a measured Fortran speed target."""
 
 import hashlib
+import importlib.util
 from pathlib import Path
 
 from .handoffs import digest
@@ -10,7 +11,18 @@ from .ppm.study import fingerprint
 from .profile_study import specification as profile_specification
 
 
-def specification(*, study_id: str, model: str, reasoning: str = "medium") -> dict:
+def specification(
+    *, study_id: str, model: str, reasoning: str = "medium", apl_demo: Path | None = None
+) -> dict:
+    # Resolve the installed source checkout, not a developer-specific sibling name.
+    if apl_demo is None:
+        module = importlib.util.find_spec("nexus_atom_translation")
+        if module is None or module.origin is None:
+            raise ValueError("Install the platform checkout or supply apl_demo explicitly")
+        apl_demo = Path(module.origin).parents[2] / "examples/translation/apl_demo.py"
+    apl_demo = Path(apl_demo).resolve()
+    if not apl_demo.is_file():
+        raise ValueError("Supply apl_demo from the platform source checkout; wheels omit examples")
     spec = profile_specification(
         study_id=study_id, model=model, reasoning=reasoning, conditions=("combined",)
     )
@@ -76,9 +88,5 @@ def specification(*, study_id: str, model: str, reasoning: str = "medium") -> di
     spec["evaluator_files"]["ppm/scaling.py"] = hashlib.sha256(
         (geos_root / "src/nexus_atom_geos/ppm/scaling.py").read_bytes()
     ).hexdigest()
-    apl_demo = (
-        geos_root.parent
-        / "nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py"
-    )
     spec["apl_dispatch_sha256"] = hashlib.sha256(apl_demo.read_bytes()).hexdigest()
     return spec

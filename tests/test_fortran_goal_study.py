@@ -1,3 +1,4 @@
+import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -7,6 +8,21 @@ import pytest
 from nexus_atom_geos.fortran_goal_study import specification
 from nexus_atom_geos.handoffs import digest
 from nexus_atom_geos.ppm.semantics import contract, for_agent
+
+
+def test_registration_accepts_explicit_platform_checkout(tmp_path):
+    from nexus_atom_geos.fortran_precision_study import specification as precision_specification
+
+    # The collaborator's checkout need not have the original developer's name.
+    demo = tmp_path / "renamed-platform" / "apl_demo.py"
+    demo.parent.mkdir()
+    demo.write_text("# distinct dispatch source\n")
+    expected = hashlib.sha256(demo.read_bytes()).hexdigest()
+    for factory in (specification, precision_specification):
+        spec = factory(study_id="handoff-fixture", model="fixture", apl_demo=demo)
+        assert spec["apl_dispatch_sha256"] == expected
+    with pytest.raises(ValueError, match="apl_demo"):
+        specification(study_id="missing-fixture", model="fixture", apl_demo=tmp_path / "missing")
 
 
 def test_fresh_fortran_goal_registers_translation_and_curator_without_seed():

@@ -21,6 +21,10 @@ evidence. Repository owners must arrange access for each collaborator before
 using GitHub links or the clone commands below. Do not copy credentials into
 issues, reports, or demo artifacts.
 
+For complete installation and commands to run one by one, use the
+[manual demo README](../examples/README.md). See the
+[handoff audit](HANDOFF_AUDIT.md) for the latest verification checkpoint.
+
 ## Five-minute walkthrough without inference
 
 1. Open the [persistent pixel-crew quest](ppm-fresh-fortran-precision-20261017c-mission-quest.html)
@@ -70,6 +74,7 @@ both private Nexus repositories and the APL repository:
 git clone https://github.com/NexusATOM/nexus-atom-translate.git
 git clone https://github.com/NexusATOM/nexus-atom-geos.git
 git clone https://github.com/JHUAPL-ATOM/Stateful-Orchestration.git
+git -C Stateful-Orchestration checkout --detach 69623c4e7acaddea2e0f2db56873bf3bd81d621a
 cd nexus-atom-translate
 python3 scripts/bootstrap.py --dev --jax --geos ../nexus-atom-geos
 .venv/bin/python packages/nexus-atom-controller/examples/translation/apl_demo.py \

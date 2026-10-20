@@ -35,18 +35,20 @@ direct conversation between agents.
 
 ## 1. Inspect the published run (zero model calls)
 
-From the NexusATOM workspace, with the existing Python environment:
+First complete steps 1–7 of the [manual demo setup](../examples/README.md).
+They create the shared development environment and verify APL without inference.
+From the parent containing both clones:
 
 ```sh
 cd nexus-atom-geos
-../.venv/bin/python examples/research/summarize_fortran_goal.py \
+../nexus-atom-translate/.venv/bin/python examples/research/summarize_fortran_goal.py \
   --export research_artifacts/ppm-fresh-fortran-precision-20261017c \
-  --output /private/tmp/ppm-published-metrics.json
-../.venv/bin/python examples/ppm/visualize_orchestration.py \
+  --output /tmp/ppm-published-metrics.json
+../nexus-atom-translate/.venv/bin/python examples/ppm/visualize_orchestration.py \
   --export research_artifacts/ppm-fresh-fortran-precision-20261017c \
-  --json /private/tmp/ppm-published-handoffs.json \
-  --html /private/tmp/ppm-published-handoffs.html
-open /private/tmp/ppm-published-handoffs.html
+  --json /tmp/ppm-published-handoffs.json \
+  --html /tmp/ppm-published-handoffs.html
+open /tmp/ppm-published-handoffs.html
 ```
 
 Both scripts check the selected export's SHA-256 artifact hashes. Select any
@@ -61,48 +63,114 @@ on 17 October 2026.
 
 ## 2. Prepare a new live run
 
-Use Python 3.13, GNU Fortran, the sibling `nexus-atom` and locally authorized
+Use Python 3.13, GNU Fortran, the sibling `nexus-atom-translate` and locally authorized
 `Stateful-Orchestration` checkouts, and a configured Codex model transport. The
-agent environment must have the platform, GEOS, NOOA 0.0.10 and JAX installed;
-[installation commands](PPM_JAX.md#install-and-run) cover the platform and
-GEOS packages. The numerical subprocess also needs a separate `site-packages`
-directory containing **exactly** JAX/JAXlib 0.8.0, NumPy 2.5.3, `ml_dtypes`
-0.6.0, `opt_einsum` 3.4.0 and SciPy 1.18.1. The runner checks this inventory
-before inference. On the current development host that directory is
-`/private/tmp/atom-minimal-jax/site-packages`; on another host, create an
-equivalent directory and substitute its path. The runner currently resolves a
-macOS Python base executable, so these exact commands target the development
-Mac. A separate port is needed for Discover.
+development environment from the demo README includes the platform, GEOS,
+NOOA 0.0.10, JAX, and APL dependencies. For the registered subscription transport, install Node/npm if needed (`brew
+install node` on the supported Mac), then install the pinned CLI in a separate
+local directory. From `nexus-atom-geos`:
+
+```sh
+node --version
+npm --version
+npm install --prefix ../.atom-codex-cli @openai/codex@0.155.1
+export PATH="$(cd ../.atom-codex-cli/node_modules/.bin && pwd):$PATH"
+codex --version
+codex login
+codex login status
+```
+
+Expected version: `codex-cli 0.155.1`. Complete the browser sign-in with your
+approved ChatGPT account; the status check must show the intended subscription
+authentication. The study does not enable paid API fallback. Repeat the PATH
+export in a new terminal. If this exact version is already on PATH, skip its
+installation. Login alone does not establish access to the registered model;
+confirm that with your workspace administrator before budgeting a live run.
+The npm version pin follows the official
+[versioned CLI installation example](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex);
+see [OpenAI authentication guidance](https://learn.chatgpt.com/docs/auth) for
+sign-in details. The pin here comes from this repository's study protocol.
+
+The numerical subprocess needs a **separate minimal directory** containing
+exactly the registered dependencies.
+Do not point it at the full development environment, which contains agent tools
+and editable checkout paths.
+
+From `nexus-atom-geos`, create a fresh directory (change the path if it already
+exists):
+
+```sh
+export LITELLM_LOCAL_MODEL_COST_MAP=True
+export ATOM_NUMERICAL_SITE=/tmp/atom-minimal-jax-handoff/site-packages
+../nexus-atom-translate/.venv/bin/python -m pip install \
+  --target "$ATOM_NUMERICAL_SITE" --only-binary=:all: --no-deps \
+  'jax==0.8.0' 'jaxlib==0.8.0' 'numpy==2.5.3' \
+  'ml_dtypes==0.6.0' 'opt_einsum==3.4.0' 'scipy==1.18.1'
+../nexus-atom-translate/.venv/bin/python - <<'PYTHON'
+import importlib.metadata
+import os
+import sys
+from pathlib import Path
+from nexus_atom_geos.nooa_study import specification
+expected = specification(study_id="environment-check", model="gpt-6-sol")["numerical_dependencies"]
+actual = {
+    d.metadata["Name"].lower().replace("-", "_"): d.version
+    for d in importlib.metadata.distributions(path=[os.environ["ATOM_NUMERICAL_SITE"]])
+}
+assert actual == expected, (actual, expected)
+assert sys.platform == "darwin", "The live runner requires the macOS sandbox"
+executable = Path(sys.base_prefix) / "Resources/Python.app/Contents/MacOS/Python"
+assert executable.is_file(), f"Unsupported Python layout: {executable}"
+assert Path("/usr/bin/sandbox-exec").is_file(), "macOS sandbox-exec is required"
+print("Numerical inventory and live-runner executable are ready")
+PYTHON
+```
+
+The preflight does not call a model. If these exact wheels are unavailable for
+your host, stop and agree a separately registered environment rather than
+silently changing dependency versions. The current live runner resolves a
+macOS framework Python executable and uses the macOS sandbox. Linux and
+Discover require a separately qualified execution backend; only the offline
+demo steps are portable.
 
 Check the local dependencies and use a new study ID. The example ID and private
 paths below are placeholders; change the ID for every new run. Registration
 uses exclusive creation, and the runner refuses to reuse an output directory.
 
+Still in `nexus-atom-geos`:
+
 ```sh
-cd nexus-atom-geos
 codex --version
 gfortran --version
-../.venv/bin/python - <<'PY'
+../nexus-atom-translate/.venv/bin/python - <<'PY'
 import importlib.metadata
 for name in ("jax", "jaxlib", "numpy", "ml_dtypes", "opt_einsum", "scipy", "nooa"):
     print(name, importlib.metadata.version(name))
 PY
 
-export ATOM_STUDY_ID=ppm-manual-20261018a
-export ATOM_PRIVATE_RUN=/private/tmp/ppm-manual-20261018a
-export ATOM_INSPECTIONS=/private/tmp/ppm-manual-20261018a-inspections
-../.venv/bin/python - <<'PY'
+export ATOM_STUDY_ID=ppm-manual-unique-run-id
+export ATOM_PRIVATE_RUN="/tmp/${ATOM_STUDY_ID}"
+export ATOM_INSPECTIONS="/tmp/${ATOM_STUDY_ID}-inspections"
+export ATOM_REGISTRATION="/tmp/${ATOM_STUDY_ID}-registration.json"
+export ATOM_APL_DEMO=../nexus-atom-translate/packages/nexus-atom-controller/examples/translation/apl_demo.py
+../nexus-atom-translate/.venv/bin/python - <<'PY'
 import os
+from pathlib import Path
 from nexus_atom_geos.fortran_precision_study import specification
 from nexus_atom_geos.research_study import freeze
 study = os.environ["ATOM_STUDY_ID"]
-spec = specification(study_id=study, model="gpt-6-sol", reasoning="medium")
-print(freeze(f"docs/{study}-registration.json", spec))
+spec = specification(
+    study_id=study, model="gpt-6-sol", reasoning="medium",
+    apl_demo=Path(os.environ["ATOM_APL_DEMO"]),
+)
+print(freeze(os.environ["ATOM_REGISTRATION"], spec))
 print(spec["trials"][0]["id"])
 PY
 ```
 
-The registration fixes the current source, code, numerical splits, performance
+Verify `codex --version` reports the registered CLI version **0.155.1**, and
+that your approved model transport is configured before launching. The
+registration fixes the current source, code, numerical splits, performance
 policy, model setting and a ceiling of 15 physical inference calls and one hour.
 It does not authorize paid API fallback. Preserve the registration even if the
 run fails. If the installed Codex CLI or pinned dependencies differ from the
@@ -118,18 +186,20 @@ directory and manifest from the inference subprocess. `--seed-candidate` is
 intentionally absent and forbidden for this study.
 
 ```sh
-JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu ../.venv/bin/python \
+JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu ../nexus-atom-translate/.venv/bin/python \
   examples/research/nooa_trial.py \
-  --manifest "docs/${ATOM_STUDY_ID}-registration.json" \
+  --manifest "$ATOM_REGISTRATION" \
   --trial "${ATOM_STUDY_ID}-ppm-combined-1" \
   --output "$ATOM_PRIVATE_RUN" \
   --apl-checkout ../Stateful-Orchestration \
-  --apl-demo ../nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py \
-  --site-packages /private/tmp/atom-minimal-jax/site-packages \
+  --apl-demo "$ATOM_APL_DEMO" \
+  --site-packages "$ATOM_NUMERICAL_SITE" \
   --runtime nooa --inspection-dir "$ATOM_INSPECTIONS" \
   --protected-path ..
 ```
 
+In terminal B, set `ATOM_INSPECTIONS` to the same absolute path used in
+terminal A; shell variables are not automatically shared between terminals.
 Keep terminal B available. Before the runner executes a newly generated
 candidate, it writes `SHA256.pending.json` under `$ATOM_INSPECTIONS` and waits
 up to 120 seconds. Read its `candidate` path, inspect the **entire** Python
@@ -142,33 +212,48 @@ changed. For example, after inspecting the candidate:
 ```sh
 cat "$ATOM_INSPECTIONS"/*.pending.json
 # Open the candidate path shown above and inspect its complete contents.
-# Then create SHA256.review.json with matching sha256, reviewer and notes.
+# Verify the file hash, substituting the candidate path printed above.
+shasum -a 256 /absolute/path/to/candidate.py
 ```
 
-Do not auto-create review files or approve by pattern. A missing review times
+After reviewing the full candidate, create `$ATOM_INSPECTIONS/SHA256.review.json`
+in your editor, replacing `SHA256` in both the filename and content with the
+actual hash and supplying your own name and review notes:
+
+```json
+{
+  "sha256": "SHA256",
+  "decision": "execute",
+  "reviewer": "Your name",
+  "notes": "Describe what you inspected and why execution is acceptable."
+}
+```
+
+If you do not approve execution, do not write an execute record. Preserve the
+failed or timed-out trial and its evidence. Do not auto-create review files or approve by pattern. A missing review times
 out and becomes part of the failed trial record. The private run tree can
 contain APL source and Fortran oracle arrays; keep it outside Git. No code is
 pushed to the APL repository.
 
 ## 4. Export and inspect the result
 
-When terminal A finishes, confirm its `accepted` result, then run the commands
+When terminal A finishes, read its status and `accepted` result, then run the commands
 below using **new** output paths. The exporter omits private APL source and
 oracle arrays and refuses path-bearing public evidence; review the exported
 files before sharing them.
 
 ```sh
-../.venv/bin/python examples/research/export_trial.py \
+../nexus-atom-translate/.venv/bin/python examples/research/export_trial.py \
   --trial-root "$ATOM_PRIVATE_RUN/live/${ATOM_STUDY_ID}-ppm-combined-1" \
-  --output "/private/tmp/${ATOM_STUDY_ID}-public"
-../.venv/bin/python examples/research/summarize_fortran_goal.py \
-  --export "/private/tmp/${ATOM_STUDY_ID}-public" \
-  --output "/private/tmp/${ATOM_STUDY_ID}-metrics.json"
-../.venv/bin/python examples/ppm/visualize_orchestration.py \
-  --export "/private/tmp/${ATOM_STUDY_ID}-public" \
-  --json "/private/tmp/${ATOM_STUDY_ID}-handoffs.json" \
-  --html "/private/tmp/${ATOM_STUDY_ID}-handoffs.html"
-open "/private/tmp/${ATOM_STUDY_ID}-handoffs.html"
+  --output "/tmp/${ATOM_STUDY_ID}-public"
+../nexus-atom-translate/.venv/bin/python examples/research/summarize_fortran_goal.py \
+  --export "/tmp/${ATOM_STUDY_ID}-public" \
+  --output "/tmp/${ATOM_STUDY_ID}-metrics.json"
+../nexus-atom-translate/.venv/bin/python examples/ppm/visualize_orchestration.py \
+  --export "/tmp/${ATOM_STUDY_ID}-public" \
+  --json "/tmp/${ATOM_STUDY_ID}-handoffs.json" \
+  --html "/tmp/${ATOM_STUDY_ID}-handoffs.html"
+open "/tmp/${ATOM_STUDY_ID}-handoffs.html"
 ```
 
 The metrics summarizer requires a completed baseline, acceleration revision,
