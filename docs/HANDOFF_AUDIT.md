@@ -85,13 +85,13 @@ outputs remain outside version control, in temporary directories or ignored
    `ATOM_PLATFORM_READ_TOKEN` was absent. Provision a scoped read credential for
    the private platform repo and rerun CI. Do not copy a personal CLI token into
    repository secrets as an implicit workaround.
-3. **Publish the handoff revisions:** the manual setup requires the paired
-   platform changes, including its development constraints. Review and merge
-   the platform update before the GEOS update, then record the resulting pins.
+3. **Use the paired handoff revisions:** platform PR #31 supplies the
+   development constraints and is the prerequisite for GEOS PR #36. The
+   delivered tutorial uses both repositories' `main` branches; record their
+   exact commit IDs with each new run.
 4. **Fresh live translation:** provision the registered transport, macOS
    framework Python/sandbox, exact numerical dependencies and human inspector.
    This audit does not run paid inference or claim independent reproduction
    of the recorded speedup. Linux live execution remains unqualified.
 
-The [email draft](APL_TUTORIAL_EMAIL.md) is ready to adapt after publication and
-access are resolved. No email or message has been sent.
+The [email draft](APL_TUTORIAL_EMAIL.md) is ready to adapt after access is resolved. No email or message has been sent.

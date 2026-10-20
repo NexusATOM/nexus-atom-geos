@@ -6,19 +6,6 @@ scripted responses, inspect recorded evidence, and run the APL integration with
 **zero inference calls**. A new model-generated translation is a separate,
 supervised workflow in step 9.
 
-## Review branch before merge
-
-Until the paired handoff PRs are merged, use these clone commands **in place of**
-the two clone commands in step 2. This keeps the tutorial and its required
-platform dependency fixes together:
-
-```sh
-git clone --branch codex/apl-handoff-readiness https://github.com/NexusATOM/nexus-atom-translate.git
-git clone --branch codex/apl-handoff-readiness https://github.com/NexusATOM/nexus-atom-geos.git
-```
-
-After both PRs are merged, the normal `main` clone commands in step 2 apply.
-
 ## 1. Prepare the host and repository access
 
 Use Python **3.13**, Git, GNU Fortran (`gfortran`), and a shell. Python 3.12 is
