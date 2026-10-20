@@ -23,6 +23,15 @@ Video → This Device**. Use [the poster](mission-quest-poster.png) as a cover o
 still slide. The HTML supports manual step selection in a browser. The video
 is silent and captioned for a live explanation.
 
+Follow the animation with [the editable result slide](atom-translate-result-slide.pptx)
+([PNG preview](atom-translate-result-slide.png)). It shows the actual JAX
+component, its 1,368/1,368 held-out pass, and the measured before/after CPU
+ratios for four 512×128 cases. The bars are medians of four paired timing
+blocks; the 1.526× callout is the minimum of all registered large-tile
+case/block ratios. Smaller tiles were slower than Fortran, and the slide does
+not claim a full-model or GPU speedup. Values come from
+[`ppm-fresh-fortran-precision-20261017c-metrics.json`](../ppm-fresh-fortran-precision-20261017c-metrics.json).
+
 Regenerate the viewer from the verified handoff export:
 
 ```sh
