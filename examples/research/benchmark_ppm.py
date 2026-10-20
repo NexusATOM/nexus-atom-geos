@@ -1,7 +1,7 @@
 """Compare resident-input PPM Fortran and JAX after numerical qualification.
 
 Run only on operator-inspected candidates. Each JAX candidate runs in the same
-macOS sandbox used by the evaluator. This experiment excludes compilation and
+host sandbox used by the evaluator. This experiment excludes compilation and
 process launch from timed kernel samples; those costs are reported separately.
 """
 

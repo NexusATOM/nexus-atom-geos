@@ -107,3 +107,49 @@ async def test_native_handoffs_chain_and_forward_to_apl_sink(tmp_path, monkeypat
     path.write_text(changed)
     with pytest.raises(ValueError, match="hash chain"):
         HandoffLog(path).verify()
+
+
+@pytest.mark.asyncio
+async def test_api_transport_reaches_geos_role_with_physical_budget(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from nexus_atom_agents import APIRuntime, BudgetedRuntime, CallLedger
+    from nexus_atom_agents.nooa_codex import TransportNOOAClient
+
+    monkeypatch.setenv("ATOM_MODEL_API_KEY", "test-only-key")
+    requests = []
+
+    async def completion(**kwargs):
+        requests.append(kwargs)
+        return SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    finish_reason="stop",
+                    message=SimpleNamespace(
+                        content=json.dumps({"source": "def compute(): return 1"}), tool_calls=None
+                    ),
+                )
+            ],
+            usage=SimpleNamespace(total_tokens=12),
+        )
+
+    api = APIRuntime(model="openai/custom-test", completion=completion)
+    ledger = CallLedger(tmp_path / "physical.sqlite", max_calls=1, configuration=api.configuration)
+    client = TransportNOOAClient(
+        "openai/custom-test", directory=tmp_path, transport=BudgetedRuntime(api, ledger)
+    )
+    result = await GEOSTranslationRuntime(client).execute(
+        Task(capability="translation.generate"),
+        AgentContext(
+            objective="Translate",
+            directory=tmp_path,
+            evidence={"source": "subroutine example_source", "interface": "compute"},
+        ),
+        [],
+    )
+    assert result.proposal == {"source": "def compute(): return 1"}
+    assert result.usage.tokens == 12
+    assert ledger.snapshot()["consumed_calls"] == 1
+    assert "example_source" in requests[0]["messages"][0]["content"]
+    assert "test-only-key" not in json.dumps(ledger.snapshot())
