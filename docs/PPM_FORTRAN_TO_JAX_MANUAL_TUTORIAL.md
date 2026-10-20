@@ -223,7 +223,9 @@ Run the command below in terminal A from `nexus-atom-geos`. Add a repeated
 `--protected-path` for every other local copy of previous JAX solutions or
 research artifacts. The runner automatically protects its output, inspection
 directory and manifest from the optional Codex inference subprocess. API models receive only the supplied messages and no local filesystem tools. `--seed-candidate` is
-intentionally absent and forbidden for this study.
+intentionally absent and forbidden for this study. Keep `--runtime nooa` for
+both API and Codex: it selects the typed GEOS agents; the registration selects
+the inference transport.
 
 ```sh
 JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu ../nexus-atom-translate/.venv/bin/python \
