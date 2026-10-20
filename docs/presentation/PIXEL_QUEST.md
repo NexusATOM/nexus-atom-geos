@@ -39,6 +39,22 @@ source and artifact sizes, not a line-for-line translation rate. The run was
 an outcome-informed follow-up with a precision instruction learned from a
 prior failed trial, not an independent first attempt.
 
+For a visual view of the translated numerical output, use the [Fortran/JAX
+tile comparison](ppm-fortran-jax-tile-comparison.png) (or its vector
+[SVG](ppm-fortran-jax-tile-comparison.svg)). It shows the same registered
+512×128 synthetic `xppm` tile computed by independently compiled Fortran and
+the final JAX candidate, plus the absolute cell-by-cell difference on a
+logarithmic color scale. The third panel masks exact matches in dark blue and
+marks the maximum difference with a white ring. These are model-tile indices,
+not geographic coordinates; the figure must not be described as an Earth map
+or full-GEOS science validation. Its exact case, method, and numerical values
+are saved in the [figure metadata](ppm-fortran-jax-tile-comparison.json).
+Regenerate the figure from source with:
+
+```sh
+PYTHONPATH=src python examples/ppm/plot_fortran_jax_difference.py
+```
+
 Regenerate the viewer from the verified handoff export:
 
 ```sh

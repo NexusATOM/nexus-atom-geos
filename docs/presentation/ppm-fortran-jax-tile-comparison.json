@@ -1,0 +1,21 @@
+{
+  "case_id": "512x128-float32-0-True-0-9-smooth-scale",
+  "case_kind": "synthetic non-geographic model tile",
+  "reference": "independently compiled pinned GEOS tp_core.F90 xppm",
+  "candidate": "research_artifacts/ppm-fresh-fortran-precision-20261017c/candidate.py",
+  "output_shape": [
+    513,
+    128
+  ],
+  "max_abs_difference": 1.9073486328125e-06,
+  "mean_abs_difference": 3.2193218193052802e-09,
+  "nonzero_difference_cells": 724,
+  "total_cells": 65664,
+  "max_difference_index": [
+    30,
+    123
+  ],
+  "atol": 3e-06,
+  "rtol": 3e-06,
+  "allclose": true
+}
