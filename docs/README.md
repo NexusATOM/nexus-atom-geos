@@ -12,6 +12,9 @@
 - [Earlier APL/NOOA acceleration trial](GEOS_PPM_ACCELERATION_TRIAL.md) and
   [orchestration tutorial](GEOS_PPM_ORCHESTRATION_TUTORIAL.md).
 - [Reviewed PPM JAX port and qualification matrix](PPM_JAX.md)
+- [Evidence curation and qualification gate](LEARNING_GATE.md)
+- [First cross-routine transfer study](LEARNING_TRANSFER_STUDY.md)
+- [Vertical-profile transfer study and results](MAPZ_LEARNING_STUDY.md)
 - [Agent roles and tool use](AGENTS.md)
 - [Setup and readiness](READINESS.md)
 - [Discover configuration](DISCOVER.md)

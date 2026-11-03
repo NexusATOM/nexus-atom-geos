@@ -72,6 +72,37 @@ efficiency gain. The authored negative arm cannot qualify as learned guidance,
 regardless of outcome. Even a favorable 16-run result is a small, single-model
 pilot; it is not a GEOS-wide or cross-model superiority estimate.
 
+## Completed results and qualification decision
+
+All 16 registered trials finished. Held-out acceptance, with two trials per
+cell, was:
+
+| Target | Baseline | Neutral | Staged strategy | Authored negative |
+| --- | ---: | ---: | ---: | ---: |
+| `ppm_profile` | 2/2 | 2/2 | 1/2* | 2/2 |
+| `cs_profile` | 0/2 | 2/2 | 2/2 | 2/2 |
+
+The asterisk is an inspection timeout, not a numerical failure. The same
+candidate passed 54 development and 54 held-out checks unchanged in a
+separate audit. Its preregistered trial remains a timeout.
+
+On `cs_profile`, both baseline runs exhausted 12 calls and three candidates;
+both missed the same two float64, order-10 step cases. Strategy guidance
+passed in 8 and 4 calls (203,506 and 97,718 reported tokens), while neutral
+guidance passed in 4 and 4 calls (95,049 and 99,383 tokens). Thus a
+better-than-bare-baseline outcome is observed, but the staged lesson provides
+no unique improvement over a nontechnical extra prompt, nor any token saving.
+The easier `ppm_profile` tasks mostly passed on the first candidate regardless
+of condition. The authored negative control also passed after feedback, so
+these data do not establish that the model followed it. The staged lesson is
+**not qualified** for ordinary agent use.
+
+The repeated order-10 baseline error is a concrete lead for a narrower next
+study: extract a testable source-order or limiter-branch strategy from verified
+and failed candidate evidence, then preregister its effect on another source
+task with the same baseline and neutral controls. This is a proposed next
+experiment, not an observed learning benefit.
+
 ## Reproduction boundary
 
 The registration and source-free summary belong under

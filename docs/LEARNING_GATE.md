@@ -9,9 +9,12 @@ artifacts whose bytes are hashed in the evidence packet.
 The promotion sequence is **stage → human approve → paired replay qualify →
 load in a new run**. The implementation is in
 [`evidence_learning.py`](../src/nexus_atom_geos/evidence_learning.py).
-The separate [transfer-study protocol](LEARNING_TRANSFER_STUDY.md) tests
-whether a staged strategy generalizes. Its experimental binding is explicitly
-marked unapproved and cannot be mistaken for routine qualified guidance.
+The [first transfer study](LEARNING_TRANSFER_STUDY.md) and
+[vertical-profile follow-up](MAPZ_LEARNING_STUDY.md) test whether a staged
+strategy generalizes. Neither found an advantage over neutral guidance, so
+the strategy remains unapproved and unqualified. Experimental bindings are
+explicitly marked unapproved and cannot be mistaken for routine qualified
+guidance.
 
 1. Stage a `LearningProposal` with `stage_lesson(...)` or run the APL-delegated
    curator in the [PPM tutorial](PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md). Supply

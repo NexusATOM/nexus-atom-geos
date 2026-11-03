@@ -1,0 +1,23 @@
+{
+  "schema": "atom-geos-mapz-delayed-audit-v1",
+  "registered_trial": "geos-mapz-learning-20261103-ppm_profile-strategy-2",
+  "registered_outcome": "inspection_timeout",
+  "candidate_sha256": "f744cb958ead046e0ae1a2af99e673b9331a035137fa2c73f1e18dc483590c5d",
+  "interpretation": "Supplemental unchanged-candidate numerical audit; does not replace registered outcome",
+  "splits": {
+    "development": {
+      "passed": true,
+      "cases": 54,
+      "failed_cases": 0,
+      "max_absolute_error": 7.152557373046875e-07,
+      "report_sha256": "e6a58c178820d792a361d75f331a9a45a532b710ffc97a490127ee0b60aad3ab"
+    },
+    "heldout": {
+      "passed": true,
+      "cases": 54,
+      "failed_cases": 0,
+      "max_absolute_error": 3.5762786865234375e-07,
+      "report_sha256": "86a2a85727f555445802ae495f0d8bcc4d298d29f0ae18a2e1ec013243e58478"
+    }
+  }
+}

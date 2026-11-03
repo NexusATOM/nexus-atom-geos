@@ -111,10 +111,12 @@ The independent `fill2D` oracle covers a single global nested tile with a
 prepopulated periodic halo, float32/float64, and no inter-process exchange.
 Passing these cases establishes bounded routine-level parity and conservation,
 not complete GEOS scientific equivalence. Two blocks and two related routines
-also cannot establish a population-level null effect. The next learning study
-should use a strategy that makes a testable task-specific prediction, and
-should increase difficulty without selecting a task after observing its arm
-outcomes. This study instead demonstrates an important guardrail: ATOM can
+also cannot establish a population-level null effect. A later
+[vertical-profile study](MAPZ_LEARNING_STUDY.md) increased task difficulty
+under its own frozen four-arm design, but the same strategy still did not
+outperform neutral guidance. The next lesson should make a narrower,
+task-specific prediction before another prospective replay. This study
+demonstrates an important guardrail: ATOM can
 retain a plausible lesson without promoting it when controlled replay does
 not show transferable benefit. The source-free, hash-bound record is
 `research_artifacts/learning-transfer-20261103/hard-summary.json`.

@@ -107,15 +107,14 @@ supports numerical feedback and repair, without establishing specialist superior
 These are component results, not full-model or GPU qualification.
 
 Continual-learning infrastructure extracts, reviews, and qualifies lessons for
-future agent guidance. The archived curator lesson has not passed its paired
-replay gate and was not activated in a later experiment. See
-[learning and qualification](docs/LEARNING_GATE.md). A new, unapproved
-[transfer strategy and preregistered cross-routine study](docs/LEARNING_TRANSFER_STUDY.md)
-test whether experience with PPM helps later `fillz` and `fill_gfs` work. The
-first complete live block found a tie: all six arms passed on their first
-candidate with four calls. This pilot does not establish a learning benefit;
-the [harder `fill2D` target](docs/FILL2D_TRANSLATION_CASE.md) is registered as
-the next prospective comparison.
+future agent guidance. The PPM-derived strategy was bound experimentally in
+two prospective transfer studies, but it did not outperform neutral guidance
+and remains unapproved. The [first replay](docs/LEARNING_TRANSFER_STUDY.md)
+covers `fillz` and `fill2D`; the [harder vertical-profile replay](docs/MAPZ_LEARNING_STUDY.md)
+covers `ppm_profile` and `cs_profile`, including an independent audit of one
+inspection timeout. The latter found a repeated baseline repair difficulty,
+but no lesson-specific acceptance or token benefit. See
+[learning and qualification](docs/LEARNING_GATE.md) for the promotion gate.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult
@@ -127,6 +126,7 @@ API, site configuration, and engineering workflows. Consult
 The original agents and platform integration retain Apache-2.0. Pinned FV3
 sources and derived PPM code retain their LGPL-3.0-or-later notices; see
 [`ppm/upstream/`](src/nexus_atom_geos/ppm/upstream) and
-[`fillz/upstream/`](src/nexus_atom_geos/fillz/upstream). The distribution declares
+[`fillz/upstream/`](src/nexus_atom_geos/fillz/upstream), and
+[`mapz/upstream/`](src/nexus_atom_geos/mapz/upstream). The distribution declares
 `Apache-2.0 AND LGPL-3.0-or-later`. This is not an official NASA model distribution
 or endorsement.
