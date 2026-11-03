@@ -1,0 +1,85 @@
+"""Execute frozen scalar trials in order with a hash-bound safety screen."""
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from nexus_atom_geos.research_study import load
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--lesson", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--apl-checkout", type=Path, required=True)
+    parser.add_argument("--apl-demo", type=Path, required=True)
+    parser.add_argument("--site-packages", type=Path, required=True)
+    args = parser.parse_args()
+    spec = load(args.manifest)
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    logs = output / "launcher-logs"
+    logs.mkdir(exist_ok=True)
+    repo = Path(__file__).resolve().parents[2]
+    results = []
+    for trial in spec["trials"]:
+        trial_id = trial["id"]
+        root = output / "nooa" / trial_id
+        summary = root / "trial.json"
+        if root.exists():
+            if summary.exists() and json.loads(summary.read_text()).get("status") == "terminal":
+                results.append({"trial": trial_id, "launcher": "previously-terminal"})
+                continue
+            raise RuntimeError(f"Existing nonterminal trial needs inspection: {root}")
+        inspection = output / "inspections" / trial_id
+        command = [
+            sys.executable, str(repo / "examples/research/scalar_learning_trial.py"),
+            "--manifest", str(args.manifest.resolve()),
+            "--lesson", str(args.lesson.resolve()),
+            "--trial", trial_id, "--output", str(output),
+            "--apl-checkout", str(args.apl_checkout.resolve()),
+            "--apl-demo", str(args.apl_demo.resolve()),
+            "--site-packages", str(args.site_packages.resolve()),
+            "--runtime", "nooa", "--inspection-dir", str(inspection),
+            "--protected-path", str(args.apl_checkout.resolve()),
+        ]
+        with (logs / f"{trial_id}.out").open("w") as out:
+            run = subprocess.Popen(command, cwd=repo, stdout=out, stderr=subprocess.STDOUT)
+            for _ in range(100):
+                if root.exists() and inspection.exists():
+                    break
+                if run.poll() is not None:
+                    break
+                time.sleep(0.1)
+            screen = None
+            if root.exists() and inspection.exists() and run.poll() is None:
+                with (logs / f"{trial_id}.screen.out").open("w") as screen_out:
+                    screen = subprocess.Popen([
+                        sys.executable, str(repo / "examples/research/screen_mapz_candidates.py"),
+                        "--trial-root", str(root), "--inspection-dir", str(inspection),
+                        "--seconds", str(spec["per_trial_limits"]["wall_seconds"]),
+                    ], cwd=repo, stdout=screen_out, stderr=subprocess.STDOUT)
+                    code = run.wait()
+                    if screen.poll() is None:
+                        screen.terminate()
+                        screen.wait(timeout=5)
+            else:
+                code = run.wait()
+        state = json.loads(summary.read_text()) if summary.exists() else {}
+        row = {
+            "trial": trial_id, "launcher_returncode": code,
+            "trial_status": state.get("status"), "accepted": state.get("accepted"),
+            "screen_returncode": screen.returncode if screen else None,
+        }
+        results.append(row)
+        (output / "campaign-progress.json").write_text(json.dumps(results, indent=2))
+        print(json.dumps(row), flush=True)
+    print(json.dumps({"completed": len(results), "registered": len(spec["trials"])}))
+
+
+if __name__ == "__main__":
+    main()
