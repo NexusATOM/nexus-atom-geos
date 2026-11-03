@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--apl-checkout", type=Path, required=True)
     parser.add_argument("--apl-demo", type=Path, required=True)
     parser.add_argument("--site-packages", type=Path, required=True)
+    parser.add_argument("--wait-existing", action="store_true")
     args = parser.parse_args()
     spec = load(args.manifest)
     output = args.output.resolve()
@@ -31,6 +32,17 @@ def main():
         root = output / "nooa" / trial_id
         summary = root / "trial.json"
         if root.exists():
+            if args.wait_existing:
+                deadline = time.monotonic() + spec["per_trial_limits"]["wall_seconds"] + 120
+                while time.monotonic() < deadline:
+                    if summary.exists():
+                        try:
+                            existing = json.loads(summary.read_text())
+                        except json.JSONDecodeError:
+                            existing = {}
+                        if existing.get("status") != "running":
+                            break
+                    time.sleep(2)
             if summary.exists() and json.loads(summary.read_text()).get("status") == "terminal":
                 results.append({"trial": trial_id, "launcher": "previously-terminal"})
                 continue
