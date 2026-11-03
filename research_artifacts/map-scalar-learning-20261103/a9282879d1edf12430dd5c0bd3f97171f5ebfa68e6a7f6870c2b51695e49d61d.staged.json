@@ -1,0 +1,45 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Version 1, for translating array based Fortran remapping routines to JAX: (1) Define the input boundary first: check array shapes and precision, convert arrays with jnp.asarray, and keep Python control flow limited to static options. Keep array values, indices, masks, and loop state in JAX operations throughout compiled code. (2) Trace each supported source branch before translating it: record boundary comparisons, the order used to find a source layer, how that index carries forward, and how same layer, partial overlap, whole layers, and extension beyond the source grid contribute to the result. Preserve these choices with JAX masks and lax loops. (3) Run the compiled function on development cases covering branch boundaries and overlaps, then compare its numerical output with the source reference. Treat a tracing exception as an execution failure and investigate conversion of traced values to NumPy or Python before changing numerical formulas. Use numerical checks to assess correctness, not speed.",
+    "evidence_ids": [
+      "origin_fortran",
+      "accepted_jax",
+      "failed_jax",
+      "repair_feedback",
+      "bad_shortcut",
+      "study_summary"
+    ],
+    "rationale": "The source uses ordered pressure boundary tests, carries a starting layer between output layers, and computes distinct integrals for same layer and overlapping layers. The accepted candidate expresses array dependent work with JAX arrays and lax loops; its recorded trial passed 48 development and 48 independently evaluated held out comparisons. The failed candidate produced TracerArrayConversionError on two development attempts. A deterministic midpoint shortcut failed 16 of 48 development cases, supporting preservation of overlap semantics. This sequence might reduce execution and numerical failures on a future routine with similar array dependent branches and loop carried state. That prediction is falsifiable in a matched prospective replay; the completed comparison does not establish transfer.",
+    "limitations": "This is staged, unapproved guidance. The comparison covers one routine and limited control values; neutral and baseline trials also produced accepted candidates, and one strategy trial failed. The error record identifies a traced array conversion but does not isolate every causal code path. The midpoint audit is a development only negative control. Passing numerical comparisons does not demonstrate a speedup. The sequence may offer little benefit where failures arise from different algorithms, unsupported source branches, or precision behavior."
+  },
+  "origin_source_sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.f90",
+      "sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27"
+    },
+    "accepted_jax": {
+      "path": "accepted-jax.py",
+      "sha256": "ae61c3d103738d2b17f0fabc255ab1adaf70d0f9a89af2fd0a3a2c8bfb6000d6"
+    },
+    "failed_jax": {
+      "path": "failed-jax.py",
+      "sha256": "f16c0d6ead89facab234ff45359b5c20711152788c4ff531aac597446308201c"
+    },
+    "repair_feedback": {
+      "path": "repair-feedback-audit.json",
+      "sha256": "b79c9c55f53f32883d2c990efa5cc2f1d070380ce23fcdcabf53c3a136c0ea08"
+    },
+    "bad_shortcut": {
+      "path": "midpoint-audit.json",
+      "sha256": "b0b024eb6cc0ef349e912d24399142243f6fef110052b7d8a2a0453909c37679"
+    },
+    "study_summary": {
+      "path": "origin-summary.json",
+      "sha256": "e962b542bda06caa03013ff27eb6ab0bfee05246fe5e01deedf304dfb846c8d9"
+    }
+  }
+}

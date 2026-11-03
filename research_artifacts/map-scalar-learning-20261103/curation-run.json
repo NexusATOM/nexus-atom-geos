@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-mappm-strategy-curation-v1",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "origin_source_sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+  "registration_sha256": "f62a8f4655b9d436103c434bf8703502d472bf0696a31fc0ebab886fa09d0dbb",
+  "evidence_sha256": {
+    "origin_fortran": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+    "accepted_jax": "ae61c3d103738d2b17f0fabc255ab1adaf70d0f9a89af2fd0a3a2c8bfb6000d6",
+    "failed_jax": "f16c0d6ead89facab234ff45359b5c20711152788c4ff531aac597446308201c",
+    "study_summary": "e962b542bda06caa03013ff27eb6ab0bfee05246fe5e01deedf304dfb846c8d9",
+    "repair_feedback": "b79c9c55f53f32883d2c990efa5cc2f1d070380ce23fcdcabf53c3a136c0ea08",
+    "bad_shortcut": "b0b024eb6cc0ef349e912d24399142243f6fef110052b7d8a2a0453909c37679"
+  },
+  "staged_lesson": "a9282879d1edf12430dd5c0bd3f97171f5ebfa68e6a7f6870c2b51695e49d61d.staged.json",
+  "staged_sha256": "ac3ff622265003f8ffffd8db58734b0ec962e709214e825adf995e06d037b6a9",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "origin_source_sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+      "study": "mappm-strategy-curation"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "7a49bdd33b99460eb06292ff03bcc08d",
+        "reservation_id": "a2dbb384d6234ff48a5375f0f0680759",
+        "request_sha256": "5a26048e25ae6e3beae10840d122a2fb7026e3fcf80d24afce8ce0fb0cf9667b",
+        "status": "completed",
+        "started": 1793730860.273463,
+        "finished": 1793730881.436179,
+        "result_sha256": "e847afe17850c37a8152046db37837f54fbbb64a8d38e2d264be8410272554b3",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":44231,\"wall_seconds\":21.1598449999874}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 44231
+}
