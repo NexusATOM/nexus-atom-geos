@@ -1,0 +1,15 @@
+{
+  "schema": "atom-geos-mappm-midpoint-audit-v1",
+  "scope": "post-hoc deterministic negative control; development split only",
+  "model_generated": false,
+  "registered_trial": false,
+  "candidate_sha256": "1713171c594718fc8e978a03afac8a55f04ead261b84d302df3c0e1dace1f47c",
+  "source_sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+  "development_sha256": "b0e660758b149ccf495cafabdc55bbd961c66262e4300ca3100b248ee5b27a15",
+  "validation_sha256": "b58a4f81ebd2de0311e542662c65132077ac935d9133e42aa475aa2db75b4cb8",
+  "passed": false,
+  "cases": 48,
+  "numerical_failure_count": 16,
+  "physics_failure_count": 0,
+  "max_absolute_error": 0.896357385549512
+}

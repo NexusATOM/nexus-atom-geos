@@ -28,8 +28,19 @@ checks, and the final corrected proposal. All full attempts remain in the
 ignored private evidence tree; only the corrected, unapproved lesson is
 registered. The candidate sources, private model requests, oracle arrays,
 and complete APL event logs remain under `.geos-agent/` and are not
-published here. The public summary will be exported only after all trials
-finish.
+published here. `summary.json` is the hash-checked, source-free export of all
+eight completed registered trials. Strategy and baseline each accepted one
+of two, neutral accepted two of two, and the wrong-guidance arm accepted one
+of two. The first guided repeat regressed relative to both controls. The
+second baseline failed at generated Python syntax, while the second
+wrong-guidance run was rejected by the safety screen before numerical
+evaluation. Consequently, the study does not establish a lesson-specific
+gain or justify promotion.
+
+`midpoint-audit.json` is a separate post-hoc, deterministic, development-only
+counterexample: the exact midpoint shortcut failed 16 of 48 cases against
+compiled Fortran. It does not revise the registered negative-control result
+or show that the generating agent actually used that shortcut.
 
 See [the runnable tutorial](../../docs/MAPPM_LEARNING_STUDY.md) for commands
 and interpretation rules.

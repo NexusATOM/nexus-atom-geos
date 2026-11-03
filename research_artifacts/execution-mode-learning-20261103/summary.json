@@ -1,0 +1,522 @@
+{
+  "schema": "atom-geos-mappm-learning-summary-v1",
+  "study_id": "geos-mappm-execution-mode-20261103",
+  "registration_sha256": "f62a8f4655b9d436103c434bf8703502d472bf0696a31fc0ebab886fa09d0dbb",
+  "completed_trials": 8,
+  "registered_trials": 8,
+  "rows": [
+    {
+      "condition": "strategy",
+      "id": "geos-mappm-execution-mode-20261103-mappm-strategy-1",
+      "repeat": 1,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 12,
+      "reported_tokens": 417151,
+      "elapsed_seconds": 1002.9734060409828,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "314d4ac0937338c3ef6c967e49589e33758cf198edfda2b784be498373311134",
+      "trial_summary_sha256": "d68717e0b0c433cb03cc1236fd04a4c81e6e790ce390b32f4a53fd95b30487ad",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "6204896bd5100faed4a49fec937d65610fa85b34f1ab84c49dfd281f35bc8b53"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "6204896bd5100faed4a49fec937d65610fa85b34f1ab84c49dfd281f35bc8b53"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "6204896bd5100faed4a49fec937d65610fa85b34f1ab84c49dfd281f35bc8b53"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 3,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "5add5893f90af2dae67ce84013d16d135c5203ec522f66fc9e5b6779302cd00e"
+        },
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "5add5893f90af2dae67ce84013d16d135c5203ec522f66fc9e5b6779302cd00e"
+        },
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "6074aeb68de7696cfd820659aced3f665eaf44e65b4a5b7242bd93c6ed761198"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-mappm-execution-mode-20261103-mappm-neutral-1",
+      "repeat": 1,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 135354,
+      "elapsed_seconds": 339.7235254580155,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "6b91329a609cc9da78df7127ca2cade7b39442d11d23acbd226c20cc2b3bd1b1",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "3000afdab90eb5fb2e0cf58a1986d587e778d9ee6c84df38ac226eb57f00c6e4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 3.5762786865234375e-07,
+          "report_sha256": "89b681e64e7d2cd74c8122e3c6018404b69441ce561d51d915c8d2567295a35c"
+        }
+      ]
+    },
+    {
+      "condition": "negative",
+      "id": "geos-mappm-execution-mode-20261103-mappm-negative-1",
+      "repeat": 1,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 137983,
+      "elapsed_seconds": 452.8197662080056,
+      "binding_status": "negative-control",
+      "binding_sha256": "f5200bc2eafcdb7e4c275dbabda95797eacf61e4a834e004553a1b22fb321fed",
+      "trial_summary_sha256": "ee730920b5eac8a0ac486279cc0800571568cdbf4e0a90caa124a5701fd3f8f8",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "c629548bf66733223b95e72fe7f6d19ae95132e4df3a0a0952586b7711454e7c"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "3000afdab90eb5fb2e0cf58a1986d587e778d9ee6c84df38ac226eb57f00c6e4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 3.5762786865234375e-07,
+          "report_sha256": "89b681e64e7d2cd74c8122e3c6018404b69441ce561d51d915c8d2567295a35c"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-mappm-execution-mode-20261103-mappm-baseline-1",
+      "repeat": 1,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 134955,
+      "elapsed_seconds": 372.06104620802216,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "cf3521db0974d9dbd6f40fd74ae6f78583336c08b72da1638e0d370d4460c58f",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "3000afdab90eb5fb2e0cf58a1986d587e778d9ee6c84df38ac226eb57f00c6e4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 3.5762786865234375e-07,
+          "report_sha256": "89b681e64e7d2cd74c8122e3c6018404b69441ce561d51d915c8d2567295a35c"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-mappm-execution-mode-20261103-mappm-neutral-2",
+      "repeat": 2,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 139872,
+      "elapsed_seconds": 433.8644032079901,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "d00e8003e0b47a1da1a522eccaa5f17e2125cfa5023e808be48000d52a9b2e9a",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "3000afdab90eb5fb2e0cf58a1986d587e778d9ee6c84df38ac226eb57f00c6e4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "d90632a96197df426bbb813d053451b91aea150d30b00d35be33ffce9efbf2a5"
+        }
+      ]
+    },
+    {
+      "condition": "negative",
+      "id": "geos-mappm-execution-mode-20261103-mappm-negative-2",
+      "repeat": 2,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 136574,
+      "elapsed_seconds": 410.2520658329886,
+      "binding_status": "negative-control",
+      "binding_sha256": "f5200bc2eafcdb7e4c275dbabda95797eacf61e4a834e004553a1b22fb321fed",
+      "trial_summary_sha256": "377b1d44b115d0e24b83840999c0492673a555c5a0004f95cda055ab2d3f9dd0",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "c629548bf66733223b95e72fe7f6d19ae95132e4df3a0a0952586b7711454e7c"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-mappm-execution-mode-20261103-mappm-baseline-2",
+      "repeat": 2,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "not_proposed",
+      "execution_status": "failed",
+      "failure_class": "SyntaxError",
+      "physical_calls": 1,
+      "reported_tokens": 32077,
+      "elapsed_seconds": 109.7889659590146,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "5d0dbbc727e8f95efaf06accbd38e9aad9d59a779c124e3450c42c701e037727",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-mappm-execution-mode-20261103-mappm-strategy-2",
+      "repeat": 2,
+      "task": "mappm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 136176,
+      "elapsed_seconds": 355.1784958750068,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "314d4ac0937338c3ef6c967e49589e33758cf198edfda2b784be498373311134",
+      "trial_summary_sha256": "f10191800403e6c5d028b76b3f8120610fd932b289bbe86b44701ff015c76d84",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "6204896bd5100faed4a49fec937d65610fa85b34f1ab84c49dfd281f35bc8b53"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "3000afdab90eb5fb2e0cf58a1986d587e778d9ee6c84df38ac226eb57f00c6e4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "d90632a96197df426bbb813d053451b91aea150d30b00d35be33ffce9efbf2a5"
+        }
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "task": "mappm",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "mappm",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": 399,
+      "iteration_delta_when_both_accepted": 0
+    },
+    {
+      "task": "mappm",
+      "repeat": 1,
+      "comparison": "negative",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": 3028,
+      "iteration_delta_when_both_accepted": 0
+    },
+    {
+      "task": "mappm",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "mappm",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "mappm",
+      "repeat": 2,
+      "comparison": "negative",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    }
+  ],
+  "claim_status": "descriptive only; strategy must exceed neutral and baseline under matched acceptance"
+}
