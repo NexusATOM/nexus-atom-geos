@@ -84,3 +84,23 @@ route without model calls, or `--runtime nooa` and a candidate inspection
 directory for live work. Live output is private and must not be committed.
 `analyze_mapz_learning.py` exports a source-free summary after checking
 registration identity, source hashes and GEOS handoff guidance hashes.
+
+## Execution amendment: candidate safety screening
+
+After the eleventh registered trial, one generated candidate reached the
+600-second manual inspection deadline before the review file was recorded.
+That trial remains an inspection timeout in the registered results. It is
+neither a numerical rejection nor a hidden rerun. To prevent subsequent
+reviewer latency from censoring candidate outcomes,
+`screen_mapz_candidates.py` now performs a deterministic, hash-bound safety
+screen for each pending candidate in the selected trial. It permits only
+ordinary numerical imports and Python/JAX computation, rejects I/O,
+network/process and dynamic-execution constructs, and records its reviewer
+identity and reason. The isolated evaluator, compiled Fortran oracle,
+candidate source, model calls, prompts, and frozen acceptance policy are
+unchanged. The screen was checked against all prior candidates and rejected
+smoke-test examples of file/process access. It does not assess scientific
+correctness. Since the method of safety inspection changed mid-study,
+end-to-end elapsed times across the boundary are descriptive only; physical
+inference calls and reported tokens remain comparable. The amendment and
+screen are committed separately from the frozen registration.
