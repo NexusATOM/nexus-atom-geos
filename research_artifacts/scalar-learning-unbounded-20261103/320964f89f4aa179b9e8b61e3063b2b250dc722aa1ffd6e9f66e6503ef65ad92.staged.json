@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Experimental rule v1, for Fortran-to-JAX translations with floating-point predicates that select limiter branches: Before writing JAX, trace each predicate backward to the exact values and operations used in the source. Record when those values are computed relative to interface clipping, boundary changes, and curvature recomputation. For each branch, write its predicate and precedence as a small decision table. Implement the same value snapshots and branch order, then compare branch decisions and numerical outputs with the compiled source on inputs near predicate thresholds, including both precisions. If a case fails, locate the first differing predicate or value before changing the limiter. Prediction: on unseen routines with similar branch-sensitive arithmetic, this sequence will produce fewer failed first candidates or repair calls than translation without the audit; test that prediction across multiple tasks.",
+    "evidence_ids": [
+      "origin_fortran",
+      "baseline_candidate",
+      "baseline_validation",
+      "neutral_candidate",
+      "neutral_validation"
+    ],
+    "rationale": "In the source, the order-10 path computes ext5 and ext6 from preconstraint edge values, selects flattening or clipping through ordered nested predicates, and recomputes curvature after changing edges. These are concrete points where a translation could change a branch decision. The baseline candidate failed two float64 order-10 step cases among 54 development cases; the neutral candidate passed all 54 against the independent compiled-Fortran checks. Both candidates appear to represent these predicates, so the supplied evidence does not establish which implementation difference caused the failures. The proposed audit targets a transferable risk rather than treating either candidate as proof of a cause.",
+    "limitations": "The comparison is one routine and one development split, with no measured speedup or evidence about performance. Passing numerical checks establishes agreement only for the tested cases. No branch trace or ablation proves that predicate timing or operation order caused the baseline failures. The prediction may not apply to smooth routines without threshold-sensitive branches, other precisions or compiler settings, or full GEOS integration. This is unapproved guidance for a later run."
+  },
+  "origin_source_sha256": "9de874837a71898ea875699ae720c8d2f63f356be720bbb96ca2545d718b6610",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.F90",
+      "sha256": "9de874837a71898ea875699ae720c8d2f63f356be720bbb96ca2545d718b6610"
+    },
+    "baseline_candidate": {
+      "path": "baseline-candidate.py",
+      "sha256": "71b2bf8ae16d243caca99757bcae140d54231741a697a7df1e17339e4a067bb6"
+    },
+    "baseline_validation": {
+      "path": "baseline-validation.json",
+      "sha256": "10b6c4677d9230073b1cdaa504048cf9fd4b3c29408289077ca09795bdc9883c"
+    },
+    "neutral_candidate": {
+      "path": "neutral-candidate.py",
+      "sha256": "54aad80d2dd369947df72e46707bdc9be20e8138dcb61205dffd22aef65abbe0"
+    },
+    "neutral_validation": {
+      "path": "neutral-validation.json",
+      "sha256": "9c421eb38de29a5752a647e162ca2121c90e3e9e11443231420776e8ecfef34c"
+    }
+  }
+}

@@ -54,8 +54,9 @@ FILL2D_INTERFACE = (
 class InspectedModel:
     """Require a named, hash-bound safety review before executing model output."""
 
-    def __init__(self, model, inspection_dir):
+    def __init__(self, model, inspection_dir, *, inspection_timeout_seconds=600):
         self.model, self.inspection_dir = model, inspection_dir
+        self.inspection_timeout_seconds = inspection_timeout_seconds
 
     def __getattr__(self, name):
         return getattr(self.model, name)
@@ -67,10 +68,16 @@ class InspectedModel:
             json.dumps({"candidate": str(candidate), "sha256": digest})
         )
         approval = self.inspection_dir / f"{digest}.review.json"
-        deadline = time.monotonic() + min(seconds, 600)
+        deadline = (
+            None if self.inspection_timeout_seconds is None
+            else time.monotonic() + min(
+                seconds if seconds is not None else self.inspection_timeout_seconds,
+                self.inspection_timeout_seconds,
+            )
+        )
         while not approval.exists():
-            if time.monotonic() >= deadline:
-                raise TimeoutError("Candidate inspection was not recorded within 600 seconds")
+            if deadline is not None and time.monotonic() >= deadline:
+                raise TimeoutError("Candidate inspection deadline expired")
             await asyncio.sleep(0.5)
         record = json.loads(approval.read_text())
         if (

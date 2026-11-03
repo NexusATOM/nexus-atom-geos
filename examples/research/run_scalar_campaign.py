@@ -33,8 +33,9 @@ def main():
         summary = root / "trial.json"
         if root.exists():
             if args.wait_existing:
-                deadline = time.monotonic() + spec["per_trial_limits"]["wall_seconds"] + 120
-                while time.monotonic() < deadline:
+                limit = spec["per_trial_limits"]["wall_seconds"]
+                deadline = None if limit is None else time.monotonic() + limit + 120
+                while deadline is None or time.monotonic() < deadline:
                     if summary.exists():
                         try:
                             existing = json.loads(summary.read_text())
@@ -70,11 +71,17 @@ def main():
             screen = None
             if root.exists() and inspection.exists() and run.poll() is None:
                 with (logs / f"{trial_id}.screen.out").open("w") as screen_out:
-                    screen = subprocess.Popen([
+                    screen_command = [
                         sys.executable, str(repo / "examples/research/screen_mapz_candidates.py"),
                         "--trial-root", str(root), "--inspection-dir", str(inspection),
-                        "--seconds", str(spec["per_trial_limits"]["wall_seconds"]),
-                    ], cwd=repo, stdout=screen_out, stderr=subprocess.STDOUT)
+                    ]
+                    if spec["per_trial_limits"]["wall_seconds"] is not None:
+                        screen_command += [
+                            "--seconds", str(spec["per_trial_limits"]["wall_seconds"])
+                        ]
+                    screen = subprocess.Popen(
+                        screen_command, cwd=repo, stdout=screen_out, stderr=subprocess.STDOUT
+                    )
                     code = run.wait()
                     if screen.poll() is None:
                         screen.terminate()

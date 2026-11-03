@@ -103,11 +103,13 @@ async def main(args):
             if not args.protected_path or args.inspection_dir is None:
                 raise ValueError("Live trials require protected paths and an inspection directory")
             args.inspection_dir.mkdir(parents=True, exist_ok=True)
-            model = InspectedModel(model, args.inspection_dir.resolve())
+            model = InspectedModel(
+                model, args.inspection_dir.resolve(), inspection_timeout_seconds=None
+            )
             transport = CodexRuntime(
                 spec["inference"]["requested_model"],
                 reasoning=spec["inference"]["reasoning"],
-                max_calls=limits["calls"], timeout=600,
+                max_calls=limits["calls"], timeout=None,
                 protected_paths=tuple(args.protected_path) + (
                     args.output.resolve(), args.inspection_dir.resolve(),
                     args.manifest.resolve(),

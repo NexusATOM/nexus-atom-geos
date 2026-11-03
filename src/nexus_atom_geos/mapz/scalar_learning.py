@@ -74,8 +74,19 @@ def registration(
         "examples/research/learning_transfer_trial.py",
         "examples/research/scalar_learning_trial.py",
         "examples/research/analyze_scalar_learning.py",
+        "examples/research/screen_mapz_candidates.py",
+        "examples/research/run_scalar_campaign.py",
     )
-    controller = repo.parent / "nexus-atom/packages/nexus-atom-controller/src/nexus_atom_translation/agentic.py"
+    platform = repo.parent / "nexus-atom/packages"
+    platform_paths = {
+        "nexus-atom-controller/agentic.py": platform / "nexus-atom-controller/src/nexus_atom_translation/agentic.py",
+        "nexus-atom-controller/contracts.py": platform / "nexus-atom-controller/src/nexus_atom_translation/contracts.py",
+        "nexus-atom-controller/service.py": platform / "nexus-atom-controller/src/nexus_atom_translation/service.py",
+        "nexus-atom-controller/engine.py": platform / "nexus-atom-controller/src/nexus_atom_controller/engine.py",
+        "nexus-atom-core/contracts.py": platform / "nexus-atom-core/src/nexus_atom_core/contracts.py",
+        "nexus-atom-agents/codex.py": platform / "nexus-atom-agents/src/nexus_atom_agents/codex.py",
+        "nexus-atom-hpc/sandbox.py": platform / "nexus-atom-hpc/src/nexus_atom_hpc/sandbox.py",
+    }
     return {
         "schema": "atom-geos-scalar-learning-v1", "study_id": study_id,
         "lesson_id": lesson_id,
@@ -97,7 +108,7 @@ def registration(
             "transport": "subscription-backed Codex through NOOA; no API fallback",
         },
         "per_trial_limits": {
-            "wall_seconds": 2400, "calls": 12, "candidates": 3,
+            "wall_seconds": None, "calls": 12, "candidates": 3,
             "max_output_tokens": 16384,
         },
         "task": task, "trials": trials,
@@ -105,7 +116,8 @@ def registration(
         "maximum_study_calls": len(trials) * 12,
         "code_sha256": {
             **{p: hashlib.sha256((repo / p).read_bytes()).hexdigest() for p in code_paths},
-            "nexus-atom-controller/agentic.py": hashlib.sha256(controller.read_bytes()).hexdigest(),
+            **{name: hashlib.sha256(path.read_bytes()).hexdigest()
+               for name, path in platform_paths.items()},
         },
         "analysis": {
             "primary": "Held-out acceptance by condition",

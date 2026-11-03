@@ -164,12 +164,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-root", type=Path, required=True)
     parser.add_argument("--inspection-dir", type=Path, required=True)
-    parser.add_argument("--seconds", type=int, default=2400)
+    parser.add_argument("--seconds", type=int)
     args = parser.parse_args()
     root = args.trial_root.resolve(strict=True)
     inspection = args.inspection_dir.resolve(strict=True)
-    deadline = time.monotonic() + args.seconds
-    while time.monotonic() < deadline:
+    deadline = None if args.seconds is None else time.monotonic() + args.seconds
+    while deadline is None or time.monotonic() < deadline:
         for path in inspection.glob("*.pending.json"):
             try:
                 pending = json.loads(path.read_text())

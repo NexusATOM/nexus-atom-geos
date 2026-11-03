@@ -95,7 +95,8 @@ class IsolatedScalarModel:
         (directory / "split-manifest.json").write_text(canonical(self.manifest))
         report = await evaluate(
             (directory / backend.output_name).read_text(), specs,
-            directory / "isolated-evaluation", timeout=min(seconds, 300),
+            directory / "isolated-evaluation",
+            timeout=300 if seconds is None else min(seconds, 300),
             **self.runtime, build=scalar_reference.build, run=scalar_reference.run,
             verified_source=scalar_reference.extract, compare=compare,
             input_names=("a4", "delp"), keyword_names=("iv", "kord", "qmin"),
