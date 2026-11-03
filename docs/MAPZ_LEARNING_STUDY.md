@@ -75,7 +75,7 @@ pilot; it is not a GEOS-wide or cross-model superiority estimate.
 ## Reproduction boundary
 
 The registration and source-free summary belong under
-`research_artifacts/mapz-learning-20261104/`. The full source, code hashes,
+`research_artifacts/mapz-learning-20261103/`. The full source, code hashes,
 case split hashes, run order, and declared limits are in the registration.
 Run `register_mapz_learning.py` only for a **new** study ID and output path;
 `freeze` refuses to overwrite an existing registration. Use
