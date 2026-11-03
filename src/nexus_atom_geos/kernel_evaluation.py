@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -40,13 +41,21 @@ def _candidate_traceback(stderr: bytes, candidate_file: Path) -> str | None:
     lines = stderr.decode(errors="replace").splitlines()
     if not lines:
         return None
-    diagnostic = lines[-1]
-    if diagnostic.startswith(
-        ("ModuleNotFoundError:", "ImportError:", "PermissionError:", "OSError:",
-         "TimeoutError:", "MemoryError:")
-    ):
-        return None
-    return diagnostic[:500]
+    # JAX appends explanatory lines after the actual exception. The last
+    # stderr line is often a generic traceback-filtering notice and cannot
+    # help the next agent repair its candidate.
+    for line in reversed(lines):
+        diagnostic = line.strip()
+        match = re.match(r"^[A-Za-z_][\w.]*(?:Error|Exception):\s*.+", diagnostic)
+        if match is None:
+            continue
+        if diagnostic.startswith(
+            ("ModuleNotFoundError:", "ImportError:", "PermissionError:",
+             "OSError:", "TimeoutError:", "MemoryError:")
+        ):
+            return None
+        return diagnostic[:500]
+    return None
 
 
 async def _evaluate(

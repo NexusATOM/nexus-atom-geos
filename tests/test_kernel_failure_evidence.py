@@ -20,6 +20,14 @@ def test_only_candidate_code_error_is_repairable(tmp_path):
         b"Traceback (most recent call last):\n  File \"driver.py\"\nTypeError: bad driver\n",
         candidate,
     ) is None
+    jax_footer = (
+        "jax.errors.TracerArrayConversionError: numpy.ndarray conversion on tracer\n"
+        "See https://docs.jax.dev/en/latest/errors.html#jax.errors.TracerArrayConversionError\n"
+        "For simplicity, JAX has removed its internal frames from the traceback.\n"
+    )
+    assert _candidate_traceback((prefix + jax_footer).encode(), candidate) == (
+        "jax.errors.TracerArrayConversionError: numpy.ndarray conversion on tracer"
+    )
 
 
 @pytest.mark.asyncio
