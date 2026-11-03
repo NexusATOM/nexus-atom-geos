@@ -118,6 +118,9 @@ then tested on a distinct, branch-sensitive `scalar_profile` routine in the
 trials, while baseline and neutral guidance each passed once. Neither strategy
 is qualified for ordinary agent use. See
 [learning and qualification](docs/LEARNING_GATE.md) for the promotion gate.
+An execution-mode lesson from the scalar diagnostic is now staged for a
+[preregistered `mappm` transfer test](docs/MAPPM_LEARNING_STUDY.md); no benefit
+is claimed before its matched arms finish.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult
