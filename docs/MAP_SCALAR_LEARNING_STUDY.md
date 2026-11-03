@@ -20,9 +20,6 @@ development feedback only; the independent evaluator controls the 48
 disjoint held-out cases. The local APL checkout is used for orchestration and
 is never pushed by this workflow.
 
-From the GEOS repository with the project virtual environment, start a fresh
-campaign output directory:
-
 The original frozen pilot exposed an unintended 600-second timeout on an
 inner agent task, despite the requested unlimited inference deadline. It was
 stopped after two terminal trials and one interrupted trial, with all receipts
@@ -30,6 +27,25 @@ retained and the [abort record](../research_artifacts/map-scalar-learning-202611
 published. None of those outcomes enters the amended comparison. The
 translation backend now propagates the outer deadline to every agent task;
 the amended registration hashes that fix and gives every arm a fresh run.
+
+The amended study completed all eight trials. The
+[source-free summary](../research_artifacts/map-scalar-learning-20261103/summary.json)
+records acceptance, candidates, physical inference calls, reported tokens,
+elapsed time, guidance handoffs, and hashed validation reports. Baseline,
+neutral, strategy, and authored-negative guidance passed 1/2, 2/2, 1/2,
+and 2/2 held-out trials, respectively. The first guided trial passed on its
+first candidate in four calls, versus eight for the matched neutral run.
+The second guided trial stopped after a syntactically invalid generation
+output, before numerical evaluation. Thus the first-run saving did not
+replicate, and the lesson remains staged rather than qualified. The platform
+backend now returns generated syntax errors for repair, but this post-study
+change does not revise the registered outcome. Both
+negative-guidance passes used overlap integration instead of the suggested
+midpoint shortcut; the separately checked shortcut failed the compiled
+Fortran development comparison on two distinct routines.
+
+From the GEOS repository with the project virtual environment, start a fresh
+campaign output directory:
 
 ```sh
 PYTHONPATH=src ../.venv/bin/python examples/research/run_scalar_campaign.py \
@@ -54,6 +70,19 @@ PYTHONPATH=src:examples/research ../.venv/bin/python \
   --manifest research_artifacts/map-scalar-learning-20261103/registration-amended.json \
   --private-runs .geos-agent/map-scalar-learning-amended-replay \
   --output /tmp/map-scalar-replay-summary.json
+```
+
+The [private inventory](../research_artifacts/map-scalar-learning-20261103/private-inventory.json)
+hashes every retained file in the recorded campaign. Verify it against the
+original private tree with:
+
+```sh
+../.venv/bin/python examples/research/freeze_private_campaign.py \
+  --private-runs .geos-agent/map-scalar-learning-amended-live \
+  --registration research_artifacts/map-scalar-learning-20261103/registration-amended.json \
+  --summary research_artifacts/map-scalar-learning-20261103/summary.json \
+  --output research_artifacts/map-scalar-learning-20261103/private-inventory.json \
+  --verify
 ```
 
 Read acceptance before efficiency. Compare candidate iterations, inference

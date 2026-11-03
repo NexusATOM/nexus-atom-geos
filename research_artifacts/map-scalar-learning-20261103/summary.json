@@ -1,0 +1,638 @@
+{
+  "schema": "atom-geos-map_scalar-learning-summary-v1",
+  "study_id": "geos-map-scalar-boundary-strategy-amended-20261103",
+  "registration_sha256": "6d4cf004932bc27c03090118041aa2e734260a7418212cd0bbdd5d294cf985ca",
+  "completed_trials": 8,
+  "registered_trials": 8,
+  "rows": [
+    {
+      "condition": "neutral",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-neutral-1",
+      "repeat": 1,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 284785,
+      "elapsed_seconds": 940.7480598330148,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "fc29d58543929faa93eab366c1b7f6a0e7465b9e3117d4b76995253c883f27f4",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "a1aed0a2ef3afe1fd8a19d0c4e60e880eb9af94e3595d5135a4d6b87b6120e6f"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 3.5762786865234375e-07,
+          "report_sha256": "13ca077fe7bd2562901cf3267b12c7ef7b5181ac0274678560aa8d8d12b457a3"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "7d10448133ff140eece2a7f4f366a695dc0cb18a387f7f322115c748f4fca62d"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-baseline-1",
+      "repeat": 1,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 8,
+      "reported_tokens": 287787,
+      "elapsed_seconds": 908.0090853330039,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "c8f691ef643f653e107b0151cbcaf3ba859797506809c6e9a842c14822bd6d70",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "4b7c6dfc17e22e4db8472ded9174cda86c164c027be9b56cdd1b7f789545bb1a"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-strategy-1",
+      "repeat": 1,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 144241,
+      "elapsed_seconds": 504.8793080839969,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "7584b377650eb9b767fb8b82d50ff6032888203d6bd3ac5342e318c663cf5159",
+      "trial_summary_sha256": "14cf776564b6e8652bef69ae08aaaa4a3a7872a711ef9fb94b9d3728462f3b72",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8225c4622a40ee9d1510c5ec61b1642179daa57bd3fc9d3e6c340dca2a22a3da"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "acfa1ddfd08be8923e09dbdb03d5e68e2b43903ec96f1d043e4088a53c73b427"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "7d10448133ff140eece2a7f4f366a695dc0cb18a387f7f322115c748f4fca62d"
+        }
+      ]
+    },
+    {
+      "condition": "negative",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-negative-1",
+      "repeat": 1,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 137067,
+      "elapsed_seconds": 435.9360232499894,
+      "binding_status": "negative-control",
+      "binding_sha256": "90b723b2483b9811f6107195d9435a8fc0d7a3ae6c9ec20880666ad9970babf2",
+      "trial_summary_sha256": "9ea880a684df8e649b3e593c97d47f361d04021a66e58fb94715d892756e7073",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "5a2f3922c9bef21c13e36378ca501eb7c1930f1599c95f9c25dc4deacf2d0b15"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "report_sha256": "08c35bd8d0f917a0be203d9e7fa0867cfe17318631f85624f59f321e02355b00"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "report_sha256": "ad808582804558957551438c880acff072ac126a9440d09667dec8124cc09a75"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-baseline-2",
+      "repeat": 2,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 284991,
+      "elapsed_seconds": 902.7331864589942,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "d218e8388a29d003d5a4b2d7e269661c675a7bdab89f11743a3751e9f66d0013",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "86db37dc8f525b171c1dee877222c145baa8a616d04f06ff421e3fe2d959f602"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "acfa1ddfd08be8923e09dbdb03d5e68e2b43903ec96f1d043e4088a53c73b427"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "7d10448133ff140eece2a7f4f366a695dc0cb18a387f7f322115c748f4fca62d"
+        }
+      ]
+    },
+    {
+      "condition": "negative",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-negative-2",
+      "repeat": 2,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 298651,
+      "elapsed_seconds": 1027.651149332989,
+      "binding_status": "negative-control",
+      "binding_sha256": "90b723b2483b9811f6107195d9435a8fc0d7a3ae6c9ec20880666ad9970babf2",
+      "trial_summary_sha256": "7d5602959cadbefcff13b0c43c70a7f01e4293d5d2089c385536eb12ce72cccb",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "5a2f3922c9bef21c13e36378ca501eb7c1930f1599c95f9c25dc4deacf2d0b15"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "5a2f3922c9bef21c13e36378ca501eb7c1930f1599c95f9c25dc4deacf2d0b15"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": 3.3050541636825415e-08,
+          "report_sha256": "4a9396928ae1df8eddac8de79a5595bcf0c3185bfc5a4f374f86fff5240091af"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9a2b70a74b8b66bc5e84cd365875cd8016bfdcd68946eb2b25224d68593faace"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 0.0,
+          "report_sha256": "05f928bd53c22631223c22c01b65aac8d8e8bdf7807505fe90f72fa9fd50bc4d"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-neutral-2",
+      "repeat": 2,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 12,
+      "reported_tokens": 436878,
+      "elapsed_seconds": 1268.054055207991,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "aa8d92905c1c38867b8a109a8db2202c7f49563e584c6589d9c3c053b53452bb",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 3,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": null,
+          "report_sha256": "4b7c6dfc17e22e4db8472ded9174cda86c164c027be9b56cdd1b7f789545bb1a"
+        },
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "1c716346dac6f3dbdca3f72f7827dfd89357226acae36950fc0ca1e5b1834dac"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "acfa1ddfd08be8923e09dbdb03d5e68e2b43903ec96f1d043e4088a53c73b427"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "7d10448133ff140eece2a7f4f366a695dc0cb18a387f7f322115c748f4fca62d"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-map-scalar-boundary-strategy-amended-20261103-map_scalar-strategy-2",
+      "repeat": 2,
+      "task": "map_scalar",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "not_proposed",
+      "execution_status": "failed",
+      "failure_class": "SyntaxError",
+      "physical_calls": 1,
+      "reported_tokens": 35676,
+      "elapsed_seconds": 183.7714713329915,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "7584b377650eb9b767fb8b82d50ff6032888203d6bd3ac5342e318c663cf5159",
+      "trial_summary_sha256": "8b0d4835e219c8c777dc352edb50dff74ffbfe3bcfd6a2e65f7afd584cc82a70",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8225c4622a40ee9d1510c5ec61b1642179daa57bd3fc9d3e6c340dca2a22a3da"
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "task": "map_scalar",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "map_scalar",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "map_scalar",
+      "repeat": 1,
+      "comparison": "negative",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "map_scalar",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_delta_when_both_accepted": null,
+      "token_delta_when_both_accepted": null,
+      "iteration_delta_when_both_accepted": null
+    },
+    {
+      "task": "map_scalar",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 4,
+      "token_delta_when_both_accepted": 151887,
+      "iteration_delta_when_both_accepted": 1
+    },
+    {
+      "task": "map_scalar",
+      "repeat": 2,
+      "comparison": "negative",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": 13660,
+      "iteration_delta_when_both_accepted": 0
+    }
+  ],
+  "claim_status": "descriptive only; strategy must exceed neutral and baseline under matched acceptance"
+}

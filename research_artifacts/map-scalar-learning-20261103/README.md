@@ -38,11 +38,38 @@ are supplied to the agents.
 
 An offline APL/GEOS trial with a scripted zero-output candidate reached a
 terminal rejection before live inference. This qualifies the plumbing, not
-the numerical success of any model-generated candidate. The prospective
-study will report all registered trials, including syntax, safety, transport,
-and numerical failures separately. A positive transfer claim requires the
-strategy to beat both baseline and neutral; a passing wrong-guidance run
-does not mean the generated candidate followed the wrong instruction.
+the numerical success of any model-generated candidate. All eight amended
+live trials then reached terminal outcomes. The [source-free summary](summary.json)
+hash-checks the registration, source snapshot, guidance handoffs, trial
+records and numerical reports. Results below retain the preregistered
+repeat order; tokens are reported by the inference service, not a monetary
+cost estimate.
+
+| Guidance | Held-out acceptance | Candidates | Physical calls | Reported tokens | Elapsed seconds |
+| --- | ---: | --- | --- | --- | --- |
+| Baseline | 1/2 | 2, 2 | 8, 8 | 287,787; 284,991 | 908; 903 |
+| Neutral | 2/2 | 2, 3 | 8, 12 | 284,785; 436,878 | 941; 1,268 |
+| Curated strategy | 1/2 | 1, 1 | 4, 1 | 144,241; 35,676 | 505; 184 |
+| Authored negative | 2/2 | 1, 2 | 4, 8 | 137,067; 298,651 | 436; 1,028 |
+
+The first strategy run passed all 48 development and 48 held-out cases on
+its first candidate, saving four calls against the accepted neutral run.
+The second strategy run produced Python with an unmatched parenthesis on its
+first generation call and stopped before development or held-out evaluation;
+its low call and token counts are therefore *not* an efficiency success.
+The platform backend was corrected after this study to feed generated syntax
+errors into the next repair attempt; the registered rejection remains unchanged.
+Both neutral runs passed after repair. The strategy did not improve
+acceptance over neutral guidance, and its first-run effort advantage did
+not replicate. It remains staged and unqualified. This is a negative result
+for the specific compounding-improvement hypothesis tested here, not proof
+that reusable lessons cannot help on other tasks.
+
+Both authored-negative runs passed, but their accepted candidates computed
+partial-layer overlap integrals rather than following the suggested midpoint
+shortcut. The second required repair of a float64 discrepancy. Those passes
+show that the wrong prompt did not force the wrong algorithm; they do not
+validate the shortcut or establish that the negative guidance was beneficial.
 
 The separate post-registration `midpoint-audit.json` evaluates the authored
 wrong shortcut as a deterministic JAX implementation on development cases
@@ -52,6 +79,13 @@ midpoint audit to their distinct frozen sources, splits, candidate hashes and
 private validation reports. Both fail 16 of 48 cases, so the shortcut is
 explicitly rejected for reuse. These audits neither change the registered
 agent trials nor prove that a model-generated candidate followed the rule.
+
+The [private file inventory](private-inventory.json) hashes all 1,382 files
+in the completed local execution tree, including candidate sources, APL
+state, inference receipts and evaluator outputs, without publishing their
+contents. It was generated after the study, so it is provenance rather than
+a preregistered analysis. Keep that private tree to verify the inventory;
+the public hashes alone cannot recreate it.
 
 See [the operator tutorial](../../docs/MAP_SCALAR_LEARNING_STUDY.md) for
 replay and analysis commands. Full candidate source, APL state, inference

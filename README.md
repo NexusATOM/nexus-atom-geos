@@ -118,9 +118,15 @@ then tested on a distinct, branch-sensitive `scalar_profile` routine in the
 trials, while baseline and neutral guidance each passed once. Neither strategy
 is qualified for ordinary agent use. See
 [learning and qualification](docs/LEARNING_GATE.md) for the promotion gate.
-An execution-mode lesson from the scalar diagnostic is now staged for a
-[preregistered `mappm` transfer test](docs/MAPPM_LEARNING_STUDY.md); no benefit
-is claimed before its matched arms finish.
+An execution-mode lesson from the scalar diagnostic was tested on
+[`mappm`](docs/MAPPM_LEARNING_STUDY.md), then a new lesson from that completed
+translation was tested on the separate
+[`map_scalar` mapping routine](docs/MAP_SCALAR_LEARNING_STUDY.md). The latter
+saved calls in one accepted repeat, but its second guided repeat failed on
+generated syntax while both neutral controls passed. No repeatable
+lesson-specific benefit or qualified guidance is claimed. Independent
+development-set audits rejected the same midpoint shortcut on both mapping
+routines.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult
