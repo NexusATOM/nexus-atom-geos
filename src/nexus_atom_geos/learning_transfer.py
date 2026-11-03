@@ -9,15 +9,14 @@ import random
 import subprocess
 from pathlib import Path
 
-from .complexity.reference import routine as complexity_routine
-from .complexity.reference import verified_source as complexity_source
-from .complexity.study import frozen_splits as complexity_splits
 from .evidence_learning import load_staged_guidance_for_study
+from .fill2d.reference import routine as fill2d_routine
+from .fill2d.study import frozen_splits as fill2d_splits
 from .fillz.reference import verified_source as fillz_source
 from .fillz.study import fingerprint
 from .fillz.study import frozen_splits as fillz_splits
 
-TASKS = ("fillz", "fill_gfs")
+TASKS = ("fillz", "fill2d")
 CONDITIONS = ("baseline", "strategy", "neutral")
 NEUTRAL_GUIDANCE = (
     "This is a controlled translation task. Return a complete Python module in "
@@ -41,14 +40,14 @@ def routine_body(task: str) -> str:
 
         body = extract(fillz_source())
         return body[body.index(" subroutine fillz(") : body.index(" end subroutine fillz") + len(" end subroutine fillz")]
-    if task == "fill_gfs":
-        return complexity_routine(complexity_source(task), task)
+    if task == "fill2d":
+        return fill2d_routine()
     raise ValueError("Unknown transfer task")
 
 
 def registration(
     *, study_id: str, staged: Path, model: str, apl_checkout: Path,
-    apl_demo: Path, reasoning: str = "medium", repeats: int = 3,
+    apl_demo: Path, reasoning: str = "medium", repeats: int = 2,
 ) -> dict:
     if not study_id or not model or reasoning not in {"low", "medium", "high", "xhigh", "max"}:
         raise ValueError("Explicit study, model and supported reasoning are required")
@@ -62,8 +61,8 @@ def registration(
         raise ValueError("This study needs a staged strategy, not a rule")
     tasks = {}
     for task in TASKS:
-        source = fillz_source() if task == "fillz" else complexity_source(task)
-        dev, held = fillz_splits() if task == "fillz" else complexity_splits(task)
+        source = fillz_source()
+        dev, held = fillz_splits() if task == "fillz" else fill2d_splits()
         tasks[task] = {
             "source_file_sha256": hashlib.sha256(source.encode()).hexdigest(),
             "routine_sha256": hashlib.sha256(routine_body(task).encode()).hexdigest(),
@@ -95,8 +94,9 @@ def registration(
         "src/nexus_atom_geos/kernel_evaluation.py",
         "src/nexus_atom_geos/fillz/validation.py",
         "src/nexus_atom_geos/fillz/reference.py",
-        "src/nexus_atom_geos/complexity/validation.py",
-        "src/nexus_atom_geos/complexity/reference.py",
+        "src/nexus_atom_geos/fill2d/validation.py",
+        "src/nexus_atom_geos/fill2d/reference.py",
+        "src/nexus_atom_geos/fill2d/study.py",
         "examples/research/learning_transfer_trial.py",
     )
     controller = repo.parent / "nexus-atom/packages/nexus-atom-controller/src/nexus_atom_translation/agentic.py"

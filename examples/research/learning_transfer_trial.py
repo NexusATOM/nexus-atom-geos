@@ -20,9 +20,8 @@ from nexus_atom_agents.nooa_codex import TransportNOOAClient
 from nexus_atom_translation import Source, TranslationRequest
 from nexus_atom_translation.agentic import AgenticTranslationBackend
 
-from nexus_atom_geos.complexity.registration import INTERFACES as COMPLEXITY_INTERFACES
-from nexus_atom_geos.complexity.study import IsolatedComplexityModel
 from nexus_atom_geos.evidence_learning import bind_guidance_for_run
+from nexus_atom_geos.fill2d.study import IsolatedFill2DModel
 from nexus_atom_geos.fillz.reference import DATA, verified_source
 from nexus_atom_geos.fillz.study import IsolatedFillzStudyModel, fingerprint, frozen_splits
 from nexus_atom_geos.learning_transfer import registration
@@ -36,6 +35,19 @@ FILLZ_INTERFACE = (
     "multi-tracer and insufficient-mass behavior. Return a JAX array shaped like "
     "q in the input precision (float32/float64). No host NumPy kernel arithmetic. "
     "Preserve LGPL provenance and do not claim numerical acceptance."
+)
+
+FILL2D_INTERFACE = (
+    "checked_compute(q,delp,area). Translate original fv_fill.F90 fill2D to "
+    "one complete JAX CPU module from source, without a prior JAX candidate. "
+    "Qualified scope: one global nested tile, ng=1, with prepopulated periodic "
+    "halos; no MPI exchange is needed after source qt fills the full halo. q and "
+    "delp have shape (n+2,m+2,km), area shape (n+2,m+2), n,m>=4, km>=1, "
+    "positive delp and area. Physical interior is [1:-1,1:-1,:]. Preserve "
+    "the source's sign-sensitive x/y face fluxes and dif=0.25, update only "
+    "interior q, and return the full tile with unchanged halos. Preserve input "
+    "float32/float64 precision, original face indexing, and LGPL provenance. "
+    "No host NumPy kernel arithmetic or claim of numerical acceptance."
 )
 
 
@@ -146,10 +158,10 @@ async def main(args):
             model = IsolatedFillzStudyModel(*frozen_splits(), **options)
             source = DATA / "fv_fill.F90"
             interface = FILLZ_INTERFACE
-        elif task == "fill_gfs":
-            model = IsolatedComplexityModel(task, **options)
+        elif task == "fill2d":
+            model = IsolatedFill2DModel(**options)
             source = DATA / "fv_fill.F90"
-            interface = COMPLEXITY_INTERFACES[task]
+            interface = FILL2D_INTERFACE
         else:
             raise ValueError("Unknown registered transfer task")
         if hashlib.sha256(source.read_bytes()).hexdigest() != task_source_sha:

@@ -9,7 +9,7 @@ from nexus_atom_geos.handoffs import HandoffLog
 from nexus_atom_geos.research_study import load
 
 
-def read_trial(root: Path, trial: dict, registration_sha256: str) -> dict:
+def read_trial(root: Path, trial: dict, registration_sha256: str, source_sha256: str) -> dict:
     path = root / "nooa" / trial["id"]
     row = {**trial, "status": "unrun", "accepted": None}
     summary_path = path / "trial.json"
@@ -30,6 +30,11 @@ def read_trial(root: Path, trial: dict, registration_sha256: str) -> dict:
         if usage:
             tokens += json.loads(usage)["tokens"]
     handoffs = []
+    experiment_dirs = list(path.glob("component/experiments/*"))
+    for experiment_dir in experiment_dirs:
+        source_path = experiment_dir / "source.f90"
+        if source_path.is_file() and hashlib.sha256(source_path.read_bytes()).hexdigest() != source_sha256:
+            raise ValueError("Trial source differs from registered GEOS source")
     for event_file in path.glob("component/experiments/*/agent-records/handoffs.jsonl"):
         for event in HandoffLog(event_file).verify():
             handoffs.append(
@@ -39,10 +44,29 @@ def read_trial(root: Path, trial: dict, registration_sha256: str) -> dict:
                     "guidance_sha256": event.get("role_guidance_sha256"),
                 }
             )
+    evaluations = []
+    for experiment_dir in experiment_dirs:
+        for report_path in sorted(experiment_dir.glob("development-*/validation.json")) + [experiment_dir / "validation.json"]:
+            if report_path.is_file():
+                report = json.loads(report_path.read_text())
+                evaluations.append(
+                    {
+                        "split": report.get("split"),
+                        "passed": report.get("passed"),
+                        "cases": report.get("cases"),
+                        "max_absolute_error": report.get("max_absolute_error"),
+                        "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
+                    }
+                )
+    candidate_iterations = sum(
+        len(list(experiment_dir.glob("development-*"))) for experiment_dir in experiment_dirs
+    )
     row.update(
         status=summary["status"],
         accepted=summary["accepted"] if summary["status"] == "terminal" else None,
         candidate_status=summary.get("candidate_status"),
+        execution_status=summary.get("execution_status"),
+        failure_class=(summary.get("error") or "").split(":", 1)[0] or None,
         physical_calls=physical.get("consumed_calls"),
         reported_tokens=tokens,
         elapsed_seconds=summary.get("elapsed_seconds_including_inspection"),
@@ -50,12 +74,17 @@ def read_trial(root: Path, trial: dict, registration_sha256: str) -> dict:
         binding_sha256=hashlib.sha256(binding_path.read_bytes()).hexdigest(),
         trial_summary_sha256=hashlib.sha256(raw).hexdigest(),
         agent_handoffs=handoffs,
+        candidate_iterations=candidate_iterations,
+        evaluations=evaluations,
     )
     return row
 
 
 def analyze(spec: dict, root: Path, registration_sha256: str) -> dict:
-    rows = [read_trial(root, trial, registration_sha256) for trial in spec["trials"]]
+    rows = [
+        read_trial(root, trial, registration_sha256, spec["tasks"][trial["task"]]["source_file_sha256"])
+        for trial in spec["trials"]
+    ]
     if any(row["condition"] == "strategy" and row.get("binding_status") not in {
         "experimental-unapproved", None
     } for row in rows):
@@ -104,7 +133,11 @@ def analyze(spec: dict, root: Path, registration_sha256: str) -> dict:
         "registered_trials": len(rows),
         "rows": rows,
         "paired_comparisons": pairs,
-        "claim_status": "descriptive-only; report incomplete arms and do not infer learning from unrun trials",
+        "claim_status": (
+            "descriptive-only; all arms complete; compare strategy with neutral before inferring learning"
+            if all(row["status"] == "terminal" for row in rows)
+            else "descriptive-only; report incomplete arms and do not infer learning from unrun trials"
+        ),
     }
 
 

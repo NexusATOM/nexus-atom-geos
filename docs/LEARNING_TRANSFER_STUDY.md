@@ -77,13 +77,47 @@ the strategy arm, even if it weakens the learning claim.
 
 The first complete block produced a ceiling effect: all six `fillz`/`fill_gfs`
 runs passed with four calls each. The remaining registered blocks were not run,
-and no learning-benefit claim follows from that pilot. The next prospectively
-registered study should use the more demanding
-[`fill2D` target](FILL2D_TRANSLATION_CASE.md), whose independent Fortran
-oracle and conservation checks are already in place. Accumulated domain
-expertise remains a hypothesis until that harder study produces a positive,
-auditable difference. A still later study should test another model (for
-example, ModelE or ECCO) with its own reference and physical validation.
+and no learning-benefit claim follows from that pilot. After seeing this
+ceiling, we registered an **adaptive follow-up** with `fillz` as an easy control
+and the more demanding [`fill2D` target](FILL2D_TRANSLATION_CASE.md). The
+follow-up has two complete randomized blocks (12 runs), the same staged
+strategy, model, role topology and call ceiling, and a separately frozen
+manifest at `research_artifacts/learning-transfer-20261103/registration-hard.json`.
+Its `fill2D` evaluator compiled the original Fortran and rejected a scripted
+incorrect JAX candidate before any live `fill2D` generation. This follow-up
+is prospective with respect to `fill2D` candidate outcomes, but its task
+selection was informed by the easier pilot; report that distinction.
+Accumulated domain expertise remains a hypothesis until the harder study
+produces a positive, auditable difference. A still later study should test
+another model (for example, ModelE or ECCO) with its own reference and
+physical validation.
+
+## Observed transfer result and decision
+
+The harder follow-up completed all 12 registered trials. For `fillz`, all six
+baseline, neutral, and strategy runs passed on their first candidate. For
+`fill2D`, five of six passed; the first baseline produced an invalid JAX
+decorator and failed before numerical evaluation, whereas its second repeat
+passed. Both neutral and both strategy runs passed. Every trial used four
+physical inference calls and one candidate iteration. Thus the strategy and
+neutral arms have identical observed acceptance (4/4 each) and identical call
+cost; neither provides a unique gain over baseline. The one baseline failure
+cannot be attributed to the strategy because the neutral control also passed.
+The staged lesson **does not qualify for ordinary use** under the registered
+acceptance or efficiency criteria. It remains a recorded transfer hypothesis,
+not a change to the GEOS agents.
+
+The independent `fill2D` oracle covers a single global nested tile with a
+prepopulated periodic halo, float32/float64, and no inter-process exchange.
+Passing these cases establishes bounded routine-level parity and conservation,
+not complete GEOS scientific equivalence. Two blocks and two related routines
+also cannot establish a population-level null effect. The next learning study
+should use a strategy that makes a testable task-specific prediction, and
+should increase difficulty without selecting a task after observing its arm
+outcomes. This study instead demonstrates an important guardrail: ATOM can
+retain a plausible lesson without promoting it when controlled replay does
+not show transferable benefit. The source-free, hash-bound record is
+`research_artifacts/learning-transfer-20261103/hard-summary.json`.
 
 ## Reproducing the orchestration path
 
@@ -110,14 +144,14 @@ APL trace files and oracle arrays.
 
 ```sh
 export ATOM_LESSON=research_artifacts/learning-transfer-20261103/1d7a512667d5e4dd827a74a897437bf9599cf5d8901ac31f78604564ec3ba600.staged.json
-export ATOM_MANIFEST=research_artifacts/learning-transfer-20261103/registration-b.json
+export ATOM_MANIFEST=research_artifacts/learning-transfer-20261103/registration-hard.json
 export ATOM_APL_DEMO=../nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py
 export ATOM_NUMERICAL_SITE=../.venv/lib/python3.13/site-packages
 
 JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu ../.venv/bin/python \
   examples/research/learning_transfer_trial.py \
   --manifest "$ATOM_MANIFEST" --lesson "$ATOM_LESSON" \
-  --trial geos-transfer-20261103b-fill_gfs-baseline-1 \
+  --trial geos-transfer-hard-20261103-fill2d-baseline-1 \
   --output .geos-agent/learning-transfer-runs \
   --apl-checkout ../Stateful-Orchestration --apl-demo "$ATOM_APL_DEMO" \
   --site-packages "$ATOM_NUMERICAL_SITE" --runtime offline-nooa

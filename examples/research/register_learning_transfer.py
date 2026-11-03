@@ -15,7 +15,7 @@ if __name__ == "__main__":
     parser.add_argument("--apl-checkout", required=True, type=Path)
     parser.add_argument("--apl-demo", required=True, type=Path)
     parser.add_argument("--reasoning", default="medium")
-    parser.add_argument("--repeats", default=3, type=int)
+    parser.add_argument("--repeats", default=2, type=int)
     args = parser.parse_args()
     print(
         freeze(

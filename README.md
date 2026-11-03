@@ -114,7 +114,8 @@ replay gate and was not activated in a later experiment. See
 test whether experience with PPM helps later `fillz` and `fill_gfs` work. The
 first complete live block found a tie: all six arms passed on their first
 candidate with four calls. This pilot does not establish a learning benefit;
-the [harder `fill2D` target](docs/FILL2D_TRANSLATION_CASE.md) is the next test.
+the [harder `fill2D` target](docs/FILL2D_TRANSLATION_CASE.md) is registered as
+the next prospective comparison.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult

@@ -38,7 +38,7 @@ def test_transfer_registration_separates_two_routines_and_freezes_blocks(tmp_pat
         repeats=2,
     )
     assert len(spec["trials"]) == 2 * len(TASKS) * len(CONDITIONS)
-    assert spec["tasks"]["fillz"]["source_file_sha256"] == spec["tasks"]["fill_gfs"]["source_file_sha256"]
-    assert spec["tasks"]["fillz"]["routine_sha256"] != spec["tasks"]["fill_gfs"]["routine_sha256"]
+    assert spec["tasks"]["fillz"]["source_file_sha256"] == spec["tasks"]["fill2d"]["source_file_sha256"]
+    assert spec["tasks"]["fillz"]["routine_sha256"] != spec["tasks"]["fill2d"]["routine_sha256"]
     assert len({trial["id"] for trial in spec["trials"]}) == len(spec["trials"])
     assert json.loads(staged.read_text())["lesson_kind"] == "strategy"

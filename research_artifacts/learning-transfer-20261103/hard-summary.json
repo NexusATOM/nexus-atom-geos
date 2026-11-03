@@ -1,0 +1,733 @@
+{
+  "schema": "atom-geos-learning-transfer-summary-v1",
+  "study_id": "geos-transfer-hard-20261103",
+  "registration_sha256": "7221430e6e416f1ccc9078ce4d2baf17569cc848dfb86f43d9e5cd2e07349753",
+  "completed_trials": 12,
+  "registered_trials": 12,
+  "rows": [
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-hard-20261103-fill2d-baseline-1",
+      "repeat": 1,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "SandboxExecutionError",
+      "physical_calls": 4,
+      "reported_tokens": 61872,
+      "elapsed_seconds": 192.61357179199695,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "57e2f636358bf1e35333ff1d93a7a042039a0787327e390ed48b4ecd761388ff",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-hard-20261103-fillz-neutral-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 65322,
+      "elapsed_seconds": 200.44512050000776,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "dfd0300226eaa3de77f172ae87427bc5d27746e9cd1ada36a3cc47d729517d04",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3a7bf5e99bbc215d48370c7d8fbaad02efee1111eb6d7c4c86ab683a3467e8a7"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "f88f86e6b84d0f66a7640dd6b24e5995b4ad070c21673cf3592f4be6c8bd042d"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-hard-20261103-fill2d-neutral-1",
+      "repeat": 1,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62101,
+      "elapsed_seconds": 173.46928754200053,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "6d5564c41828c856979b76135047f3f01a26ba86f825375fe631837458ae455b",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3d166171ed3495980f63b43ab675c22e602f0b458043891583e7b17914487418"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "879d06302f1a666a4dcbf6992cbf87065ccab4f56b76688ba67930540aa54f0b"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-hard-20261103-fill2d-strategy-1",
+      "repeat": 1,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 63214,
+      "elapsed_seconds": 199.6588497079938,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "cfd319e6c08e340e5ceefc6238f1e8cf961675f1f1006d42e8550d15e6d03462",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3d166171ed3495980f63b43ab675c22e602f0b458043891583e7b17914487418"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "879d06302f1a666a4dcbf6992cbf87065ccab4f56b76688ba67930540aa54f0b"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-hard-20261103-fillz-strategy-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 66317,
+      "elapsed_seconds": 231.48201987499488,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "d46165f14127c8748728e7d04d08bb528b08ef693d6fe618ee91ec38a5e4e4b3",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "report_sha256": "e0ebd61044b6e0da71a1ebf1a383cf064b62d498ffe6215571af8342812712c4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "5e510282dbbff25d4ae3534e8f73803af89e539de0e15914f97565187b31b25c"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-hard-20261103-fillz-baseline-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 67223,
+      "elapsed_seconds": 319.24286199999915,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "9e3af6a2b4c1c30f6501b971c00d514b7250d19c546d43d02e27b594e9bb8839",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3a7bf5e99bbc215d48370c7d8fbaad02efee1111eb6d7c4c86ab683a3467e8a7"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "f88f86e6b84d0f66a7640dd6b24e5995b4ad070c21673cf3592f4be6c8bd042d"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-hard-20261103-fillz-neutral-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 66349,
+      "elapsed_seconds": 229.05973995800014,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "1084da191828f9bd980d5b9dce38ca767cecc35d72f03a4010a7681e537390c9",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3a7bf5e99bbc215d48370c7d8fbaad02efee1111eb6d7c4c86ab683a3467e8a7"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "f88f86e6b84d0f66a7640dd6b24e5995b4ad070c21673cf3592f4be6c8bd042d"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-hard-20261103-fill2d-baseline-2",
+      "repeat": 2,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 61899,
+      "elapsed_seconds": 189.72153429099126,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "b122e98587d2aa2550051dcbd3aa8fda5133879983b8c80208678bac363659db",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3d166171ed3495980f63b43ab675c22e602f0b458043891583e7b17914487418"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "879d06302f1a666a4dcbf6992cbf87065ccab4f56b76688ba67930540aa54f0b"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-hard-20261103-fillz-baseline-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 66966,
+      "elapsed_seconds": 226.89685687501333,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "86c94768e88772fabbaedc617e89f9df9667c62a18e010dd09eb743f91873135",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3a7bf5e99bbc215d48370c7d8fbaad02efee1111eb6d7c4c86ab683a3467e8a7"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 0.0,
+          "report_sha256": "f88f86e6b84d0f66a7640dd6b24e5995b4ad070c21673cf3592f4be6c8bd042d"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-hard-20261103-fillz-strategy-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 65765,
+      "elapsed_seconds": 230.01565008301986,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "1b67f480f230f0d0e564cf9444aa25d9969346fbbdcf688f62ace7f9fd6c56ce",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "report_sha256": "e0ebd61044b6e0da71a1ebf1a383cf064b62d498ffe6215571af8342812712c4"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 14,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "5e510282dbbff25d4ae3534e8f73803af89e539de0e15914f97565187b31b25c"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-hard-20261103-fill2d-neutral-2",
+      "repeat": 2,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 60485,
+      "elapsed_seconds": 140.29726225000923,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "a49a01e94b2f4ea2a0f87d467aebcc166eb40c8a6b6a8783ea7b72da735f13f1",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3d166171ed3495980f63b43ab675c22e602f0b458043891583e7b17914487418"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "879d06302f1a666a4dcbf6992cbf87065ccab4f56b76688ba67930540aa54f0b"
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-hard-20261103-fill2d-strategy-2",
+      "repeat": 2,
+      "task": "fill2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62070,
+      "elapsed_seconds": 189.50609654199798,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "f547ae99b909a50fc8354bf229ab013b1edfa68a5503dfb8723d7dcab5415c6a",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "3d166171ed3495980f63b43ab675c22e602f0b458043891583e7b17914487418"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 10,
+          "max_absolute_error": 0.0,
+          "report_sha256": "879d06302f1a666a4dcbf6992cbf87065ccab4f56b76688ba67930540aa54f0b"
+        }
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "task": "fill2d",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fill2d",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 1,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fill2d",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fill2d",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    }
+  ],
+  "claim_status": "descriptive-only; all arms complete; compare strategy with neutral before inferring learning"
+}
