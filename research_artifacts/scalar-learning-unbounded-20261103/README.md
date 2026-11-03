@@ -76,3 +76,7 @@ instruction generalized. Its other repeat failed. The earlier finite-deadline
 negative-control pilot remains excluded from this summary.
 
 See `docs/SCALAR_LEARNING_STUDY.md` for the run command and interpretation.
+The separate `execution-mode-diagnostic.json` is a post-hoc, no-model matrix
+on two saved candidates. JIT toggling reproduced or removed their recurrent
+order-10 errors on both case splits. It is not pooled into the registered
+eight-trial comparison; see `docs/SCALAR_EXECUTION_MODE_DIAGNOSTIC.md`.

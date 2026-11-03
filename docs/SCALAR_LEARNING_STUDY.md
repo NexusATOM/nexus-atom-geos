@@ -126,3 +126,9 @@ failed first candidates did not hold on this new target. The guidance remains
 unapproved and unqualified. The repeated order-10 discrepancy is a useful
 source-grounded diagnostic for a future, separately preregistered strategy,
 but no new strategy's effectiveness can be inferred from these results.
+
+An independent [post-hoc execution-mode diagnostic](SCALAR_EXECUTION_MODE_DIAGNOSTIC.md)
+found that JIT compilation changed the result of one passing saved candidate,
+while disabling JIT restored agreement for one rejected candidate on both
+case splits. This narrows the next hypothesis without altering the eight
+registered outcomes.
