@@ -1,0 +1,35 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "v1, for branch-heavy Fortran-to-JAX translations: First map each source branch\u2019s strict or inclusive threshold, arithmetic order, precision, and update order, especially where a step or extremum changes a limiter decision. Translate those decisions explicitly into JAX without assuming eager and compiled evaluation agree. On development cases only, compare the compiled Fortran reference with both eager JAX and the intended JIT path, including inputs near branch thresholds and each supported precision. If JIT alone fails, locate the first differing intermediate value or branch decision, then revise the arithmetic or branch implementation and rerun the compiled path. Use JIT disabling only as a diagnostic intervention. Claim correctness only for the execution path and cases checked; assess speed separately with timing measurements.",
+    "evidence_ids": [
+      "origin_fortran",
+      "mode_diagnostic",
+      "baseline_candidate",
+      "strategy_candidate"
+    ],
+    "rationale": "The source contains many threshold-driven limiter branches and ordered arithmetic. In the completed diagnostic, the baseline source passed 54 development cases in eager mode with zero maximum absolute error, while its JIT-wrapped evaluation failed four development step cases with maximum absolute error about 2.26. A different saved source failed the same four development step cases under JIT; a JIT-disabled evaluation passed all 54 development cases. Independent held-out evaluations showed the same direction of mode dependence, but they are evidence for this retrospective observation, not cases for a generating agent to access. Checking the intended compiled path early could catch mode-specific failures before a candidate is submitted and thereby reduce failed candidates or evaluator calls in a distinct future translation; that reduction is a hypothesis for prospective matched tests.",
+    "limitations": "This is a post-hoc diagnostic of two saved sources, not a registered prospective test or proof of transfer. The exact compiler cause and first divergent operation are unknown. The diagnostic reports numerical results, not runtime speed. The rule may offer little benefit when a routine has no sensitive branches, its eager and JIT paths already agree, or its failures arise from unrelated indexing or interface errors. Keep the lesson staged and unapproved until prospective matched tests and explicit human approval."
+  },
+  "origin_source_sha256": "21439410dc7084394a07ce5eaf4b6b4b57ed489995e446a61438b13476a24d74",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.F90",
+      "sha256": "21439410dc7084394a07ce5eaf4b6b4b57ed489995e446a61438b13476a24d74"
+    },
+    "mode_diagnostic": {
+      "path": "execution-mode-diagnostic.json",
+      "sha256": "a91e8de36237d9c49fa159ed3effc6aeedc939d0c333ef70ba2cf8085b5058d1"
+    },
+    "baseline_candidate": {
+      "path": "baseline-candidate.py",
+      "sha256": "b7f70c63ae39767e8a44a637959692a89ccfc04bcd2b1630853ae3cb54f990c3"
+    },
+    "strategy_candidate": {
+      "path": "strategy-candidate.py",
+      "sha256": "4709f63928b853e45523b9d1b27137e833588750aa6845df5e860e8be96223b0"
+    }
+  }
+}

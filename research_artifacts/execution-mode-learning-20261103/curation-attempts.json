@@ -1,0 +1,29 @@
+{
+  "schema": "atom-geos-curation-attempts-v1",
+  "attempts": [
+    {
+      "attempt": "transport-start",
+      "transport_status": "failed",
+      "disposition": "Codex subprocess unavailable under default shell sandbox; no proposal",
+      "request_sha256": "c61b37ef583b0d4400f0ec475e6bcd913b673215a81ab4491088ce005afcae7e",
+      "receipt_sha256": "c5e57658944947e4d1e84841714b0b8e9657a2f50157e93482f28046150054dc",
+      "result_sha256": null
+    },
+    {
+      "attempt": "first-proposal",
+      "transport_status": "completed",
+      "disposition": "Staging rejected hash-form citations; recovered proposal then declined because guidance asked generator to run held-out cases",
+      "request_sha256": "1a9e0e2b376780acc6724842ff4f8728d2ec76bfec4b79f128dfb670f4332263",
+      "receipt_sha256": "ea642b497b3a6e690ca53d740b77b5bcfb0dc5c515a8adb379caf00249e0324a",
+      "result_sha256": "fb6ebb4abfad86d0291d71915bcae0651b37cd3498551104bf6bafca57729839"
+    },
+    {
+      "attempt": "guarded-proposal",
+      "transport_status": "completed",
+      "disposition": "Citations normalized by unique verified hashes; staged unapproved for prospective test",
+      "request_sha256": "985fd20306c126b6b79810d4a5f88dfdd7435e2a112959a23c7fbf6c506fdc35",
+      "receipt_sha256": "c2e2d0ad0f23f386517800fc4d2cf9181e4dd7f346a39f5d3b337383866e733b",
+      "result_sha256": "2d83e9a247e7280a698dc4e140048b4147f291fafbfeaf187cd5b2b8ab103203"
+    }
+  ]
+}

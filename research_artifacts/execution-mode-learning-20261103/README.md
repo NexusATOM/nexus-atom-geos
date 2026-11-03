@@ -1,0 +1,35 @@
+# Prospective execution-mode lesson transfer
+
+This study tests whether an **unapproved** EvidenceCuratorAgent strategy from
+the completed `scalar_profile` execution-mode diagnostic helps a fresh
+translation of GEOS `mappm`, a pressure-grid remapping routine. The prior
+diagnostic was post-hoc and does not itself establish learning or transfer.
+
+`registration.json` freezes the source and helper hashes, 48 development and
+48 held-out cases, the staged lesson and neutral/negative control text, APL
+dispatch revision, model settings, randomized blocks, code hashes, and limits.
+Two repeats each compare baseline, neutral, strategy, and an authored wrong
+midpoint shortcut. Every arm begins from Fortran without a JAX seed. The
+generating agent never sees held-out cases or compiled oracle arrays.
+
+The target's independent Fortran reference is compiled for float32 and
+float64. Checks include elementwise agreement with Fortran, constant tracer
+preservation, and identity when source and target pressure grids coincide.
+The pinned Fortran routine itself has nonzero pressure-weighted budget
+residual on some smooth remappings; that residual is recorded descriptively
+and is **not** used as a false conservation acceptance gate. These are
+routine-level checks, not full GEOS or cross-model science validation.
+
+`curation-run.json` records the successful NOOA curator call for the final
+staged lesson. `curation-attempts.json` records all three attempts by request,
+receipt, and result hash: one transport-start failure under the default shell
+sandbox, one proposal declined because it asked the generator to run held-out
+checks, and the final corrected proposal. All full attempts remain in the
+ignored private evidence tree; only the corrected, unapproved lesson is
+registered. The candidate sources, private model requests, oracle arrays,
+and complete APL event logs remain under `.geos-agent/` and are not
+published here. The public summary will be exported only after all trials
+finish.
+
+See [the runnable tutorial](../../docs/MAPPM_LEARNING_STUDY.md) for commands
+and interpretation rules.

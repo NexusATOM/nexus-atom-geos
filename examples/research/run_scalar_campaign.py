@@ -1,4 +1,4 @@
-"""Execute frozen scalar trials in order with a hash-bound safety screen."""
+"""Execute frozen GEOS transfer trials in order with a hash-bound safety screen."""
 
 import argparse
 import json
@@ -19,6 +19,10 @@ def main():
     parser.add_argument("--apl-demo", type=Path, required=True)
     parser.add_argument("--site-packages", type=Path, required=True)
     parser.add_argument("--wait-existing", action="store_true")
+    parser.add_argument(
+        "--trial-script", choices=("scalar_learning_trial.py", "mappm_learning_trial.py"),
+        default="scalar_learning_trial.py",
+    )
     args = parser.parse_args()
     spec = load(args.manifest)
     output = args.output.resolve()
@@ -50,7 +54,7 @@ def main():
             raise RuntimeError(f"Existing nonterminal trial needs inspection: {root}")
         inspection = output / "inspections" / trial_id
         command = [
-            sys.executable, str(repo / "examples/research/scalar_learning_trial.py"),
+            sys.executable, str(repo / "examples/research" / args.trial_script),
             "--manifest", str(args.manifest.resolve()),
             "--lesson", str(args.lesson.resolve()),
             "--trial", trial_id, "--output", str(output),

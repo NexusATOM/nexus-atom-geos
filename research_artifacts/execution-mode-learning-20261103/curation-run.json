@@ -1,0 +1,37 @@
+{
+  "schema": "atom-geos-execution-mode-curation-v1",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "origin_source_sha256": "21439410dc7084394a07ce5eaf4b6b4b57ed489995e446a61438b13476a24d74",
+  "evidence_sha256": {
+    "origin_fortran": "21439410dc7084394a07ce5eaf4b6b4b57ed489995e446a61438b13476a24d74",
+    "mode_diagnostic": "a91e8de36237d9c49fa159ed3effc6aeedc939d0c333ef70ba2cf8085b5058d1",
+    "baseline_candidate": "b7f70c63ae39767e8a44a637959692a89ccfc04bcd2b1630853ae3cb54f990c3",
+    "strategy_candidate": "4709f63928b853e45523b9d1b27137e833588750aa6845df5e860e8be96223b0"
+  },
+  "staged_lesson": "lessons/42aaf8cde83f71a6dabd3f067e31bd3292c67acd884e28fe0489a9b140ab85eb.staged.json",
+  "staged_sha256": "8ed1ed59c4926392996acd49d7ffc9b2d768c1994b75c10ceb19bc884bf9d7ea",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "origin_source_sha256": "21439410dc7084394a07ce5eaf4b6b4b57ed489995e446a61438b13476a24d74",
+      "study": "execution-mode-strategy-curation"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "d8e926752caa48ea8421c374c16149d7",
+        "reservation_id": "15b93b7e992c4ac3be1b4627a257913e",
+        "request_sha256": "5647f15343036fac3a106aa9a0ef67ba6779217070da1d638f55f5123e3cca1d",
+        "status": "completed",
+        "started": 1793725833.384154,
+        "finished": 1793725852.690519,
+        "result_sha256": "c3f40fa581f0ee6c2f865473476dbd6602ffb28f5f3b4e942acbdd7c50a41269",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":29292,\"wall_seconds\":19.302138291008305}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 29292
+}

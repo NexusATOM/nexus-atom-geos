@@ -83,6 +83,28 @@ def stage_lesson(
     return path
 
 
+def normalize_verified_citations(proposal: LearningProposal, packet: dict) -> LearningProposal:
+    """Resolve a curator's file-hash citations to packet IDs without guesswork.
+
+    NOOA sometimes copies the displayed SHA-256 rather than the adjacent short
+    evidence ID. A hash can be resolved only when exactly one verified packet
+    entry has those bytes. Unknown or ambiguous citations remain invalid.
+    """
+    proposal = LearningProposal.model_validate(proposal)
+    hash_ids = {}
+    for evidence_id, item in packet.items():
+        hash_ids.setdefault(item["sha256"], []).append(evidence_id)
+    resolved = []
+    for citation in proposal.evidence_ids:
+        if citation in packet:
+            resolved.append(citation)
+        elif len(hash_ids.get(citation, ())) == 1:
+            resolved.append(hash_ids[citation][0])
+        else:
+            raise ValueError(f"Unknown or ambiguous evidence citation: {citation}")
+    return proposal.model_copy(update={"evidence_ids": tuple(resolved)})
+
+
 def approve_lesson(staged: Path, *, reviewer: str, notes: str) -> Path:
     if not reviewer.strip() or not notes.strip():
         raise ValueError("A named reviewer and reason are required")
@@ -343,6 +365,7 @@ async def curate_and_stage(
             "allowed_roles": list(LearningProposal.model_fields["target_role"].annotation.__args__),
         }
     )
+    proposal = normalize_verified_citations(proposal, packet)
     return stage_lesson(
         directory,
         proposal,

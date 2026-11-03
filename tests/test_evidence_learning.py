@@ -11,6 +11,7 @@ from nexus_atom_geos.evidence_learning import (
     curate_and_stage,
     load_approved_guidance,
     load_staged_guidance_for_study,
+    normalize_verified_citations,
     qualify_lesson,
     stage_lesson,
     verified_packet,
@@ -25,6 +26,24 @@ def proposal():
         rationale="The observed run ratios crossed parity.",
         limitations="Small CPU tiles do not establish GEOS-wide performance.",
     )
+
+
+def test_curator_hash_citations_resolve_only_to_unique_verified_ids(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"ratios":[0.95,1.12]}')
+    packet = verified_packet(artifacts, {"timing": "timing.json"})
+    candidate = proposal().model_copy(
+        update={"evidence_ids": (packet["timing"]["sha256"],)}
+    )
+    assert normalize_verified_citations(candidate, packet).evidence_ids == ("timing",)
+    with pytest.raises(ValueError, match="Unknown or ambiguous"):
+        normalize_verified_citations(
+            candidate.model_copy(update={"evidence_ids": ("0" * 64,)}), packet
+        )
+    duplicate = {**packet, "alias": packet["timing"]}
+    with pytest.raises(ValueError, match="Unknown or ambiguous"):
+        normalize_verified_citations(candidate, duplicate)
 
 
 def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_path):
