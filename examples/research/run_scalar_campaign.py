@@ -20,7 +20,10 @@ def main():
     parser.add_argument("--site-packages", type=Path, required=True)
     parser.add_argument("--wait-existing", action="store_true")
     parser.add_argument(
-        "--trial-script", choices=("scalar_learning_trial.py", "mappm_learning_trial.py"),
+        "--trial-script", choices=(
+            "scalar_learning_trial.py", "mappm_learning_trial.py",
+            "map_scalar_learning_trial.py",
+        ),
         default="scalar_learning_trial.py",
     )
     args = parser.parse_args()
