@@ -20,6 +20,7 @@ PACKAGES = (
     "scipy",
     "ml_dtypes",
     "opt_einsum",
+    "filelock",
     "pygments",
     "numpy.libs",
     "scipy.libs",

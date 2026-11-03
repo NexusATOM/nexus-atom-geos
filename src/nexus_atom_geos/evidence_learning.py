@@ -51,6 +51,7 @@ def stage_lesson(
     packet: dict,
     *,
     origin_source_sha256: str | None = None,
+    lesson_kind: str = "rule",
 ) -> Path:
     proposal = LearningProposal.model_validate(proposal)
     if not set(proposal.evidence_ids) <= set(packet):
@@ -60,8 +61,11 @@ def stage_lesson(
         or any(char not in "0123456789abcdef" for char in origin_source_sha256)
     ):
         raise ValueError("Origin source SHA-256 is invalid")
+    if lesson_kind not in {"rule", "strategy"}:
+        raise ValueError("Unknown lesson kind")
     record = {
         "schema": "atom-geos-learning-v1",
+        "lesson_kind": lesson_kind,
         "proposal": proposal.model_dump(mode="json"),
         "origin_source_sha256": origin_source_sha256,
         "evidence": {
@@ -92,6 +96,24 @@ def approve_lesson(staged: Path, *, reviewer: str, notes: str) -> Path:
     return destination
 
 
+def load_staged_guidance_for_study(path: Path) -> tuple[str, str, str]:
+    """Return a staged lesson for a controlled replay, never for promotion.
+
+    The caller must label this as experimental and retain the staged file.  A
+    staged lesson has evidence provenance but has *not* passed human approval
+    or cross-task qualification.
+    """
+    record = json.loads(path.read_text())
+    if path.name != f"{_sha(record)}.staged.json" or record.get("schema") != "atom-geos-learning-v1":
+        raise ValueError("Staged lesson hash or schema mismatch")
+    proposal = LearningProposal.model_validate(record["proposal"])
+    if not record.get("origin_source_sha256"):
+        raise ValueError("Transfer study needs the lesson's origin source hash")
+    if set(proposal.evidence_ids) != set(record.get("evidence", {})):
+        raise ValueError("Staged lesson evidence does not match its citations")
+    return proposal.target_role, proposal.guidance, _sha(record)
+
+
 def qualify_lesson(
     approved_path: Path,
     replay_pairs: list[tuple[Path, Path]],
@@ -99,6 +121,7 @@ def qualify_lesson(
     reviewer: str,
     notes: str,
     max_extra_calls: int = 2,
+    improvement_metric: str = "acceptance",
 ) -> Path:
     """Require paired, comparable replay receipts before future activation.
 
@@ -110,6 +133,8 @@ def qualify_lesson(
         raise ValueError("A named replay reviewer and reason are required")
     if type(max_extra_calls) is not int or max_extra_calls < 0:
         raise ValueError("max_extra_calls must be a nonnegative integer")
+    if improvement_metric not in {"acceptance", "model_calls"}:
+        raise ValueError("Unknown replay improvement metric")
     if len(replay_pairs) < 2:
         raise ValueError("At least two paired replay tasks are required")
     approved = json.loads(approved_path.read_text())
@@ -190,8 +215,15 @@ def qualify_lesson(
                 "guided_calls": guided["model_calls"],
             }
         )
-    if improvements == 0:
+    if improvement_metric == "acceptance" and improvements == 0:
         raise ValueError("No replay task improved acceptance")
+    if improvement_metric == "model_calls":
+        if any(not (row["baseline_accepted"] and row["guided_accepted"]) for row in rows):
+            raise ValueError("Call-efficiency replay requires both conditions accepted on every task")
+        if any(row["guided_calls"] > row["baseline_calls"] for row in rows):
+            raise ValueError("Guidance increased model calls on a replay task")
+        if not any(row["guided_calls"] < row["baseline_calls"] for row in rows):
+            raise ValueError("No replay task reduced model calls")
     if sum(row["guided_calls"] - row["baseline_calls"] for row in rows) > max_extra_calls:
         raise ValueError("Replay call increase exceeds the approved budget")
     qualified = {
@@ -200,6 +232,7 @@ def qualify_lesson(
         "target_role": proposal.target_role,
         "replay": rows,
         "max_extra_calls": max_extra_calls,
+        "improvement_metric": improvement_metric,
         "replay_reviewer": reviewer.strip(),
         "replay_notes": notes.strip(),
     }
@@ -223,8 +256,19 @@ def load_approved_guidance(paths: list[Path]) -> dict[str, str]:
         replay = qualified["replay"]
         if any(row["baseline_accepted"] and not row["guided_accepted"] for row in replay):
             raise ValueError("Qualified lesson contains a replay regression")
-        if not any(row["guided_accepted"] and not row["baseline_accepted"] for row in replay):
-            raise ValueError("Qualified lesson contains no replay improvement")
+        metric = qualified.get("improvement_metric", "acceptance")
+        if metric == "acceptance":
+            if not any(row["guided_accepted"] and not row["baseline_accepted"] for row in replay):
+                raise ValueError("Qualified lesson contains no replay improvement")
+        elif metric == "model_calls":
+            if (
+                any(not (row["baseline_accepted"] and row["guided_accepted"]) for row in replay)
+                or any(row["guided_calls"] > row["baseline_calls"] for row in replay)
+                or not any(row["guided_calls"] < row["baseline_calls"] for row in replay)
+            ):
+                raise ValueError("Qualified lesson has no safe call-efficiency improvement")
+        else:
+            raise ValueError("Unknown qualified improvement metric")
         if (
             sum(row["guided_calls"] - row["baseline_calls"] for row in replay)
             > qualified["max_extra_calls"]
@@ -241,6 +285,40 @@ def load_approved_guidance(paths: list[Path]) -> dict[str, str]:
     return guidance
 
 
+def bind_guidance_for_run(
+    source_sha256: str,
+    *,
+    qualified_paths: tuple[Path, ...] = (),
+    experimental_staged_path: Path | None = None,
+) -> tuple[dict[str, str], dict]:
+    """Bind one future run to reviewed guidance or an explicit study intervention.
+
+    The returned role map is supplied to AgenticTranslationBackend.role_guidance.
+    Metadata belongs in the run registration and physical-call ledger.  A staged
+    intervention is for a controlled comparison only; it is never described as
+    approved guidance.
+    """
+    if qualified_paths and experimental_staged_path is not None:
+        raise ValueError("Qualified and experimental guidance cannot be mixed")
+    if experimental_staged_path is not None:
+        role, guidance, identifier = load_staged_guidance_for_study(experimental_staged_path)
+        record = json.loads(experimental_staged_path.read_text())
+        if source_sha256 == record["origin_source_sha256"]:
+            raise ValueError("A transfer study cannot reuse the lesson origin source")
+        return {role: guidance}, {
+            "status": "experimental-unapproved",
+            "lesson_ids": [identifier],
+            "guidance_sha256": _sha({role: guidance}),
+        }
+    paths = tuple(qualified_paths)
+    role_guidance = load_approved_guidance(list(paths))
+    return role_guidance, {
+        "status": "qualified" if paths else "none",
+        "lesson_ids": [path.name.split(".")[0] for path in paths],
+        "guidance_sha256": _sha(role_guidance),
+    }
+
+
 async def curate_and_stage(
     agent,
     artifact_root: Path,
@@ -248,17 +326,25 @@ async def curate_and_stage(
     directory: Path,
     *,
     origin_source_sha256: str | None = None,
+    learning_objective: str = "Propose one narrow improvement for a future translation agent",
+    lesson_kind: str = "rule",
 ):
     """Run the NOOA curator on verified finished artifacts, then stage its proposal."""
     packet = verified_packet(artifact_root, files)
     proposal = await agent.propose_lesson(
         {
-            "objective": "Propose one narrow improvement for a future translation agent",
+            "objective": learning_objective,
             "evidence": packet,
             "allowed_roles": list(LearningProposal.model_fields["target_role"].annotation.__args__),
         }
     )
-    return stage_lesson(directory, proposal, packet, origin_source_sha256=origin_source_sha256)
+    return stage_lesson(
+        directory,
+        proposal,
+        packet,
+        origin_source_sha256=origin_source_sha256,
+        lesson_kind=lesson_kind,
+    )
 
 
 class APLEvidenceCuratorAgent:

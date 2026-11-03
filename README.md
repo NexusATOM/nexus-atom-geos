@@ -109,7 +109,12 @@ These are component results, not full-model or GPU qualification.
 Continual-learning infrastructure extracts, reviews, and qualifies lessons for
 future agent guidance. The archived curator lesson has not passed its paired
 replay gate and was not activated in a later experiment. See
-[learning and qualification](docs/LEARNING_GATE.md).
+[learning and qualification](docs/LEARNING_GATE.md). A new, unapproved
+[transfer strategy and preregistered cross-routine study](docs/LEARNING_TRANSFER_STUDY.md)
+test whether experience with PPM helps later `fillz` and `fill_gfs` work. The
+first complete live block found a tie: all six arms passed on their first
+candidate with four calls. This pilot does not establish a learning benefit;
+the [harder `fill2D` target](docs/FILL2D_TRANSLATION_CASE.md) is the next test.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult

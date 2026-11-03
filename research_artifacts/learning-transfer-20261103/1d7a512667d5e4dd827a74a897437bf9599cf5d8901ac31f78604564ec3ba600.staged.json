@@ -1,0 +1,35 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "v1 \u2014 For GEOS routines with sequential numerical updates, first trace each source assignment in execution order. Record array bounds, index offsets, branch conditions, boundary writes, and which later values depend on earlier writes. Map source literals and parameters to the active build precision. Implement a direct translation that preserves those dependencies and branch decisions; use explicit slices only where they preserve the same updated values and operation order. Compare interior, boundary, and branch-threshold cases against an independently compiled source oracle at each supported precision. Once that translation passes, profile the resident-input path. If whole-tile intermediates or repeated indexed writes appear costly, try one bounded compact-array or direct-slice revision, revalidate it, then measure it with the same paired timing protocol.",
+    "evidence_ids": [
+      "first_development_validation",
+      "adversarial_review",
+      "final_numerical_validation",
+      "optimization_record"
+    ],
+    "rationale": "The development and held-out PPM validations passed 1,368 cases each against compiled Fortran within their stated tolerances. The adversarial review identified concrete boundary-index discrepancies in a supplied candidate and proposed threshold and spacing probes, but ran no tests; it supports careful source-to-target indexing analysis, not a confirmed defect in the validated result. The optimization record reports a comparable baseline minimum Fortran/JAX ratio of 0.33445 and an accepted revision ratio of 1.52611 under its registered timing policy. That observed speed result supports profiling and bounded revisions after numerical validation; the passing numerical checks alone establish no speedup.",
+    "limitations": "This is a proposed transfer strategy, not an approved rule. The supplied results cover PPM full-tile normalized layouts and registered CPU timing cases, not another GEOS routine. The record does not isolate a measured kernel bottleneck, and compact arrays or direct slices may change sequential dependencies, rounding, or boundary behavior. Transfer and any speed benefit remain hypotheses until a separate prospective replay validates and times another routine. No GPU, gradient, full transport conservation, or GEOS science qualification is established."
+  },
+  "origin_source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+  "evidence": {
+    "first_development_validation": {
+      "path": "development-1/validation.json",
+      "sha256": "7ac9f9711777ad32191bcc07322b8a7049980ba76c12185ef018521606393a77"
+    },
+    "adversarial_review": {
+      "path": "agent-1-adversarial.json",
+      "sha256": "82f6cf3abeef6afd9098c6fd4e991c06d25e206c7a47d1505de22c2353de6ebd"
+    },
+    "final_numerical_validation": {
+      "path": "validation.json",
+      "sha256": "eabe33aff79cc00f5201983ef2de951ee96ab90949f2de4440c9612d4f279e2c"
+    },
+    "optimization_record": {
+      "path": "optimization.json",
+      "sha256": "a08be78e48724da66acfd0cef9c2ce9fc6aec1036ce892794b1078aa6ab606f8"
+    }
+  }
+}

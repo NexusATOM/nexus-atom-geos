@@ -244,10 +244,13 @@ class EvidenceCuratorAgent(Agent):
 
     @strategy(PredictStrategy(config=PredictConfig(max_retries=1, max_tokens=4096)))
     async def propose_lesson(self, request: dict) -> LearningProposal:
-        """Propose one narrow, versioned lesson for a later role profile.
+        """Propose one bounded, versioned rule or translation strategy for a later role.
 
         Use only supplied finished evidence IDs; distinguish numerical correctness,
-        observed speed and hypotheses. Do not alter source, role definitions, policy,
+        observed speed and hypotheses. A strategy should describe a reusable
+        sequence of source analysis, implementation, and validation decisions,
+        with an explicit scope and failure modes; do not merely restate a past
+        candidate or its routine-specific constants. Do not alter source, role definitions, policy,
         acceptance thresholds or the current trial. Never claim a speedup from a
         passing numerical check. Explain limits of the observation. The external
         store verifies citations and requires explicit human approval before a

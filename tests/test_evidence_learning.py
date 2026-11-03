@@ -7,8 +7,10 @@ from geos_agents.models import LearningProposal
 from nexus_atom_geos.evidence_learning import (
     APLEvidenceCuratorAgent,
     approve_lesson,
+    bind_guidance_for_run,
     curate_and_stage,
     load_approved_guidance,
+    load_staged_guidance_for_study,
     qualify_lesson,
     stage_lesson,
     verified_packet,
@@ -39,6 +41,14 @@ def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_pa
             tmp_path / "lessons", proposal().model_copy(update={"evidence_ids": ("other",)}), packet
         )
     staged = stage_lesson(tmp_path / "lessons", proposal(), packet, origin_source_sha256="a" * 64)
+    assert load_staged_guidance_for_study(staged)[:2] == ("acceleration", proposal().guidance)
+    role_guidance, binding = bind_guidance_for_run(
+        "b" * 64, experimental_staged_path=staged
+    )
+    assert role_guidance == {"acceleration": proposal().guidance}
+    assert binding["status"] == "experimental-unapproved"
+    with pytest.raises(ValueError, match="origin source"):
+        bind_guidance_for_run("a" * 64, experimental_staged_path=staged)
     assert list(staged.parent.glob("*.approved.json")) == []
     approved = approve_lesson(staged, reviewer="test reviewer", notes="For a future pilot")
     with pytest.raises(ValueError, match="Qualified lesson"):
@@ -67,6 +77,11 @@ def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_pa
         approved, pairs, reviewer="independent reviewer", notes="Paired held-out replay"
     )
     assert load_approved_guidance([qualified]) == {"acceleration": proposal().guidance}
+    role_guidance, binding = bind_guidance_for_run(
+        "d" * 64, qualified_paths=(qualified,)
+    )
+    assert role_guidance == {"acceleration": proposal().guidance}
+    assert binding["status"] == "qualified"
     record = json.loads(qualified.read_text())
     record["approved"]["record"]["proposal"]["guidance"] = "Unreviewed instruction"
     qualified.write_text(json.dumps(record))
@@ -115,6 +130,61 @@ def test_lesson_replay_rejects_regression_and_origin_reuse(tmp_path):
     pairs[0][1].write_text(json.dumps(guided))
     with pytest.raises(ValueError, match="differ from the lesson origin"):
         qualify_lesson(approved, pairs, reviewer="reviewer", notes="Test")
+
+
+def test_call_efficiency_qualification_requires_accepted_pairs_and_actual_savings(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "timing.json").write_text('{"speedup":1.1}')
+    staged = stage_lesson(
+        tmp_path / "lessons",
+        proposal(),
+        verified_packet(artifacts, {"timing": "timing.json"}),
+        origin_source_sha256="a" * 64,
+    )
+    approved = approve_lesson(staged, reviewer="reviewer", notes="Replay hypothesis")
+    pairs = []
+    for index, source_hash in enumerate(("b" * 64, "c" * 64), 1):
+        pair = []
+        for condition, calls in (("baseline", 4), ("guided", 3)):
+            path = tmp_path / f"{index}-{condition}.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "schema": "atom-geos-lesson-replay-v1",
+                        "task_id": f"unseen-{index}",
+                        "source_sha256": source_hash,
+                        "split_sha256": "d" * 64,
+                        "policy_sha256": "e" * 64,
+                        "model_id": "fixed-model",
+                        "condition": condition,
+                        "accepted": True,
+                        "model_calls": calls,
+                        "lesson_id": staged.name.split(".")[0] if condition == "guided" else None,
+                    }
+                )
+            )
+            pair.append(path)
+        pairs.append(tuple(pair))
+    qualified = qualify_lesson(
+        approved,
+        pairs,
+        reviewer="replay reviewer",
+        notes="Both tasks accepted with fewer calls",
+        improvement_metric="model_calls",
+    )
+    assert load_approved_guidance([qualified]) == {"acceleration": proposal().guidance}
+    regressed = json.loads(pairs[0][1].read_text())
+    regressed["model_calls"] = 5
+    pairs[0][1].write_text(json.dumps(regressed))
+    with pytest.raises(ValueError, match="increased model calls"):
+        qualify_lesson(
+            approved,
+            pairs,
+            reviewer="replay reviewer",
+            notes="Regressive control",
+            improvement_metric="model_calls",
+        )
 
 
 @pytest.mark.asyncio

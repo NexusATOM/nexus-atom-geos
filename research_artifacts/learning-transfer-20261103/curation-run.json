@@ -1,0 +1,32 @@
+{
+  "schema": "atom-geos-strategy-curation-v1",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "origin_source_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+  "staged_lesson": "lessons/1d7a512667d5e4dd827a74a897437bf9599cf5d8901ac31f78604564ec3ba600.staged.json",
+  "staged_sha256": "78a8c04316ee77f25c3c33c729b678d68c92dc46a1e5eacefd4f7e384fca54bd",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "model": "gpt-6-sol",
+      "origin": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+      "study": "transfer-strategy-curation"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "49dbed9500ae407484f82e950e24c559",
+        "reservation_id": "eaa174056e234421b3b31eb81e42befe",
+        "request_sha256": "a2f0d0a1ef30a6e6f3296fb2e4c57b4245f334aadb0eb001a47b82d994963de0",
+        "status": "completed",
+        "started": 1793692434.412626,
+        "finished": 1793692455.558103,
+        "result_sha256": "0bc0c5cb1c78822e316dd038c71ffe10709f3897ca7be81d6725c711c1e935f4",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":12966,\"wall_seconds\":21.141564791993005}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 12966
+}

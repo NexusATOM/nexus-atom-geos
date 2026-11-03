@@ -7,6 +7,7 @@ physical-call budgeting belong below this adapter; evaluator authority is above 
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import time
 
 from nexus_atom_agents import AgentResult, AgentRuntime
@@ -53,6 +54,11 @@ class GEOSTranslationRuntime(AgentRuntime):
             before_wall = getattr(self.llm, "wall_seconds", None)
             agent = agent_class(llm=self.llm)
             request = {"objective": context.objective, **context.evidence}
+            role_guidance = request.get("curated_role_guidance")
+            if role_guidance is not None and (
+                not isinstance(role_guidance, str) or not role_guidance.strip()
+            ):
+                raise ValueError("Role guidance must be bounded nonempty text")
             started_at = utc_now()
             started = time.monotonic()
             outcome = None
@@ -87,6 +93,9 @@ class GEOSTranslationRuntime(AgentRuntime):
                     "elapsed_seconds": time.monotonic() - started,
                     "status": "completed" if error_type is None else "failed",
                     "input_sha256": digest(request),
+                    "role_guidance_sha256": hashlib.sha256(role_guidance.encode()).hexdigest()
+                    if role_guidance is not None
+                    else None,
                     "output_sha256": digest(outcome) if outcome is not None else None,
                     "error_type": error_type,
                     "reported_tokens": self.llm.tokens - before_tokens

@@ -110,6 +110,29 @@ async def test_native_handoffs_chain_and_forward_to_apl_sink(tmp_path, monkeypat
 
 
 @pytest.mark.asyncio
+async def test_role_guidance_is_hashed_in_handoff_without_exposing_text(tmp_path, monkeypatch):
+    import hashlib
+
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    from nooa.unifiedllm import FakeLLMClient
+
+    lesson = "Trace ordered updates before translating the source."
+    client = FakeLLMClient.with_code_responses(['{"source":"bounded result"}'])
+    await GEOSTranslationRuntime(client).execute(
+        Task(capability="translation.generate"),
+        AgentContext(
+            objective="Translate",
+            directory=tmp_path,
+            evidence={"source": "source", "curated_role_guidance": lesson},
+        ),
+        [],
+    )
+    record = HandoffLog(tmp_path / "handoffs.jsonl").verify()[0]
+    assert record["role_guidance_sha256"] == hashlib.sha256(lesson.encode()).hexdigest()
+    assert lesson not in (tmp_path / "handoffs.jsonl").read_text()
+
+
+@pytest.mark.asyncio
 async def test_api_transport_reaches_geos_role_with_physical_budget(tmp_path, monkeypatch):
     import json
     from types import SimpleNamespace

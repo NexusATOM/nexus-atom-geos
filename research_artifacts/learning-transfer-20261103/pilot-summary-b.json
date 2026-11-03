@@ -1,0 +1,426 @@
+{
+  "schema": "atom-geos-learning-transfer-summary-v1",
+  "study_id": "geos-transfer-20261103b",
+  "registration_sha256": "fb33d5ebca4b1a92a01b93e20872f118990f6a0b841361a84777444a74cfc072",
+  "completed_trials": 6,
+  "registered_trials": 18,
+  "rows": [
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fill_gfs-baseline-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 61953,
+      "elapsed_seconds": 167.8332544589939,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "96493f6c3304da98d5340dde7a05cb5be1495e5f5ffaa3b8729a86c0d7f35b43",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fillz-neutral-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 66494,
+      "elapsed_seconds": 242.48929875000613,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "e647f5825ea9013b8a75f25b600df36f0b3dce9c312e7ca829660e50e1d951c9",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fill_gfs-neutral-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 63413,
+      "elapsed_seconds": 227.58880370800034,
+      "binding_status": "neutral-prompt-control",
+      "binding_sha256": "4b1b2d2d9151656cdad903fed6dc0e961d856983a7e59348b4706ebba051b099",
+      "trial_summary_sha256": "4d7698c21f9b8a1e1cb958cdcbf9fd08ef90115e07d1737d4c1aa3a80ec09b2f",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fill_gfs-strategy-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 63969,
+      "elapsed_seconds": 238.36273587499454,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "3aab9b85d4a6bc69c7c29d1cd635c6bb8562e73432c910db4b4c6548d338522e",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fillz-strategy-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 68406,
+      "elapsed_seconds": 278.1004554579995,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "dfd5f4684f14d258124faac17df8b6c27e4333d11a889ab94f2db35db3cbb8f5",
+      "trial_summary_sha256": "b342d64b576ef76eabce95fffcfff89cfba0a644437d188c95e0b1e2391d3e9f",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "90559f8c04992a8d79ef335d36d6141d8e85f29a3f9a38863f7a842c31442972"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fillz-baseline-1",
+      "repeat": 1,
+      "task": "fillz",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "physical_calls": 4,
+      "reported_tokens": 66482,
+      "elapsed_seconds": 267.2503218339989,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "788608b7984107d0ce7e7745b6c6c34d2b2d3b37ea8dbadc9676a716f268d58d",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fillz-neutral-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fill_gfs-baseline-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fillz-baseline-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fillz-strategy-2",
+      "repeat": 2,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fill_gfs-neutral-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fill_gfs-strategy-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fillz-neutral-3",
+      "repeat": 3,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fillz-strategy-3",
+      "repeat": 3,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fill_gfs-baseline-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-transfer-20261103b-fillz-baseline-3",
+      "repeat": 3,
+      "task": "fillz",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-transfer-20261103b-fill_gfs-neutral-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    },
+    {
+      "condition": "strategy",
+      "id": "geos-transfer-20261103b-fill_gfs-strategy-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "unrun",
+      "accepted": null
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "comparison": "strategy",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "comparison": "neutral",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fillz",
+      "repeat": 1,
+      "comparison": "strategy",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 1,
+      "comparison": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0
+    },
+    {
+      "task": "fillz",
+      "repeat": 2,
+      "comparison": "strategy",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fillz",
+      "repeat": 2,
+      "comparison": "neutral",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fillz",
+      "repeat": 3,
+      "comparison": "strategy",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    },
+    {
+      "task": "fillz",
+      "repeat": 3,
+      "comparison": "neutral",
+      "complete": false,
+      "acceptance_delta": null,
+      "call_delta_when_both_accepted": null
+    }
+  ],
+  "claim_status": "descriptive-only; report incomplete arms and do not infer learning from unrun trials"
+}

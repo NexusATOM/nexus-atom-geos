@@ -9,6 +9,9 @@ artifacts whose bytes are hashed in the evidence packet.
 The promotion sequence is **stage → human approve → paired replay qualify →
 load in a new run**. The implementation is in
 [`evidence_learning.py`](../src/nexus_atom_geos/evidence_learning.py).
+The separate [transfer-study protocol](LEARNING_TRANSFER_STUDY.md) tests
+whether a staged strategy generalizes. Its experimental binding is explicitly
+marked unapproved and cannot be mistaken for routine qualified guidance.
 
 1. Stage a `LearningProposal` with `stage_lesson(...)` or run the APL-delegated
    curator in the [PPM tutorial](PPM_FORTRAN_TO_JAX_MANUAL_TUTORIAL.md). Supply
@@ -49,9 +52,18 @@ load in a new run**. The implementation is in
    lesson origin, matched pair identities, no acceptance regression, at least
    one new acceptance, and the total extra-call budget. It hashes the supplied
    receipts into a `.qualified.json` record.
+   If the predeclared outcome is efficiency among **accepted** pairs, use
+   `improvement_metric="model_calls"`. This requires both conditions to pass
+   on every replay task, no per-task increase in calls, and at least one
+   decrease. A rejected lesson stays staged/approved but is never loaded.
 5. Only after reviewing that record, pass its path to
-   `load_approved_guidance([qualified_path])` when constructing a **new**
-   role-guidance version. The loader rejects merely staged or approved files.
+   `bind_guidance_for_run(source_sha256, qualified_paths=(qualified_path,))`
+   and supply its returned role map to
+   `AgenticTranslationBackend(role_guidance=...)` when constructing a **new**
+   version. Record the returned binding metadata. The loader rejects merely
+   staged or approved files. For controlled studies only,
+   `experimental_staged_path=...` creates a binding labeled
+   `experimental-unapproved` and rejects origin-source reuse.
 
 The gate checks receipt consistency and hash binding. It does not independently
 attest that receipts came from a trusted evaluator or that selected tasks are
