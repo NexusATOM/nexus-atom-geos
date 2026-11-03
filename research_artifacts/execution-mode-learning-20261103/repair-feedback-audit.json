@@ -1,0 +1,24 @@
+{
+  "schema": "atom-geos-candidate-feedback-audit-v1",
+  "claim_scope": "post-hoc feedback extraction; registered outcomes unchanged",
+  "trial_id": "geos-mappm-execution-mode-20261103-mappm-strategy-1",
+  "trial_summary_sha256": "d68717e0b0c433cb03cc1236fd04a4c81e6e790ce390b32f4a53fd95b30487ad",
+  "rows": [
+    {
+      "development_attempt": "development-1",
+      "candidate_sha256": "f16c0d6ead89facab234ff45359b5c20711152788c4ff531aac597446308201c",
+      "validation_sha256": "5add5893f90af2dae67ce84013d16d135c5203ec522f66fc9e5b6779302cd00e",
+      "stderr_sha256": "c181eaeaf64cbbd59705077c4225cb4794fcbea746e8fb997c12a3f7022480ac",
+      "old_failed_case": "candidate-execution: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.",
+      "actionable_exception": "jax.errors.TracerArrayConversionError: The numpy.ndarray conversion method __array__() was called on traced array with shape int64[]"
+    },
+    {
+      "development_attempt": "development-2",
+      "candidate_sha256": "7ec685623128d8b4492f97806b28ed184547e1a68bd79bb63b57e8b1134da8ef",
+      "validation_sha256": "5add5893f90af2dae67ce84013d16d135c5203ec522f66fc9e5b6779302cd00e",
+      "stderr_sha256": "875ae8e116a19462cebbf3631b1d1e135befc7546e9bd8b92c73e0db439e07a2",
+      "old_failed_case": "candidate-execution: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.",
+      "actionable_exception": "jax.errors.TracerArrayConversionError: The numpy.ndarray conversion method __array__() was called on traced array with shape int64[]"
+    }
+  ]
+}

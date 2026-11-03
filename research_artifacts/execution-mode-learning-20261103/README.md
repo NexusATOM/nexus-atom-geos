@@ -33,3 +33,11 @@ finish.
 
 See [the runnable tutorial](../../docs/MAPPM_LEARNING_STUDY.md) for commands
 and interpretation rules.
+
+The separate `repair-feedback-audit.json` is a post-hoc check of the first
+guided trial. Two candidate execution failures were sent to repair roles as
+the generic JAX traceback-filtering footer. The saved stderr contains a
+specific `TracerArrayConversionError` in both cases. The audit binds this
+observation to candidate, report, stderr, and trial hashes without exposing
+private source or changing the registered result. A subsequent code fix
+extracts the actionable exception for future, separately registered runs.
