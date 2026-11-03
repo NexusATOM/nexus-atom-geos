@@ -108,12 +108,15 @@ These are component results, not full-model or GPU qualification.
 
 Continual-learning infrastructure extracts, reviews, and qualifies lessons for
 future agent guidance. The PPM-derived strategy was bound experimentally in
-two prospective transfer studies, but it did not outperform neutral guidance
-and remains unapproved. The [first replay](docs/LEARNING_TRANSFER_STUDY.md)
-covers `fillz` and `fill2D`; the [harder vertical-profile replay](docs/MAPZ_LEARNING_STUDY.md)
-covers `ppm_profile` and `cs_profile`, including an independent audit of one
-inspection timeout. The latter found a repeated baseline repair difficulty,
-but no lesson-specific acceptance or token benefit. See
+two prospective transfer studies, but it did not outperform neutral guidance.
+The [first replay](docs/LEARNING_TRANSFER_STUDY.md) covers `fillz` and `fill2D`;
+the [vertical-profile replay](docs/MAPZ_LEARNING_STUDY.md) covers
+`ppm_profile` and `cs_profile`, including an independent audit of one
+inspection timeout. A narrower strategy curated from the latter evidence was
+then tested on a distinct, branch-sensitive `scalar_profile` routine in the
+[third replay](docs/SCALAR_LEARNING_STUDY.md). It passed neither of two fresh
+trials, while baseline and neutral guidance each passed once. Neither strategy
+is qualified for ordinary agent use. See
 [learning and qualification](docs/LEARNING_GATE.md) for the promotion gate.
 
 The [documentation index](docs/README.md) links the study reports, visualizations,

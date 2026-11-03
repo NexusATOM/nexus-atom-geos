@@ -37,8 +37,8 @@ APL state-machine dispatch, GEOS roles, development feedback, held-out split,
 candidate and call ceilings. The primary endpoint is held-out acceptance;
 physical calls among matched accepted triples and reported tokens are
 secondary. **Guided must beat both baseline and neutral** before a benefit can
-be attributed to this lesson. Trial failures, inspection timeouts, and
-transport errors remain registered outcomes. Do not reinterpret a one-off
+be attributed to this lesson. Work failures and transport errors remain
+registered outcomes. Do not reinterpret a one-off
 candidate audit as a trial win.
 
 `registration.json` freezes source, lesson, code, APL dispatch, task splits,
@@ -56,3 +56,23 @@ remain bounded. A candidate sandbox may still stop code that hangs or exceeds
 its CPU/wall resource policy; that is recorded as an execution outcome, never
 silently converted to a numerical mismatch. Transport interruptions and
 operator cancellation remain incomplete trials, not scientific failures.
+
+## Completed registered result
+
+All eight amended trials reached terminal status on GEOS commit
+`8ba491ff1ffd9feb1492d8e1b27d87dbf116990c` and APL revision
+`69623c4e7acaddea2e0f2db56873bf3bd81d621a`. The source-free,
+hash-checked `summary.json` records every arm's acceptance, candidate count,
+physical model calls, reported tokens, elapsed time, evaluations, and actual
+role handoffs. No trial failed due to an experiment, inference, or inspection
+timeout.
+
+Held-out acceptance was baseline 1/2, neutral 1/2, staged strategy 0/2,
+authored negative control 1/2. Both strategy trials exhausted 12 calls and
+three candidates without acceptance. This result does **not** support the
+curator's predicted benefit or qualify the lesson. The negative arm's one
+passing repeat reflects a corrected translation, not evidence that its wrong
+instruction generalized. Its other repeat failed. The earlier finite-deadline
+negative-control pilot remains excluded from this summary.
+
+See `docs/SCALAR_LEARNING_STUDY.md` for the run command and interpretation.

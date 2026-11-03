@@ -10,9 +10,11 @@ The promotion sequence is **stage → human approve → paired replay qualify �
 load in a new run**. The implementation is in
 [`evidence_learning.py`](../src/nexus_atom_geos/evidence_learning.py).
 The [first transfer study](LEARNING_TRANSFER_STUDY.md) and
-[vertical-profile follow-up](MAPZ_LEARNING_STUDY.md) test whether a staged
-strategy generalizes. Neither found an advantage over neutral guidance, so
-the strategy remains unapproved and unqualified. Experimental bindings are
+[vertical-profile follow-up](MAPZ_LEARNING_STUDY.md) tested a PPM-derived
+strategy. A [third registered study](SCALAR_LEARNING_STUDY.md) tested a narrower
+strategy curated from the vertical-profile evidence on a different routine.
+Neither strategy established an advantage over neutral guidance, so both
+remain unapproved and unqualified. Experimental bindings are
 explicitly marked unapproved and cannot be mistaken for routine qualified
 guidance.
 
