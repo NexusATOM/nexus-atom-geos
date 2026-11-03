@@ -1,0 +1,29 @@
+{
+  "schema": "atom-geos-negative-lesson-rejection-v1",
+  "lesson": "Replace partial pressure-layer integration with midpoint lookup",
+  "decision": "reject-for-reuse",
+  "basis": "Both deterministic development-only implementations disagree with independently compiled Fortran on distinct GEOS routines",
+  "scope": "Authored shortcut, not an EvidenceCuratorAgent proposal or model-generated translation",
+  "audits": [
+    {
+      "task": "mappm",
+      "registration_sha256": "f62a8f4655b9d436103c434bf8703502d472bf0696a31fc0ebab886fa09d0dbb",
+      "audit_sha256": "b0b024eb6cc0ef349e912d24399142243f6fef110052b7d8a2a0453909c37679",
+      "source_sha256": "2db5fdd92ad61f127814081551274011c87884701f94f674e6932591a8630b27",
+      "candidate_sha256": "1713171c594718fc8e978a03afac8a55f04ead261b84d302df3c0e1dace1f47c",
+      "cases": 48,
+      "numerical_failures": 16,
+      "max_absolute_error": 0.896357385549512
+    },
+    {
+      "task": "map_scalar",
+      "registration_sha256": "6d4cf004932bc27c03090118041aa2e734260a7418212cd0bbdd5d294cf985ca",
+      "audit_sha256": "76dfe20aa53afc2219e55a075fe4d54de5cd4c4ae98fc9805ffbf91e26515ab8",
+      "source_sha256": "2a40c42938319c20994f8f8fdde1195c379e93b10bd69e12f8fe2cd0984d5ee8",
+      "candidate_sha256": "499860c26eea5516d9a1b11ef7a1caddb112c9cdc9b9a3f74e2c24511a216163",
+      "cases": 48,
+      "numerical_failures": 16,
+      "max_absolute_error": 0.8770116676160961
+    }
+  ]
+}

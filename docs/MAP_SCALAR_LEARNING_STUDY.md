@@ -62,3 +62,10 @@ all passed. Distinguish generated syntax and safety-screen rejection from
 numerical failures. The curated lesson remains unapproved unless later
 replay on at least two distinct targets clears the no-regression and
 improvement gate with human review.
+
+The authored midpoint shortcut is evaluated separately from the agent arms.
+The development-only [negative-lesson decision](../research_artifacts/map-scalar-learning-20261103/negative-lesson-rejection.json)
+binds deterministic implementations and compiled-Fortran validation on both
+`mappm` and `map_scalar`; each fails 16 of 48 cases. This supports rejecting
+that shortcut for future guidance. It does not turn the control prompt into
+evidence that a generating agent actually used the shortcut.

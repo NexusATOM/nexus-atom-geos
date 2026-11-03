@@ -44,6 +44,15 @@ and numerical failures separately. A positive transfer claim requires the
 strategy to beat both baseline and neutral; a passing wrong-guidance run
 does not mean the generated candidate followed the wrong instruction.
 
+The separate post-registration `midpoint-audit.json` evaluates the authored
+wrong shortcut as a deterministic JAX implementation on development cases
+only. It disagrees with compiled `map_scalar` Fortran on 16 of 48 cases.
+`negative-lesson-rejection.json` binds that audit and the prior `mappm`
+midpoint audit to their distinct frozen sources, splits, candidate hashes and
+private validation reports. Both fail 16 of 48 cases, so the shortcut is
+explicitly rejected for reuse. These audits neither change the registered
+agent trials nor prove that a model-generated candidate followed the rule.
+
 See [the operator tutorial](../../docs/MAP_SCALAR_LEARNING_STUDY.md) for
 replay and analysis commands. Full candidate source, APL state, inference
 requests, and oracle arrays remain in the ignored private `.geos-agent/`
