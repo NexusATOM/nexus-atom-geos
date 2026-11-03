@@ -10,7 +10,7 @@ that slice as a two-dimensional `(im, km)` array and computes pressure
 thicknesses from edge arrays. This reduction is explicit in the frozen task
 contract; it is not full-model GEOS validation.
 
-The [registration](../research_artifacts/map-scalar-learning-20261103/registration.json)
+The [amended registration](../research_artifacts/map-scalar-learning-20261103/registration-amended.json)
 specifies eight trials in two randomized blocks. Each condition uses the same
 NOOA model and settings, 12 physical calls at most, up to three candidates,
 and the same compiled-Fortran and physics checks. The four conditions are no
@@ -23,12 +23,20 @@ is never pushed by this workflow.
 From the GEOS repository with the project virtual environment, start a fresh
 campaign output directory:
 
+The original frozen pilot exposed an unintended 600-second timeout on an
+inner agent task, despite the requested unlimited inference deadline. It was
+stopped after two terminal trials and one interrupted trial, with all receipts
+retained and the [abort record](../research_artifacts/map-scalar-learning-20261103/pilot-abort.json)
+published. None of those outcomes enters the amended comparison. The
+translation backend now propagates the outer deadline to every agent task;
+the amended registration hashes that fix and gives every arm a fresh run.
+
 ```sh
 PYTHONPATH=src ../.venv/bin/python examples/research/run_scalar_campaign.py \
   --trial-script map_scalar_learning_trial.py \
-  --manifest research_artifacts/map-scalar-learning-20261103/registration.json \
+  --manifest research_artifacts/map-scalar-learning-20261103/registration-amended.json \
   --lesson research_artifacts/map-scalar-learning-20261103/a9282879d1edf12430dd5c0bd3f97171f5ebfa68e6a7f6870c2b51695e49d61d.staged.json \
-  --output .geos-agent/map-scalar-learning-replay \
+  --output .geos-agent/map-scalar-learning-amended-replay \
   --apl-checkout ../Stateful-Orchestration \
   --apl-demo ../nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py \
   --site-packages ../.venv/lib/python3.13/site-packages
@@ -43,8 +51,8 @@ trials finish, export a source-free, hash-checked summary:
 ```sh
 PYTHONPATH=src:examples/research ../.venv/bin/python \
   examples/research/analyze_map_scalar_learning.py \
-  --manifest research_artifacts/map-scalar-learning-20261103/registration.json \
-  --private-runs .geos-agent/map-scalar-learning-replay \
+  --manifest research_artifacts/map-scalar-learning-20261103/registration-amended.json \
+  --private-runs .geos-agent/map-scalar-learning-amended-replay \
   --output /tmp/map-scalar-replay-summary.json
 ```
 

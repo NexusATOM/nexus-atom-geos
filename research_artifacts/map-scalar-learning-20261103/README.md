@@ -16,7 +16,14 @@ branch order and partial-overlap integration, and check compiled behavior on
 development cases. It is unapproved and not installed as production agent
 guidance. `curation-run.json` records the model call and evidence hashes.
 
-`registration.json` freezes two randomized blocks of baseline, neutral,
+The first `registration.json` was stopped as an invalid infrastructure pilot:
+an inner translation-agent task used a hidden 600-second default timeout.
+`pilot-abort.json` records its two terminal outcomes and one interrupted
+trial, the original and fixed code hashes, and the exclusion rule. No pilot
+outcome is pooled with the amended study. The translation backend fix is
+independently tested in the NexusATOM platform repository.
+
+`registration-amended.json` freezes two randomized blocks of baseline, neutral,
 strategy, and deliberately wrong midpoint/ignored-boundary guidance. Every
 arm starts from Fortran without a JAX seed, with the same model, inference
 settings, 12-call/three-candidate ceiling, source, and acceptance policy.

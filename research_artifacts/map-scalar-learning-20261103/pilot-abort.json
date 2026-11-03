@@ -1,0 +1,39 @@
+{
+  "schema": "atom-geos-map-scalar-timeout-pilot-abort-v1",
+  "original_registration_sha256": "960f372a125dc457378900fb8822fc450a842810533a8a8ae45e105df85d7eed",
+  "amended_registration_sha256": "6d4cf004932bc27c03090118041aa2e734260a7418212cd0bbdd5d294cf985ca",
+  "reason": "Inner AgenticTranslationBackend created a Task with the Task default timeout_seconds=600 despite an explicit unlimited outer TranslationRequest and study wall limit. Baseline generation timed out at 600 seconds before proposing a candidate.",
+  "old_agentic_sha256": "854121a7634da8a53df31124c3f55eed74ae4d15bb1515f94eb5480036d19046",
+  "fixed_agentic_sha256": "4099b82993f41c6b380fc33f48401a62ca866a1f37339aa4682e119d3d33f937",
+  "launcher_exit_code_after_explicit_stop": 143,
+  "observed_trials": [
+    {
+      "trial": "geos-map-scalar-boundary-strategy-20261103-map_scalar-baseline-1",
+      "condition": "baseline",
+      "status": "terminal",
+      "accepted": false,
+      "error_class": "TimeoutError",
+      "elapsed_seconds": 600.5252782909956,
+      "trial_sha256": "ab451f7ab91a56c3f3b9f62f88a0b1ede6d54ac613544be4e1fb701ad815ccc4"
+    },
+    {
+      "trial": "geos-map-scalar-boundary-strategy-20261103-map_scalar-neutral-1",
+      "condition": "neutral",
+      "status": "terminal",
+      "accepted": true,
+      "error_class": null,
+      "elapsed_seconds": 375.57424395901035,
+      "trial_sha256": "22570115f0c5e0a0df4231937d0edd8f0f6636373ebefd45f9c0ba0c027d6234"
+    },
+    {
+      "trial": "geos-map-scalar-boundary-strategy-20261103-map_scalar-strategy-1",
+      "condition": "strategy",
+      "status": "running",
+      "accepted": null,
+      "error_class": null,
+      "elapsed_seconds": null,
+      "trial_sha256": "b94d7f860233e3a0d78a0ce81b8fc10c881804fddc7f706cce2b295cfc228dde"
+    }
+  ],
+  "analysis_policy": "Invalid infrastructure pilot. Preserve all receipts, exclude all pilot outcomes from the amended causal comparison, and run every amended arm once in frozen order. No selective replacement of a numerical result."
+}
