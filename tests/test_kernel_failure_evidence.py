@@ -3,7 +3,23 @@ from pathlib import Path
 
 import pytest
 
-from nexus_atom_geos.kernel_evaluation import evaluate
+from nexus_atom_geos.kernel_evaluation import _candidate_traceback, evaluate
+
+
+def test_only_candidate_code_error_is_repairable(tmp_path):
+    candidate = tmp_path / "candidate.py"
+    prefix = f'Traceback (most recent call last):\n  File "{candidate}", line 15\n'
+    assert _candidate_traceback(
+        (prefix + "TypeError: jit() missing 1 required positional argument: 'fun'\n").encode(),
+        candidate,
+    ).startswith("TypeError:")
+    assert _candidate_traceback(
+        (prefix + "ModuleNotFoundError: No module named 'filelock'\n").encode(), candidate
+    ) is None
+    assert _candidate_traceback(
+        b"Traceback (most recent call last):\n  File \"driver.py\"\nTypeError: bad driver\n",
+        candidate,
+    ) is None
 
 
 @pytest.mark.asyncio

@@ -32,6 +32,23 @@ def _save(path, value):
     path.write_text(json.dumps(value, sort_keys=True, allow_nan=False, indent=2) + "\n")
 
 
+def _candidate_traceback(stderr: bytes, candidate_file: Path) -> str | None:
+    """Return a bounded candidate diagnostic, never a sandbox/setup failure."""
+    marker = f'File "{candidate_file}"'.encode()
+    if b"Traceback (most recent call last):" not in stderr or marker not in stderr:
+        return None
+    lines = stderr.decode(errors="replace").splitlines()
+    if not lines:
+        return None
+    diagnostic = lines[-1]
+    if diagnostic.startswith(
+        ("ModuleNotFoundError:", "ImportError:", "PermissionError:", "OSError:",
+         "TimeoutError:", "MemoryError:")
+    ):
+        return None
+    return diagnostic[:500]
+
+
 async def _evaluate(
     candidate: str,
     specs: list[dict],
@@ -141,6 +158,19 @@ print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
         if isinstance(exc, SandboxExecutionError):
             (directory / "candidate.stdout").write_bytes(exc.stdout)
             (directory / "candidate.stderr").write_bytes(exc.stderr)
+            diagnostic = _candidate_traceback(exc.stderr, candidate_file)
+            if diagnostic is not None:
+                result = {
+                    "passed": False,
+                    "cases": len(specs),
+                    "failed_cases": [f"candidate-execution: {diagnostic}"],
+                    "failure_class": "candidate_execution",
+                    "max_absolute_error": None,
+                    "limitations": ["Candidate did not produce numerical outputs"],
+                }
+                _save(directory / "evaluation.json", result)
+                manifest.update(status="rejected", error_type="candidate_execution")
+                return result
         manifest.update(status="execution_failed", error_type=type(exc).__name__, error=str(exc))
         raise
     finally:
