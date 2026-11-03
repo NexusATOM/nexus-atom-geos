@@ -58,8 +58,11 @@ def read_trial(root: Path, trial: dict, registration_sha256: str, source_sha256:
                         "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
                     }
                 )
+    # A generated proposal can fail syntax or safety screening before a
+    # development directory exists. Count generation records, not executions.
     candidate_iterations = sum(
-        len(list(experiment_dir.glob("development-*"))) for experiment_dir in experiment_dirs
+        len(list(experiment_dir.glob("agent-*-generate.json")))
+        for experiment_dir in experiment_dirs
     )
     row.update(
         status=summary["status"],
