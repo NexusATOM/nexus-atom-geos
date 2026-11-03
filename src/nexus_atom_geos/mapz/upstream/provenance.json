@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/GEOS-ESM/GFDL_atmos_cubed_sphere",
+  "revision": "019ce53fa646442ba026a3ebc3512709a6f04612",
+  "path": "model/fv_mapz.F90",
+  "sha256": "b11c19233b24d6dee816e378cf7c2ef08b69375638ff329f0f7b54af22105007",
+  "license": "LGPL-3.0-or-later"
+}
