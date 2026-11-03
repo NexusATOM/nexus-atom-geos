@@ -65,7 +65,6 @@ FORBIDDEN_NODES = (
     ast.ClassDef,
     ast.Global,
     ast.Nonlocal,
-    ast.Delete,
     ast.Yield,
     ast.YieldFrom,
     ast.Await,
@@ -84,6 +83,10 @@ def screen(source: str) -> tuple[bool, str]:
     for node in ast.walk(tree):
         if isinstance(node, FORBIDDEN_NODES):
             return False, f"Forbidden syntax: {type(node).__name__}"
+        if isinstance(node, ast.Delete) and any(
+            not isinstance(target, ast.Name) for target in node.targets
+        ):
+            return False, "Only local-name deletion is allowed"
         if isinstance(node, ast.Import):
             if any(alias.name not in ALLOWED_IMPORTS for alias in node.names):
                 return False, "Import outside pure numerical allowlist"

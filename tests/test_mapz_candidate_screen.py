@@ -25,3 +25,9 @@ def checked_compute(x):
 
 def test_syntax_errors_reach_isolated_evaluator_as_candidate_feedback():
     assert SCREEN("def checked_compute(:\n")[0]
+
+
+def test_screen_allows_discarding_local_name_but_not_attribute_or_module_delete():
+    assert SCREEN("def checked_compute(x):\n    del x\n    return 0\n")[0]
+    assert not SCREEN("def checked_compute(x):\n    del x.item\n    return 0\n")[0]
+    assert not SCREEN("del x\n")[0]
