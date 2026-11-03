@@ -116,7 +116,7 @@ def load_staged_guidance_for_study(path: Path) -> tuple[str, str, str]:
 
 def qualify_lesson(
     approved_path: Path,
-    replay_pairs: list[tuple[Path, Path]],
+    replay_pairs: list[tuple[Path, Path, Path]],
     *,
     reviewer: str,
     notes: str,
@@ -136,7 +136,7 @@ def qualify_lesson(
     if improvement_metric not in {"acceptance", "model_calls"}:
         raise ValueError("Unknown replay improvement metric")
     if len(replay_pairs) < 2:
-        raise ValueError("At least two paired replay tasks are required")
+        raise ValueError("At least two matched replay tasks are required")
     approved = json.loads(approved_path.read_text())
     record = approved["record"]
     if approved_path.name != f"{_sha(record)}.approved.json":
@@ -152,9 +152,11 @@ def qualify_lesson(
     task_ids = set()
     source_hashes = set()
     improvements = 0
-    for baseline_path, guided_path in replay_pairs:
+    for paths in replay_pairs:
+        if len(paths) != 3:
+            raise ValueError("Each replay task requires baseline, neutral and guided receipts")
         pair = []
-        for path, condition in ((baseline_path, "baseline"), (guided_path, "guided")):
+        for path, condition in zip(paths, ("baseline", "neutral", "guided"), strict=True):
             raw = path.read_bytes()
             receipt = json.loads(raw)
             required = {
@@ -190,44 +192,47 @@ def qualify_lesson(
             if receipt["lesson_id"] != (lesson_id if condition == "guided" else None):
                 raise ValueError("Replay lesson identity is invalid")
             pair.append((receipt, hashlib.sha256(raw).hexdigest()))
-        baseline, guided = pair[0][0], pair[1][0]
+        baseline, neutral, guided = (item[0] for item in pair)
         for key in ("task_id", "source_sha256", "split_sha256", "policy_sha256", "model_id"):
-            if baseline[key] != guided[key]:
-                raise ValueError("Replay pair is not comparable")
+            if baseline[key] != neutral[key] or baseline[key] != guided[key]:
+                raise ValueError("Replay controls are not comparable")
         if baseline["task_id"] in task_ids or baseline["source_sha256"] in source_hashes:
             raise ValueError("Replay tasks and source hashes must be distinct")
         if baseline["source_sha256"] == origin_source_sha256:
             raise ValueError("Replay source must differ from the lesson origin")
         task_ids.add(baseline["task_id"])
         source_hashes.add(baseline["source_sha256"])
-        if baseline["accepted"] and not guided["accepted"]:
-            raise ValueError("Guidance regressed a previously accepted task")
-        improvements += int(guided["accepted"] and not baseline["accepted"])
+        if (baseline["accepted"] or neutral["accepted"]) and not guided["accepted"]:
+            raise ValueError("Guidance regressed a previously accepted control task")
+        improvements += int(guided["accepted"] and not baseline["accepted"] and not neutral["accepted"])
         rows.append(
             {
                 "task_id": baseline["task_id"],
                 "source_sha256": baseline["source_sha256"],
                 "baseline_receipt_sha256": pair[0][1],
-                "guided_receipt_sha256": pair[1][1],
+                "neutral_receipt_sha256": pair[1][1],
+                "guided_receipt_sha256": pair[2][1],
                 "baseline_accepted": baseline["accepted"],
+                "neutral_accepted": neutral["accepted"],
                 "guided_accepted": guided["accepted"],
                 "baseline_calls": baseline["model_calls"],
+                "neutral_calls": neutral["model_calls"],
                 "guided_calls": guided["model_calls"],
             }
         )
     if improvement_metric == "acceptance" and improvements == 0:
-        raise ValueError("No replay task improved acceptance")
+        raise ValueError("No replay task improved acceptance over both controls")
     if improvement_metric == "model_calls":
-        if any(not (row["baseline_accepted"] and row["guided_accepted"]) for row in rows):
-            raise ValueError("Call-efficiency replay requires both conditions accepted on every task")
-        if any(row["guided_calls"] > row["baseline_calls"] for row in rows):
+        if any(not (row["baseline_accepted"] and row["neutral_accepted"] and row["guided_accepted"]) for row in rows):
+            raise ValueError("Call-efficiency replay requires all conditions accepted on every task")
+        if any(row["guided_calls"] > min(row["baseline_calls"], row["neutral_calls"]) for row in rows):
             raise ValueError("Guidance increased model calls on a replay task")
-        if not any(row["guided_calls"] < row["baseline_calls"] for row in rows):
-            raise ValueError("No replay task reduced model calls")
-    if sum(row["guided_calls"] - row["baseline_calls"] for row in rows) > max_extra_calls:
+        if not any(row["guided_calls"] < min(row["baseline_calls"], row["neutral_calls"]) for row in rows):
+            raise ValueError("No replay task reduced model calls below both controls")
+    if sum(row["guided_calls"] - min(row["baseline_calls"], row["neutral_calls"]) for row in rows) > max_extra_calls:
         raise ValueError("Replay call increase exceeds the approved budget")
     qualified = {
-        "schema": "atom-geos-qualified-lesson-v1",
+        "schema": "atom-geos-qualified-lesson-v2",
         "approved": approved,
         "target_role": proposal.target_role,
         "replay": rows,
@@ -248,29 +253,29 @@ def load_approved_guidance(paths: list[Path]) -> dict[str, str]:
         qualified = json.loads(path.read_text())
         if (
             path.name != f"{_sha(qualified)}.qualified.json"
-            or qualified.get("schema") != "atom-geos-qualified-lesson-v1"
+            or qualified.get("schema") != "atom-geos-qualified-lesson-v2"
         ):
             raise ValueError("Qualified lesson hash mismatch")
         if len(qualified.get("replay", [])) < 2 or not qualified.get("replay_reviewer"):
             raise ValueError("Missing replay qualification")
         replay = qualified["replay"]
-        if any(row["baseline_accepted"] and not row["guided_accepted"] for row in replay):
+        if any((row["baseline_accepted"] or row["neutral_accepted"]) and not row["guided_accepted"] for row in replay):
             raise ValueError("Qualified lesson contains a replay regression")
         metric = qualified.get("improvement_metric", "acceptance")
         if metric == "acceptance":
-            if not any(row["guided_accepted"] and not row["baseline_accepted"] for row in replay):
+            if not any(row["guided_accepted"] and not row["baseline_accepted"] and not row["neutral_accepted"] for row in replay):
                 raise ValueError("Qualified lesson contains no replay improvement")
         elif metric == "model_calls":
             if (
-                any(not (row["baseline_accepted"] and row["guided_accepted"]) for row in replay)
-                or any(row["guided_calls"] > row["baseline_calls"] for row in replay)
-                or not any(row["guided_calls"] < row["baseline_calls"] for row in replay)
+                any(not (row["baseline_accepted"] and row["neutral_accepted"] and row["guided_accepted"]) for row in replay)
+                or any(row["guided_calls"] > min(row["baseline_calls"], row["neutral_calls"]) for row in replay)
+                or not any(row["guided_calls"] < min(row["baseline_calls"], row["neutral_calls"]) for row in replay)
             ):
                 raise ValueError("Qualified lesson has no safe call-efficiency improvement")
         else:
             raise ValueError("Unknown qualified improvement metric")
         if (
-            sum(row["guided_calls"] - row["baseline_calls"] for row in replay)
+            sum(row["guided_calls"] - min(row["baseline_calls"], row["neutral_calls"]) for row in replay)
             > qualified["max_extra_calls"]
         ):
             raise ValueError("Qualified lesson exceeds replay call budget")

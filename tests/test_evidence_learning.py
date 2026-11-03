@@ -56,7 +56,7 @@ def test_hash_bound_lesson_is_opt_in_and_cannot_reference_unseen_evidence(tmp_pa
     pairs = []
     for index, source_hash in enumerate(("b" * 64, "c" * 64), 1):
         pair = []
-        for condition in ("baseline", "guided"):
+        for condition in ("baseline", "neutral", "guided"):
             receipt = {
                 "schema": "atom-geos-lesson-replay-v1",
                 "task_id": f"unseen-{index}",
@@ -103,7 +103,7 @@ def test_lesson_replay_rejects_regression_and_origin_reuse(tmp_path):
     pairs = []
     for index, digest in enumerate(("b" * 64, "c" * 64), 1):
         pair = []
-        for condition in ("baseline", "guided"):
+        for condition in ("baseline", "neutral", "guided"):
             receipt = {
                 "schema": "atom-geos-lesson-replay-v1",
                 "task_id": f"task-{index}",
@@ -112,7 +112,7 @@ def test_lesson_replay_rejects_regression_and_origin_reuse(tmp_path):
                 "policy_sha256": "e" * 64,
                 "model_id": "same-model",
                 "condition": condition,
-                "accepted": condition == "baseline",
+                "accepted": condition != "guided",
                 "model_calls": 1,
                 "lesson_id": staged.name.split(".")[0] if condition == "guided" else None,
             }
@@ -125,9 +125,10 @@ def test_lesson_replay_rejects_regression_and_origin_reuse(tmp_path):
     first = json.loads(pairs[0][0].read_text())
     first["source_sha256"] = "a" * 64
     pairs[0][0].write_text(json.dumps(first))
-    guided = json.loads(pairs[0][1].read_text())
-    guided["source_sha256"] = "a" * 64
-    pairs[0][1].write_text(json.dumps(guided))
+    for path in pairs[0][1:]:
+        receipt = json.loads(path.read_text())
+        receipt["source_sha256"] = "a" * 64
+        path.write_text(json.dumps(receipt))
     with pytest.raises(ValueError, match="differ from the lesson origin"):
         qualify_lesson(approved, pairs, reviewer="reviewer", notes="Test")
 
@@ -146,7 +147,7 @@ def test_call_efficiency_qualification_requires_accepted_pairs_and_actual_saving
     pairs = []
     for index, source_hash in enumerate(("b" * 64, "c" * 64), 1):
         pair = []
-        for condition, calls in (("baseline", 4), ("guided", 3)):
+        for condition, calls in (("baseline", 4), ("neutral", 4), ("guided", 3)):
             path = tmp_path / f"{index}-{condition}.json"
             path.write_text(
                 json.dumps(
@@ -174,9 +175,9 @@ def test_call_efficiency_qualification_requires_accepted_pairs_and_actual_saving
         improvement_metric="model_calls",
     )
     assert load_approved_guidance([qualified]) == {"acceleration": proposal().guidance}
-    regressed = json.loads(pairs[0][1].read_text())
+    regressed = json.loads(pairs[0][2].read_text())
     regressed["model_calls"] = 5
-    pairs[0][1].write_text(json.dumps(regressed))
+    pairs[0][2].write_text(json.dumps(regressed))
     with pytest.raises(ValueError, match="increased model calls"):
         qualify_lesson(
             approved,
@@ -184,6 +185,42 @@ def test_call_efficiency_qualification_requires_accepted_pairs_and_actual_saving
             reviewer="replay reviewer",
             notes="Regressive control",
             improvement_metric="model_calls",
+        )
+
+
+@pytest.mark.parametrize("metric", ["acceptance", "model_calls"])
+def test_neutral_control_tie_cannot_qualify_a_lesson(tmp_path, metric):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    (artifacts / "evidence.json").write_text('{"verified":true}')
+    staged = stage_lesson(
+        tmp_path / "lessons",
+        proposal().model_copy(update={"evidence_ids": ("evidence",)}),
+        verified_packet(artifacts, {"evidence": "evidence.json"}),
+        origin_source_sha256="a" * 64,
+    )
+    approved = approve_lesson(staged, reviewer="reviewer", notes="Test neutral comparator")
+    triples = []
+    for index, digest in enumerate(("b" * 64, "c" * 64), 1):
+        paths = []
+        for condition in ("baseline", "neutral", "guided"):
+            receipt = {
+                "schema": "atom-geos-lesson-replay-v1", "task_id": f"task-{index}",
+                "source_sha256": digest, "split_sha256": "d" * 64,
+                "policy_sha256": "e" * 64, "model_id": "same-model",
+                "condition": condition,
+                "accepted": metric == "model_calls" or condition != "baseline",
+                "model_calls": 4 if condition == "baseline" else 3,
+                "lesson_id": staged.name.split(".")[0] if condition == "guided" else None,
+            }
+            path = tmp_path / f"{index}-{condition}.json"
+            path.write_text(json.dumps(receipt))
+            paths.append(path)
+        triples.append(tuple(paths))
+    with pytest.raises(ValueError, match="both controls"):
+        qualify_lesson(
+            approved, triples, reviewer="reviewer", notes="Neutral tie",
+            improvement_metric=metric,
         )
 
 

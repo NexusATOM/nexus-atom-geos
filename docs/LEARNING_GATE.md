@@ -44,21 +44,24 @@ guidance.
    }
    ```
 
+   For the neutral member, use `"condition": "neutral"` with no lesson ID.
    For the guided member, use `"condition": "guided"` and set `lesson_id`
    to the stem before `.approved.json` in the approved filename. Keep the
    underlying trial artifacts and evaluator results so a reviewer can audit
    how each `accepted` value was obtained. A receipt is a summary, not a
    replacement for sealed execution evidence.
-4. Call `qualify_lesson(approved_path, [(baseline_a, guided_a),
-   (baseline_b, guided_b)], reviewer=..., notes=..., max_extra_calls=2)`.
+4. Call `qualify_lesson(approved_path, [(baseline_a, neutral_a, guided_a),
+   (baseline_b, neutral_b, guided_b)], reviewer=..., notes=..., max_extra_calls=2)`.
    Qualification checks distinct tasks and sources, a source other than the
-   lesson origin, matched pair identities, no acceptance regression, at least
-   one new acceptance, and the total extra-call budget. It hashes the supplied
+   lesson origin, matched three-arm identities, no acceptance regression against
+   either control, at least one acceptance improvement over **both** controls,
+   and the total extra-call budget. It hashes the supplied
    receipts into a `.qualified.json` record.
    If the predeclared outcome is efficiency among **accepted** pairs, use
-   `improvement_metric="model_calls"`. This requires both conditions to pass
-   on every replay task, no per-task increase in calls, and at least one
-   decrease. A rejected lesson stays staged/approved but is never loaded.
+   `improvement_metric="model_calls"`. This requires all three conditions to
+   pass on every replay task, no per-task increase in calls relative to either
+   control, and at least one reduction below both. A rejected lesson stays
+   staged/approved but is never loaded.
 5. Only after reviewing that record, pass its path to
    `bind_guidance_for_run(source_sha256, qualified_paths=(qualified_path,))`
    and supply its returned role map to
