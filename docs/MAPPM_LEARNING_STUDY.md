@@ -31,7 +31,10 @@ passing development sees the 48 disjoint held-out cases. Constant-profile
 and identity-grid checks supplement elementwise Fortran comparison. A
 pressure-weighted budget residual is recorded for the Fortran oracle, but
 not used as a gate because the reference itself shows nonzero residual for
-some smooth remappings. Held-out oracle arrays are never sent to the model.
+some smooth remappings. In the pinned source, a target layer whose top edge
+equals the old top edge takes the first old-layer value directly; when that
+target layer spans more than one old layer, this boundary branch can change
+the whole-column budget. Held-out oracle arrays are never sent to the model.
 
 From the GEOS repository, using the project's local Python environment:
 
