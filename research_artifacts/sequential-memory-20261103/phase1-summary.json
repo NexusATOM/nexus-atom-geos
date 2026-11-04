@@ -1,0 +1,599 @@
+{
+  "schema": "atom-geos-sequential-memory-summary-v1",
+  "study_id": "geos-sequential-memory-phase1-amended-20261103",
+  "phase": 1,
+  "task": "remap_z",
+  "registration_sha256": "6c2b97fe2ef5fbee24feca339862a5abca1bf0010067e2071e48642b66e16e14",
+  "completed_trials": 9,
+  "registered_trials": 9,
+  "rows": [
+    {
+      "condition": "neutral",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-neutral-1",
+      "repeat": 1,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 132328,
+      "elapsed_seconds": 405.80098116598674,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "4619bcb41529414c7c34402459949b37961cee454d4a51bffd84080aec5db280",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-baseline-1",
+      "repeat": 1,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 135536,
+      "elapsed_seconds": 402.41609187499853,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "132f139d26420057916f76f5e3e0fd1660460504c33ab6a4b8ad129786c0e979",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    },
+    {
+      "condition": "memory",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-memory-1",
+      "repeat": 1,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 135678,
+      "elapsed_seconds": 417.10738737499923,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "4dcc61dd596658848e5e9f545ee2d3f3d68f445ac4b3cb42658dfe5040f0a8aa",
+      "trial_summary_sha256": "137c6e8424a0c0b2860ab1491f406ac3e646cc8b6e11fad6329097a118326024",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "98a9c25a507b60c2eaeb9e3596d286a8a56b98065b1d04ac227badb763bbec44"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-baseline-2",
+      "repeat": 2,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 133133,
+      "elapsed_seconds": 402.32813016700675,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "cd43ecb2a45eef5c631cf2459e854632272dedfe4ddd7709c9cf96c9ee9cdbac",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "2394fb8c64cc72f5e13a1a479df1b4e78f2c55b80ac9540c5e560933ba9bad27"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 3.5762786865234375e-07,
+          "report_sha256": "01d2c79753a0a6ffbc2bfad4b631a9809ba9ca4cae003e98a453822a54713ed2"
+        }
+      ]
+    },
+    {
+      "condition": "memory",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-memory-2",
+      "repeat": 2,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 270127,
+      "elapsed_seconds": 753.5365627499996,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "4dcc61dd596658848e5e9f545ee2d3f3d68f445ac4b3cb42658dfe5040f0a8aa",
+      "trial_summary_sha256": "ed81f280f6da5dffb13597ec89f4244cbf0ba9b02ed87ddf716be39347c7688b",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "98a9c25a507b60c2eaeb9e3596d286a8a56b98065b1d04ac227badb763bbec44"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "98a9c25a507b60c2eaeb9e3596d286a8a56b98065b1d04ac227badb763bbec44"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "343f7dde3f9afb1da63e0b9724a5dca9e51934da4f2df2ca4d0049276e39b8db"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "2394fb8c64cc72f5e13a1a479df1b4e78f2c55b80ac9540c5e560933ba9bad27"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "report_sha256": "fee5490044a8890b368b6288e73ac6bc0450e3c91c6b351940776463f956f3c1"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-neutral-2",
+      "repeat": 2,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 133414,
+      "elapsed_seconds": 399.2605926670076,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "42d1b13c1dd9f709c8b04e6e9f5420145bed3f98b5714e69da3ac95c88747437",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "2394fb8c64cc72f5e13a1a479df1b4e78f2c55b80ac9540c5e560933ba9bad27"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 2.384185791015625e-07,
+          "report_sha256": "ab4db17d2bd7a76700e40ff83656bade70b61baaa782cc2e40a61ac0d2efe8d0"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-neutral-3",
+      "repeat": 3,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 134681,
+      "elapsed_seconds": 403.85704837500816,
+      "binding_status": "neutral-control",
+      "binding_sha256": "17fc4ac848e9074c42083c67f679a635a207b18ee231ae27315748070ce082f3",
+      "trial_summary_sha256": "47bfe50b3b6a9d0a0130c007171e27964d1652524dbbd1b754f6bb1734a9f363",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "abcc97191c2f31a09cc0789cd2afaa6b89f8ebb7fae18c1c26f0d6c14dca8a33"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-baseline-3",
+      "repeat": 3,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 136654,
+      "elapsed_seconds": 411.82416774999,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "6c58599eb8cbc74bafac35ccf5393a77c0d9185c1485a62c4abf1a7e5c554329",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    },
+    {
+      "condition": "memory",
+      "id": "geos-sequential-memory-phase1-amended-20261103-remap_z-memory-3",
+      "repeat": 3,
+      "task": "remap_z",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 132843,
+      "elapsed_seconds": 389.1984784579836,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "4dcc61dd596658848e5e9f545ee2d3f3d68f445ac4b3cb42658dfe5040f0a8aa",
+      "trial_summary_sha256": "d000116aadb354878fc2da6a4756e03a0dfc72258dc68a4be78bfe39b8e86481",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "98a9c25a507b60c2eaeb9e3596d286a8a56b98065b1d04ac227badb763bbec44"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 4.76837158203125e-07,
+          "report_sha256": "513bddc9d441d028e0a3eb7ad3344c1b0f503f142614bd9ba43d5acb33b15235"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 48,
+          "max_absolute_error": 1.0132789611816406e-06,
+          "report_sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+        }
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "repeat": 1,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": 142,
+      "iteration_delta_when_both_accepted": 0
+    },
+    {
+      "repeat": 1,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": 3350,
+      "iteration_delta_when_both_accepted": 0
+    },
+    {
+      "repeat": 2,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 4,
+      "token_delta_when_both_accepted": 136994,
+      "iteration_delta_when_both_accepted": 1
+    },
+    {
+      "repeat": 2,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 4,
+      "token_delta_when_both_accepted": 136713,
+      "iteration_delta_when_both_accepted": 1
+    },
+    {
+      "repeat": 3,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": -3811,
+      "iteration_delta_when_both_accepted": 0
+    },
+    {
+      "repeat": 3,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_delta_when_both_accepted": 0,
+      "token_delta_when_both_accepted": -1838,
+      "iteration_delta_when_both_accepted": 0
+    }
+  ],
+  "claim_status": "feasibility pilot; no compounding claim from one or two targets"
+}

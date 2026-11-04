@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-sequential-memory-curation-v1",
+  "origin_trial": "geos-sequential-memory-phase1-amended-20261103-remap_z-memory-1",
+  "origin_source_sha256": "e127a87a9dc68041883f18ea971d1c2b38bc48c17c35386ffe6fdc67bec10dd0",
+  "registration_sha256": "6c2b97fe2ef5fbee24feca339862a5abca1bf0010067e2071e48642b66e16e14",
+  "evidence_sha256": {
+    "origin_fortran": "e127a87a9dc68041883f18ea971d1c2b38bc48c17c35386ffe6fdc67bec10dd0",
+    "accepted_jax": "a9d5815f590096a963fbdc47b1637ac0b3837dcb25b61c736f19c11aab5a8d3a",
+    "accepted_report": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6",
+    "phase_summary": "f2eb491b317a17cbbe6c07e1c9fd87ec334be6120ab6f43b6c7c2b85e3044ecd",
+    "prior_lesson": "3209e138be0d8c230162aa9dca3fd64c64af2df82c468ce9185c00a73636c3ea"
+  },
+  "staged_lesson": "22ca54aa4a037715a8135d5ba0d3bb59047ca511e216dadde358596067c48972.staged.json",
+  "staged_sha256": "357871759534a4cebf74da8826c9988327b152fe8f51b87278a9595abe9c1d89",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "origin_source_sha256": "e127a87a9dc68041883f18ea971d1c2b38bc48c17c35386ffe6fdc67bec10dd0",
+      "study": "sequential-memory-second-lesson"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "d0249a5cd0b74da9b2044ab6a7d7b195",
+        "reservation_id": "63e319fbb3c44177a4ac649dda841c14",
+        "request_sha256": "e3e1a3e1cf0a0472874048ea456cbc4662cea086f3feb14b367aafa439d156df",
+        "status": "completed",
+        "started": 1793770346.687304,
+        "finished": 1793770373.660461,
+        "result_sha256": "bc6e2b295f26626cd6f7e22f70c4d826d587c0c81ba7b2f5026873aacc2c2dad",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":39674,\"wall_seconds\":26.969961125025293}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 39674
+}

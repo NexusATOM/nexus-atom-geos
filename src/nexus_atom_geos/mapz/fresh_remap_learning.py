@@ -51,6 +51,14 @@ def registration(*, study_id: str, phase: int, task: str, lessons: tuple[Path, .
     neutral = NEUTRAL_GUIDANCE
     while len(neutral) < len(memory_text):
         neutral += "\n" + NEUTRAL_GUIDANCE
+    prior = None
+    if phase == 2:
+        prior = ("Verified-experience hypothesis 1 (experimental; test against source): "
+                 f"{guidance[0]}")
+        # Compare the added lesson against a frozen earlier snapshot with
+        # comparable guidance length; padding contains no translation advice.
+        while len(prior) < len(memory_text):
+            prior += "\n" + NEUTRAL_GUIDANCE
     development, heldout = fresh_remap.frozen_splits(task)
     repo = Path(__file__).resolve().parents[3]
     platform = repo.parent / "nexus-atom/packages"
@@ -86,10 +94,7 @@ def registration(*, study_id: str, phase: int, task: str, lessons: tuple[Path, .
         "schema": "atom-geos-sequential-memory-phase-v1", "study_id": study_id,
         "phase": phase, "task": task, "memory": records,
         "memory_guidance": memory_text, "neutral_guidance": neutral,
-        "prior_guidance": (
-            f"Verified-experience hypothesis 1 (experimental; test against source): {guidance[0]}"
-            if phase == 2 else None
-        ),
+        "prior_guidance": prior,
         "randomization_seed": 20261120 + phase,
         "apl_revision": subprocess.check_output(
             ["git", "-C", str(apl_checkout), "rev-parse", "HEAD"], text=True

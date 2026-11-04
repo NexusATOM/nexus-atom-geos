@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Version 2. For a vertical remap whose source uses descending edges, audit coordinate signs and reconstruction dispatch before translating the mapping. Trace the sign of each layer thickness through slope, edge, and limiter formulas; preserve the source\u2019s comparison directions and order of boundary constraints. If supporting ascending columns, transform their edge coordinates into the source convention without reversing field layers, then verify that the transformed thickness has the expected sign. Implement only reconstruction modes supported by the source and validate each mode and field type on development cases, including coincident edges, in both input dtypes where applicable. Compare numerical outputs with the available reference; treat a tracing failure, wrong branch, or tolerance failure as a reason to revisit the translation.",
+    "evidence_ids": [
+      "origin_fortran",
+      "accepted_jax",
+      "accepted_report",
+      "phase_summary",
+      "prior_lesson"
+    ],
+    "rationale": "The source defines descending height edges, computes negative source thicknesses, selects different reconstruction routines by order, and applies mode dependent boundary and interior constraints. The accepted JAX translation retains signed thicknesses, converts ascending edges by negating coordinates, and restricts its supported modes. Its independent report passed 48 routine level cases within the stated numerical tolerances. This proposal focuses on coordinate and reconstruction semantics, whereas the prior lesson addresses partitioning target layers into overlap integrals. The phase summary shows acceptance under baseline, neutral, and experimental memory conditions; it does not show that the earlier lesson caused acceptance.",
+    "limitations": "This is a proposed strategy for later translations, not demonstrated transfer. The supplied source and accepted translation cover only specific modes and shared endpoint geometry; ascending handling is a coordinate transformation, not validation against a separate supplied ascending source. The report does not establish coupled model correctness. Numerical passage does not establish speedup, and the trial elapsed times are not kernel benchmarks. Future held-out evaluation remains independent."
+  },
+  "origin_source_sha256": "e127a87a9dc68041883f18ea971d1c2b38bc48c17c35386ffe6fdc67bec10dd0",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.f90",
+      "sha256": "e127a87a9dc68041883f18ea971d1c2b38bc48c17c35386ffe6fdc67bec10dd0"
+    },
+    "accepted_jax": {
+      "path": "accepted-jax.py",
+      "sha256": "a9d5815f590096a963fbdc47b1637ac0b3837dcb25b61c736f19c11aab5a8d3a"
+    },
+    "accepted_report": {
+      "path": "accepted-heldout-report.json",
+      "sha256": "b7c533e6dc51e456d1e81d687287231d2f983238a74ddb18b3d1c115cb8b48d6"
+    },
+    "phase_summary": {
+      "path": "origin-summary.json",
+      "sha256": "f2eb491b317a17cbbe6c07e1c9fd87ec334be6120ab6f43b6c7c2b85e3044ecd"
+    },
+    "prior_lesson": {
+      "path": "prior-staged-lesson.json",
+      "sha256": "3209e138be0d8c230162aa9dca3fd64c64af2df82c468ce9185c00a73636c3ea"
+    }
+  }
+}

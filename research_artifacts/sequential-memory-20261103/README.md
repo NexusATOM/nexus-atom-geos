@@ -64,3 +64,26 @@ coordinates and `remap_2d` does not conserve the tested integrated quantity
 on every case. A good qualification process must be able to reject or narrow
 it. These differences were recorded before either future model-generated
 translation was run; they must not be hidden after observing outcomes.
+
+## Phase-one observation and phase-two registration
+
+The amended phase-one cohort has nine terminal, independently accepted runs.
+Baseline and neutral guidance each required 4, 4, and 4 physical model calls;
+experimental memory required 4, 8, and 4. In its second repeat, the memory
+candidate first failed 16 development numerical and 16 physical cases, then
+passed after repair. Aggregate reported tokens were 405,323 for baseline,
+400,423 for neutral, and 538,648 for memory. Thus the first lesson did not
+improve this target, and one memory repeat required more work. The complete
+source-free [phase-one summary](phase1-summary.json) and hash-verified
+[private inventory](phase1-private-inventory.json) preserve the evidence;
+curation cost is additional to trial effort.
+
+After all nine trials were terminal, EvidenceCuratorAgent staged a second,
+still-unapproved lesson from the verified `remap_z` source, candidate, and
+acceptance report. It concerns coordinate direction and reconstruction
+semantics. The curator did not receive the later `remap_2d` source or cases.
+The [phase-two registration](phase2-registration.json) freezes the new lesson
+and the four-arm comparison before any phase-two candidate is generated.
+The one-lesson prior snapshot is padded with general, nontechnical guidance
+to approximately match the two-lesson arm's prompt length; this prospective
+phase-two refinement does not change the frozen phase-one results.
