@@ -31,3 +31,9 @@ def test_screen_allows_discarding_local_name_but_not_attribute_or_module_delete(
     assert SCREEN("def checked_compute(x):\n    del x\n    return 0\n")[0]
     assert not SCREEN("def checked_compute(x):\n    del x.item\n    return 0\n")[0]
     assert not SCREEN("del x\n")[0]
+
+
+def test_screen_accepts_literal_arithmetic_constants_without_evaluating_calls():
+    assert SCREEN("R3 = 1.0 / 3.0\nR23 = 2.0 / 3.0\nR12 = 1.0 / 12.0\n"
+                  "def checked_compute(x):\n    return x * R3\n")[0]
+    assert not SCREEN("R3 = open('/tmp/hidden') / 3.0\n")[0]

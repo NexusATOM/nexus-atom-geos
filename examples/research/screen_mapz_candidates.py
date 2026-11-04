@@ -71,6 +71,19 @@ FORBIDDEN_NODES = (
 )
 
 
+def _literal_arithmetic(node):
+    """Accept numeric constants such as source-derived 1/3 at module scope."""
+    if isinstance(node, ast.Constant):
+        return type(node.value) in (int, float)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return _literal_arithmetic(node.operand)
+    if isinstance(node, ast.BinOp) and isinstance(
+        node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow)
+    ):
+        return _literal_arithmetic(node.left) and _literal_arithmetic(node.right)
+    return False
+
+
 def screen(source: str) -> tuple[bool, str]:
     try:
         tree = ast.parse(source)
@@ -114,7 +127,7 @@ def screen(source: str) -> tuple[bool, str]:
         if isinstance(node, (ast.Assign, ast.AnnAssign)):
             # Only constant switches and prebuilt JAX callables at module scope.
             value = node.value
-            if isinstance(value, (ast.Constant, ast.Call, ast.Name)):
+            if isinstance(value, (ast.Constant, ast.Call, ast.Name)) or _literal_arithmetic(value):
                 continue
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
             call = node.value
