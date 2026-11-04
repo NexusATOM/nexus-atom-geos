@@ -47,6 +47,12 @@ async def main(args):
     if (not report.is_file() or digest(report) != row["evaluations"][-1]["report_sha256"]
             or not json.loads(report.read_text())["passed"]):
         raise ValueError("Accepted origin lacks verified held-out report")
+    candidate = origin / "candidate.py"
+    evaluation_manifest = origin / "isolated-evaluation" / "manifest.json"
+    if (not candidate.is_file() or not evaluation_manifest.is_file()
+            or json.loads(evaluation_manifest.read_text()).get("candidate_sha256")
+            != digest(candidate)):
+        raise ValueError("Accepted source does not match the evaluated candidate")
     source = fresh_remap.extract("remap_z").encode()
     if hashlib.sha256(source).hexdigest() != spec["source"]["source_sha256"]:
         raise ValueError("Origin Fortran extract differs")
@@ -54,7 +60,7 @@ async def main(args):
     evidence = args.output / "evidence"
     evidence.mkdir()
     (evidence / "origin-source.f90").write_bytes(source)
-    shutil.copyfile(origin / "candidate.py", evidence / "accepted-jax.py")
+    shutil.copyfile(candidate, evidence / "accepted-jax.py")
     shutil.copyfile(report, evidence / "accepted-heldout-report.json")
     shutil.copyfile(args.summary, evidence / "origin-summary.json")
     shutil.copyfile(args.prior_lesson, evidence / "prior-staged-lesson.json")
