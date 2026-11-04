@@ -53,6 +53,44 @@ using `register_fresh_remap_learning.py --phase 2 --task remap_2d` with both
 launcher. The phase-two registration must be created before model generation;
 the second lesson must originate from `remap_z`.
 
+The completed amended phase-one study and its hash-checked, source-free
+summary are archived under `research_artifacts/sequential-memory-20261103`.
+It found no first-lesson benefit on `remap_z`: all arms passed, but the memory
+arm needed an extra repair in one of three matched repeats. The second staged
+lesson and phase-two registration were frozen only after that observation.
+To replay the preregistered second task from Fortran, use a new private output
+directory and the two archived lesson files:
+
+```sh
+PYTHONPATH=src:examples/research ../.venv/bin/python -u \
+  examples/research/run_scalar_campaign.py \
+  --trial-script fresh_remap_trial.py \
+  --manifest research_artifacts/sequential-memory-20261103/phase2-registration.json \
+  --lesson research_artifacts/sequential-memory-20261103/lessons/39299eaab4d757be22a2e008d17ce3cc04d199b45f8b877046ac2d889ccea291.staged.json \
+  --lesson research_artifacts/sequential-memory-20261103/lessons/22ca54aa4a037715a8135d5ba0d3bb59047ca511e216dadde358596067c48972.staged.json \
+  --output .geos-agent/sequential-memory-phase2-replay \
+  --apl-checkout ../Stateful-Orchestration \
+  --apl-demo ../nexus-atom/packages/nexus-atom-controller/examples/translation/apl_demo.py \
+  --site-packages ../.venv/lib/python3.13/site-packages
+```
+
+After all twelve trials terminate, export the second source-free summary:
+
+```sh
+PYTHONPATH=src:examples/research ../.venv/bin/python \
+  examples/research/analyze_sequential_memory.py \
+  --manifest research_artifacts/sequential-memory-20261103/phase2-registration.json \
+  --private-runs .geos-agent/sequential-memory-phase2-replay \
+  --output /tmp/atom-sequential-phase2-summary.json
+```
+
+Use `analyze_compounding_memory.py` on the two complete summaries and the two
+archived curation receipts to compute gross and curator-inclusive effort.
+Positive savings mean the expanded memory used fewer calls or reported
+tokens. A failed comparison arm leaves these effort savings undefined; an
+inexpensive failed translation is not a win. This accounting is descriptive
+for two within-family tasks and cannot establish a general compounding rate.
+
 Read held-out acceptance before costs. Compare calls, candidates, tokens, and
 time only for matched accepted trials, including the curation calls and
 tokens in any total. Phase two's `prior` arm is the one-lesson snapshot; it
