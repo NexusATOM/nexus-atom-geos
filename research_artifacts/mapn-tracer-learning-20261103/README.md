@@ -41,3 +41,5 @@ the wiring only. Live findings and the complete private-file inventory will
 be added after all registered trials reach terminal outcomes. Full candidate
 source, APL state, inference receipts, and oracle arrays are kept in the
 ignored local `.geos-agent/` execution tree, not in this public directory.
+See the [operator tutorial](../../docs/MAPN_TRACER_LEARNING_STUDY.md) for the
+replay and analysis commands.
