@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Version 3. For translations with shared limiter helpers, make a call-site table before implementation: record the helper argument, boundary or interior layer, branch condition, and any edge or curvature updates that occur before the call. Keep the field mode separate from the limiter mode passed at each call. Implement limiter branches with the source\u2019s strict and inclusive comparisons, then validate boundary, interior, and equality cases against the available development reference. Apply this rule only when the source reuses a limiter under different call-site modes; revisit the translation if any branch or numerical comparison fails.",
+    "evidence_ids": [
+      "origin_fortran",
+      "accepted_jax",
+      "accepted_report",
+      "prior_lesson_1",
+      "prior_lesson_2"
+    ],
+    "rationale": "In the supplied source, cs_profile calls cs_limiters with different mode arguments at the top, interior, and bottom, while iv independently controls field-specific behavior. The accepted JAX translation represents those call sites with distinct limiter paths and preserves comparisons such as inclusive flattening in the mode-1 branch. Its independent routine-level report passed 48 cases within stated numerical tolerances. This call-site rule differs from the prior lessons on overlap integration and coordinate signs with reconstruction dispatch. The evidence supports a falsifiable translation procedure, not a claim that the procedure caused acceptance.",
+    "limitations": "The report covers routine-level remapping for iv 0/1, reconstruction orders 6/9, and shared endpoints; it does not establish coupled GEOS correctness or transfer to another routine. It does not isolate the effect of limiter handling from other implementation choices. Numerical passage says nothing about kernel speed, and no future evaluation outcome is available."
+  },
+  "origin_source_sha256": "b4c8640b38694460ac287dd744d2ec9742e2b14c9facbe7a0067b7c852fab617",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.f90",
+      "sha256": "b4c8640b38694460ac287dd744d2ec9742e2b14c9facbe7a0067b7c852fab617"
+    },
+    "accepted_jax": {
+      "path": "accepted-jax.py",
+      "sha256": "1db7d0ff851d2fe01719d21767a4c89c3e2438090a209a8f3231ea06c16eeae5"
+    },
+    "accepted_report": {
+      "path": "accepted-heldout-report.json",
+      "sha256": "054061ed1c56742810363bb559396809fed29b96edb7c809b75b7ebf2ed1c20b"
+    },
+    "prior_lesson_1": {
+      "path": "prior-lesson-1.json",
+      "sha256": "3209e138be0d8c230162aa9dca3fd64c64af2df82c468ce9185c00a73636c3ea"
+    },
+    "prior_lesson_2": {
+      "path": "prior-lesson-2.json",
+      "sha256": "357871759534a4cebf74da8826c9988327b152fe8f51b87278a9595abe9c1d89"
+    }
+  }
+}

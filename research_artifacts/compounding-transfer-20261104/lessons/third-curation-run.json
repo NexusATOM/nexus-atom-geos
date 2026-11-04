@@ -1,0 +1,41 @@
+{
+  "schema": "atom-geos-third-memory-curation-v1",
+  "origin_trial": "geos-sequential-memory-phase2-20261104-remap_2d-memory-1",
+  "origin_source_sha256": "b4c8640b38694460ac287dd744d2ec9742e2b14c9facbe7a0067b7c852fab617",
+  "registration_sha256": "e7ffef7f7f7e23dab86a9e495dd0dc12ba8553c9d996944bc6b3d805c20a5e74",
+  "evidence_sha256": {
+    "origin_fortran": "b4c8640b38694460ac287dd744d2ec9742e2b14c9facbe7a0067b7c852fab617",
+    "accepted_jax": "1db7d0ff851d2fe01719d21767a4c89c3e2438090a209a8f3231ea06c16eeae5",
+    "accepted_report": "054061ed1c56742810363bb559396809fed29b96edb7c809b75b7ebf2ed1c20b",
+    "phase_summary": "d2913c5bc42b1d4566d1e8e7de9c714c6a7deb6319a73674f55d3d7e6d7c7915",
+    "prior_lesson_1": "3209e138be0d8c230162aa9dca3fd64c64af2df82c468ce9185c00a73636c3ea",
+    "prior_lesson_2": "357871759534a4cebf74da8826c9988327b152fe8f51b87278a9595abe9c1d89"
+  },
+  "staged_lesson": "ce9b8145ee9f5f01d23dcbdeaf3d42e55c57e5d4a35176b709861ce3f07df8a0.staged.json",
+  "staged_sha256": "51d38472689574fc84151d3da6d19241c10d6f0743759e866d6ffe08a5d74818",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "origin_source_sha256": "b4c8640b38694460ac287dd744d2ec9742e2b14c9facbe7a0067b7c852fab617",
+      "study": "third-memory-strategy"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "33756f33569b47c3811b82d26f9231ca",
+        "reservation_id": "6a77c02473e24f48b2c34b5eb954a3e0",
+        "request_sha256": "6936def659111928b6b7d883e72e58853e04937f4f357a6f6fde8201e08044ae",
+        "status": "completed",
+        "started": 1793814736.4588091,
+        "finished": 1793814751.83301,
+        "result_sha256": "8ca89f0a00e209debc077a61a0b1364e616d37d04c574ab5261a28f78c646b5d",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":43686,\"wall_seconds\":15.364616499999102}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 43686
+}

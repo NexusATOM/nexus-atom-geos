@@ -23,7 +23,7 @@ def main():
         "--trial-script", choices=(
             "scalar_learning_trial.py", "mappm_learning_trial.py",
             "map_scalar_learning_trial.py", "mapn_tracer_learning_trial.py",
-            "fresh_remap_trial.py",
+            "fresh_remap_trial.py", "compounding_transfer_trial.py",
         ),
         default="scalar_learning_trial.py",
     )
@@ -106,6 +106,11 @@ def main():
         results.append(row)
         (output / "campaign-progress.json").write_text(json.dumps(results, indent=2))
         print(json.dumps(row), flush=True)
+        if code != 0 or state.get("status") == "driver_failed":
+            raise RuntimeError(
+                f"Trial {trial_id} failed outside the scientific acceptance path; "
+                "inspect its saved log and resume only after resolving the cause"
+            )
     print(json.dumps({"completed": len(results), "registered": len(spec["trials"])}))
 
 
