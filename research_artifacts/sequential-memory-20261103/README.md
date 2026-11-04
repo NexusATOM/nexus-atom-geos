@@ -8,6 +8,16 @@ first strategy. The curator was not given the two future target sources or
 their development/held-out arrays. The staged lesson is experimental and must
 not enter normal GEOS agent guidance.
 
+The first live launcher was stopped as an infrastructure pilot. Its
+deterministic candidate screen rejected ordinary numeric module constants
+before numerical evaluation; an already-started second trial was interrupted
+after the defect was confirmed. Both records and call counts are retained in
+[pilot-abort.json](pilot-abort.json), and neither belongs to the comparison.
+The screen now accepts only pure literal arithmetic at module scope, with
+focused tests; the [amended phase-one registration](phase1-registration-amended.json)
+was frozen before any amended model call. The earlier registration and offline
+preflight remain in the archive as an explicit audit trail.
+
 ## Frozen sequence
 
 1. Translate previously untested `remap_z` (descending-height coordinates).

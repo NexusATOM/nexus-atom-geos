@@ -1,0 +1,45 @@
+{
+  "schema": "atom-geos-sequential-memory-pilot-abort-v1",
+  "original_registration_sha256": "1f9719b13b6228aa5616b3d58dd8e6b076ec6279ff674b19e0b9d104d7581901",
+  "amended_registration_sha256": "6c2b97fe2ef5fbee24feca339862a5abca1bf0010067e2071e48642b66e16e14",
+  "reason": "Deterministic candidate screen rejected pure module literal arithmetic R3=1.0/3.0 before numerical evaluation; the second already-started pilot was interrupted before further calls after confirming the infrastructure defect. Both are excluded from amended analysis.",
+  "root_cause": "screen_mapz_candidates.py accepted module constants, calls and names, but not AST BinOp of numeric literals",
+  "correction": "Pure numeric literal arithmetic is now accepted; I/O, dynamic execution, and callbacks remain rejected. Focused tests and rescreen of the original generated candidate pass.",
+  "pilot_rows": [
+    {
+      "trial": "geos-sequential-memory-phase1-live-20261103-remap_z-baseline-1",
+      "condition": "baseline",
+      "status": "driver_failed",
+      "accepted": false,
+      "error_type": "CancelledError",
+      "reported_error": "",
+      "physical_calls": 6,
+      "trial_sha256": "0f1965d48364bc7c07af6f816123e15961252067cd06c477477581694d838ea5",
+      "inspection_decisions": [
+        {
+          "decision": "execute",
+          "notes": "AST allowlist: numerical imports and computation only",
+          "sha256": "6b7bdc19bf3b59432efb70b65b3e8f47341607b04d86de01c9f87a765aa87495"
+        }
+      ]
+    },
+    {
+      "trial": "geos-sequential-memory-phase1-live-20261103-remap_z-neutral-1",
+      "condition": "neutral",
+      "status": "terminal",
+      "accepted": false,
+      "error_type": null,
+      "reported_error": "ValueError: Named, hash-bound execution review is required",
+      "physical_calls": 4,
+      "trial_sha256": "0b67e300632edcc3aa08aaf0fdd607d9951162d8b07ad7feafe433d4e3f6ac7c",
+      "inspection_decisions": [
+        {
+          "decision": "reject",
+          "notes": "Unexpected module-level operation: Assign",
+          "sha256": "fb2c3159ced86e2e3e51c4ab02f43136a57847da9d5cc65683a163d87a1c4eca"
+        }
+      ]
+    }
+  ],
+  "included_in_amended_analysis": false
+}

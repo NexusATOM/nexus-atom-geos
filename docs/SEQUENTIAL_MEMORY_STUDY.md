@@ -17,7 +17,7 @@ directory per trial and refuses to overwrite an unfinished trial:
 PYTHONPATH=src:examples/research ../.venv/bin/python -u \
   examples/research/run_scalar_campaign.py \
   --trial-script fresh_remap_trial.py \
-  --manifest research_artifacts/sequential-memory-20261103/phase1-registration-live.json \
+  --manifest research_artifacts/sequential-memory-20261103/phase1-registration-amended.json \
   --lesson research_artifacts/sequential-memory-20261103/lessons/39299eaab4d757be22a2e008d17ce3cc04d199b45f8b877046ac2d889ccea291.staged.json \
   --output .geos-agent/sequential-memory-phase1-replay \
   --apl-checkout ../Stateful-Orchestration \
@@ -38,7 +38,7 @@ After all phase-one trials are terminal, export a source-free summary:
 ```sh
 PYTHONPATH=src:examples/research ../.venv/bin/python \
   examples/research/analyze_sequential_memory.py \
-  --manifest research_artifacts/sequential-memory-20261103/phase1-registration-live.json \
+  --manifest research_artifacts/sequential-memory-20261103/phase1-registration-amended.json \
   --private-runs .geos-agent/sequential-memory-phase1-replay \
   --output /tmp/atom-sequential-phase1-summary.json
 ```
