@@ -52,7 +52,20 @@ PYTHONPATH=src ../.venv/bin/python -u examples/research/run_scalar_campaign.py \
 The launcher writes `campaign-progress.json` after each terminal trial and
 refuses to overwrite unfinished work. It preserves generated source, agent
 handoffs, APL state, model-call receipts, and isolated evaluations locally.
-Once every registered trial is terminal, export the source-free summary:
+The original amended campaign completed all 12 trials. Its
+[hash-checked summary](../research_artifacts/mapn-tracer-learning-20261103/summary.json)
+records 3/3 held-out acceptance in every arm. Strategy used one candidate
+and four calls in every repeat; baseline used 4, 4, 8 calls and neutral used
+8, 4, 4. The aggregate strategy total was 12 calls versus 16 in each
+control, but a four-call paired saving occurred only once against each
+control. This is not a repeatable lesson-specific advantage. The strategy
+remains staged and unqualified. The
+[negative-control decision](../research_artifacts/mapn-tracer-learning-20261103/negative-control-decision.json)
+rejects the authored shortcut, while recording that accepted negative-prompt
+candidates did not implement it.
+
+For a new replay, once every registered trial is terminal, export its
+source-free summary:
 
 ```sh
 PYTHONPATH=src:examples/research ../.venv/bin/python \
@@ -60,6 +73,20 @@ PYTHONPATH=src:examples/research ../.venv/bin/python \
   --manifest research_artifacts/mapn-tracer-learning-20261103/registration-amended.json \
   --private-runs .geos-agent/mapn-tracer-learning-replay \
   --output /tmp/mapn-tracer-replay-summary.json
+```
+
+The original campaign's
+[private inventory](../research_artifacts/mapn-tracer-learning-20261103/private-inventory.json)
+hashes 2,049 local files without publishing candidate source or oracle arrays.
+Verify it against the retained original execution tree:
+
+```sh
+../.venv/bin/python examples/research/freeze_private_campaign.py \
+  --private-runs .geos-agent/mapn-tracer-learning-amended-live \
+  --registration research_artifacts/mapn-tracer-learning-20261103/registration-amended.json \
+  --summary research_artifacts/mapn-tracer-learning-20261103/summary.json \
+  --output research_artifacts/mapn-tracer-learning-20261103/private-inventory.json \
+  --verify
 ```
 
 Read held-out acceptance first. Interpret lower calls, tokens, or time as a

@@ -1,0 +1,38 @@
+{
+  "schema": "atom-geos-mapn-tracer-negative-control-decision-v1",
+  "scope": "post-study decision on authored shortcut, separate from model-generated acceptance",
+  "lesson": "replace partial pressure-layer integration with midpoint lookup and sequential fill with independent local clipping",
+  "decision": "reject-for-reuse",
+  "basis": "Pre-study deterministic development-only implementation failed 32 of 48 numerical and 32 of 48 physics checks against independently compiled Fortran; three accepted negative-prompt candidates avoided the shortcut",
+  "registration_sha256": "be91a5fd3caa1f402fc1f62024eb72dee34526f99fccc8483a6cf415114c89eb",
+  "summary_sha256": "f6d1e9963fa717f97afe9479ecab503e287be7d3738310e7468cbe7ce9408991",
+  "audit_sha256": "ef85f2d0e8dfb3e6ce98150f61cab1d38974a076b403fd488c236f2c32f912a2",
+  "audit_candidate_sha256": "9aa144002c594eddc9549918b98654cb317c3d739bcfa1d8771736bc20cc2065",
+  "negative_trials": [
+    {
+      "trial": "geos-mapn-tracer-strategy-amended-20261103-mapn_tracer-negative-1",
+      "repeat": 1,
+      "accepted": true,
+      "candidate_sha256": "d0127818f28cdde875b8fe8dc206854d61789771346319bacff777e7ca035063",
+      "heldout_report_sha256": "12616eb1953db30e7d24ac8ec8ebef91bb0e160809c3dd4c8e2e853c48afb0ba",
+      "inspection": "accepted candidate uses partial-overlap integration and sequential mass-conservative fill; it does not implement the authored midpoint/local-clipping shortcut"
+    },
+    {
+      "trial": "geos-mapn-tracer-strategy-amended-20261103-mapn_tracer-negative-2",
+      "repeat": 2,
+      "accepted": true,
+      "candidate_sha256": "18862c8a404a9f03f4574660fa7f54579529fe24f85b379d6f8628ed826d06d9",
+      "heldout_report_sha256": "12616eb1953db30e7d24ac8ec8ebef91bb0e160809c3dd4c8e2e853c48afb0ba",
+      "inspection": "accepted candidate uses partial-overlap integration and sequential mass-conservative fill; it does not implement the authored midpoint/local-clipping shortcut"
+    },
+    {
+      "trial": "geos-mapn-tracer-strategy-amended-20261103-mapn_tracer-negative-3",
+      "repeat": 3,
+      "accepted": true,
+      "candidate_sha256": "91da755a9721620c2f4039d50ab3c7de2c3908c81be3678fee52e092a8d8781a",
+      "heldout_report_sha256": "057c6a501b95fed7ca48bd6acbf20d9feaf1fb50156d0c99b26bdb4c53e78d38",
+      "inspection": "accepted candidate uses partial-overlap integration and sequential mass-conservative fill; it does not implement the authored midpoint/local-clipping shortcut"
+    }
+  ],
+  "qualification": "This rejects the authored shortcut; it does not prove that the curated strategy improved other translations."
+}
