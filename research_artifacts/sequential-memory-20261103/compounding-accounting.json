@@ -1,0 +1,76 @@
+{
+  "schema": "atom-geos-compounding-accounting-v1",
+  "phases": [
+    {
+      "phase": 1,
+      "task": "remap_z",
+      "conditions": {
+        "baseline": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 12,
+          "reported_tokens": 405323,
+          "candidate_iterations": 3
+        },
+        "memory": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 16,
+          "reported_tokens": 538648,
+          "candidate_iterations": 4
+        },
+        "neutral": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 12,
+          "reported_tokens": 400423,
+          "candidate_iterations": 3
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "task": "remap_2d",
+      "conditions": {
+        "baseline": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 20,
+          "reported_tokens": 685255,
+          "candidate_iterations": 5
+        },
+        "memory": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 16,
+          "reported_tokens": 541933,
+          "candidate_iterations": 4
+        },
+        "neutral": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 20,
+          "reported_tokens": 673842,
+          "candidate_iterations": 5
+        },
+        "prior": {
+          "accepted": 3,
+          "trials": 3,
+          "calls": 20,
+          "reported_tokens": 692261,
+          "candidate_iterations": 5
+        }
+      }
+    }
+  ],
+  "curation": {
+    "calls": 2,
+    "reported_tokens": 88741
+  },
+  "all_comparison_arms_accepted": true,
+  "memory_vs_neutral_cumulative_call_saving_after_curation": -2,
+  "memory_vs_neutral_cumulative_token_saving_after_curation": -95057,
+  "phase2_memory_vs_prior_call_saving_after_new_curation": 3,
+  "phase2_memory_vs_prior_token_saving_after_new_curation": 110654,
+  "interpretation_limit": "Two within-GEOS tasks cannot establish compounding improvement"
+}

@@ -19,6 +19,7 @@
 - [Post-hoc JAX execution-mode diagnostic](SCALAR_EXECUTION_MODE_DIAGNOSTIC.md)
 - [Preregistered mappm lesson-transfer tutorial](MAPPM_LEARNING_STUDY.md)
 - [Prospective map_scalar transfer results and replay](MAP_SCALAR_LEARNING_STUDY.md)
+- [Two-stage sequential-memory pilot and replay](SEQUENTIAL_MEMORY_STUDY.md)
 - [Agent roles and tool use](AGENTS.md)
 - [Setup and readiness](READINESS.md)
 - [Discover configuration](DISCOVER.md)

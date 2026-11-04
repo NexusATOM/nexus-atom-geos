@@ -91,6 +91,15 @@ tokens. A failed comparison arm leaves these effort savings undefined; an
 inexpensive failed translation is not a win. This accounting is descriptive
 for two within-family tasks and cannot establish a general compounding rate.
 
+The archived study is complete. All 21 phase-one and phase-two trials passed
+held-out checks, but the first lesson added a repair on `remap_z`. On
+`remap_2d`, expanded memory tied the earlier snapshot in two repeats and
+saved four calls in one. After both curator calls and both target tasks are
+counted, expanded memory cost two more calls and 95,057 more reported tokens
+than neutral guidance. The lessons therefore remain staged and unapproved.
+The [research archive](../research_artifacts/sequential-memory-20261103/README.md)
+contains both source-free summaries, hash inventories, and exact accounting.
+
 Read held-out acceptance before costs. Compare calls, candidates, tokens, and
 time only for matched accepted trials, including the curation calls and
 tokens in any total. Phase two's `prior` arm is the one-lesson snapshot; it

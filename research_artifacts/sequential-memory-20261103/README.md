@@ -87,3 +87,36 @@ and the four-arm comparison before any phase-two candidate is generated.
 The one-lesson prior snapshot is padded with general, nontechnical guidance
 to approximately match the two-lesson arm's prompt length; this prospective
 phase-two refinement does not change the frozen phase-one results.
+
+## Completed phase-two observation and qualification decision
+
+All twelve registered `remap_2d` translations passed 48 independent held-out
+cases. In repeat order, model calls were baseline **8, 4, 8**, neutral
+**8, 8, 4**, prior one-lesson memory **4, 4, 12**, and accumulated two-lesson
+memory **4, 4, 8**. The added lesson tied the prior snapshot twice and saved
+four calls once; against neutral it saved four calls twice but cost four calls
+once. Every arm had the same held-out acceptance. The complete [phase-two
+summary](phase2-summary.json) verifies source hashes, guidance-to-agent
+binding, and held-out reports. The [private inventory](phase2-private-inventory.json)
+hashes 2,155 local trial files without publishing candidate sources or oracle
+arrays.
+
+The [curator-inclusive accounting](compounding-accounting.json) reports that
+the two lessons cost two additional curator calls and 88,741 reported tokens.
+Across both fresh tasks, the accumulated-memory arm used **two more calls and
+95,057 more reported tokens than neutral guidance after curation**. In phase
+two alone, two-lesson memory saved four translation calls and 150,328 reported
+tokens against the one-lesson snapshot; after charging the second curator
+call, this becomes three calls and 110,654 tokens saved. That aggregate
+incremental saving occurred in only one of three matched repeats and did not
+recover the earlier phase-one deficit. It is exploratory, not a demonstrated
+compounding trend.
+
+Neither staged lesson is promoted to ordinary GEOS agent guidance. The first
+increased calls on `remap_z` and on one `remap_2d` repeat; the second has only
+one independent target and no repeatable incremental advantage. A later study
+should select genuinely different, scope-compatible source tasks before
+generation, then test a frozen knowledge snapshot and an expanded snapshot
+against matched controls with independent scientific checks. A favorable
+aggregate alone is insufficient for the existing cross-task qualification
+gate or a claim that the agents learned a reusable strategy.

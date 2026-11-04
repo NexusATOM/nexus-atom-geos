@@ -128,6 +128,13 @@ lesson-specific benefit or qualified guidance is claimed. Independent
 development-set audits rejected the same midpoint shortcut on both mapping
 routines.
 
+The [sequential-memory pilot](docs/SEQUENTIAL_MEMORY_STUDY.md) tested whether
+curating a second lesson after one fresh translation improved a different
+fresh GEOS routine. All 21 trials passed held-out checks. The added lesson
+saved calls over the frozen one-lesson snapshot in one of three matched
+repeats, but the two-task, curator-inclusive result cost more than neutral
+guidance. Both lessons remain staged, not qualified for ordinary agent use.
+
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult
 [execution boundaries](SECURITY.md) before running generated code and

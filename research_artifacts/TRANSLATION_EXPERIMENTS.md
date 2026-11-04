@@ -169,3 +169,16 @@ remained below parity. Seven physical inference calls, exact candidate hashes,
 source inspections, per-case timings and a staged EvidenceCuratorAgent lesson
 are retained. This outcome-informed component demonstration is neither a
 GEOS-wide speed claim nor a controlled multi-agent superiority comparison.
+
+## Sequential evidence-curated memory pilot
+
+The [two-stage pilot](sequential-memory-20261103/README.md) tested a first
+lesson on fresh `remap_z`, curated a second lesson only from completed accepted
+evidence, then compared the frozen one-lesson and expanded two-lesson memory
+on fresh `remap_2d`. All 21 registered trials passed 48 held-out cases each.
+Expanded memory tied the earlier snapshot twice and saved four translation
+calls once on the second target. After both curator calls and both target
+tasks, it cost two more calls and 95,057 more reported tokens than neutral
+guidance. Neither lesson is qualified for ordinary agent use. Frozen
+registrations, source-free summaries, 1,387- and 2,155-file private inventories,
+and curator-inclusive accounting are linked from the pilot README.
