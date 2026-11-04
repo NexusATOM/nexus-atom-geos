@@ -13,7 +13,7 @@ from nexus_atom_geos.research_study import load
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
-    parser.add_argument("--lesson", type=Path, required=True)
+    parser.add_argument("--lesson", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--apl-checkout", type=Path, required=True)
     parser.add_argument("--apl-demo", type=Path, required=True)
@@ -23,6 +23,7 @@ def main():
         "--trial-script", choices=(
             "scalar_learning_trial.py", "mappm_learning_trial.py",
             "map_scalar_learning_trial.py", "mapn_tracer_learning_trial.py",
+            "fresh_remap_trial.py",
         ),
         default="scalar_learning_trial.py",
     )
@@ -59,7 +60,6 @@ def main():
         command = [
             sys.executable, str(repo / "examples/research" / args.trial_script),
             "--manifest", str(args.manifest.resolve()),
-            "--lesson", str(args.lesson.resolve()),
             "--trial", trial_id, "--output", str(output),
             "--apl-checkout", str(args.apl_checkout.resolve()),
             "--apl-demo", str(args.apl_demo.resolve()),
@@ -67,6 +67,8 @@ def main():
             "--runtime", "nooa", "--inspection-dir", str(inspection),
             "--protected-path", str(args.apl_checkout.resolve()),
         ]
+        for lesson in args.lesson:
+            command += ["--lesson", str(lesson.resolve())]
         with (logs / f"{trial_id}.out").open("w") as out:
             run = subprocess.Popen(command, cwd=repo, stdout=out, stderr=subprocess.STDOUT)
             for _ in range(100):

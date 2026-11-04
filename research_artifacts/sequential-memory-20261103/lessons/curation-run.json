@@ -1,0 +1,40 @@
+{
+  "schema": "atom-geos-sequential-memory-curation-v1",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "origin_source_sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+  "registration_sha256": "be91a5fd3caa1f402fc1f62024eb72dee34526f99fccc8483a6cf415114c89eb",
+  "evidence_sha256": {
+    "origin_fortran": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+    "accepted_jax": "fe8167d5dc4f755ac8a0508ba4b1a96cdd1cf0f95e50ba7282cf025c2915c074",
+    "failed_jax": "4d43483345b9cc90c1f7b565a3707e17c21d1755863d29f45977e92d30b27a27",
+    "failed_development": "ecadbfdd2a74eef5e3e9d63a015d0e79393f07d159150e665491147cbd1afaaa",
+    "study_summary": "f6d1e9963fa717f97afe9479ecab503e287be7d3738310e7468cbe7ce9408991",
+    "negative_decision": "19ab43b915fd1e01022d819a5bfb5bba733b4c89ad05a44958f8be5d785fd8bc"
+  },
+  "staged_lesson": "39299eaab4d757be22a2e008d17ce3cc04d199b45f8b877046ac2d889ccea291.staged.json",
+  "staged_sha256": "3209e138be0d8c230162aa9dca3fd64c64af2df82c468ce9185c00a73636c3ea",
+  "physical_calls": {
+    "max_calls": 1,
+    "configuration": {
+      "origin_source_sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+      "study": "sequential-memory-first-lesson"
+    },
+    "consumed_calls": 1,
+    "remaining_calls": 0,
+    "calls": [
+      {
+        "call_key": "9d0ccb1292d04569bc1dcfc59a833507",
+        "reservation_id": "15b1cb00638e42e182adf4985d869e68",
+        "request_sha256": "228003fb0dab0eb755f59481defae28361de0e91b7f7036b6f8fb2e04bbeb69c",
+        "status": "completed",
+        "started": 1793764773.375442,
+        "finished": 1793764799.319743,
+        "result_sha256": "130e8f4a71aaf4b8a6c35144a1df3bba4bf8b386ce6305e0f211b876d7961dcc",
+        "usage": "{\"cost\":0.0,\"experiments\":0,\"gpu_seconds\":0.0,\"tasks\":0,\"tokens\":49067,\"wall_seconds\":25.935051875014324}",
+        "error_type": null
+      }
+    ]
+  },
+  "reported_tokens": 49067
+}

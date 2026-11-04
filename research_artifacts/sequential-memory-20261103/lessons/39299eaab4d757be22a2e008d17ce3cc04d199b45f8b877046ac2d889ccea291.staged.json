@@ -1,0 +1,45 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Version 1, for pressure-coordinate remapping routines that conserve layer integrals: before translating the mapping loop, trace how the source locates each target edge and partitions each target layer into a first partial source layer, any whole layers, and a last partial layer. Implement those branches and the source\u2019s boundary comparisons and search state before vectorizing. Divide the accumulated integral by the target thickness only where the source does. Use development cases with coincident edges and layers spanning multiple source layers to compare numerical results with compiled Fortran and check conservation. Check that JAX conditional branches return matching shapes and types before numerical comparison.",
+    "evidence_ids": [
+      "origin_fortran",
+      "accepted_jax",
+      "failed_jax",
+      "failed_development",
+      "negative_decision",
+      "study_summary"
+    ],
+    "rationale": "The supplied Fortran maps contained layers directly and integrates partial and whole overlaps for spanning layers. The accepted JAX candidate preserves that structure. The negative-control decision reports that a combined midpoint-lookup and local-clipping shortcut failed development numerical and physics checks; it does not isolate which shortcut caused the failures. The failed first development candidate produced no numerical outputs because a JAX conditional had incompatible branch output types. These observations support a source-tracing and execution-check procedure, while the study summary shows acceptance under multiple conditions and does not establish that this guidance improves future translations.",
+    "limitations": "This is a proposed rule, not a tested transfer to another routine. It applies when the future source defines overlap integration; it may not apply to point-sampling schemes, different coordinate conventions, or unmatched target edges. The evidence does not isolate the effect of midpoint lookup from local clipping. Passing numerical checks does not establish a speedup; the packet reports trial elapsed times, not kernel performance. Future held-out cases remain independently evaluated."
+  },
+  "origin_source_sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.f90",
+      "sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb"
+    },
+    "accepted_jax": {
+      "path": "accepted-jax.py",
+      "sha256": "fe8167d5dc4f755ac8a0508ba4b1a96cdd1cf0f95e50ba7282cf025c2915c074"
+    },
+    "failed_jax": {
+      "path": "failed-jax.py",
+      "sha256": "4d43483345b9cc90c1f7b565a3707e17c21d1755863d29f45977e92d30b27a27"
+    },
+    "failed_development": {
+      "path": "failed-development.json",
+      "sha256": "ecadbfdd2a74eef5e3e9d63a015d0e79393f07d159150e665491147cbd1afaaa"
+    },
+    "negative_decision": {
+      "path": "negative-decision.json",
+      "sha256": "19ab43b915fd1e01022d819a5bfb5bba733b4c89ad05a44958f8be5d785fd8bc"
+    },
+    "study_summary": {
+      "path": "origin-summary.json",
+      "sha256": "f6d1e9963fa717f97afe9479ecab503e287be7d3738310e7468cbe7ce9408991"
+    }
+  }
+}

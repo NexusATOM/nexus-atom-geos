@@ -1,0 +1,13 @@
+{
+  "schema": "atom-geos-sequential-memory-offline-preflight-v1",
+  "registration_sha256": "1075f3d3e853535dbb909e1094f689ec29a1fead86071fd9ced0cc8a6a9dac26",
+  "trial_id": "geos-sequential-memory-phase1-20261103-remap_z-neutral-1",
+  "runtime": "offline-nooa scripted invalid candidate",
+  "terminal_status": "terminal",
+  "accepted": false,
+  "physical_inference_calls": 0,
+  "purpose": "Exercise APL dispatch and failure recording only; excluded from live comparison",
+  "trial_sha256": "819ba76d5bc69ccb6141b487c64be65c17cffdce956d35d20ec0b57562c8c1f4",
+  "live_registration_sha256": "1f9719b13b6228aa5616b3d58dd8e6b076ec6279ff674b19e0b9d104d7581901",
+  "reason_for_new_registration": "Protected the full workspace from live inference after the offline preflight; no live candidate had been generated"
+}
