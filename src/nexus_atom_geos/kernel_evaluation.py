@@ -67,6 +67,7 @@ async def _evaluate(
     python_base: Path,
     site_packages: Path,
     timeout=180,
+    cpu_seconds=60,
     max_output_bytes=8_000_000,
     build,
     run,
@@ -138,6 +139,8 @@ print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
         "driver_sha256": hashlib.sha256(driver.read_bytes()).hexdigest(),
         "oracle_sha256": hashlib.sha256(oracle_bytes).hexdigest(),
         "sandbox_backend": type(sandbox).__name__,
+        "candidate_wall_seconds": timeout,
+        "candidate_cpu_seconds": cpu_seconds,
         "policy_sha256": hashlib.sha256(policy.encode()).hexdigest(),
         "python": str(python.resolve()),
         "parent_python": sys.version,
@@ -146,7 +149,10 @@ print(json.dumps({{'cases': rows, 'jax': jax.__version__}}, allow_nan=False))
     }
     _save(directory / "manifest.json", manifest)
     try:
-        out, err = await sandbox.run(driver, timeout=timeout, max_bytes=max_output_bytes)
+        out, err = await sandbox.run(
+            driver, timeout=timeout, cpu_seconds=cpu_seconds,
+            max_bytes=max_output_bytes,
+        )
         (directory / "candidate.stdout").write_bytes(out)
         (directory / "candidate.stderr").write_bytes(err)
         if oracle_file.read_bytes() != oracle_bytes:

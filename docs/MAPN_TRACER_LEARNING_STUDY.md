@@ -9,7 +9,7 @@ study's hash-checked source, accepted and failed candidates, validation
 reports, and negative-lesson decision. The new target and both evaluation
 splits were withheld from that curation call.
 
-The [frozen registration](../research_artifacts/mapn-tracer-learning-20261103/registration.json)
+The [amended registration](../research_artifacts/mapn-tracer-learning-20261103/registration-amended.json)
 specifies 12 trials in three randomized blocks: baseline, neutral guidance,
 curated strategy, and authored wrong guidance. Each arm starts from the same
 pinned Fortran without a JAX candidate and uses the same model settings and
@@ -19,6 +19,16 @@ grids, mixed order 6/9, and fill on/off. A compiled Fortran oracle and
 independent constant-tracer, identity-grid, positivity, and per-tracer mass
 checks determine acceptance. The local APL Stateful Orchestration checkout
 dispatches the task to the GEOS agents; it is never pushed by this workflow.
+
+The [original registration](../research_artifacts/mapn-tracer-learning-20261103/registration.json)
+was stopped after two terminal trials because its generated-code sandbox
+inherited a hidden 60-second CPU cap. Both candidates exhausted that cap
+before numerical evaluation. The [abort record](../research_artifacts/mapn-tracer-learning-20261103/pilot-abort.json)
+excludes them from analysis. A [development-only preflight](../research_artifacts/mapn-tracer-learning-20261103/candidate-limit-preflight.json)
+reran the exact saved neutral candidate under an explicit 1,800-second CPU
+cap and passed all 48 cases. No model call or held-out case was used in that
+diagnosis. The amended campaign starts every condition from scratch, with
+the new 3,600-second wall and 1,800-second CPU candidate guards frozen.
 
 The [deterministic negative audit](../research_artifacts/mapn-tracer-learning-20261103/midpoint-audit.json)
 uses only the development cases. It shows that midpoint sampling plus local
@@ -31,7 +41,7 @@ preregistered campaign into a fresh private output directory:
 ```sh
 PYTHONPATH=src ../.venv/bin/python -u examples/research/run_scalar_campaign.py \
   --trial-script mapn_tracer_learning_trial.py \
-  --manifest research_artifacts/mapn-tracer-learning-20261103/registration.json \
+  --manifest research_artifacts/mapn-tracer-learning-20261103/registration-amended.json \
   --lesson research_artifacts/mapn-tracer-learning-20261103/ec0c22d75fbd5050f60005989b30d3912d7ea5a327248a14e5021cfe4434314b.staged.json \
   --output .geos-agent/mapn-tracer-learning-replay \
   --apl-checkout ../Stateful-Orchestration \
@@ -47,7 +57,7 @@ Once every registered trial is terminal, export the source-free summary:
 ```sh
 PYTHONPATH=src:examples/research ../.venv/bin/python \
   examples/research/analyze_mapn_tracer_learning.py \
-  --manifest research_artifacts/mapn-tracer-learning-20261103/registration.json \
+  --manifest research_artifacts/mapn-tracer-learning-20261103/registration-amended.json \
   --private-runs .geos-agent/mapn-tracer-learning-replay \
   --output /tmp/mapn-tracer-replay-summary.json
 ```

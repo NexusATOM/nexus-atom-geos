@@ -1,0 +1,36 @@
+{
+  "schema": "atom-geos-mapn_tracer-pilot-abort-v1",
+  "original_registration_sha256": "2a47a543c7f06afe712555ba95c09c67aebf141173ebed6b0603b3b3be690072",
+  "excluded_trial_count": 2,
+  "registered_trial_count": 12,
+  "reason": "Unregistered candidate sandbox default RLIMIT_CPU=60 seconds sent both candidate evaluations SIGXCPU (-24) before numerical output; this is inadequate for the larger mapn_tracer task. Launcher stopped after both trials were terminal; no further registered trials were launched.",
+  "exclusion": "Do not pool either pilot result with an amended study or interpret as a numerical/scientific outcome.",
+  "rows": [
+    {
+      "trial": "geos-mapn-tracer-strategy-20261103-mapn_tracer-negative-1",
+      "condition": "negative",
+      "status": "terminal",
+      "accepted": false,
+      "trial_sha256": "bb9aa1141b2ee1f45218194679a7babe906a0b003c96237c8461575864d23ce2",
+      "evaluation_manifest_sha256": "9c49d4be315c23b69c4cef1f0f2fe4c9df35edc6829e921233aa9f146b5b56bb",
+      "evaluation_status": "execution_failed",
+      "evaluation_error": "Sandbox process exited -24: ",
+      "physical_calls": 4,
+      "candidate_sha256": "395a99451885425b0db0fa99cc58b5e3cdb82c780b42d52700058a5a0bef1e20",
+      "elapsed_seconds": 318.17933962499956
+    },
+    {
+      "trial": "geos-mapn-tracer-strategy-20261103-mapn_tracer-neutral-1",
+      "condition": "neutral",
+      "status": "terminal",
+      "accepted": false,
+      "trial_sha256": "b118ee1d209448cf1b7fdebfad32649a04800576c391bf23a7eea0f2050a83ac",
+      "evaluation_manifest_sha256": "fae581b309ea9961544b0f7d958460a93eb686ba5adc39ea97d17e8bd01a4766",
+      "evaluation_status": "execution_failed",
+      "evaluation_error": "Sandbox process exited -24: ",
+      "physical_calls": 4,
+      "candidate_sha256": "a6cea1e20336713661a5843f0178bd7ef392a64bacde1f5b911bee4614d0e5ca",
+      "elapsed_seconds": 338.6011114170251
+    }
+  ]
+}

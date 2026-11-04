@@ -1,0 +1,17 @@
+{
+  "schema": "atom-geos-mapn_tracer-cpu-preflight-v1",
+  "scope": "post-pilot, development-only sandbox-limit qualification",
+  "model_calls": 0,
+  "heldout_cases_read": 0,
+  "pilot_candidate_sha256": "a6cea1e20336713661a5843f0178bd7ef392a64bacde1f5b911bee4614d0e5ca",
+  "source_sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+  "development_sha256": "6c7c47fc309daf7f884702fff06e187f46a67bcaa547767d86ab0130e1232996",
+  "candidate_wall_seconds": 3600,
+  "candidate_cpu_seconds": 1800,
+  "evaluation_sha256": "1884e635e9adb41eda54547b30359dec22db9034e574f5e502880b4769987276",
+  "manifest_sha256": "1a1856e7dfe3476fd7006755fd836b71fbf99703005f4687affd0116d10cd427",
+  "passed": true,
+  "cases": 48,
+  "numerical_failures": 0,
+  "physics_failures": 0
+}

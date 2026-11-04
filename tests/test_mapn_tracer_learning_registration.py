@@ -22,6 +22,10 @@ def test_mapn_tracer_registration_is_distinct_and_matched():
     assert spec["task"]["development_sha256"] != spec["task"]["heldout_sha256"]
     assert spec["task"]["development_cases"] == spec["task"]["heldout_cases"] == 48
     assert len(spec["task"]["fillz_upstream_file_sha256"]) == 64
+    assert spec["candidate_execution_limits"]["cpu_seconds"] == 1800
+    assert spec["candidate_execution_limits"]["wall_seconds"] == 3600
+    assert len(spec["excluded_pilot_sha256"]) == 64
+    assert len(spec["candidate_limit_preflight_sha256"]) == 64
     for repeat in (1, 2, 3):
         assert {trial["condition"] for trial in spec["trials"]
                 if trial["repeat"] == repeat} == {

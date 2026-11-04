@@ -13,6 +13,8 @@ from . import mapn_tracer_reference, reference
 
 TOLERANCES = {"float64": (8e-11, 8e-11), "float32": (9e-5, 9e-5)}
 MASS_ATOL = {"float64": 1e-8, "float32": 2e-3}
+CANDIDATE_WALL_SECONDS = 3600
+CANDIDATE_CPU_SECONDS = 1800
 
 
 def cases(*, heldout=False):
@@ -186,7 +188,10 @@ class IsolatedMapNTracerModel:
         report = await evaluate(
             (directory / backend.output_name).read_text(), specs,
             directory / "isolated-evaluation",
-            timeout=300 if seconds is None else min(seconds, 300),
+            timeout=CANDIDATE_WALL_SECONDS if seconds is None else min(
+                seconds, CANDIDATE_WALL_SECONDS
+            ),
+            cpu_seconds=CANDIDATE_CPU_SECONDS,
             **self.runtime,
             build=mapn_tracer_reference.build, run=mapn_tracer_reference.run,
             verified_source=mapn_tracer_reference.extract, compare=compare,

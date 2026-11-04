@@ -86,11 +86,27 @@ def registration(
     )
     platform = repo.parent / "nexus-atom/packages"
     negative_audit = repo / "research_artifacts/mapn-tracer-learning-20261103/midpoint-audit.json"
+    pilot_abort = repo / "research_artifacts/mapn-tracer-learning-20261103/pilot-abort.json"
+    preflight_path = repo / "research_artifacts/mapn-tracer-learning-20261103/candidate-limit-preflight.json"
     audit = json.loads(negative_audit.read_text())
     if (audit["passed"] or audit["registered_trial"]
             or audit["source_sha256"] != task["source_sha256"]
             or audit["development_sha256"] != task["development_sha256"]):
         raise ValueError("Development-only negative audit mismatch")
+    pilot = json.loads(pilot_abort.read_text())
+    if (pilot["excluded_trial_count"] != 2
+            or pilot["registered_trial_count"] != 12
+            or any(row["evaluation_error"] != "Sandbox process exited -24: "
+                   for row in pilot["rows"])):
+        raise ValueError("Excluded pilot record mismatch")
+    preflight = json.loads(preflight_path.read_text())
+    if (not preflight["passed"] or preflight["model_calls"] != 0
+            or preflight["heldout_cases_read"] != 0
+            or preflight["source_sha256"] != task["source_sha256"]
+            or preflight["development_sha256"] != task["development_sha256"]
+            or preflight["candidate_cpu_seconds"] != mapn_tracer_study.CANDIDATE_CPU_SECONDS
+            or preflight["candidate_wall_seconds"] != mapn_tracer_study.CANDIDATE_WALL_SECONDS):
+        raise ValueError("Candidate-limit preflight mismatch")
     platform_paths = {
         "nexus-atom-controller/agentic.py": platform / "nexus-atom-controller/src/nexus_atom_translation/agentic.py",
         "nexus-atom-controller/contracts.py": platform / "nexus-atom-controller/src/nexus_atom_translation/contracts.py",
@@ -116,6 +132,8 @@ def registration(
         "negative_guidance": NEGATIVE_GUIDANCE,
         "negative_sha256": hashlib.sha256(NEGATIVE_GUIDANCE.encode()).hexdigest(),
         "negative_audit_sha256": hashlib.sha256(negative_audit.read_bytes()).hexdigest(),
+        "excluded_pilot_sha256": hashlib.sha256(pilot_abort.read_bytes()).hexdigest(),
+        "candidate_limit_preflight_sha256": hashlib.sha256(preflight_path.read_bytes()).hexdigest(),
         "inference": {
             "requested_model": model, "reasoning": reasoning,
             "nooa_version": importlib.metadata.version("nooa"),
@@ -124,6 +142,11 @@ def registration(
         "per_trial_limits": {
             "wall_seconds": None, "calls": 12, "candidates": 3,
             "max_output_tokens": 32768,
+        },
+        "candidate_execution_limits": {
+            "wall_seconds": mapn_tracer_study.CANDIDATE_WALL_SECONDS,
+            "cpu_seconds": mapn_tracer_study.CANDIDATE_CPU_SECONDS,
+            "max_output_bytes": 8_000_000,
         },
         "task": task, "trials": trials,
         "randomization_seed": 20261113,
