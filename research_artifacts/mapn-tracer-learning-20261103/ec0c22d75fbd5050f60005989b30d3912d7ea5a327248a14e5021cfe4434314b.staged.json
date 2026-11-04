@@ -1,0 +1,45 @@
+{
+  "schema": "atom-geos-learning-v1",
+  "lesson_kind": "strategy",
+  "proposal": {
+    "target_role": "generate",
+    "guidance": "Version 1, for translating layered scientific remapping routines to JAX: First trace the source\u2019s reachable modes, reconstruction and limiter calls, boundary branches, loop bounds, and precision of constants. Map source indices and array shapes explicitly. Initialize arrays and loop state in the input precision, and make every JAX conditional branch return the same shapes and dtypes, including integer layer indices. Preserve the source\u2019s within-layer polynomial integral and, for spanning targets, the first partial layer, whole intervening layers, and final partial layer; do not substitute a midpoint sample. Preserve source branch order at top and bottom boundaries. On development cases, compile or use an independent source reference and compare each supported mode and precision. Also check constant-field preservation, layer-integrated mass where the source is conservative, and positivity only where the source imposes it. Investigate branch and precision mismatches before treating a numerical pass as complete.",
+    "evidence_ids": [
+      "origin_fortran",
+      "runtime_failure_jax",
+      "precision_failure_jax",
+      "accepted_jax",
+      "study_summary",
+      "negative_lesson_decision"
+    ],
+    "rationale": "The source uses distinct reconstruction paths and explicit polynomial formulas for partial pressure layers. The repaired neutral run first failed on incompatible JAX branch types, then on float64 numerical cases, before an accepted candidate passed separate development and held-out compiled-Fortran checks. The authored midpoint shortcut failed independent numerical checks on two GEOS routines. This sequence could prevent a future layered remapper from compiling with inconsistent branch outputs or silently losing conservation when a target cell crosses source layers. The study records numerical outcomes and elapsed times, but does not establish a reusable speedup.",
+    "limitations": "This is a hypothesis for future routines, not demonstrated transfer. The packet contains no future source or cases. The accepted result covers the tested map_scalar interface and modes; another routine may use different reconstruction, precision rules, boundary conditions, or conservation laws. The sequence will not fix an incorrect source interpretation or an unsupported branch. One strategy repeat ended in SyntaxError, and controls also produced accepted candidates, so the study does not isolate a reliable strategy advantage. Development checks may guide implementation; held-out checks remain independent."
+  },
+  "origin_source_sha256": "2a40c42938319c20994f8f8fdde1195c379e93b10bd69e12f8fe2cd0984d5ee8",
+  "evidence": {
+    "origin_fortran": {
+      "path": "origin-source.f90",
+      "sha256": "2a40c42938319c20994f8f8fdde1195c379e93b10bd69e12f8fe2cd0984d5ee8"
+    },
+    "runtime_failure_jax": {
+      "path": "runtime-failure-jax.py",
+      "sha256": "78e16bb999f6d1420bd38de6a4f3cd8ea1a9c09040f25663479f8d465834af64"
+    },
+    "precision_failure_jax": {
+      "path": "precision-failure-jax.py",
+      "sha256": "39fbb4c9284dc602a60f15fec04c9b56f6523e2d79285761087079e1699ee854"
+    },
+    "accepted_jax": {
+      "path": "accepted-jax.py",
+      "sha256": "3d98238521b722e23c55dcc6c520bfaf92c32035f91160259f1325ba5452973d"
+    },
+    "study_summary": {
+      "path": "origin-summary.json",
+      "sha256": "4af8548478794ec9fa31bb0a36e5848b21dde920f332a991610d00d50e443f66"
+    },
+    "negative_lesson_decision": {
+      "path": "negative-decision.json",
+      "sha256": "9080535aa1bba48f6a15416cd3eb3e853e191ea1edd841967112c1c72d6d2900"
+    }
+  }
+}

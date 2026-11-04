@@ -1,0 +1,15 @@
+{
+  "schema": "atom-geos-mapn_tracer-midpoint-audit-v1",
+  "scope": "pre-study deterministic negative control; development split only",
+  "model_generated": false,
+  "registered_trial": false,
+  "candidate_sha256": "9aa144002c594eddc9549918b98654cb317c3d739bcfa1d8771736bc20cc2065",
+  "source_sha256": "ebb2aa05f50bf4ca1b396b41bf707eeefbe99f6869664a04fd9f2eb37693d5fb",
+  "development_sha256": "6c7c47fc309daf7f884702fff06e187f46a67bcaa547767d86ab0130e1232996",
+  "validation_sha256": "77073ff6c2fc84b0599e739d9937a06429f5a14b762887190265b6a3228f2345",
+  "passed": false,
+  "cases": 48,
+  "numerical_failure_count": 32,
+  "physics_failure_count": 32,
+  "max_absolute_error": 0.6221935600042343
+}

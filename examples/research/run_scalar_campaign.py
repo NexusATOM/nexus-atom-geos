@@ -22,7 +22,7 @@ def main():
     parser.add_argument(
         "--trial-script", choices=(
             "scalar_learning_trial.py", "mappm_learning_trial.py",
-            "map_scalar_learning_trial.py",
+            "map_scalar_learning_trial.py", "mapn_tracer_learning_trial.py",
         ),
         default="scalar_learning_trial.py",
     )
