@@ -24,6 +24,7 @@ def main():
             "scalar_learning_trial.py", "mappm_learning_trial.py",
             "map_scalar_learning_trial.py", "mapn_tracer_learning_trial.py",
             "fresh_remap_trial.py", "compounding_transfer_trial.py",
+            "new_transfer_trial.py",
         ),
         default="scalar_learning_trial.py",
     )
