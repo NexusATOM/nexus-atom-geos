@@ -56,3 +56,10 @@ The summary verifies registered source hashes, held-out acceptance, guidance
 binding to the generating agent, and curator receipt identity. Inspect
 task-level comparisons before writing a paper claim. A single improved task
 would support selective transfer, not compounding improvement.
+
+All 45 live trials have now finished. The [findings](../research_artifacts/compounding-transfer-20261104/FINDINGS.md)
+and [screen audit](../research_artifacts/compounding-transfer-20261104/screen-audit.json)
+show that naive accumulation did not help: the one-lesson arm accepted every
+trial, while the three-lesson arm accepted only one of the three tasks. The
+non-accepted candidates stopped before numerical validation; see the audit
+before interpreting the acceptance counts as evidence about numerical fidelity.

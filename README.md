@@ -135,6 +135,13 @@ saved calls over the frozen one-lesson snapshot in one of three matched
 repeats, but the two-task, curator-inclusive result cost more than neutral
 guidance. Both lessons remain staged, not qualified for ordinary agent use.
 
+The follow-on [accumulated-memory transfer cohort](research_artifacts/compounding-transfer-20261104/FINDINGS.md)
+ran 45 fresh translations across three GEOS routines with zero to three
+staged lessons. The one-lesson arm accepted 9/9, but the two- and three-lesson
+arms accepted 4/9 and 3/9. All 19 non-accepted trials stopped before numerical
+validation because of candidate safety or structured-output failures. These
+results do not support compounding improvement in this cohort.
+
 The [documentation index](docs/README.md) links the study reports, visualizations,
 API, site configuration, and engineering workflows. Consult
 [execution boundaries](SECURITY.md) before running generated code and

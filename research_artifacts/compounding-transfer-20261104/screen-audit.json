@@ -1,0 +1,166 @@
+{
+  "schema": "atom-geos-compounding-screen-audit-v1",
+  "study_id": "geos-compounding-transfer-20261104",
+  "registration_sha256": "391f7818022ef1a1927ea5f4bb8709c534ace71bb9f0c42f13df211662819a9d",
+  "nonaccepted_trials": 19,
+  "reason_counts": {
+    "Forbidden syntax: With": 2,
+    "Import outside pure numerical allowlist": 12,
+    "Only input-dtype getattr is allowed": 4,
+    "structured output failure": 1
+  },
+  "rows": [
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-baseline-1",
+      "task": "pert_ppm",
+      "condition": "baseline",
+      "repeat": 1,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "5dd1497cfddfedbc354cb41dc66d4ba0136c96308967e1c45e2ce548d60aa61b"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-memory3-1",
+      "task": "pert_ppm",
+      "condition": "memory3",
+      "repeat": 1,
+      "reason": "Forbidden syntax: With",
+      "evidence_sha256": "31967fd762fd13df1aa5d972db5a7279488ce0ffe12694fc2244531e49a07ffd"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-memory2-2",
+      "task": "pert_ppm",
+      "condition": "memory2",
+      "repeat": 2,
+      "reason": "structured output failure",
+      "evidence_sha256": "88a2008feee785cb1fed37dc29bea733dc827fee24d0a694187f61117e2262bb"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-memory3-2",
+      "task": "pert_ppm",
+      "condition": "memory3",
+      "repeat": 2,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "f28916593f36611f667b2cd24e1f5d3e0703f333ef7c887c7d292fdc48fc59ee"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-memory2-3",
+      "task": "pert_ppm",
+      "condition": "memory2",
+      "repeat": 3,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "e331f0bb7fb79beb7500155d9c08caab298c4b34afa7be01a62a96fd4e1a5558"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-memory3-3",
+      "task": "pert_ppm",
+      "condition": "memory3",
+      "repeat": 3,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "adcbae25227a73eaf003bc0d2ef6e8f85e24e442bb6161647829d8baa6e42f02"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-pert_ppm-baseline-3",
+      "task": "pert_ppm",
+      "condition": "baseline",
+      "repeat": 3,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "ca3f3b54e3202387fb226d2201116ad5b76b3b4fd114b64db1f3c325908b12fe"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-1",
+      "task": "fv_tp_2d",
+      "condition": "memory2",
+      "repeat": 1,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "35355e3154ecf4a3878fde78ec25c342ab6bd73805d4342f3c8228e7f1952e1b"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-1",
+      "task": "fv_tp_2d",
+      "condition": "memory3",
+      "repeat": 1,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "4bbf2066d624df1f05c363db6a1bc6999e1894217d51babccb2acc67d20bfbaf"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-1",
+      "task": "fv_tp_2d",
+      "condition": "baseline",
+      "repeat": 1,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "4c670eaeee97fc64e840b3e9f3245ea39ee1887724db4d569969807bcb724cd0"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-1",
+      "task": "fv_tp_2d",
+      "condition": "neutral",
+      "repeat": 1,
+      "reason": "Forbidden syntax: With",
+      "evidence_sha256": "615e8906a9f561153848c6f2def199b5b4673a538cef31ccdbd2cd58645df576"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-2",
+      "task": "fv_tp_2d",
+      "condition": "baseline",
+      "repeat": 2,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "bb6255973eed8a824d79cde000059f157ba05ceb5c541f6c6b3ad527812911ae"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-2",
+      "task": "fv_tp_2d",
+      "condition": "neutral",
+      "repeat": 2,
+      "reason": "Only input-dtype getattr is allowed",
+      "evidence_sha256": "5aa638d42b911d8665ac384321bb8cb15f3a88e2b9bf9ea770e7d20cdc5df5bb"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-2",
+      "task": "fv_tp_2d",
+      "condition": "memory2",
+      "repeat": 2,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "8f13184ff08617ababcac1db0c3044356b22bc6abbc5e7ac5df341d4ed2e5d61"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-2",
+      "task": "fv_tp_2d",
+      "condition": "memory3",
+      "repeat": 2,
+      "reason": "Only input-dtype getattr is allowed",
+      "evidence_sha256": "6bb4933e68a9867d892e14e26039fb26df7b77adf9d3d89510235df4a1240e47"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-3",
+      "task": "fv_tp_2d",
+      "condition": "baseline",
+      "repeat": 3,
+      "reason": "Only input-dtype getattr is allowed",
+      "evidence_sha256": "73b3556edb34250cf83b99735614a0589593f2e2369186dc98c01736ff37d47a"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-3",
+      "task": "fv_tp_2d",
+      "condition": "neutral",
+      "repeat": 3,
+      "reason": "Only input-dtype getattr is allowed",
+      "evidence_sha256": "e75bb995ae3df286bf89bc3eae8b62d15eaea7a68594282aaba136e8bb88da3c"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-3",
+      "task": "fv_tp_2d",
+      "condition": "memory3",
+      "repeat": 3,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "cbd4ac1ba1df864568217e494b76f3c95cb625310e54282417e45ab433b393d7"
+    },
+    {
+      "trial": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-3",
+      "task": "fv_tp_2d",
+      "condition": "memory2",
+      "repeat": 3,
+      "reason": "Import outside pure numerical allowlist",
+      "evidence_sha256": "a8b8036c934bb58381f3244fd29c09f107354b91ff2f97519acdd5502f9c1b74"
+    }
+  ]
+}

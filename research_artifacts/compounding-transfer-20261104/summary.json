@@ -1,0 +1,2769 @@
+{
+  "schema": "atom-geos-compounding-transfer-summary-v1",
+  "study_id": "geos-compounding-transfer-20261104",
+  "registration_sha256": "391f7818022ef1a1927ea5f4bb8709c534ace71bb9f0c42f13df211662819a9d",
+  "completed_trials": 45,
+  "registered_trials": 45,
+  "rows": [
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-baseline-1",
+      "repeat": 1,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 126734,
+      "elapsed_seconds": 147.30664024999714,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "6b140b1224f405cc8b329b9e42da65d6bd10d3bb994ba7b3e2a5353f3f091710",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory2-1",
+      "repeat": 1,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128748,
+      "elapsed_seconds": 186.02927216699754,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "8cceeb702dcd136275ac095c4cd73fbadf639957f853a0e3210a3f442be45c1e",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory3-1",
+      "repeat": 1,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 129490,
+      "elapsed_seconds": 187.28141866700025,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "2d4990958801aac9b71ac86997310ff3526071f8c80355802fed4abf6df6943c",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory1-1",
+      "repeat": 1,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128069,
+      "elapsed_seconds": 175.89105333399857,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "23590fd889f6b99531b24443c24ed218635c93632a5fe3580562a633f3477dd4",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-neutral-1",
+      "repeat": 1,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128332,
+      "elapsed_seconds": 175.93158833399866,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "ebf9b28275244b2946cc8be1c2c0d4d5f9ff42219a5b52282d0caadba37fcc3b",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory1-2",
+      "repeat": 2,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128080,
+      "elapsed_seconds": 169.43615191700155,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "6dc76a0a89f2e93ac2a9930ed92232640c35ad3443f71ff9df99883e21a79060",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-neutral-2",
+      "repeat": 2,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128326,
+      "elapsed_seconds": 178.3594856669988,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "e678317be6630d63d61da44fa264e9f2e56d958678666e59315e7d426728b6c2",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory2-2",
+      "repeat": 2,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "not_proposed",
+      "execution_status": "failed",
+      "failure_class": "GenerationError",
+      "physical_calls": 2,
+      "reported_tokens": 31848,
+      "elapsed_seconds": 395.68595679200007,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "88a2008feee785cb1fed37dc29bea733dc827fee24d0a694187f61117e2262bb",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-baseline-2",
+      "repeat": 2,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 127962,
+      "elapsed_seconds": 468.41339045800123,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "7c231de9b260f227249861a9fc6206f4df02c8fb42be54acc4dc4d40d49c4a41",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory3-2",
+      "repeat": 2,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 127323,
+      "elapsed_seconds": 128.01858337499652,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "33084e7a8895090f16e73c210b6b5a583f34460d7b4859920c923dbc0470dab7",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory2-3",
+      "repeat": 3,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 129098,
+      "elapsed_seconds": 156.0553410829998,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "8261b607d11144ff633b867f20ca56671fec21d19cdb46f91ee6cf3540d2dd47",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory1-3",
+      "repeat": 3,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 127720,
+      "elapsed_seconds": 159.72356195799875,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "0dba826589b404aa6774e1acb77e788e81026c16206267f984b1fe63fe73acf5",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-neutral-3",
+      "repeat": 3,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 128403,
+      "elapsed_seconds": 157.3731833330021,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "0aca9c59d3a9ae0471e099cc6c33378f6e1353913dbad9e3e66bccff6e8a0cd5",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "9c63e27f906fa514f09749d66c79ceb42ec425ce4c6d4705a21ef887c212d1f1"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 16,
+          "max_absolute_error": 0.0,
+          "report_sha256": "ec4d0d3a4897abea4fe8d7d9a7f453daa15a9f1e06295bfb363b3d772434b5e0"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-memory3-3",
+      "repeat": 3,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 128951,
+      "elapsed_seconds": 150.36699533299907,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "b9f391ef900ce43dd08a6733a5c53aa0163bdda20b5b6ceedf67136b3a2b98f5",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-pert_ppm-baseline-3",
+      "repeat": 3,
+      "task": "pert_ppm",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 127216,
+      "elapsed_seconds": 136.72964108299857,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "fac2ba782e480586b287f7b72ea272385ce726e363aba045f55f24646c793ff6",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-neutral-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62632,
+      "elapsed_seconds": 133.84233958299956,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "86e73ab102c17783ad0a729ac15a4044f9f452c162ed2e7b709db6d7a14067b3",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory3-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62675,
+      "elapsed_seconds": 121.57265616600125,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "3de336c0b2854c6c8eb54d5882cd00865e1fbf0fcdd2a81f81088e468e7d1158",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory1-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 61855,
+      "elapsed_seconds": 125.30519487499987,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "0d8c69c1d5d599a4a7385cb14cf98a25ec5ccd0100c20f517e263064b26af506",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory2-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 63846,
+      "elapsed_seconds": 183.64783937500033,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "6829d9f705880c6e5443bf80f4feca70a153a8b4870906c697902e1e0531bd14",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-baseline-1",
+      "repeat": 1,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 63863,
+      "elapsed_seconds": 167.48435212500044,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "4d058c1982afb26c91f7b370f2e935fa499c537f099581c7fde0d60506454999",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-neutral-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62707,
+      "elapsed_seconds": 143.1312347919993,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "b5a302b8a990bcca45193425d18078af3668f20c4d6ec11a71756c1bac49289c",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-baseline-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 64689,
+      "elapsed_seconds": 169.38447033400007,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "c1d46d3264eff505de310bebd4241f04b8f0299f5511c9315f7ca6f482a67c5e",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory1-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62539,
+      "elapsed_seconds": 136.4251124170005,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "a1c5f3702718281aa2a338a60c3ca8c565146c16527838202f220620839431ab",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory2-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62379,
+      "elapsed_seconds": 138.0812183750022,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "cb753cd0ea3eae2ae7926f2f2daf17e8ead490d48bbb3f26abadd328c203c88d",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory3-2",
+      "repeat": 2,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 61894,
+      "elapsed_seconds": 116.61574629200186,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "6eadfdc055c79db9f517d6ba5573fe26c6d89dc76324fc5325f5e7f944f7277e",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory3-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 63375,
+      "elapsed_seconds": 149.52162858299926,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "515feb6ece57e675eb4cca19cdc4099ee0272c0ac8cffe2d4d39e4e561743bf8",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-neutral-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 61294,
+      "elapsed_seconds": 118.51570658299897,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "660fb46bc51fd4bffa294fcc278a8cffd545db7b915a10226ce4dd222ffcee27",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory2-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 126924,
+      "elapsed_seconds": 248.19449716600138,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "fbd37219e7be61a6be0d2a46bb5503e2aca6d7f5ea9e51fe6a1645fe78ea7818",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 20,
+          "max_absolute_error": null,
+          "report_sha256": "bfcbe3aaaf5584e9805eb9ab322bb36bd496dfee1a9458f3989e1b0adc1e0d92"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-memory1-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 63583,
+      "elapsed_seconds": 158.9605238749973,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "369254e83b79c8f5792ec8cc230e7458f81b788e60528546f048409f91499dd3",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fill_gfs-baseline-3",
+      "repeat": 3,
+      "task": "fill_gfs",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 62519,
+      "elapsed_seconds": 143.39389995799866,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "e018d3c07d590ca3dbb55b8795f949c3851817406c8d7ec3e68ed2cb2615e798",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "eb944065521a0369f4f8f64b612752d768dc99b633a50706c79215ffd54d2f0d"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 20,
+          "max_absolute_error": 0.0,
+          "report_sha256": "4215230f62dddc664ecee1258bfa57146999a85b1144af0910cc766b72047259"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-1",
+      "repeat": 1,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 137418,
+      "elapsed_seconds": 273.07321320900155,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "1110c5d3dca625963d756b4e5223a3d7f65c0d4c1fd0c2969d6f4db66a843401",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-1",
+      "repeat": 1,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 137043,
+      "elapsed_seconds": 258.58338254099726,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "02a6546fbc462e6b89e3f868d4d33791fccfec423df8b40c73ad929dd21aec7d",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory1-1",
+      "repeat": 1,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 8,
+      "reported_tokens": 275327,
+      "elapsed_seconds": 555.1910403750007,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "6fa4141424ca5212ae56a0bc27aa3d261f503a9e980d5b9833a62160c3759c75",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 2,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": false,
+          "cases": 128,
+          "max_absolute_error": 0.0007305741310119629,
+          "report_sha256": "d46562982bd3474c3acf10ef806b845a3a8874085071ad4b3d94393d7c534933"
+        },
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "874ea314b8a47b8804bb1981a6514306408e83d2577f91eddc4297e4a91279cf"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "80bec54c5ca5dc1151f5f170ddb87c7daa8d2ec43113e03d5806a4511c20cc92"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-1",
+      "repeat": 1,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 138632,
+      "elapsed_seconds": 265.319384041999,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "282c2e607400e5acfae777adaf1e61e2941222a4c763d01aa81f3c2ae4d6614a",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-1",
+      "repeat": 1,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 140300,
+      "elapsed_seconds": 284.02572183400116,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "941cb43645ce9d54e270e9ab6ed1fe15de09759ca0f0f26a8720a763c62a0b75",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-2",
+      "repeat": 2,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 141800,
+      "elapsed_seconds": 318.4245357079999,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "b56bd7003b4193d25cb10a835340502697fe2e45c6bb06ad2dc5a5d7cd8941eb",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-2",
+      "repeat": 2,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 138273,
+      "elapsed_seconds": 278.53544945799877,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "89b33358a32a80875220b0c81ca239645dc95faf8df5475d57d9b46033a326ac",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory1-2",
+      "repeat": 2,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 138575,
+      "elapsed_seconds": 295.0128545410007,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "690ff77bfd2fce8bbc20e3b8c867133d2ebab9c5f60ad5620057fb8bf66dde20",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "874ea314b8a47b8804bb1981a6514306408e83d2577f91eddc4297e4a91279cf"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "80bec54c5ca5dc1151f5f170ddb87c7daa8d2ec43113e03d5806a4511c20cc92"
+        }
+      ]
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-2",
+      "repeat": 2,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 138481,
+      "elapsed_seconds": 275.54316720800125,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "f4061fc517838c6c33830cfa65404515c0153b59c7ac1a01dd42404c5c846e4d",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-2",
+      "repeat": 2,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 143700,
+      "elapsed_seconds": 330.58863095799825,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "fdfa8c2aa775d0e2c9b5e808550315fc7172afb333a4706c4826cb4777dd3e4c",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory1",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory1-3",
+      "repeat": 3,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": true,
+      "candidate_status": "validated",
+      "execution_status": "completed",
+      "failure_class": null,
+      "physical_calls": 4,
+      "reported_tokens": 136580,
+      "elapsed_seconds": 269.7039820409991,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "40c89b3af4305e367691458c2254938919209e81cd36237b4d9be93f3db0e091",
+      "trial_summary_sha256": "363318bfc9f516d1bbefec67b33d3106a0c944a9a793a306007efa59fda25c42",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "8ad3e5cd39985bdd959d32a6aaca50533c3e45f876ae631a6c4dbf5777aad795"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": [
+        {
+          "split": "development",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "874ea314b8a47b8804bb1981a6514306408e83d2577f91eddc4297e4a91279cf"
+        },
+        {
+          "split": "heldout",
+          "passed": true,
+          "cases": 128,
+          "max_absolute_error": 0.0,
+          "report_sha256": "80bec54c5ca5dc1151f5f170ddb87c7daa8d2ec43113e03d5806a4511c20cc92"
+        }
+      ]
+    },
+    {
+      "condition": "baseline",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-baseline-3",
+      "repeat": 3,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 138926,
+      "elapsed_seconds": 274.30307758399795,
+      "binding_status": "none",
+      "binding_sha256": "46bddcdb18ecb660ada7bc6d5ce6f6bdd8caba2a7ecbef01cd611e73ec2a71d1",
+      "trial_summary_sha256": "d866127ab73a3c784c473e4af1363875d50b9fd81d5235edb2896957926e6ba9",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "neutral",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-neutral-3",
+      "repeat": 3,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 135979,
+      "elapsed_seconds": 233.2848163339986,
+      "binding_status": "neutral-control",
+      "binding_sha256": "bbe3df529a3740ecab86d10e2ed57a193cdb1f0b87cf19341a640213f4cee5fe",
+      "trial_summary_sha256": "84033c8944029355dcdb5ca08a21435640e787cc8e314ab64cdf421465ebba44",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "d3c4ce6b0c3f50eb2943f17d8880d2bd576a21e4801af6ff92f03185c8683e17"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory3",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory3-3",
+      "repeat": 3,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 143148,
+      "elapsed_seconds": 318.3304774999997,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "ef50eaf64df5890d79399427af78efedac40e60d34f49dfe0d19d9b381d9eb71",
+      "trial_summary_sha256": "dc0ff02042fd570a1a932cf273e1677241c67b782e7c47e3d3434e0cd762a0a1",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "378cbeac1213c7086c1c2f466e41889c00112b2b445e9a5480e990604b6912a1"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    },
+    {
+      "condition": "memory2",
+      "id": "geos-compounding-transfer-20261104-fv_tp_2d-memory2-3",
+      "repeat": 3,
+      "task": "fv_tp_2d",
+      "status": "terminal",
+      "accepted": false,
+      "candidate_status": "rejected",
+      "execution_status": "failed",
+      "failure_class": "ValueError",
+      "physical_calls": 4,
+      "reported_tokens": 138431,
+      "elapsed_seconds": 258.6428925830005,
+      "binding_status": "experimental-unapproved",
+      "binding_sha256": "872f6161e1a00802c6d3b8eb9aaf9937aee6da36c51fe76231c3ad4be88c5c6a",
+      "trial_summary_sha256": "6a2c5947832c7955e175abb7b742a16675622987ddc51b8d66ab768503e3c0e1",
+      "agent_handoffs": [
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.generate",
+          "guidance_sha256": "ac70a43d3ddc44fcad4f3a91c047e9c9cd3464fad091bd474cf592ace4ba8957"
+        },
+        {
+          "agent": "ValidationAgent",
+          "capability": "translation.specialist",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "AdversarialAgent",
+          "capability": "translation.adversarial",
+          "guidance_sha256": null
+        },
+        {
+          "agent": "RepositoryAgent",
+          "capability": "translation.revise",
+          "guidance_sha256": null
+        }
+      ],
+      "candidate_iterations": 1,
+      "evaluations": []
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 1188,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": -43,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": -820,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 1,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 1171,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 2795,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 813,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 645,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 2,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 485,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": -856,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": -2081,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 0,
+      "token_saving_when_both_accepted": 208,
+      "iteration_saving_when_both_accepted": 0
+    },
+    {
+      "task": "fill_gfs",
+      "repeat": 3,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": 4,
+      "token_saving_when_both_accepted": 63549,
+      "iteration_saving_when_both_accepted": 1
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 1,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 1,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 1,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 1,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 2,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 2,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 2,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 2,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 3,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 3,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 3,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "fv_tp_2d",
+      "repeat": 3,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 1,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 1,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 1,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 1,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 2,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 2,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 2,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 2,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 3,
+      "control": "baseline",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 3,
+      "control": "neutral",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 3,
+      "control": "memory1",
+      "complete": true,
+      "acceptance_delta": -1,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    },
+    {
+      "task": "pert_ppm",
+      "repeat": 3,
+      "control": "memory2",
+      "complete": true,
+      "acceptance_delta": 0,
+      "call_saving_when_both_accepted": null,
+      "token_saving_when_both_accepted": null,
+      "iteration_saving_when_both_accepted": null
+    }
+  ],
+  "curation": [
+    {
+      "lesson_id": "39299eaab4d757be22a2e008d17ce3cc04d199b45f8b877046ac2d889ccea291",
+      "receipt_sha256": "f769a96b31c4ae36ac140cacda5e244615e6fe4f6647f7e865224596128b6b21",
+      "physical_calls": 1,
+      "reported_tokens": 49067
+    },
+    {
+      "lesson_id": "22ca54aa4a037715a8135d5ba0d3bb59047ca511e216dadde358596067c48972",
+      "receipt_sha256": "b71375afa37b7ebe6d56f4f45cf83cc0ad66bc0d7df75ecf354fa30f3e76d760",
+      "physical_calls": 1,
+      "reported_tokens": 39674
+    },
+    {
+      "lesson_id": "ce9b8145ee9f5f01d23dcbdeaf3d42e55c57e5d4a35176b709861ce3f07df8a0",
+      "receipt_sha256": "e2589f97622305e41be4acde5152dadbd6c155e757358403da01761c230d3810",
+      "physical_calls": 1,
+      "reported_tokens": 43686
+    }
+  ],
+  "task_condition": {
+    "pert_ppm": {
+      "baseline": {
+        "completed": 3,
+        "accepted": 1,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      },
+      "neutral": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 385061
+      },
+      "memory1": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 383869
+      },
+      "memory2": {
+        "completed": 3,
+        "accepted": 1,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      },
+      "memory3": {
+        "completed": 3,
+        "accepted": 0,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      }
+    },
+    "fill_gfs": {
+      "baseline": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 191071
+      },
+      "neutral": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 186633
+      },
+      "memory1": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 187977
+      },
+      "memory2": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 16,
+        "reported_tokens_when_accepted": 253149
+      },
+      "memory3": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 12,
+        "reported_tokens_when_accepted": 187944
+      }
+    },
+    "fv_tp_2d": {
+      "baseline": {
+        "completed": 3,
+        "accepted": 0,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      },
+      "neutral": {
+        "completed": 3,
+        "accepted": 0,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      },
+      "memory1": {
+        "completed": 3,
+        "accepted": 3,
+        "physical_calls_when_accepted": 16,
+        "reported_tokens_when_accepted": 550482
+      },
+      "memory2": {
+        "completed": 3,
+        "accepted": 0,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      },
+      "memory3": {
+        "completed": 3,
+        "accepted": 0,
+        "physical_calls_when_accepted": null,
+        "reported_tokens_when_accepted": null
+      }
+    }
+  },
+  "claim_status": "Complete fresh-run cross-routine cohort; assess task-level and curation-inclusive results before any compounding claim"
+}

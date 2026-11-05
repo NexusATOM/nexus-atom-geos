@@ -38,3 +38,8 @@ to both an accumulating-memory and a no-memory workflow.
 The [runner instructions](../../docs/COMPOUNDING_TRANSFER_STUDY.md) explain
 how to reproduce and audit this cohort. Private live outputs contain generated
 candidate code and oracle arrays and stay under `.geos-agent/`.
+
+The completed [findings](FINDINGS.md) and [source-free summary](summary.json)
+show that the expanded memory did not compound improvements. Candidate safety
+and structured-output failures dominated the non-accepted trials; no lesson
+is promoted from these results.
