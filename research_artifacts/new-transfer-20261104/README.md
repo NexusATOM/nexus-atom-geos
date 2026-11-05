@@ -44,3 +44,7 @@ allowed. Lessons remain staged and unapproved for ordinary GEOS use.
 The [reproduction instructions](../../docs/NEW_TRANSFER_STUDY.md) distinguish
 offline plumbing tests from live evidence. Candidate source, private oracle
 arrays, and detailed call receipts remain under ignored `.geos-agent/`.
+
+The completed [findings](FINDINGS.md) and [source-free summary](summary.json)
+report 45/45 accepted translations across all arms. Accumulating the three
+staged lessons did not improve acceptance or curation-inclusive effort.

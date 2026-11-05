@@ -61,3 +61,8 @@ gain over both controls and earlier snapshots across the registered tasks,
 without a numerical regression or increased net effort, would support a
 limited accumulated-learning claim. A single favorable task would support
 selective transfer only. The frozen cohort does not test cross-model reuse.
+
+All 45 registered trials have finished. The [findings](../research_artifacts/new-transfer-20261104/FINDINGS.md)
+show that every arm passed held-out validation, while accumulated lessons
+increased total effort relative to no guidance. The staged lessons remain
+unapproved for ordinary agent use.
