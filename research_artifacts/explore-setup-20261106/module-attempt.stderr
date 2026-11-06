@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/explore_candidate_replay.py", line 19, in <module>
+    import jax
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/__init__.py", line 88, in <module>
+    from jax._src.ad_checkpoint import checkpoint_wrapper as checkpoint  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/ad_checkpoint.py", line 40, in <module>
+    from jax._src.lax import lax as lax_internal
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/lax/__init__.py", line 313, in <module>
+    from jax._src.lax.ann import (
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/lax/ann.py", line 81, in <module>
+    from jax._src.numpy.indexing import take_along_axis
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/numpy/__init__.py", line 97, in <module>
+    from jax._src.numpy.polynomial import (
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/numpy/polynomial.py", line 34, in <module>
+    from jax._src.numpy import linalg
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/numpy/linalg.py", line 31, in <module>
+    from jax._src.lax import linalg as lax_linalg
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/lax/linalg.py", line 36, in <module>
+    from jax._src import ffi
+  File "/panfs/ccds02/nobackup/people/jacaraba/atom-explore-lesson-20261106/.venv/lib/python3.12/site-packages/jax/_src/ffi.py", line 18, in <module>
+    import ctypes
+  File "/panfs/ccds02/app/modules/miniforge/platform/x86_64/rhel/8.10/24.9.0/envs/python_3.12/lib/python3.12/ctypes/__init__.py", line 8, in <module>
+    from _ctypes import Union, Structure, Array
+ImportError: libffi.so.8: cannot open shared object file: No such file or directory

@@ -1,0 +1,97 @@
+{
+  "schema": "atom-geos-explore-oracle-probe-v1",
+  "claim_scope": "Fortran toolchain and selected routine-level invariants only; no JAX translation evaluated",
+  "host": "adaptlogin201",
+  "platform": "Linux-4.18.0-553.174.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "python": "3.12.15 (main, Oct  7 2026, 04:52:47) [GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]",
+  "numpy": "2.5.4",
+  "compiler": "GNU Fortran (GCC) 12.1.0",
+  "records": [
+    {
+      "task": "ppm_limiters",
+      "precision": "float32",
+      "case_id": "ppm_limiters-development-float32-0-random",
+      "case_sha256": "033d76e99dcd821884ec29edc39a52e61711115a5ae3871afe01f2240d5d592f",
+      "source_sha256": "e4fe320b12a309cc547c8d482edcc736cca7bdc4e215fd649f956c6cac67509b",
+      "upstream_sha256": "b11c19233b24d6dee816e378cf7c2ef08b69375638ff329f0f7b54af22105007",
+      "output_sha256": "3aaaaacdca411958c24352fdb40d57b87ca464b946c0aacd031a72513998059c",
+      "output_shape": [
+        4,
+        17
+      ],
+      "invariants_passed": true
+    },
+    {
+      "task": "ppm_limiters",
+      "precision": "float64",
+      "case_id": "ppm_limiters-development-float64-0-random",
+      "case_sha256": "df3cab73d557647e1d0061731b117430c3277df04e8a417f2a7cf73a00a9ddf9",
+      "source_sha256": "e4fe320b12a309cc547c8d482edcc736cca7bdc4e215fd649f956c6cac67509b",
+      "upstream_sha256": "b11c19233b24d6dee816e378cf7c2ef08b69375638ff329f0f7b54af22105007",
+      "output_sha256": "bac70d037aef3b49bfd5f95cbb976be1b0cee0704dcfa8e0d33f84c6f47bbdde",
+      "output_shape": [
+        4,
+        17
+      ],
+      "invariants_passed": true
+    },
+    {
+      "task": "steepz",
+      "precision": "float32",
+      "case_id": "steepz-development-float32-smooth",
+      "case_sha256": "9b0fe078de4bde5ff2c05f2e4bc3db540e2cef04f015e17f2f06773c454b9cbf",
+      "source_sha256": "cbebb8d4eeefa50a8040bca1084ef2e2d873fdb2f33b074653cb55f94e177573",
+      "upstream_sha256": "b11c19233b24d6dee816e378cf7c2ef08b69375638ff329f0f7b54af22105007",
+      "output_sha256": "98753daac441bc334353d733123aeeccf7d1c380d08d7705bf8f7cd250e56dce",
+      "output_shape": [
+        4,
+        3,
+        9
+      ],
+      "invariants_passed": true
+    },
+    {
+      "task": "steepz",
+      "precision": "float64",
+      "case_id": "steepz-development-float64-smooth",
+      "case_sha256": "22e07d6e961ed93932f61e258eceb1a7d1a9cda75311e2ea2dcf07145c974e3d",
+      "source_sha256": "cbebb8d4eeefa50a8040bca1084ef2e2d873fdb2f33b074653cb55f94e177573",
+      "upstream_sha256": "b11c19233b24d6dee816e378cf7c2ef08b69375638ff329f0f7b54af22105007",
+      "output_sha256": "a097cd9dbcb42d89e808ca3a491814c9f89a21bc4899a9e87d01b6724612396a",
+      "output_shape": [
+        4,
+        3,
+        9
+      ],
+      "invariants_passed": true
+    },
+    {
+      "task": "copy_corners",
+      "precision": "float32",
+      "case_id": "copy_corners-development-float32-1-none",
+      "case_sha256": "402247f6309d38c12dd8288826e9a0afc12a8f1dce6160092f66f1d802e388df",
+      "source_sha256": "ff0fa546cbaba387fe227e353e29469d4459cbb4ca10e41b783df609cd2442b7",
+      "upstream_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+      "output_sha256": "6cce3c76933e345e487d18b9e22ddabc1e9ed236ff7ed99ef07cbe1b8b018b5c",
+      "output_shape": [
+        13,
+        13
+      ],
+      "invariants_passed": true
+    },
+    {
+      "task": "copy_corners",
+      "precision": "float64",
+      "case_id": "copy_corners-development-float64-1-none",
+      "case_sha256": "48519e45ee4cec72b59cf7c2ad9ff9d80a1b6f35c4048ac6e7375d31578161db",
+      "source_sha256": "ff0fa546cbaba387fe227e353e29469d4459cbb4ca10e41b783df609cd2442b7",
+      "upstream_sha256": "95fc1f71010281f05ea520463670c002f5ad703d07d21b4e5e603f22a8804d26",
+      "output_sha256": "6d623391249e611baeb80fd84483466f06435090d172c814533a8d4dbe767dfd",
+      "output_shape": [
+        13,
+        13
+      ],
+      "invariants_passed": true
+    }
+  ]
+}

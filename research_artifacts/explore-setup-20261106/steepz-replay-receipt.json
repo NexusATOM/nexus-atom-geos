@@ -1,0 +1,79 @@
+{
+  "schema": "atom-geos-explore-fixed-replay-v1",
+  "claim_scope": "Fixed locally accepted JAX candidate, independent held-out routine cases; timings include Python/JAX startup and Fortran driver overhead and are not kernel benchmarks",
+  "host": "adaptlogin201",
+  "python": "3.12.15 (main, Oct  7 2026, 04:52:47) [GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]",
+  "jax": "0.8.0",
+  "jax_devices": [
+    "TFRT_CPU_0"
+  ],
+  "numpy": "2.5.4",
+  "task": "steepz",
+  "candidate_sha256": "5408acbda443f336aca1351aabfa6954f93980e786298aeb6d2182688ce84d7b",
+  "source_sha256": "cbebb8d4eeefa50a8040bca1084ef2e2d873fdb2f33b074653cb55f94e177573",
+  "evaluation": {
+    "passed": true,
+    "cases": 8,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "physics_failures": {},
+    "max_absolute_error": 0.0,
+    "tolerances": {
+      "float32": [
+        3e-05,
+        3e-05
+      ],
+      "float64": [
+        3e-12,
+        3e-12
+      ]
+    },
+    "policy": "fv3-new-transfer-v1",
+    "limitations": [
+      "Qualified routine-level GEOS inputs only; no full-model science certification",
+      "Corner copying uses a square tile with three halo cells and selected corner flags"
+    ]
+  },
+  "timings": [
+    {
+      "id": "steepz-heldout-float32-smooth",
+      "candidate_seconds": 1.4245990889612585,
+      "fortran_driver_seconds": 0.005761078093200922
+    },
+    {
+      "id": "steepz-heldout-float32-oscillatory",
+      "candidate_seconds": 0.008514879969879985,
+      "fortran_driver_seconds": 0.004188810009509325
+    },
+    {
+      "id": "steepz-heldout-float32-zero_mismatch",
+      "candidate_seconds": 0.007810254115611315,
+      "fortran_driver_seconds": 0.004576714942231774
+    },
+    {
+      "id": "steepz-heldout-float32-random",
+      "candidate_seconds": 0.009443896124139428,
+      "fortran_driver_seconds": 0.004371868912130594
+    },
+    {
+      "id": "steepz-heldout-float64-smooth",
+      "candidate_seconds": 1.0716813530307263,
+      "fortran_driver_seconds": 0.0059376300778239965
+    },
+    {
+      "id": "steepz-heldout-float64-oscillatory",
+      "candidate_seconds": 0.007886128965765238,
+      "fortran_driver_seconds": 0.00439287000335753
+    },
+    {
+      "id": "steepz-heldout-float64-zero_mismatch",
+      "candidate_seconds": 0.00763305788859725,
+      "fortran_driver_seconds": 0.004955693148076534
+    },
+    {
+      "id": "steepz-heldout-float64-random",
+      "candidate_seconds": 0.007505951914936304,
+      "fortran_driver_seconds": 0.0047461038921028376
+    }
+  ]
+}
