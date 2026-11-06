@@ -1,0 +1,29 @@
+{
+  "schema": "atom-geos-explore-setup-study-v1",
+  "claim": "Does a prior site-setup lesson reduce attempts to execute a fixed translated GEOS routine?",
+  "task": "copy_corners fixed-candidate held-out replay on Explore adaptlogin201",
+  "candidate_sha256": "554a11c0605d9d4c86321039229964a59c1d304147c0067190668e6a0a31c001",
+  "prior_task": "steepz",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "transport": "NOOA typed prediction via subscription-backed Codex; no paid API fallback",
+  "cohort": "confirmation",
+  "trials_in_execution_order": [
+    "r1-baseline",
+    "r1-guided",
+    "r1-neutral",
+    "r2-guided",
+    "r2-neutral",
+    "r2-baseline",
+    "r3-neutral",
+    "r3-baseline",
+    "r3-guided"
+  ],
+  "max_model_calls_per_arm": 2,
+  "max_execution_attempts_per_arm": 2,
+  "success": "all 24 copy_corners held-out cases pass compiled-Fortran and physical checks",
+  "base_prompt_sha256": "3cab6074a968edd1801e874df0bf6af9baa6458343daf733dc43eeca5f5c651b",
+  "neutral_guidance_sha256": "8c0c8018c178f1e632775cf43a4b0f96f81ddba68c4a3ccb7748872d3209a710",
+  "lesson_guidance_sha256": "591efc68ab6602c02fd41e926e1ede5fb42f0a452c47bf2f0a4306edf19683b4",
+  "not_tested": "fresh code generation, full-model science, other sites"
+}

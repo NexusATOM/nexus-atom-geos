@@ -64,10 +64,81 @@ be run after inspection and hash verification. This login host did not provide
 the project's usual `bubblewrap` isolation, so this pilot replayed a fixed,
 previously accepted candidate rather than executing a fresh model response.
 
-To assess *learning* for publication, pre-register a separate matched trial:
-give a fresh GEOS target the same model, source, tools, and budget in baseline,
-neutral-guidance, and site-lesson arms. Build each arm from a clean environment;
-measure setup failures, time to first verified result, model calls and tokens,
-and independent held-out numerical acceptance. Use a second site or changed
-module image to test whether the recipe should be rejected as too specific.
-Do not count this pilot as that trial.
+## Matched execution-lesson test
+
+The preliminary baseline/neutral/guided triplet produced the same pattern as
+the confirmation below, but is excluded from its aggregate. The separate
+[`confirmation-registration.json`](confirmation-registration.json) fixed the
+target, candidate hash, model (`gpt-6-sol`, medium reasoning), guidance texts,
+two-call limit, and rotated nine-trial execution order before those runs. The
+NOOA `ExploreExecutionAgent` selected one of two allowlisted interpreters. A
+deterministic executor then created a clean `uv` environment and ran the same
+fixed `copy_corners` JAX translation against all 24 held-out compiled-Fortran
+and physical checks. Failed execution feedback was returned for one repair
+attempt. No generated shell commands were executed.
+An initial inference call before the preliminary triplet was rejected by the
+transport's strict response-schema validator; it made no Explore attempt and
+is retained privately as an infrastructure diagnostic, not counted as an arm.
+The execution-choice instrument is a separate NOOA/remote-executor study; it
+does not claim that the APL state-machine planner independently scheduled
+these remote setup steps.
+
+| Arm | Successful trials | Model calls | Reported tokens | Failed environment attempts |
+| --- | ---: | ---: | ---: | ---: |
+| No guidance | 3/3 | 6 | 61,340 | 3 |
+| Neutral execution reminder | 3/3 | 6 | 61,926 | 3 |
+| Explore setup lesson | 3/3 | 3 | 29,190 | 0 |
+
+Every baseline and neutral run first selected the module Python, failed at
+`libffi.so.8`, then selected `/usr/bin/python3.12` and passed. Every guided run
+selected the system Python first and passed. All nine final replays passed the
+24-case held-out comparison with maximum absolute difference 0. Relative to
+the no-guidance arm, guidance removed three failed setups and halved model
+calls (6 to 3) across these three repeats; reported tokens fell 52.4%.
+The audited source-free rows are in
+[`confirmation-summary.json`](confirmation-summary.json), with one array-free
+Fortran/JAX receipt per trial in [`confirmation-receipts`](confirmation-receipts).
+Private model transcripts and exact rationales remain in `.geos-agent/` and
+are not published.
+
+To rerun one registered arm, first provision the pinned public source,
+inspected fixed candidate and two probe scripts in the documented Explore
+pilot directory. Log in to the local subscription-backed Codex transport and
+confirm the remote `adapt` SSH alias. From the GEOS repository, run:
+
+```sh
+PYTHONPATH=src:../nexus-atom/packages/nexus-atom-agents/src:../nexus-atom/packages/nexus-atom-core/src \
+  ../.venv/bin/python examples/research/explore_setup_lesson_trial.py \
+  --cohort confirmation \
+  --manifest research_artifacts/explore-setup-20261106/confirmation-registration.json \
+  --trial r1-baseline --output .geos-agent/explore-setup-replay
+```
+
+The other registered trial names and order are in the manifest. New model
+responses can differ; do not overwrite or pool new trials with the archived
+ones. To re-audit the archived source-free outcome from retained private arms:
+
+```sh
+python3 examples/research/analyze_explore_setup_lesson.py \
+  --manifest research_artifacts/explore-setup-20261106/confirmation-registration.json \
+  --private .geos-agent/explore-setup-confirmation-20261106 \
+  --receipts research_artifacts/explore-setup-20261106/confirmation-receipts \
+  --output /tmp/explore-setup-summary-check.json
+```
+
+This is a **positive cross-routine transfer of an operational setup lesson**:
+the lesson arose while running `steepz` and helped execute `copy_corners`.
+It does **not** show that an unguided agent cannot solve the task; all
+unguided runs repaired it after feedback. It also does not show that a lesson
+improves *fresh code generation*: the JAX candidate was deliberately held
+fixed to isolate the execution step. Repeats used one target, one login image,
+and one model, so they are not nine independent scientific tasks. The setup
+lesson remains provisional and site-specific, outside the qualified
+scientific-translation lesson gate.
+
+To test a stronger publication claim, pre-register distinct unseen GEOS
+translation targets in baseline, neutral, and guided arms and include remote
+execution in the APL-orchestrated acceptance loop. Measure full time and
+model effort from source to verified result, with candidate quality and
+independent physics checks. Test another site or changed module image to
+establish when the site lesson should be rejected as inapplicable.

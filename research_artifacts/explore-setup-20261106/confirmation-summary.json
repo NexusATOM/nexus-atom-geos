@@ -1,0 +1,229 @@
+{
+  "schema": "atom-geos-explore-setup-summary-v1",
+  "registration_sha256": "b991bda24e1095a3f214defd384a5f5d31b9c4db122a30be890392cadf9948cf",
+  "claim_scope": "Fixed-code execution lesson across GEOS routines on one Explore image; no fresh translation or full-model validation",
+  "rows": [
+    {
+      "trial_id": "r1-baseline",
+      "arm": "baseline",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20429,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 77.625266499992
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 70.04679975000909
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "97f8f5412cc49198c8e482ff15172624571356a326a32794914e2e31a8a2971f",
+      "private_arm_sha256": "53a8ca501012e2c9164e06af205f258fb581ed699f7ed2a46113d965cc529253"
+    },
+    {
+      "trial_id": "r1-guided",
+      "arm": "guided",
+      "accepted": true,
+      "model_calls": 1,
+      "reported_tokens": 9737,
+      "attempts": [
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 70.32804479199694
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "561acdb0e4922fffc5be96f66740decd6f30c8ed5417af1b06f89d0061a47fac",
+      "private_arm_sha256": "f797528ad4cf755e3f69eef064bfd6d9494cdf7c007a88cd3bf8ebdb582f0703"
+    },
+    {
+      "trial_id": "r1-neutral",
+      "arm": "neutral",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20609,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 73.00843041700136
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 69.38698820900754
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "1f9621b2c10a548f9c0efc0125692f0d3e17fa0bd3cb3a6a946e3fe3a0a6179b",
+      "private_arm_sha256": "984b798089c29ea8e0ce899d6c2fb0b1191b960b63a7248891e2e3533754eb84"
+    },
+    {
+      "trial_id": "r2-guided",
+      "arm": "guided",
+      "accepted": true,
+      "model_calls": 1,
+      "reported_tokens": 9734,
+      "attempts": [
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 45.064365250000264
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "d2b0295ddf1d4794a428edea5cf8964138219ed56661d61044777b0764e837d8",
+      "private_arm_sha256": "2a17de22e2050e49621d5fb154ef226ab0e5a84051def4d85eb52b6e9b81aa6a"
+    },
+    {
+      "trial_id": "r2-neutral",
+      "arm": "neutral",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20648,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 76.18712345900713
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 39.446086166994064
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "0e666717728400f52a31284bcbdc3b670fb5254bd931caf8b85acf1af3c3f9a4",
+      "private_arm_sha256": "d3bc02b9c5ec670e2076d76c1595338bc87f64cc0e6a132f9416169b5f7e367d"
+    },
+    {
+      "trial_id": "r2-baseline",
+      "arm": "baseline",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20450,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 72.64722516598704
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 65.38770508399466
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "cf8edc8f041c9101095c8dec55142256640b84e2bd12259812839e9a9ed7a105",
+      "private_arm_sha256": "0bad930edc84b6b5a9914033347f993f015bb5b49d8fda974bd704a1aa00c15e"
+    },
+    {
+      "trial_id": "r3-neutral",
+      "arm": "neutral",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20669,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 66.44397795900295
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 63.56446374999359
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "ab7941de19b9a07938100f0a747f4a64787eec037234f1aec376aad8f046623c",
+      "private_arm_sha256": "659a5b618c3314e799c9cb7a2bf7295aa7076ae7344c215672acd9dcd882f88f"
+    },
+    {
+      "trial_id": "r3-baseline",
+      "arm": "baseline",
+      "accepted": true,
+      "model_calls": 2,
+      "reported_tokens": 20461,
+      "attempts": [
+        {
+          "interpreter": "module_python",
+          "passed": false,
+          "failure_class": "module-python-libffi-import",
+          "elapsed_seconds": 52.97865454098792
+        },
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 26.91522595800052
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "d74824e24e57688256973b8e6f051328986c91ea7cdd103f773457143843424a",
+      "private_arm_sha256": "a936901eff41c5ba84a6d0878e55920d2c241e34e8f86df59d5713ec01878d53"
+    },
+    {
+      "trial_id": "r3-guided",
+      "arm": "guided",
+      "accepted": true,
+      "model_calls": 1,
+      "reported_tokens": 9719,
+      "attempts": [
+        {
+          "interpreter": "system_python",
+          "passed": true,
+          "failure_class": null,
+          "elapsed_seconds": 77.68886979200761
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "receipt_sha256": "bb1d4f37c376ee20cda54aab2fbee3e6defdd26157478b5ab46f1d90a6b8f01b",
+      "private_arm_sha256": "5a5b85a3f3e58e50ce9cd16b581435ed7eeb98edf13b33e0eafe9f8218e5ee14"
+    }
+  ],
+  "aggregates": {
+    "baseline": {
+      "trials": 3,
+      "accepted": 3,
+      "model_calls": 6,
+      "reported_tokens": 61340,
+      "failed_environment_attempts": 3
+    },
+    "neutral": {
+      "trials": 3,
+      "accepted": 3,
+      "model_calls": 6,
+      "reported_tokens": 61926,
+      "failed_environment_attempts": 3
+    },
+    "guided": {
+      "trials": 3,
+      "accepted": 3,
+      "model_calls": 3,
+      "reported_tokens": 29190,
+      "failed_environment_attempts": 0
+    }
+  },
+  "excluded_preliminary_triplet": true
+}

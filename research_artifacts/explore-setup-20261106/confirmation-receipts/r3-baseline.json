@@ -1,0 +1,159 @@
+{
+  "schema": "atom-geos-explore-fixed-replay-v1",
+  "claim_scope": "Fixed locally accepted JAX candidate, independent held-out routine cases; timings include Python/JAX startup and Fortran driver overhead and are not kernel benchmarks",
+  "host": "adaptlogin202",
+  "python": "3.12.15 (main, Oct  7 2026, 04:52:47) [GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]",
+  "jax": "0.8.0",
+  "jax_devices": [
+    "TFRT_CPU_0"
+  ],
+  "numpy": "2.5.4",
+  "task": "copy_corners",
+  "candidate_sha256": "554a11c0605d9d4c86321039229964a59c1d304147c0067190668e6a0a31c001",
+  "source_sha256": "ff0fa546cbaba387fe227e353e29469d4459cbb4ca10e41b783df609cd2442b7",
+  "evaluation": {
+    "passed": true,
+    "cases": 24,
+    "failed_cases": [],
+    "numerical_failures": [],
+    "physics_failures": {},
+    "max_absolute_error": 0.0,
+    "tolerances": {
+      "float32": [
+        3e-05,
+        3e-05
+      ],
+      "float64": [
+        3e-12,
+        3e-12
+      ]
+    },
+    "policy": "fv3-new-transfer-v1",
+    "limitations": [
+      "Qualified routine-level GEOS inputs only; no full-model science certification",
+      "Corner copying uses a square tile with three halo cells and selected corner flags"
+    ]
+  },
+  "timings": [
+    {
+      "id": "copy_corners-heldout-float32-1-none",
+      "candidate_seconds": 0.5527614690363407,
+      "fortran_driver_seconds": 0.0066675469279289246
+    },
+    {
+      "id": "copy_corners-heldout-float32-1-sw",
+      "candidate_seconds": 0.2882931020576507,
+      "fortran_driver_seconds": 0.00539375701919198
+    },
+    {
+      "id": "copy_corners-heldout-float32-1-se",
+      "candidate_seconds": 0.2842482700943947,
+      "fortran_driver_seconds": 0.005444484064355493
+    },
+    {
+      "id": "copy_corners-heldout-float32-1-nw",
+      "candidate_seconds": 0.2843799430411309,
+      "fortran_driver_seconds": 0.005702723981812596
+    },
+    {
+      "id": "copy_corners-heldout-float32-1-ne",
+      "candidate_seconds": 0.33237970108166337,
+      "fortran_driver_seconds": 0.006124397972598672
+    },
+    {
+      "id": "copy_corners-heldout-float32-1-all",
+      "candidate_seconds": 0.3542402549646795,
+      "fortran_driver_seconds": 0.0060317860916256905
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-none",
+      "candidate_seconds": 0.25387653592042625,
+      "fortran_driver_seconds": 0.00545178004540503
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-sw",
+      "candidate_seconds": 0.3098032458219677,
+      "fortran_driver_seconds": 0.005668271100148559
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-se",
+      "candidate_seconds": 0.3123663701117039,
+      "fortran_driver_seconds": 0.005702834110707045
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-nw",
+      "candidate_seconds": 0.31089851609431207,
+      "fortran_driver_seconds": 0.005843494785949588
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-ne",
+      "candidate_seconds": 0.315106991911307,
+      "fortran_driver_seconds": 0.005853537004441023
+    },
+    {
+      "id": "copy_corners-heldout-float32-2-all",
+      "candidate_seconds": 0.49406165606342256,
+      "fortran_driver_seconds": 0.0259570749476552
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-none",
+      "candidate_seconds": 0.24880321696400642,
+      "fortran_driver_seconds": 0.005920550087466836
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-sw",
+      "candidate_seconds": 0.2862426128704101,
+      "fortran_driver_seconds": 0.00573732191696763
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-se",
+      "candidate_seconds": 0.28852421906776726,
+      "fortran_driver_seconds": 0.005637808935716748
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-nw",
+      "candidate_seconds": 0.29460716992616653,
+      "fortran_driver_seconds": 0.005644168006256223
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-ne",
+      "candidate_seconds": 0.2873501619324088,
+      "fortran_driver_seconds": 0.005600983975455165
+    },
+    {
+      "id": "copy_corners-heldout-float64-1-all",
+      "candidate_seconds": 0.3389995039906353,
+      "fortran_driver_seconds": 0.005655069835484028
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-none",
+      "candidate_seconds": 0.3082260589580983,
+      "fortran_driver_seconds": 0.005603344878181815
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-sw",
+      "candidate_seconds": 0.3039649308193475,
+      "fortran_driver_seconds": 0.005547914886847138
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-se",
+      "candidate_seconds": 0.3052747808396816,
+      "fortran_driver_seconds": 0.005691574886441231
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-nw",
+      "candidate_seconds": 0.30342177487909794,
+      "fortran_driver_seconds": 0.005750503856688738
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-ne",
+      "candidate_seconds": 0.3029277960304171,
+      "fortran_driver_seconds": 0.005880477838218212
+    },
+    {
+      "id": "copy_corners-heldout-float64-2-all",
+      "candidate_seconds": 0.42592985089868307,
+      "fortran_driver_seconds": 0.005671710008755326
+    }
+  ]
+}
