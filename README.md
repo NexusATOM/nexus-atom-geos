@@ -1,5 +1,7 @@
 # ATOM GEOS agents and translation workflows
 
+[![DOI](https://zenodo.org/badge/github/1376099952.svg)](https://doi.org/10.5281/zenodo.25418817)
+
 This repository supplies the GEOS agents, model integration, and numerical
 reference cases for **ATOM-Translate**. The shared platform lives in
 [nexus-atom-translate](https://github.com/NexusATOM/nexus-atom-translate).
